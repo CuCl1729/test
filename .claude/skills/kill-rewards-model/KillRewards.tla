@@ -21,7 +21,8 @@ CONSTANTS
   MagicSkipsMember,           \* projectile/move_body + magic/aoe/apply (magic/hit) skip battle_member
   BuffStepBeforeProcAll,      \* battle/turn_end: buff/step runs before proc_all
   ProcAllBeforeCheckEnd,      \* battle/turn_end: proc_all runs before check_end
-  FlushPaysPending            \* tick: battle/reward_flush pays kill + battle_reward_pending before kill @e[tag=kill]
+  FlushPaysPending,           \* tick: battle/reward_flush pays kill + battle_reward_pending before kill @e[tag=kill]
+  EndSettlesBeforeReturn      \* battle/end: buff/clear and reward_flush for this battle run before the return_member lines
 
 VARIABLES
   pc,      \* phase of the tick
@@ -57,11 +58,21 @@ SwordCanHit(e) == loc[e] # "arena" \/ ~AttackSkipsMember
 MagicCanHit(e) == loc[e] # "arena" \/ ~MagicSkipsMember
 AnyCanHit(e)   == TRUE
 
-(* battle/end -> return_member (alive) / return_member_defeated (HP <= 0, HP reset to max):
-   both remove battle_member and teleport into test:turn. *)
+(* battle/end. Ending clears this battle's buffs (buff/clear); an expire damage row may kill a battle
+   enemy at HP >= 1 (damage/kill tags it while it is still a battle_member). If EndSettlesBeforeReturn,
+   battle/end clears and runs reward_flush for this battle's battle_reward_pending enemies while the
+   members still hold the battle id. Then return_member (alive) / return_member_defeated (HP <= 0, HP reset
+   to max) set the battle id to 0, remove battle_member and teleport into test:turn. *)
 EndBattle ==
-  /\ loc' = [x \in Enemies |-> IF loc[x] = "arena" THEN "turn" ELSE loc[x]]
-  /\ up'  = [x \in Enemies |-> IF loc[x] = "arena" THEN TRUE ELSE up[x]]
+  \E dying \in SUBSET {e \in InArena : up[e]} :
+    LET pend1(x)  == pend[x] \/ (KillTagsPending /\ x \in dying /\ ~killT[x])
+        settle(x) == EndSettlesBeforeReturn /\ loc[x] = "arena" /\ pend1(x)
+    IN /\ killT' = [x \in Enemies |-> killT[x] \/ x \in dying]
+       /\ bkill' = [x \in Enemies |-> bkill[x] \/ (KillTagsBattleKilled /\ x \in dying)]
+       /\ paid'  = [x \in Enemies |-> IF settle(x) THEN paid[x] + 1 ELSE paid[x]]
+       /\ pend'  = [x \in Enemies |-> IF settle(x) THEN FALSE ELSE pend1(x)]
+       /\ loc'   = [x \in Enemies |-> IF loc[x] = "arena" THEN "turn" ELSE loc[x]]
+       /\ up'    = [x \in Enemies |-> IF loc[x] = "arena" THEN TRUE ELSE up[x]]
 
 (* battle/start + enter_arena: a live field enemy in test:turn at HP >= 1 joins a battle
    (contact by field AI, or a non-lethal first strike). One battle instance is modelled. *)
@@ -101,12 +112,11 @@ Projectiles ==
    enemy AI, equipment proc) possibly kills a battle enemy and turn_end runs. *)
 BattleAct ==
   /\ pc = "battle" /\ step = 1
-  /\ \/ InArena = {} /\ pc' = "fieldai" /\ UNCHANGED <<step, loc, up, killT, pend, bkill>>
-     \/ InArena # {} /\ pc' = "fieldai" /\ UNCHANGED <<step, loc, up, killT, pend, bkill>>
-     \/ InArena # {} /\ pc' = "fieldai" /\ EndBattle /\ UNCHANGED <<step, killT, pend, bkill>>
+  /\ \/ InArena = {} /\ pc' = "fieldai" /\ UNCHANGED <<step, loc, up, killT, pend, bkill, paid>>
+     \/ InArena # {} /\ pc' = "fieldai" /\ UNCHANGED <<step, loc, up, killT, pend, bkill, paid>>
+     \/ InArena # {} /\ pc' = "fieldai" /\ EndBattle /\ UNCHANGED step
      \/ InArena # {} /\ pc' = "turnend" /\ step' = 1
-        /\ \E e \in InArena : up[e] /\ Kill(e) /\ UNCHANGED loc
-  /\ UNCHANGED paid
+        /\ \E e \in InArena : up[e] /\ Kill(e) /\ UNCHANGED <<loc, paid>>
 
 TurnEnd ==
   /\ pc = "turnend"
@@ -119,8 +129,7 @@ TurnEnd ==
         /\ pend' = [x \in Enemies |-> IF loc[x] = "arena" THEN FALSE ELSE pend[x]]
         /\ UNCHANGED <<loc, up, killT, bkill>>
      \/ /\ TE[step] = "check"  \* battle/check_end -> end_victory when no battle enemy is at HP >= 1
-        /\ IF \A e \in InArena : ~up[e] THEN EndBattle ELSE UNCHANGED <<loc, up>>
-        /\ UNCHANGED <<killT, pend, bkill, paid>>
+        /\ IF \A e \in InArena : ~up[e] THEN EndBattle ELSE UNCHANGED <<loc, up, killT, pend, bkill, paid>>
   /\ IF step = 3 THEN pc' = "fieldai" /\ step' = 1 ELSE pc' = "turnend" /\ step' = step + 1
 
 (* tick line: battle/field_ai/tick for enemies in test:turn at HP >= 1, not battle_member. *)
@@ -159,10 +168,12 @@ FieldKill ==
 
 (* tick line: execute as @e[tag=kill,tag=battle_reward_pending] run function test:battle/reward_flush.
    A battle enemy killed outside turn_end (a buff expiring when a field is left) is paid to its battle's
-   members before removal. grant_reward removes battle_reward_pending, so proc_all never pays it again. *)
+   members before removal. grant_reward removes battle_reward_pending, so proc_all never pays it again.
+   reward_flush pays the players whose battle id equals the enemy's. Once the battle ended (the enemy is in
+   test:turn with battle id 0) nobody receives it: grant_reward runs, but the reward is lost. *)
 Flush ==
   /\ pc = "flush" /\ pc' = "remove"
-  /\ paid' = [x \in Enemies |-> IF FlushPaysPending /\ Live(x) /\ killT[x] /\ pend[x] THEN paid[x] + 1 ELSE paid[x]]
+  /\ paid' = [x \in Enemies |-> IF FlushPaysPending /\ Live(x) /\ killT[x] /\ pend[x] /\ loc[x] = "arena" THEN paid[x] + 1 ELSE paid[x]]
   /\ pend' = [x \in Enemies |-> IF FlushPaysPending /\ Live(x) /\ killT[x] THEN FALSE ELSE pend[x]]
   /\ UNCHANGED <<step, loc, up, killT, bkill>>
 

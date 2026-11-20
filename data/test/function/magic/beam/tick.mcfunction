@@ -65,6 +65,8 @@ execute if score #beam_apply test.temporary matches 0 run return run function te
 function test:magic/prepare_damage
 function test:magic/beam/prepare
 tag @s add damage_attacker
+function test:buff/from/live
 function test:magic/beam/render
 tag @s remove damage_attacker
+function test:buff/from/end
 tag @e remove beam_hit

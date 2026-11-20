@@ -3,6 +3,11 @@
 scoreboard players operation #battle_end test.battle.id = @s test.battle.id
 scoreboard players operation #battle_end test.battle.arena = @s test.battle.arena
 
+# 戦闘中のバフ・デバフは、参加者がまだこの戦闘に居るうちに外す。外したときの効果(終了時のダメージ)で
+# 倒れた敵の報酬も、ここでこの戦闘の参加者へ渡す(戻した後だと戦闘の番号が消えていて、誰にも渡らない)
+execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id run function test:buff/clear {reason:"battle_end"}
+execute as @e[tag=battle_member,tag=battle_reward_pending,distance=..64] if score @s test.battle.id = #battle_end test.battle.id at @s run function test:battle/reward_flush
+
 # 生存者を元の座標へ戻す
 execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id unless score @s test.status.hp matches ..0 run function test:battle/return_member
 execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id if score @s test.status.hp matches ..0 run function test:battle/return_member_defeated

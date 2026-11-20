@@ -30,7 +30,12 @@ data modify storage test: field_work.inside set value []
 data modify storage test: field_work.keep set value []
 
 # 中に居る者(HPを持つもの = 敵とプレイヤー。倒れている人はHPが0なので入らない)
+# 付与者は場の持ち主(場は持ち主が使える間しか残らないので、いつも今の値で計算できる)
+function test:buff/from/push
+scoreboard players operation #field_owner test.temporary = @s test.owner
+execute as @a if score @s OhMyDatID = #field_owner test.temporary run function test:buff/from/set
 $execute as @e[tag=!projectile,tag=!magic_beam,scores={test.status.hp=1..},distance=..$(radius)] run function test:magic/field/inside_one
+function test:buff/from/end
 
 # もう中に居ない相手から外す(残る相手は keep に移してある)
 function test:magic/field/leave_loop

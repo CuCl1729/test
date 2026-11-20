@@ -10,5 +10,6 @@ execute unless data storage test: buff_work.mig.one.src[1] if data storage test:
 execute unless data storage test: buff_work.mig.one.src[1] if data storage test: buff_work.mig.one.src[{k:"-"}] if data storage test: buff_work.mig.one.remaining run data modify storage test: buff_work.mig.one.src[0].remaining set from storage test: buff_work.mig.one.remaining
 function test:buff/migrate_life with storage test: buff_work.mig.one
 function test:buff/migrate_src
+function test:buff/migrate_time with storage test: buff_work.mig.one
 
 function test:buff/migrate_loop

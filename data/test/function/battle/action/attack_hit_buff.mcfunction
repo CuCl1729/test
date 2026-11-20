@@ -18,7 +18,10 @@ execute if entity @e[tag=battle_attacker,limit=1,type=!player] run data modify s
 # 入れ替わっているため直接は読めない。手番開始時に控えておいたものを使う(battle/turn_start_player)
 execute if entity @e[tag=battle_attacker,limit=1,type=player] run data modify storage test: buff_work.pending set from entity @n[tag=battle_marker,distance=..64] data.turn.actor_weapon.buff_on_hit
 
+function test:buff/from/push
+execute as @e[tag=battle_attacker,limit=1] run function test:buff/from/set
 execute if data storage test: buff_work.pending[0] run function test:buff/apply_list
+function test:buff/from/end
 
 # 攻撃したのがプレイヤーなら、その防具のセット効果(attack_hit)
 tag @s add equip_event_target

@@ -6,6 +6,8 @@ tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は呪いをかけた！",
 
 $data modify storage test: buff_work.pending set value [{id:"$(buff)",stacks:$(stacks),chance:$(chance)}]
 scoreboard players operation #target_battle test.battle.id = @s test.battle.id
+function test:buff/from/live
 $function test:battle/enemy_ai/part/target_$(target) {fn:"curse_hit"}
+function test:buff/from/end
 
 function test:battle/turn_end

@@ -28,4 +28,6 @@ data modify storage test: magic_buff.src set value []
 execute if data storage test: magic.player.buff[0] run data modify storage test: magic_buff.src set from storage test: magic.player.buff
 function test:magic/buff/prepare
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
+function test:buff/from/live
 execute if data storage test: magic_buff.debuff[0] as @e[tag=battle_target,scores={test.status.hp=1..}] if score @s test.battle.id = #target_battle test.battle.id run function test:buff/apply_list
+function test:buff/from/end

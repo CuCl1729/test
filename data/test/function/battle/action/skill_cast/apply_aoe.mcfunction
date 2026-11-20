@@ -45,12 +45,14 @@ tag @e remove battle_caster
 # 回復効果は生存している味方全員へ(対象ごとに回復量を表示する)
 execute if data storage test: magic.player.heal at @s as @a[tag=battle_member,distance=..64,scores={test.status.hp=1..}] run function test:battle/action/skill_cast/heal_target
 
-# デバフは生存している敵全員へ、バフは生存している味方全員へ配る
+# デバフは生存している敵全員へ、バフは生存している味方全員へ配る(付与者は詠唱者)
+function test:buff/from/live
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
 execute if data storage test: magic_buff.debuff[0] at @s as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run function test:buff/apply_list
 
 execute if data storage test: magic_buff.buff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.buff
 execute if data storage test: magic_buff.buff[0] at @s as @a[tag=battle_member,distance=..64,scores={test.status.hp=1..}] run function test:buff/apply_list
+function test:buff/from/end
 
 # 蘇生は、回復とバフを配った後に、同じ戦闘で倒れている味方全員へ(起きた人にこの魔法の回復やバフは掛からない)
 scoreboard players operation #revive_battle test.battle.id = @s test.battle.id

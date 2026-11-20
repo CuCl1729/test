@@ -31,6 +31,9 @@ function test:magic/beam/prepare
 # ダメージ表示で持ち主を引けるようにする(弾と同じ。出た後に持ち主が居なくなっていても困らない)
 scoreboard players operation #beam_owner test.temporary = @s test.owner
 execute as @a if score @s OhMyDatID = #beam_owner test.temporary run tag @s add damage_attacker
+function test:buff/from/push
+execute as @a[tag=damage_attacker,limit=1] run function test:buff/from/set
 function test:magic/beam/render
 tag @a remove damage_attacker
+function test:buff/from/end
 tag @e remove beam_hit

@@ -51,6 +51,7 @@ words. For a pass it draws how an enemy moves between field, battle and removal.
 | `MagicSkipsMember` | `projectile/move_body.mcfunction` and `magic/aoe/apply.mcfunction` (the lines that run `test:magic/hit`), `magic/hit.mcfunction`, `magic/.mcfunction` | both hit lines have `tag=!battle_member`, or `magic/hit` returns for a `battle_member`, or the cast entry has `execute if score @s test.battle.id matches 1.. run return fail` |
 | `BuffStepBeforeProcAll` / `ProcAllBeforeCheckEnd` | `battle/turn_end.mcfunction` | line order of `buff/step`, `battle/proc_all`, `battle/check_end` |
 | `FlushPaysPending` | `tick.mcfunction`, `battle/reward_flush.mcfunction` | a line with `tag=battle_reward_pending` that runs `test:battle/reward_flush` before `kill @e[tag=kill]`, and `reward_flush` runs `test:battle/grant_reward` |
+| `EndSettlesBeforeReturn` | `battle/end.mcfunction` | a `test:buff/clear` line, then a `tag=battle_reward_pending` line that runs `test:battle/reward_flush`, both before the first `return_member` line |
 
 ## Coverage record
 
@@ -63,7 +64,7 @@ Each part of the model stands for code. The parts not read automatically are wri
 | `Kill` | `damage/.mcfunction` (`if hp ..0 run function test:damage/kill`), `damage/kill.mcfunction`, `buff/resource/apply` (buff HP damage) |
 | `BattleAct` / `TurnEnd` | `battle/tick` → actions → `battle/turn_end` (buff/step, proc_all, check_end), `battle/turn_skip`, `battle/action/flee` |
 | proc step | `battle/proc_all.mcfunction`: `grant_reward` for `battle_reward_pending` of this battle id; `grant_reward` removes the tag |
-| `EndBattle` | `battle/end`, `battle/return_member` (alive), `battle/return_member_defeated` (HP reset to max, battle_member removed, teleported into test:turn) |
+| `EndBattle` | `battle/end` (buff/clear may kill through `expire` damage; then reward_flush, gated by `EndSettlesBeforeReturn`), `battle/return_member` (alive), `battle/return_member_defeated` (HP reset to max, battle_member removed, teleported into test:turn) |
 | `StartBattle` | `battle/start`, `battle/setup`, `battle/enter_arena` (battle_member); `battle/field_ai/tick` only for HP ≥ 1, not battle_member |
 | `Continuous` | beams, fields and periodic sources (`magic/beam/`, `magic/field/`, `magic/periodic/`). It may kill any enemy, `battle_member` too: leaving a field ends its buffs (`buff/remove_source`), whose `expire` damage runs outside `turn_end` |
 | `Poison` | `buff/tick_second_all` (not in test:turn or test:arena) |
@@ -91,6 +92,21 @@ that the model still describes it.
 4. Update the sync commit (see above).
 
 ## Past findings
+
+### Buff damage when a battle ends (fixed by settling in `battle/end`)
+
+Found by a Codex review. The model had missed it: `EndBattle` could not kill, and `Flush` paid without asking who
+receives the reward. The steps:
+
+1. A battle ends (victory, defeat or flee).
+2. `return_member` clears the enemy's buffs. An `expire` damage row kills it, and `damage/kill` tags it
+   `battle_reward_pending`.
+3. `return_member` sets the battle id to 0. The players are returned the same way.
+4. The tick's `reward_flush` pays the players whose battle id equals the enemy's. Nobody matches, so the reward is lost.
+
+The fix: `battle/end` clears this battle's buffs and runs `reward_flush` before the return lines. The model now
+lets `EndBattle` kill, and `Flush` pays only enemies still in the arena. With `EndSettlesBeforeReturn` false,
+`PaidWhenRemoved` fails (checked).
 
 ### Buff damage outside `turn_end` (fixed by `battle/reward_flush`)
 

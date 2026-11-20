@@ -10,6 +10,7 @@ data modify storage test: buff_frames.stack[0].context set from storage test: bu
 data modify storage test: buff_frames.stack[0].arg set from storage test: buff_runtime.arg
 data modify storage test: buff_frames.stack[0].result set from storage test: buff_runtime.result
 data modify storage test: buff_frames.stack[0].event set from storage test: buff_event
+data modify storage test: buff_frames.stack[0].from set from storage test: buff_from
 
 # 得点は「無い」を鍵の不在で表せないので、取れたかどうかを印にする
 # 添字つきの道に {…} は書けないので、取れたかどうかは一旦この得点で持つ(途中で呼び出しは起きない)

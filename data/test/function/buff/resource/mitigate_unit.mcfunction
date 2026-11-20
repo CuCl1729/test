@@ -11,10 +11,11 @@ execute if score #bm_v test.buff.work matches ..0 run scoreboard players set #bm
 
 scoreboard players set #bm_bonus test.buff.work 100
 $execute if data storage test: buff_resource.mu.eff.refs.$(type)_damage_bonus store result score #bm_bonus test.buff.work run data get storage test: buff_resource.mu.eff.refs.$(type)_damage_bonus
-$scoreboard players operation #victim test.$(type)_damage = #bm_v test.buff.work
-$execute unless score #bm_bonus test.buff.work matches 100 run scoreboard players operation #victim test.$(type)_damage *= #bm_bonus test.buff.work
-$execute unless score #bm_bonus test.buff.work matches 100 run scoreboard players operation #victim test.$(type)_damage /= #100 test.constant
-$execute if score #victim test.$(type)_damage matches ..-1 run scoreboard players set #victim test.$(type)_damage 0
+execute if score #bm_bonus test.buff.work matches ..-1 run scoreboard players set #bm_bonus test.buff.work 0
+scoreboard players operation #mp_x test.temporary = #bm_v test.buff.work
+scoreboard players operation #mp_p test.temporary = #bm_bonus test.buff.work
+function test:damage/mul_pct
+$scoreboard players operation #victim test.$(type)_damage = #mp_x test.temporary
 
 scoreboard players set #damage test.def.pene 0
 execute if data storage test: buff_resource.mu.eff.refs.def_pene store result score #damage test.def.pene run data get storage test: buff_resource.mu.eff.refs.def_pene

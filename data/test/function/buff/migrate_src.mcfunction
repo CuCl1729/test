@@ -1,6 +1,7 @@
 #> test:buff/migrate_src
 # 内部。@s = 受け手。mig.one.src の先頭の内訳 {k, stacks, remaining} を1件付け直す。
-# "-" はふつうの付与、それ以外は場のキー(初回扱いにはしない。付与時イベントは古い仕組みで既に出ている)
+# "-" はふつうの付与、それ以外は場のキー。付与時・終了時のイベントはどちらも出さない(古い仕組みで既に出ている)ので、
+# test:buff/events/submit を通さず台帳の取引だけを行う。付与者は古い形式に無いので、受け手自身とする
 execute unless data storage test: buff_work.mig.one.src[0] run return 0
 data modify storage test: buff_work.mig.cur set from storage test: buff_work.mig.one.src[0]
 data remove storage test: buff_work.mig.one.src[0]
@@ -12,6 +13,7 @@ execute unless data storage test: buff_work.mig.cur{k:"-"} run data modify stora
 data modify storage test: buff_runtime.arg.id set from storage test: buff_work.mig.one.id
 data modify storage test: buff_runtime.arg.count set from storage test: buff_work.mig.cur.stacks
 data modify storage test: buff_runtime.arg.duration set from storage test: buff_work.mig.cur.remaining
-function test:buff/events/submit
+function test:buff/from/self
+function test:buff/runtime/operate
 function #oh_my_dat:please
 function test:buff/migrate_src

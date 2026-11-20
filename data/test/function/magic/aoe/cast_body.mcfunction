@@ -46,6 +46,7 @@ data modify storage test: magic_revive.percent set from storage test: magic.play
 # 自分を巻き込む心配はない。逆に回復効果は円内の味方として自分にも掛かる
 # ダメージ表示(test:damage/display)が詠唱者を引けるよう一時タグを付けておく
 tag @s add damage_attacker
+function test:buff/from/live
 
 # 選んだバフ/デバフを敵向け・味方向けに振り分けておく(実際の配布はmagic/aoe/apply)
 data modify storage test: magic_buff.src set value []
@@ -75,6 +76,7 @@ execute if data storage test: magic.player.aoe{shape:"cone"} if data storage tes
 function test:magic/aoe/apply
 
 tag @s remove damage_attacker
+function test:buff/from/end
 
 # 時間でのつなぎが続くなら、中心に目印を残し、秒数のあとにそこから次の段を始める
 data remove storage test: chain_work.peek

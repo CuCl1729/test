@@ -12,6 +12,8 @@ data remove storage test: buff_runtime.result
 data modify storage test: buff_runtime.result set from storage test: buff_frames.stack[0].result
 data remove storage test: buff_event
 data modify storage test: buff_event set from storage test: buff_frames.stack[0].event
+data remove storage test: buff_from
+data modify storage test: buff_from set from storage test: buff_frames.stack[0].from
 
 # 添字つきの道に {…} は書けないので、印は一旦この得点に読む(途中で呼び出しは起きない)
 execute store result score #bq_has_stacks test.buff.work run data get storage test: buff_frames.stack[0].has_stacks

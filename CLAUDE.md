@@ -153,10 +153,21 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     stacks; leaving removes only that key), `buff/clear {reason}`, `buff/step` (`#buff_step` seconds: 1 a second in real
     time via `tick_second_all`, 10 per turn in `battle/turn_end`). All go through `buff/op` → `buff/events/submit` →
     `buff/runtime/operate`, then the chat notices and the HP-bar icons.
+  - The caster (whose stats a formula reads): `buff/apply` always uses the target itself, so use it for self buffs only.
+    `buff/apply_list` and `buff/apply_source` read `storage test: buff_from = {caster, caster_uuid, last_refs?}` and
+    fall back to the target. Whoever applies to others opens a scope with `buff/from/live` (run as the caster; or
+    `buff/from/push` then `execute as <caster> run function test:buff/from/set` when the caster may be absent) and always
+    closes it with `buff/from/end`, which restores the outer scope, so nested scopes don't wipe each other. Today that
+    is `attack/damage`, `projectile/move` (`move_body` sets it),
+    `magic/aoe/cast_body`, the beam ticks, `magic/field/members`, the battle `skill_cast/apply_*` and
+    `attack_hit_buff`, the `curse` / `rally` gimmicks and `equip/effect/apply_buff`. A projectile can hit after its owner
+    has left, so `magic/projectile/cast` stores a snapshot with `last_refs` (`buff/from/snap`) as `data.buff_from`.
+    User functions run from a buff event never inherit it.
   - The ledger (oh_my_dat `.test.buff_state = {version:2, next_seq, ledger}`) keeps every stack apart: its source key,
     caster, order, values frozen at grant (`buff/prepare`, caster stats from `buff/actor/reference`) and its own time.
     Past `max_stacks` the oldest stacks are pushed out (their `expire` runs before the new `apply`). `.test.buff` is only
-    a display copy. Saves from before the ledger are converted once by `buff/migrate`.
+    a display copy. Saves from before the ledger are converted once by `buff/migrate`. It writes straight to the
+    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers.
   - Stats: `status/compose` = (passive + Σadd) × (1 + Σm), passive = gear cache + job + level bonus (`status/passive`).
     `buff/runtime/commit_one` writes `test.buff.<stat>`, `test.buff.m.<stat>` and the effective `test.status.<stat>`.
   - Events are queued and drained FIFO outside operations (`buff/events/`), one call per event and row with the
@@ -920,7 +931,9 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `equip/drop/roll_all`, key `equip_drop`) into `battle.temporary.{material_hits,equip_hits}` and logs them
   (`battle/drop_log`); `grant_reward_to_player` only hands them out, so everyone gets the same materials and
   the same equipment ids (only each piece's rarity/substats are rolled per player in `equip/drop/give`).
-  Returning from a battle (`return_member*`) clears buffs and `turn_order`.
+  Returning from a battle (`return_member*`) clears buffs and `turn_order`. Before that, `battle/end` clears this
+  battle's buffs and runs `reward_flush` for its pending enemies while the members still hold the battle id. An enemy
+  killed by a buff's expire damage at the battle's end is paid that way, on victory, defeat or flee alike.
   A battle enemy killed outside `turn_end` (a buff ending when a field is left) is paid to that battle's members by
   `battle/reward_flush`, one `tick` line before the kill line.
   Kills outside battle (test:action, field first strikes) are paid by one `tick` line before the kill line →

@@ -13,16 +13,18 @@ $scoreboard players operation #victim test.$(type)_resist *= #-1 test.constant
 $scoreboard players operation #victim test.$(type)_resist += #damage test.$(type)_resist.pene
 $scoreboard players operation #victim test.$(type)_resist += @s test.$(type)_resist.debuff
 $execute if score #victim test.$(type)_resist matches ..-1 run scoreboard players set #victim test.$(type)_resist 0
-$scoreboard players operation #victim test.$(type)_damage *= #victim test.$(type)_resist
-$scoreboard players operation #victim test.$(type)_damage /= #100 test.constant
+$scoreboard players operation #mp_x test.temporary = #victim test.$(type)_damage
+$scoreboard players operation #mp_p test.temporary = #victim test.$(type)_resist
+function test:damage/mul_pct
 
 # 被ダメージ増加率(%)も、負なら0として扱う
 $execute if score #victim test.$(type)_damage_inc.bonus matches ..-1 run scoreboard players set #victim test.$(type)_damage_inc.bonus 0
-$scoreboard players operation #victim test.$(type)_damage *= #victim test.$(type)_damage_inc.bonus
-$scoreboard players operation #victim test.$(type)_damage /= #100 test.constant
+$scoreboard players operation #mp_p test.temporary = #victim test.$(type)_damage_inc.bonus
+function test:damage/mul_pct
 
-$scoreboard players operation #victim test.$(type)_damage *= #victim test.status.def
-$scoreboard players operation #victim test.$(type)_damage /= #100 test.constant
+scoreboard players operation #mp_p test.temporary = #victim test.status.def
+function test:damage/mul_pct
+$scoreboard players operation #victim test.$(type)_damage = #mp_x test.temporary
 
-# どの倍率も0以上なので、ここで負になっているのは2^31を超えて値が回ったときだけ。その場合は上限として扱う
-$execute if score #victim test.$(type)_damage matches ..-1 run scoreboard players set #victim test.$(type)_damage 2147483647
+# 掛け算は test:damage/mul_pct が 2^31−1 で止める。負になるのは元のダメージが負のときだけなので、0 にする
+$execute if score #victim test.$(type)_damage matches ..-1 run scoreboard players set #victim test.$(type)_damage 0

@@ -12,6 +12,8 @@ execute if data storage test: buff_drain.job.target_uuid run function test:buff/
 execute if score #bi_match test.buff.work matches 0 run return 0
 
 function test:buff/events/frame_push
+# 利用者の関数は、外で付与していた人の場面を引き継がない(中で掛けるバフの付与者を取り違えないため)
+data remove storage test: buff_from
 
 # 的として動いているだけでは OhMyDat の参照先は移らないので、ここで的の分を選び直す
 function #oh_my_dat:please

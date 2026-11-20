@@ -2,10 +2,13 @@
 # ただし戦闘開始のきっかけになる一撃はこの時点ではまだbattle_memberではないため、先制攻撃として通る。
 # @s(攻撃者、常にプレイヤー)を一時タグで参照できるようにしてから対象ごとに処理する
 tag @s add damage_attacker
+# 命中時のバフの付与者
+function test:buff/from/live
 
 # ダメージを与えるのはHPを持つものだけ(範囲に入ったHP表示の文字やアイテムまで0になって消されないように)
 execute as @e[tag=hit,tag=!battle_marker,tag=!battle_member,scores={test.status.hp=1..}] run function test:attack/hit_apply
 
 tag @e remove damage_attacker
+function test:buff/from/end
 
 function test:action/finish
