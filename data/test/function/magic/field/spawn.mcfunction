@@ -49,4 +49,9 @@ execute if entity @e[tag=chain_carrier] unless data storage test: magic.player.f
 execute unless entity @e[tag=chain_carrier] unless data storage test: magic.player.fixed_origin run tag @n[type=armor_stand,tag=field_new] add field_follow_owner
 
 execute if data storage test: magic.player.root as @n[type=armor_stand,tag=field_new] run function test:magic/root/retain with storage test: magic.player.root
+
+# 一定間隔のつなぎが続くなら、場が発生源になる(test:magic/field/periodic)
+data remove storage test: chain_work.peek
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute if data storage test: chain_work{peek:{link:"periodic"}} run function test:magic/field/periodic_setup
 tag @n[type=armor_stand,tag=field_new] remove field_new

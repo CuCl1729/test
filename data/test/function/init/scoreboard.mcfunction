@@ -30,6 +30,8 @@ scoreboard objectives add test.homing.target dummy
 scoreboard objectives add test.homing.launch dummy
 scoreboard objectives add test.magic.manual_launch dummy
 scoreboard objectives add test.periodic.count dummy
+# 場から一定間隔で次の段を出すまでの tick(場は test.device.timer をパルスの間隔に使っているので別に持つ)
+scoreboard objectives add test.periodic.timer dummy
 # 一定間隔の作成時に持ち主のスコアから間隔を短縮する割合(%)。無ければ0として扱う(test:magic/periodic/interval)
 scoreboard objectives add test.periodic.reduce dummy
 # 継続の魔法の端数の持ち越し(1秒あたりの値を1パルスぶんに縮めたときの余り)。

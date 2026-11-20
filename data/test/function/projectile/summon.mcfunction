@@ -30,6 +30,10 @@ scoreboard players set @n[tag=summoned] test.periodic.count 0
 scoreboard players set @n[tag=summoned] test.device.timer 0
 execute store result score @n[tag=summoned] test.periodic.count run data get storage test: status.data.periodic.count
 execute store result score @n[tag=summoned] test.device.timer run data get storage test: status.data.periodic.interval_ticks
+# 時間で(つなぎ)の弾は、同じ test.device.timer で起動までを数える(一定間隔とは同じ弾に同時に付かない)
+execute if data storage test: status.data.link_timer store result score @n[tag=summoned] test.device.timer run data get storage test: status.data.link_timer
+# 再使用で(つなぎ)の弾を test:magic/place/recast が魔法ごとに探せるよう、通し番号をスコアにも持たせる
+execute if data storage test: status.data.uid store result score @n[tag=summoned] test.magic_uid run data get storage test: status.data.uid
 
 # ダメージ表示で詠唱者を引けるよう、詠唱者のOhMyDatIDを覚えさせる
 # (magic/.mcfunctionが詠唱の度に#oh_my_dat:pleaseを呼ぶため、この時点で必ず割り当て済み)

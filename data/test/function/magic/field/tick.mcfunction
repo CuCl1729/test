@@ -21,6 +21,10 @@ execute unless function test:magic/owner/find run return run function test:magic
 execute if entity @s[tag=field_follow_owner] at @a[tag=magic_owner,limit=1] run teleport @s ~ ~ ~
 tag @a remove magic_owner
 
+# 一定間隔のつなぎ: 次の段は magic.player を書き換えるので、この場の段を読み込む前に起こす
+execute if entity @s[tag=field_periodic,scores={test.periodic.count=1..}] run scoreboard players remove @s test.periodic.timer 1
+execute if entity @s[tag=field_periodic,scores={test.periodic.count=1..,test.periodic.timer=..0}] run function test:magic/field/periodic
+
 data modify storage test: magic.player set from entity @s data.field
 
 # 出入り(バフの付け外し)は毎 tick

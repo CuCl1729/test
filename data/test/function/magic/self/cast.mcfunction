@@ -15,3 +15,5 @@ execute if data storage test: {magic:{player:{effect:["dash"]}}} run function te
 data remove storage test: chain_work.peek
 data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
 execute if data storage test: chain_work{peek:{link:"periodic"}} run function test:magic/periodic/self_spawn
+# 時間でのつなぎが続くなら、持ち主について動く目印を置き、秒数のあとに持ち主の位置と向きで次の段を始める
+execute if data storage test: chain_work{peek:{link:"on_timer"}} run function test:magic/timer/spawn {tag:"timer_follow"}

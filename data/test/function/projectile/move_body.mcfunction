@@ -129,6 +129,14 @@ kill @n[tag=mark]
 
 execute at @s run particle end_rod ~ ~ ~ 0 0 0 0 0
 
+# 時間で / 接触で(つなぎ): 当たりの判定より先に見る(同じ tick に両方が起きたら、きっかけのほうを取る)。
+# 先に当たったり射程が尽きたりした弾は上で消えているので、次の段は出ない(不発)
+execute if entity @s[tag=on_timer] run scoreboard players remove @s test.device.timer 1
+execute if entity @s[tag=on_timer] if score @s test.device.timer matches ..0 run return run function test:magic/projectile/link_fire
+scoreboard players set #proj_touch test.temporary 0
+execute if entity @s[tag=on_touch] run function test:magic/projectile/touch with entity @s data
+execute if score #proj_touch test.temporary matches 1 run return run function test:magic/projectile/link_fire
+
 # HPを持つ対象のヒットボックスに触れたか(hit_entity)。詠唱者を含むプレイヤーには反応しない
 # (プレイヤーを除外しないと、撃った直後に自分へ反応して暴発する)
 scoreboard players set #hit_entity test.temporary 0

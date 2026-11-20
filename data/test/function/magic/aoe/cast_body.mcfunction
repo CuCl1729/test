@@ -75,3 +75,8 @@ execute if data storage test: magic.player.aoe{shape:"cone"} if data storage tes
 function test:magic/aoe/apply
 
 tag @s remove damage_attacker
+
+# 時間でのつなぎが続くなら、中心に目印を残し、秒数のあとにそこから次の段を始める
+data remove storage test: chain_work.peek
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute if data storage test: chain_work{peek:{link:"on_timer"}} run function test:magic/timer/spawn {tag:"timer_fixed"}

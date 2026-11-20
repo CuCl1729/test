@@ -192,8 +192,9 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   silently destroys sibling keys other effects already wrote (this was a real bug: an atk-boost effect
   overwriting a fire effect's sibling key in the same compound).
 - **Chained magic (段とつなぎ)**. Types with `role:"link"` (つなぎ: `on_land` 着弾で, `on_recast` 再使用で,
-  `on_touch` 接触で, `on_timer` 時間で) have no effect of their own. Each has `after`, the form the stage before it
-  must have.
+  `on_touch` 接触で, `on_timer` 時間で) have no effect of their own. Each has `after`, the forms the stage before it
+  may have. The form is the stage's `magic_type`, except that a stage with 継続 counts as `beam` (投射), `field` (範囲)
+  or `self_sustain` (自己) (`crafter/stage_link`). A 一定間隔 link also needs a 組み合わせ link row, or the stage is invalid.
   - **Crafting**: the crafter's ordered `build` is split at links into stages (`magic/crafter/rebuild` →
     `stage_loop` / `stage_close` / `stage_assemble`). Each stage is built and validated like a whole magic used to
     be. The item keeps stage 1 as today's status, plus `chain: [{link, link_params, stage}]` and a `uid`
@@ -206,10 +207,18 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     - The carrier holds `data.chain` / `data.uid` and `test.owner`. A projectile tagged `on_land` uses
       `projectile/on/<event>/on_land`. A device is an armor stand `tag=magic_device`, made by `magic/place/put`
       and run by `tick` → `magic/place/tick` (life, owner present, timer, touch).
+    - A projectile can also carry `on_timer` / `on_touch` / `on_recast` (`magic/projectile/cast`). `projectile/move_body`
+      checks the timer and enemies within `radius` before its hit check. When one fires, `magic/projectile/link_fire`
+      starts the next stage at the projectile's position and flight direction and removes it. A projectile that hits
+      or runs out of range first fizzles, and so does its own AoE.
+    - A 時間で after 自己 or an instant 範囲 waits on an invisible `magic_timer` marker (`magic/timer/`). With 自己 it follows
+      the owner and fires at the owner's position and look; with 範囲 it stays at the center. It ends silently when
+      the owner becomes unavailable.
     - When its event happens, it calls `magic/chain/next`. That starts the next stage at that spot as the owner
       (`chain/start` → `prepare_damage` → `chain/form_<type>`). MP is paid once at the first cast.
     - `magic/` accepts a chained magic only on a fresh press (`chain/press`; `using_item` fires every tick). A press
-      fires the caster's own `on_recast` device with the same `uid` instead of casting (`place/recast`).
+      fires every `on_recast` device and in-flight `on_recast` projectile of the caster with the same `uid` instead of
+      casting (`place/recast`; projectiles carry the uid in `test.magic_uid`).
     - `battle:0b` in a type/effect registry entry hides it from the turn-based skill UI. Battle can't place or
       chain; an equipment slot's battle cast skips `place` and runs only stage 1.
   - Effect 爆風 (`blast`, needs 範囲) pushes the players and non-battle enemies within the radius outward from the
@@ -243,8 +252,10 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     (`test.magic.eid`), so a closer enemy does not steal the lock; `look` drops the lock only when the target dies,
     leaves the dimension or enters battle, and `tick` then re-acquires. `steer` turns at most `turn`÷20 degrees a tick.
     Direct player projectiles fly straight for `delay_ticks` first (default 10); turret projectiles steer immediately.
-  - **一定間隔 `periodic`** — a link whose `after` is a list (設置 / 投射 / 自己). The host keeps its
-    `data.periodic.interval_ticks` and fires `magic/periodic/fire` on each interval; `chain/next` only
+  - **一定間隔 `periodic`** — a link whose `after` is a list (設置 / 投射 / ビーム / 自己 / 自己持続 / 場). The host keeps its
+    `data.periodic.interval_ticks` and fires `magic/periodic/fire` on each interval. A field host (`field_periodic`,
+    `field/periodic_setup`) counts in `test.periodic.timer`, because its `test.device.timer` is the pulse, and fires
+    before `field/tick` loads its own stage into `magic.player`. `chain/next` only
     reads the carrier's `data.chain`, so every activation starts a fresh copy of the rest of the chain. **Everything
     after a periodic link is free** — excluded from the quote (`#periodic_seen` in `crafter/stage_close`) and never
     charged at activation. Nested periodic links are allowed. The shared root ledger limits cumulative child casts

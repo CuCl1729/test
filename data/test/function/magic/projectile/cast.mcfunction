@@ -38,6 +38,14 @@ execute if data storage test: chain_work{peek:{link:"periodic"}} run function te
 execute if data storage test: chain_work{peek:{link:"periodic"}} store result storage test: status.data.periodic.interval_ticks int 1 run scoreboard players get #periodic_result test.temporary
 execute if data storage test: chain_work{peek:{link:"periodic"}} run data modify storage test: status.data.periodic.count set from storage test: chain_work.peek.link_params.count
 
+# 時間で / 接触で / 再使用で: きっかけが来たら、飛んでいる今の位置と向きで次の段を始めて消える(test:magic/projectile/link_fire)。
+# きっかけの前に当たったり射程が尽きたりしたら、次の段は出ない
+execute if data storage test: chain_work{peek:{link:"on_timer"}} run data modify storage test: status.Tags append value "on_timer"
+execute if data storage test: chain_work{peek:{link:"on_timer"}} store result storage test: status.data.link_timer int 1 run data get storage test: chain_work.peek.link_params.seconds 20
+execute if data storage test: chain_work{peek:{link:"on_touch"}} run data modify storage test: status.Tags append value "on_touch"
+execute if data storage test: chain_work{peek:{link:"on_touch"}} run data modify storage test: status.data.radius set from storage test: chain_work.peek.link_params.radius
+execute if data storage test: chain_work{peek:{link:"on_recast"}} run data modify storage test: status.Tags append value "on_recast"
+
 # 追尾: 相手を探す距離と回る速さを弾に運ばせる(test:projectile/move が毎 tick 少しずつ向きを回す)。
 # 発射直後に向きを変えないdelay_ticksは、プレイヤーが直接撃った弾(magic/combo/behavior/shotが立てるtest.magic.manual_launch)だけに効く。
 # 設置物・弾が起こした段(aimed・radial・periodicの子)は、乗せ替えのとき0に直す

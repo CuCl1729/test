@@ -69,6 +69,8 @@ execute as @e[type=armor_stand,tag=magic_device] at @s run function test:magic/p
 # 場より先に動かすこと: 回数を使い切った発生源は kill タグを付けるので、
 # それに乗っている場が「元が消えた」と気付いて降りられるようにするため(降りないと道連れになる)
 execute as @e[type=armor_stand,tag=magic_emitter] at @s run function test:magic/periodic/self_tick
+# 自己・一瞬の範囲の後ろの「時間で」を待つ目印(場より先: 消えるときに乗っている場が降りられるように)
+execute as @e[type=armor_stand,tag=magic_timer] at @s run function test:magic/timer/tick
 # 発動ルートが失効した・持ち主の状態が変わった持続中ビームを、実体の無いもの含めて片付ける
 function test:magic/beam/root/watch
 # 継続の魔法。プレイヤーが押し続けているビームは実体を持たず、毎 tick 視線から線を引く
