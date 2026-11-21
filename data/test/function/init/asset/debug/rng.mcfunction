@@ -32,4 +32,7 @@ data modify storage test: asset.debug.rng append value {key:"crop_drop",label:"�
 data modify storage test: asset.debug.rng append value {key:"crop_yield",label:"エッセンスの個数",range:"最小..最大",fixable:1b}
 data modify storage test: asset.debug.rng append value {key:"crop_seed",label:"種が増えるか",range:"1..100 (確率以下で増える)",fixable:1b}
 
+data modify storage test: asset.debug.rng append value {key:"enchant_count",label:"エンチャントの付く数",range:"1..重みの合計 (定数の enchant_count_1〜3 を順に足して当たった数)",fixable:1b}
+data modify storage test: asset.debug.rng append value {key:"enchant_pick",label:"エンチャントの種類",range:"1..重みの合計 (エンチャントタブの重みを順に足して当たった行)",fixable:1b}
+
 data modify storage test: asset.debug.rng append value {key:"device_direction",label:"設置物の発射方向",range:"0..359999 (度 × 1000)",fixable:1b}

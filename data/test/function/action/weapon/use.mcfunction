@@ -62,5 +62,8 @@ execute if data storage test: magic.player.chain[0] run scoreboard players set #
 execute if data storage test: magic.player.type_flags{continuous:1b} run scoreboard players set #weapon_press_uid test.temporary 1
 execute if score #weapon_press_uid test.temporary matches 1 run data modify storage test: magic.player.uid set from storage test: attack.player.test.weapon_action.uid
 
+# 武器のエンチャント(範囲・射程・MP・命中時の効果)を技に入れる
+execute if data storage test: attack.player.test.ench run function test:enchant/weapon_action
+
 function test:action/weapon/snapshot
 execute at @s anchored feet run function test:action/cast

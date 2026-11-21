@@ -1,0 +1,8 @@
+﻿id,名前,対象,重み,上限,種類,params
+power,威力+,両方,30,5,damage,percent=10
+thrift,MP節約,両方,20,5,mp,percent=8
+spread,範囲+,両方,15,3,radius,blocks=1; targets=1; rate=50
+reach,射程+,両方,15,3,range,ticks=5
+venom,毒の付与,両方,10,3,on_hit_buff,buff=poison; stacks=1; chance=20
+strike,追加ダメージ,両方,15,5,extra_damage,element=physics; amount=300
+drain,撃破時回復,両方,10,3,kill_heal,percent=5

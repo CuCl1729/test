@@ -28,3 +28,5 @@ scoreboard players operation #damage test.wood_damage = @s test.wood_damage
 scoreboard players operation #damage test.metal_damage = @s test.metal_damage
 scoreboard players operation #damage test.earth_damage = @s test.earth_damage
 scoreboard players operation #damage test.physics_damage = @s test.physics_damage
+# 武器のエンチャントの威力+(武器の技も、ここで掛けた値を固定して使う)
+execute if data storage test: attack.player.test.ench.dmg unless data storage test: attack.player.test.ench{dmg:0} run function test:enchant/weapon_damage

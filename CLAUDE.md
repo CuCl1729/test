@@ -346,7 +346,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     hand**; the next run overwrites them. Change the sheet/CSV and regenerate instead.
   - Generated files: `init/asset/generated/{weapons,stats,config}`, `init/asset/equip/generated/{items,sets}`,
     `craft/weapon/forge/recipe/<material>`, `craft/equip/recipe/<material>`,
-    `init/asset/{rune,consumable,material,enemy,job,magic,buff,status,ore,mine,pickaxe,refine,machine,gather,fish,crop,research,recipe,npc,quest,shop}/generated/*`.
+    `init/asset/{rune,consumable,material,enemy,job,magic,buff,status,ore,mine,pickaxe,refine,machine,gather,fish,crop,research,recipe,npc,quest,shop,enchant}/generated/*`.
     Stale generated `.mcfunction` files in those folders are deleted. The only generated loot tables are the
     veins' ore blocks (a fixed single token, no rolls), the machine casings' blocks (the casing item inside
     the factory, vanilla elsewhere), `data/minecraft/loot_table/blocks/<block>.json`, the four vanilla crops' blocks (see "Farming"), and **vanilla fishing,
@@ -750,6 +750,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   | `magic` 魔法台 (breakable) | 作成 `magic/crafter/{main,enter}` (up to 27 elements: the middle row pages 9 at a time, `crafter_ui.bpage` / `view`, arrows 19/21; slot 23 is the name slot, keep, where a 本と羽根ペン's first page replaces the auto name, `crafter/book_name`) / 研究 `craft/magic/research/{main,enter}` (see "Research") |
   | `job` Jobステーション | one mode, `job/station/{main,enter}` (7 per page: slots 1–7, arrows 0/8, 戻る 18) |
   | `crafter` カスタムクラフター (breakable) | one mode, `craft/custom/{main,enter}` (see "Custom crafter") |
+  | `enchant` エンチャント台 | one mode, `enchant/{craft,enter}` (see "Enchants") |
   - Markers are tagged `station` with `data.station = {id, mode, main|craft}`; `tick` has one line for all of
     them → `station/tick`: re-place a missing barrel (or, if `breakable`, return a spawn egg via
     `station/give_egg` and remove itself), decorate (`station/decorate`), enter the mode
@@ -764,9 +765,10 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     barrel GUI, first check whether it fits as a mode of a station with a similar role (e.g. another
     "make an item from materials" screen → a mode of 工房; another "modify the item in slot 9" screen →
     a mode of 強化台). Likewise, if existing stations turn out to overlap in role, merge them into one
-    station with modes. Only add a separate station when no existing one fits. The one exception so far is
-    `crafter`: it needs its own screen (a 3×3 grid of input slots plus a result slot) that doesn't fit any
-    existing station's layout.
+    station with modes. Only add a separate station when no existing one fits. The exceptions so far:
+    - `crafter`: it needs its own screen (a 3×3 grid of input slots plus a result slot) that doesn't fit any
+      existing station's layout.
+    - `enchant` エンチャント台 and the planned forge (改造 / 合成): the user chose to make them their own stations.
   - **Empty slots are filled with light gray glass panes** (`minecraft:light_gray_stained_glass_pane`, `tooltip_display`
     `hide_tooltip`, `station_ui`) by `station/fill_empty`, called at the end of every `station/tick`. Only the
     mode's `keep` slots (`keep:{s<n>:1b,…}` in the registry: the slots players put items into) stay empty;
@@ -778,6 +780,54 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - A new station or mode is a registry line plus its `craft` (or `main`/`enter`) function. Place one with
     `test:debug/spawn_station {id:<id>}` (also listed in the debug menu). `station/migrate` (run from
     `init/`) converts markers placed before stations were merged (old per-station tags).
+- **Enchants** (`enchant/`, station `enchant` エンチャント台; sheet tab エンチャント → `init/asset/enchant/generated/enchants`):
+  - Registry: `asset.enchant.<id> = {id, name, target, weight, max, kind, params}`, plus the cumulative weights
+    `asset.enchant_pool.<weapon|magic> = [{id, upto}]` and `asset.enchant_total`. The cost and the count weights are
+    constants (`enchant_material`, `enchant_material_count`, `enchant_xp_levels`, `enchant_count_1..3`).
+  - The station: slot 9 is a weapon (`custom_data.base_status`) or a magic item (`custom_data.test.magic`), slot 10
+    the material, slot 26 the button. `enchant/button` re-places the button with the cost in its lore.
+  - `enchant/craft`:
+    1. Refuses an item that already has `test.enchants`, and refuses a shortage without paying anything.
+    2. Rolls the count (rng `enchant_count`) and the kinds (rng `enchant_pick`). A duplicate levels up to `max`.
+    3. `enchant/compute` turns `[{id, lv}]` into one summary `{dmg, mp, radius, targets, rate, range, heal, buff[],
+       extra[]}`, through one handler per kind, `enchant/kind/<kind>`. The generator checks its `$(…)`.
+    4. Pays the material and the vanilla XP levels.
+
+    Items keep the summary, so a later sheet change doesn't alter an enchanted item.
+  - **Weapons** keep `test.enchants` and `test.ench`, read at use time, because fusion can change levels:
+    - `attack/prepare_damage` → `enchant/weapon_damage` applies the damage percentage.
+    - `action/weapon/use` → `enchant/weapon_action` writes radius, range, MP and hit effects into the action's
+      `magic.player` (all stages).
+  - **Magic items** are enchanted once and never fused, so `enchant/apply_magic` bakes the effects into every stage:
+    - the root and each `chain[].stage` get `magic_damage_bonus`, `aoe.radius`, `projectile.range` and
+      `continuous.mp_per_second`
+    - `cost` and `upkeep` are reduced
+    - each stage gets `data.ench`
+
+    Carriers, chained stages and proc slots then work unchanged. The lore is rebuilt with `item/magic/set_lore`.
+  - Hit effects (`enchant/hit`, called by `magic/hit` and `attack/hit_apply`) read `buff_from.ench`:
+    - **On-hit buff**: through `apply_list`, with the scope's caster.
+    - **Extra damage**: `damage/def_rate` + `type_scale`, no crit.
+    - **Heal on kill**: once per victim, tagged `ench_healed`.
+
+    The scopes that set `buff_from` also set `ench`:
+    - from the weapon's `test.ench`: `attack/damage`
+    - from the stage's `data.ench`: the projectile's data, `magic/aoe/cast_body`, the beam ticks and
+      `magic/field/pulse_body`
+
+    Field and beam pulses also set `buff_from.ench_src` (`enchant/src_key`: `ef`/`ea` + the source's
+    `test.magic.eid`, `eb` + the player's id). Their on-hit buffs then go through `buff/apply_source` with that key, so
+    repeated pulses never add stacks and only keep the time (`enchant/hit_buff_src_*`).
+  - **Turn-based battle**: only weapons and equipment-proc magic carry enchants. Battle magic is built from the
+    selection UI or job recipes, not from items.
+    - `attack_resolve` and `job_skill/sword_cast` put the turn weapon's `test.ench` in `storage test: battle_ench`.
+      `attack_hit` / `job_skill/hit_one` → `enchant/battle_hit_fx` run its hit effects with the attacker as caster.
+    - `skill_cast/apply_projectile` / `apply_aoe` open one caster scope over all hits, with the proc magic's
+      `data.ench`; `skill_cast/magic_hit` calls `enchant/hit`.
+    - 範囲+ in battle (single-target normal attack and projectile magic): `enchant/battle_targets` tags `targets`
+      more enemies of the same battle, nearest to the chosen target first, as `battle_target` + `ench_extra`.
+      `enchant/battle_target_hit {fn}` scales `#damage` to `rate` % for those and restores it afterwards.
+    - `enchant/battle_mp` lowers the sword skill's MP.
 - **Custom crafter** (`craft/custom/`, station `crafter`): a workbench with fixed-shape recipes from the sheet's
   レシピ tab. **Everything that has no other way to be obtained is made here; to add a way to get something,
   add a recipe.** Town crafters are placed on the map (they re-place their barrel); in the factory one is placed
@@ -938,6 +988,8 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `battle/reward_flush`, one `tick` line before the kill line.
   Kills outside battle (test:action, field first strikes) are paid by one `tick` line before the kill line →
   `reward/field_kill` (everyone within 32 blocks; `dummy` excluded), never mid-damage.
+  `grant_reward_to_player` also gives the enemy's vanilla XP points (`test.vanilla_exp`, sheet column バニラ経験値;
+  `battle/grant_vanilla_exp`), which pay for enchants.
 - Player actions: 攻撃 / スキル / アイテム (`action/item` chat list or `ui/item_hover_*` minecart →
   `action/item_use` → `consumable/use`) / 防御 / 逃げる (`action/flee`; the last living player ending the
   battle without a result). An action with no valid target (`action/no_target`) re-shows the menu

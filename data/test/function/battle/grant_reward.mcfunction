@@ -10,6 +10,8 @@ tag @s remove battle_reward_pending
 function test:quest/generated/kill
 
 execute store result score #reward test.temporary run scoreboard players get @s test.status.exp
+# バニラの経験値(得点の無い敵は0)
+execute store result storage test: battle.temporary.vanilla_exp int 1 run scoreboard players get @s test.vanilla_exp
 
 # 前の敵の結果が残らないよう、先に空にする
 data modify storage test: battle.temporary.material_hits set value []

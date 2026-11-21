@@ -66,6 +66,9 @@ function test:magic/prepare_damage
 function test:magic/beam/prepare
 tag @s add damage_attacker
 function test:buff/from/live
+execute if data storage test: magic.player.data.ench run data modify storage test: buff_from.ench set from storage test: magic.player.data.ench
+# 命中時のバフは、この人のビームのぶんとして(段は増やさず、当たっている間は時間を保つ)
+execute if data storage test: buff_from.ench run function test:enchant/src_key {p:"eb",obj:"OhMyDatID"}
 function test:magic/beam/render
 tag @s remove damage_attacker
 function test:buff/from/end

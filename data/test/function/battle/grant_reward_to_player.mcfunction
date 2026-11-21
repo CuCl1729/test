@@ -3,6 +3,7 @@
 # 抽選して用意する。ここでは配るだけ(装備のレア度などの中身だけは、受け取る人ごとに抽選する)
 
 scoreboard players operation @s test.status.exp += #reward test.temporary
+execute unless data storage test: battle.temporary{vanilla_exp:0} run function test:battle/grant_vanilla_exp with storage test: battle.temporary
 
 # 素材(全員に同じ種類・同じ個数)
 function test:item/material/give_hits

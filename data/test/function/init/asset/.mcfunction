@@ -55,6 +55,7 @@ function test:init/asset/research/
 function test:init/asset/recipe/
 function test:init/asset/money
 function test:init/asset/shop/
+function test:init/asset/enchant/
 function test:init/asset/npc/
 function test:init/asset/quest/
 

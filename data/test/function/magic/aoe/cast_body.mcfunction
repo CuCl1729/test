@@ -47,6 +47,7 @@ data modify storage test: magic_revive.percent set from storage test: magic.play
 # ダメージ表示(test:damage/display)が詠唱者を引けるよう一時タグを付けておく
 tag @s add damage_attacker
 function test:buff/from/live
+execute if data storage test: magic.player.data.ench run data modify storage test: buff_from.ench set from storage test: magic.player.data.ench
 
 # 選んだバフ/デバフを敵向け・味方向けに振り分けておく(実際の配布はmagic/aoe/apply)
 data modify storage test: magic_buff.src set value []

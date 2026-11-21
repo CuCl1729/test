@@ -33,6 +33,11 @@ scoreboard players operation #beam_owner test.temporary = @s test.owner
 execute as @a if score @s OhMyDatID = #beam_owner test.temporary run tag @s add damage_attacker
 function test:buff/from/push
 execute as @a[tag=damage_attacker,limit=1] run function test:buff/from/set
+execute if data storage test: magic.player.data.ench run data modify storage test: buff_from.ench set from storage test: magic.player.data.ench
+# 命中時のバフは、このビームのぶんとして(段は増やさず、当たっている間は時間を保つ)
+execute if data storage test: buff_from.ench unless score @s test.magic.eid matches 1.. run scoreboard players add #eid test.time 1
+execute if data storage test: buff_from.ench unless score @s test.magic.eid matches 1.. run scoreboard players operation @s test.magic.eid = #eid test.time
+execute if data storage test: buff_from.ench run function test:enchant/src_key {p:"ea",obj:"test.magic.eid"}
 function test:magic/beam/render
 tag @a remove damage_attacker
 function test:buff/from/end

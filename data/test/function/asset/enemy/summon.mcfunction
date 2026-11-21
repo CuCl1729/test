@@ -21,6 +21,7 @@ scoreboard players operation @n[tag=summoned] test.status.magic_efficiency = #en
 scoreboard players operation @n[tag=summoned] test.status.mp_max = #enemy test.status.mp_max
 scoreboard players operation @n[tag=summoned] test.status.mp = #enemy test.status.mp
 scoreboard players operation @n[tag=summoned] test.status.exp = #enemy test.status.exp
+scoreboard players operation @n[tag=summoned] test.vanilla_exp = #enemy test.vanilla_exp
 scoreboard players operation @n[tag=summoned] test.def.debuff = #enemy test.def.debuff
 scoreboard players operation @n[tag=summoned] test.def.coefficient = #enemy test.def.coefficient
 scoreboard players operation @n[tag=summoned] test.def.pene = #enemy test.def.pene

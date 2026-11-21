@@ -19,6 +19,7 @@ $execute store result score #enemy test.def.coefficient run data get storage tes
 $execute store result score #enemy test.status.crit_rate run data get storage test: asset.enemy.$(id).stats.crit_rate
 $execute store result score #enemy test.status.crit_damage run data get storage test: asset.enemy.$(id).stats.crit_damage
 $execute store result score #enemy test.status.exp run data get storage test: asset.enemy.$(id).stats.exp
+$execute store result score #enemy test.vanilla_exp run data get storage test: asset.enemy.$(id).stats.vexp
 scoreboard players set #enemy test.status.divergence 0
 scoreboard players set #enemy test.status.effect_damage 0
 scoreboard players set #enemy test.status.magic_efficiency 0

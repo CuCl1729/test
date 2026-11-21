@@ -5,6 +5,8 @@
 #   factory_plot_size / factory_plot_spacing: 工場の区画の大きさと間隔 / factory_floor_y / factory_top_y: 区画の床と建築できる一番上 /
 #   factory_return_x/y/z: 工場から戻る場所が記録されていないときの test:action の座標 /
 #   magic_fan_angle: 複数発射が広がる扇の角度(度。全体の幅) / magic_root_limit: キャスト1回につき子ステージが合計で使える発動回数の上限 /
-#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通)
+#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通) /
+#   enchant_material / enchant_material_count / enchant_xp_levels: エンチャント1回の費用(素材・個数・バニラの経験値レベル) /
+#   enchant_count_1〜3: エンチャントが1〜3個付く重み
 
-data modify storage test: asset.config set value {turn_time:30,turn_warn:10,enemy_delay:20,accessory_limit:2,machine_fuel_max:64,factory_plot_size:48,factory_plot_spacing:512,factory_floor_y:63,factory_top_y:127,factory_return_x:0,factory_return_y:0,factory_return_z:0,magic_fan_angle:120,magic_root_limit:256,magic_root_max_alive:3}
+data modify storage test: asset.config set value {turn_time:30,turn_warn:10,enemy_delay:20,accessory_limit:2,machine_fuel_max:64,factory_plot_size:48,factory_plot_spacing:512,factory_floor_y:63,factory_top_y:127,factory_return_x:0,factory_return_y:0,factory_return_z:0,magic_fan_angle:120,magic_root_limit:256,magic_root_max_alive:3,enchant_material:"mana_shard",enchant_material_count:1,enchant_xp_levels:5,enchant_count_1:60,enchant_count_2:30,enchant_count_3:10}

@@ -18,9 +18,14 @@ execute if score #skill_sufficient test.temporary matches 0 run return run tellr
 function test:battle/action/skill_cast/prepare_damage
 
 # 対象ごとにダメージ計算とメッセージ表示を行う(詠唱者は一時タグで参照する)
+# 付与者の場面(防具の枠の魔法はエンチャントの命中時の効果 data.ench も持つ)
+function test:buff/from/live
+execute if data storage test: magic.player.data.ench run data modify storage test: buff_from.ench set from storage test: magic.player.data.ench
 tag @s add battle_caster
 scoreboard players operation #target_battle test.battle.id = @s test.battle.id
-execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run function test:battle/action/skill_cast/magic_hit
+# 範囲+: 狙った相手に近い敵にも当てる
+execute if data storage test: magic.player.data.ench.targets unless data storage test: magic.player.data.ench{targets:0} run function test:enchant/battle_targets with storage test: magic.player.data.ench
+execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run function test:enchant/battle_target_hit {fn:"battle/action/skill_cast/magic_hit"}
 tag @e remove battle_caster
 
 # 選んだデバフを対象へ付与する(投射タイプは攻撃系の効果しか組み合わせられないため味方向けは出てこない)
@@ -28,6 +33,6 @@ data modify storage test: magic_buff.src set value []
 execute if data storage test: magic.player.buff[0] run data modify storage test: magic_buff.src set from storage test: magic.player.buff
 function test:magic/buff/prepare
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
-function test:buff/from/live
 execute if data storage test: magic_buff.debuff[0] as @e[tag=battle_target,scores={test.status.hp=1..}] if score @s test.battle.id = #target_battle test.battle.id run function test:buff/apply_list
 function test:buff/from/end
+tag @e remove ench_extra

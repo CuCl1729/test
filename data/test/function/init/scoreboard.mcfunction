@@ -184,6 +184,8 @@ team modify test.dash nametagVisibility never
 # ステータス用
  scoreboard objectives add test.status.level dummy
  scoreboard objectives add test.status.exp dummy
+# 敵を倒したときに、倒した人それぞれに渡すバニラの経験値(ポイント)。敵ごと(シートの敵タブのバニラ経験値)
+scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.skill_point dummy
 
  scoreboard objectives add test.status.atk dummy

@@ -12,6 +12,7 @@ execute unless data storage test: attack.player.damage run data modify storage t
 
 scoreboard players set #mp_cost test.job.work 0
 execute store result score #mp_cost test.job.work run data get storage test: attack.player.weapon[{type:"aoe_mp_cost"}].value
+execute if data storage test: attack.player.test.ench.mp run function test:enchant/battle_mp
 
 scoreboard players set #skill_sufficient test.temporary 0
 execute if score @s test.status.mp >= #mp_cost test.job.work run scoreboard players set #skill_sufficient test.temporary 1
@@ -43,8 +44,11 @@ tellraw @a[distance=..64] ["",{selector:"@s"},{text:" の範囲攻撃！",color:
 # damage_attacker はダメージ表示用、battle_attacker は命中時の効果(test:battle/action/attack_hit_buff)用
 tag @s add damage_attacker
 tag @s add battle_attacker
+data remove storage test: battle_ench
+execute if data storage test: attack.player.test.ench run data modify storage test: battle_ench set from storage test: attack.player.test.ench
 execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run function test:battle/action/job_skill/hit_one
 tag @s remove damage_attacker
 tag @s remove battle_attacker
+data remove storage test: battle_ench
 
 function test:battle/turn_end

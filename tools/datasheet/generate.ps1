@@ -37,6 +37,7 @@ $Tabs = [ordered]@{
   combos           = '組み合わせ'
   action_recipes   = '魔法構成'
   special_material_effects = '特殊素材効果'
+  enchants         = 'エンチャント'
   buff_values      = 'バフの数値'
   buff_effects     = 'バフ効果'
   player_base      = 'プレイヤー初期値'
@@ -205,7 +206,7 @@ $RequiredHeaders = @{
   items            = @('id','種類','名前','見た目','部位','能力','every','効果','params')
   tools            = @('id','種類','名前','見た目','ランク','採掘速度')
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
-  enemies          = @('id','名前','色','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ')
+  enemies          = @('id','名前','色','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
@@ -213,6 +214,7 @@ $RequiredHeaders = @{
   combos           = @('id','適用','必須要素','禁止要素','発生元','挙動','支払い','params','説明')
   action_recipes   = @('id','段','要素','params','MPコスト','次のつなぎ','つなぎparams','つなぎMPコスト')
   special_material_effects = @('素材','発動条件','魔法構成','params')
+  enchants         = @('id','名前','対象','重み','上限','種類','params')
   buff_values      = @('バフ','時間','最大段数','間隔','params')
   buff_effects     = @('バフ','効果','イベント','params')
   player_base      = @('ステータス','値','レベル成長')
@@ -706,6 +708,9 @@ foreach ($r in $data.enemies) {
   }
   $exp = Cell $r '経験値'; if ($exp -eq '') { $exp = '0' }
   if (Check-Int $tab $n '経験値' $exp 0) { $stats.Add("exp:$exp") }
+  # バニラの経験値(ポイント)。倒した人全員がそのまま受け取り、エンチャントなどの費用に使う
+  $vexp = Cell $r 'バニラ経験値'; if ($vexp -eq '') { $vexp = '0' }
+  if (Check-Int $tab $n 'バニラ経験値' $vexp 0) { $stats.Add("vexp:$vexp") }
   $e.stats = $stats -join ','
 
   # 攻撃属性: 物理/火/水/木/金/土(空なら物理)
@@ -1035,7 +1040,13 @@ foreach ($r in $data.combos) {
   if ($apply -eq 'link') {
     $links = @($req | Where-Object { $magicReg[$_].role -eq 'link' })
     if ($links.Count -ne 1) { Add-Err $tab $n "「適用」が つなぎ の行は、「必須要素」につなぎ(role:`"link`")の要素をちょうど1つ入れてください(今: $($links.Count) 個)"; continue }
-    foreach ($h in @($req | Where-Object { $_ -ne $links[0] })) {
+    # 継続と組んだ形は、投射→beam・範囲→field・自己→self_sustain として見る(magic/crafter/stage_link と同じ)
+    $rest = @($req | Where-Object { $_ -ne $links[0] })
+    if ($rest -contains 'continuous') {
+      $contForm = @{ projectile = 'beam'; aoe = 'field'; self = 'self_sustain' }
+      $rest = @($rest | Where-Object { $_ -ne 'continuous' } | ForEach-Object { if ($contForm.ContainsKey($_)) { $contForm[$_] } else { $_ } })
+    }
+    foreach ($h in $rest) {
       if ($magicReg[$links[0]].after -notcontains $h) { Add-Warn $tab $n "つなぎ「$($links[0])」の after に「$h」がありません(init/asset/magic/types。このままではこの行は当たりません)" }
     }
   } else {
@@ -1658,16 +1669,61 @@ foreach ($s in $BaseStats) { if (-not $baseSeen.ContainsKey($s)) { Add-Err $Tabs
 $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accessory_limit = 0; machine_fuel_max = 1
   factory_plot_size = 16; factory_plot_spacing = 16; factory_floor_y = -63; factory_top_y = -62
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
-  magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1 }   # キー => 最小値
+  magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
+  enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0 }   # キー => 最小値
+# 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
+$ConfigStrKeys = [ordered]@{ enchant_material = '素材' }
 $constCfg = [ordered]@{}
 foreach ($r in $data.config) {
   $tab = $Tabs.config; $n = $r.__row
   $k = Cell $r 'キー'; $v = Cell $r '値'
+  if ($ConfigStrKeys.Contains($k)) {
+    if ($constCfg.Contains($k)) { Add-Err $tab $n "キー「$k」が重複しています"; continue }
+    if (-not $materials.Contains($v)) { Add-Err $tab $n "キー「$k」の値「$v」が「アイテム」タブの素材にありません"; continue }
+    $constCfg[$k] = "`"$v`""; continue
+  }
   if (-not $ConfigKeys.Contains($k)) { Add-Err $tab $n "キー「$k」はありません(使えるもの: $(@($ConfigKeys.Keys) -join ' / '))"; continue }
   if ($constCfg.Contains($k)) { Add-Err $tab $n "キー「$k」が重複しています"; continue }
   if (Check-Int $tab $n $k $v $ConfigKeys[$k]) { $constCfg[$k] = $v }
 }
-foreach ($k in $ConfigKeys.Keys) { if (-not $constCfg.Contains($k)) { Add-Err $Tabs.config 0 "キー「$k」の行がありません" } }
+foreach ($k in @($ConfigKeys.Keys) + @($ConfigStrKeys.Keys)) { if (-not $constCfg.Contains($k)) { Add-Err $Tabs.config 0 "キー「$k」の行がありません" } }
+if ($constCfg.Contains('enchant_count_1') -and $constCfg.Contains('enchant_count_2') -and $constCfg.Contains('enchant_count_3') -and ([int]$constCfg.enchant_count_1 + [int]$constCfg.enchant_count_2 + [int]$constCfg.enchant_count_3) -lt 1) { Add-Err $Tabs.config 0 'enchant_count_1〜3(エンチャントが付く数の重み)の合計を1以上にしてください' }
+
+# ---------------------------------------------------------------- エンチャント
+
+# 種類: enchant/kind/<種類>.mcfunction があるもの。必要な params はその関数の $(…) から読む(lv はレベルで、こちらが渡す)
+$EnchantParams = @{}
+foreach ($f in Get-ChildItem (Join-Path $fnRoot 'enchant\kind') -Filter *.mcfunction) {
+  $EnchantParams[$f.BaseName] = @(Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)))
+}
+$EnchantTargets = [ordered]@{ '武器' = @('weapon'); '魔法' = @('magic'); '両方' = @('weapon', 'magic') }
+$enchantDecls = New-Object System.Collections.Generic.List[string]
+$enchantPool = [ordered]@{ weapon = (New-Object System.Collections.Generic.List[string]); magic = (New-Object System.Collections.Generic.List[string]) }
+$enchantTotal = [ordered]@{ weapon = 0; magic = 0 }
+$enchantIds = @{}
+foreach ($r in $data.enchants) {
+  $tab = $Tabs.enchants; $n = $r.__row
+  $id = Cell $r 'id'
+  if (-not (Check-Id $tab $n 'id' $id)) { continue }
+  if ($enchantIds.ContainsKey($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
+  $enchantIds[$id] = $true
+  $name = Cell $r '名前'; $target = Cell $r '対象'; $w = Cell $r '重み'; $max = Cell $r '上限'; $kind = Cell $r '種類'
+  if ($name -eq '') { Add-Err $tab $n '「名前」が空です' }
+  if (-not $EnchantTargets.Contains($target)) { Add-Err $tab $n "「対象」($target) は $(@($EnchantTargets.Keys) -join ' / ') のどれかにしてください"; continue }
+  if (-not (Check-Int $tab $n '重み' $w 1)) { continue }
+  if (-not (Check-Int $tab $n '上限' $max 1)) { continue }
+  if (-not $EnchantParams.ContainsKey($kind)) { Add-Err $tab $n "種類「$kind」の関数 enchant/kind/$kind.mcfunction がありません(今あるもの: $(@($EnchantParams.Keys) -join ' / '))"; continue }
+  $params = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
+  foreach ($need in $EnchantParams[$kind]) { if (-not $params.Contains($need)) { Add-Err $tab $n "種類「$kind」には params の $need が必要です" } }
+  if ($params.Contains('buff') -and $BuffIds -notcontains $params['buff']) { Add-Err $tab $n "params の buff「$($params['buff'])」が init/asset/buff/buffs にありません" }
+  if ($params.Contains('element') -and @($DamageCols.Values) -notcontains $params['element']) { Add-Err $tab $n "params の element「$($params['element'])」は $(@($DamageCols.Values) -join ' / ') のどれかにしてください" }
+  foreach ($k in @('percent', 'blocks', 'targets', 'rate', 'ticks', 'stacks', 'chance', 'amount')) { if ($params.Contains($k)) { [void](Check-Int $tab $n "params の $k" $params[$k] 0) } }
+  $ps = @($params.Keys | ForEach-Object { "$($_):$(Snbt-Value $params[$_])" }) -join ','
+  $tgt = $EnchantTargets[$target]
+  $enchantDecls.Add("data modify storage test: asset.enchant.$id set value {id:`"$id`",name:`"$(Esc $name)`",target:`"$($tgt -join '_')`",weight:$w,max:$max,kind:`"$kind`",params:{$ps}}")
+  foreach ($t in $tgt) { $enchantTotal[$t] += [int]$w; $enchantPool[$t].Add("{id:`"$id`",upto:$($enchantTotal[$t])}") }
+}
+foreach ($t in $enchantTotal.Keys) { if ($enchantTotal[$t] -lt 1) { Add-Err $Tabs.enchants 0 "対象が「$t」に当たる行がありません(エンチャント台で付けるものが無くなります)" } }
 if ($constCfg.Contains('turn_time') -and $constCfg.Contains('turn_warn') -and [int]$constCfg.turn_warn -ge [int]$constCfg.turn_time) { Add-Err $Tabs.config 0 'turn_warn(予告の残り秒数)は turn_time(制限時間)より小さくしてください' }
 # 工場の区画: チャンクの境目にそろえる(forceload をチャンク単位で行うため)。区画どうしが重ならず、天井が建築の上限(319)を超えないこと
 if ($constCfg.Contains('factory_plot_size') -and [int]$constCfg.factory_plot_size % 16 -ne 0) { Add-Err $Tabs.config 0 'factory_plot_size(区画の大きさ)は16の倍数にしてください(チャンクの境目にそろえるため)' }
@@ -3098,6 +3154,14 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   "data modify storage test: asset.level_growth set value {$($growthPairs -join ',')}")
 $outputs[$rel] = $lines
 
+$rel = 'init\asset\enchant\generated\enchants.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# エンチャント(スプレッドシートの「エンチャント」タブ)。asset.enchant.<id> = {id, name, target, weight, max, kind, params}。',
+  '# asset.enchant_pool.<weapon|magic> = [{id, upto}] は重みの累計(1〜asset.enchant_total.<…> の目で、upto 以下の最初の行が出る)', '')
+$lines += "data modify storage test: asset.enchant_pool set value {weapon:[$($enchantPool.weapon -join ',')],magic:[$($enchantPool.magic -join ',')]}"
+$lines += "data modify storage test: asset.enchant_total set value {weapon:$($enchantTotal.weapon),magic:$($enchantTotal.magic)}"
+$outputs[$rel] = $lines + $enchantDecls
+
 $rel = 'init\asset\generated\config.mcfunction'
 $cfgSnbt = @($constCfg.Keys | ForEach-Object { "$($_):$($constCfg[$_])" }) -join ','
 $lines = @($Header, "#> $(Fn-Name $rel)",
@@ -3106,7 +3170,9 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '#   factory_plot_size / factory_plot_spacing: 工場の区画の大きさと間隔 / factory_floor_y / factory_top_y: 区画の床と建築できる一番上 /',
   '#   factory_return_x/y/z: 工場から戻る場所が記録されていないときの test:action の座標 /',
   '#   magic_fan_angle: 複数発射が広がる扇の角度(度。全体の幅) / magic_root_limit: キャスト1回につき子ステージが合計で使える発動回数の上限 /',
-  '#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通)', '',
+  '#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通) /',
+  '#   enchant_material / enchant_material_count / enchant_xp_levels: エンチャント1回の費用(素材・個数・バニラの経験値レベル) /',
+  '#   enchant_count_1〜3: エンチャントが1〜3個付く重み', '',
   "data modify storage test: asset.config set value {$cfgSnbt}")
 $outputs[$rel] = $lines
 
@@ -3217,7 +3283,7 @@ $managedDirs = @('init\generated', 'init\asset\generated', 'init\asset\equip\gen
   'init\asset\ore\generated', 'init\asset\mine\generated', 'init\asset\pickaxe\generated', 'init\asset\refine\generated', 'init\asset\machine\generated', 'init\asset\gather\generated', 'init\asset\fish\generated', 'init\asset\crop\generated',
   'init\asset\research\generated', 'init\asset\recipe\generated', 'talk\generated\cond', 'talk\generated\act',
   'init\asset\npc\generated', 'talk\generated\node', 'npc\generated\entry',
-  'init\asset\quest\generated', 'quest\generated', 'quest\generated\npc', 'init\asset\shop\generated', 'shop\generated\sell')
+  'init\asset\quest\generated', 'quest\generated', 'quest\generated\npc', 'init\asset\shop\generated', 'shop\generated\sell', 'init\asset\enchant\generated')
 $removed = @()
 foreach ($d in $managedDirs) {
   $dir = Join-Path $fnRoot $d

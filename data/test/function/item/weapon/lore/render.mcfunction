@@ -47,3 +47,6 @@ execute if data storage test: lore_work.data.equip.set run function test:item/we
 
 # アクセサリーは着けるのではなく、インベントリに入れておくと効く(名前からは分からないので書いておく)
 execute if data storage test: lore_work.data.equip{slot:"accessory"} run function test:item/weapon/lore/accessory_note
+
+# エンチャント(エンチャント台で付けたもの。1件1行)
+execute if data storage test: lore_work.data.test.enchants[0] run function test:item/weapon/lore/section_enchant

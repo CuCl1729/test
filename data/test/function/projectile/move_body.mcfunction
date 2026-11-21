@@ -36,6 +36,7 @@ execute as @a if score @s OhMyDatID = #owner test.temporary run tag @s add damag
 # 当てるバフの付与者。撃ったときの控えがあればそれ(持ち主が居ればその今の値、居なければ控えた値で計算される)、無ければ今居る持ち主
 execute if data entity @s data.buff_from run data modify storage test: buff_from set from entity @s data.buff_from
 execute unless data storage test: buff_from as @a[tag=damage_attacker,limit=1] run function test:buff/from/set
+execute if data entity @s data.ench run data modify storage test: buff_from.ench set from entity @s data.ench
 
 # 射程が尽きた(expire)。既定では静かに消えるが、タイプ側で処理を差し込める
 execute if score @s test.time = @s test.range run function test:projectile/event {event:"expire"}

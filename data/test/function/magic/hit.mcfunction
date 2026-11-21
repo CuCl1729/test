@@ -28,3 +28,6 @@ execute if data storage test: action_hit{kind:"weapon"} run function test:attack
 # (ダメージ表示が使う#total_damage等を壊さないよう、必ず表示を出したあとに行う。武器/魔法どちらでも共通)
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
 execute if data storage test: magic_buff.debuff[0] run function test:buff/apply_list
+
+# エンチャントの命中時の効果(攻撃の場面の buff_from.ench)
+execute if data storage test: buff_from.ench run function test:enchant/hit

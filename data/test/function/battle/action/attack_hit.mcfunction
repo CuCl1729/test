@@ -19,3 +19,4 @@ execute if entity @s[tag=enemy,scores={test.status.hp=..0}] run tellraw @a[dista
 
 # 攻撃者が「命中時に付与するバフ」を持っていれば対象へ付与する
 function test:battle/action/attack_hit_buff
+function test:enchant/battle_hit_fx

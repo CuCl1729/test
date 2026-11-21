@@ -38,6 +38,9 @@ execute if score #offensive test.temporary matches 1 run tellraw @a[distance=..6
 execute if score #offensive test.temporary matches 0 run tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は味方全体に魔法を唱えた",color:light_purple}]
 
 # 攻撃効果は生存している敵全員へ(詠唱者は一時タグで参照する)
+# 付与者の場面(防具の枠の魔法はエンチャントの命中時の効果 data.ench も持つ)
+function test:buff/from/live
+execute if data storage test: magic.player.data.ench run data modify storage test: buff_from.ench set from storage test: magic.player.data.ench
 tag @s add battle_caster
 execute if score #has_damage test.temporary matches 1 at @s as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run function test:battle/action/skill_cast/magic_hit
 tag @e remove battle_caster
@@ -46,7 +49,6 @@ tag @e remove battle_caster
 execute if data storage test: magic.player.heal at @s as @a[tag=battle_member,distance=..64,scores={test.status.hp=1..}] run function test:battle/action/skill_cast/heal_target
 
 # デバフは生存している敵全員へ、バフは生存している味方全員へ配る(付与者は詠唱者)
-function test:buff/from/live
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
 execute if data storage test: magic_buff.debuff[0] at @s as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run function test:buff/apply_list
 

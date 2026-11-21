@@ -42,5 +42,11 @@ data modify storage test: asset.station.crafter set value {name:"カスタムク
   {id:"craft",label:"作成",icon:"crafting_table",main:"craft/custom/main",enter:"craft/custom/enter",keep:{s3:1b,s4:1b,s5:1b,s12:1b,s13:1b,s14:1b,s21:1b,s22:1b,s23:1b,s16:1b}}\
 ]}
 
+# エンチャント台: 武器か魔法アイテム(9)に、素材(10)とバニラの経験値レベルを払ってエンチャントを付ける(test:enchant/)。
+# 置く物も画面も違うので、似た役割の強化台のモードにはせず別のステーションにした
+data modify storage test: asset.station.enchant set value {name:"エンチャント台",color:"aqua",icon:"enchanting_table",modes:[\
+  {id:"enchant",label:"付与",icon:"experience_bottle",craft:"enchant/craft",enter:"enchant/enter",keep:{s9:1b,s10:1b}}\
+]}
+
 # デバッグメニューの「ステーション」欄に並べる順
-data modify storage test: asset.station_ids set value ["smithy","enhance","magic","job","crafter"]
+data modify storage test: asset.station_ids set value ["smithy","enhance","magic","job","crafter","enchant"]

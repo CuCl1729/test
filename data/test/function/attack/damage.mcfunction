@@ -4,6 +4,7 @@
 tag @s add damage_attacker
 # 命中時のバフの付与者
 function test:buff/from/live
+execute if data storage test: attack.player.test.ench run data modify storage test: buff_from.ench set from storage test: attack.player.test.ench
 
 # ダメージを与えるのはHPを持つものだけ(範囲に入ったHP表示の文字やアイテムまで0になって消されないように)
 execute as @e[tag=hit,tag=!battle_marker,tag=!battle_member,scores={test.status.hp=1..}] run function test:attack/hit_apply
