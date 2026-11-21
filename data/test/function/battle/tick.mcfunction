@@ -17,7 +17,6 @@ execute as @a[tag=battle_member,distance=..64] if function test:battle/ui/curren
 execute unless score @s test.battle.acting matches 1 run function test:battle/turn_start
 execute if score @s test.battle.acting matches 1 if score @s test.battle.awaiting_skill matches 1 run function test:battle/ui/skill_poll
 execute if score @s test.battle.acting matches 1 if score @s test.battle.awaiting_skill matches 3 run function test:battle/ui/skill_effect_poll
-execute if score @s test.battle.acting matches 1 if score @s test.battle.awaiting_skill matches 5 run function test:battle/ui/skill_category_poll
 execute if score @s test.battle.acting matches 1 if score @s test.battle.awaiting_skill matches 6 run function test:battle/ui/active_skill_poll
 execute if score @s test.battle.acting matches 1 if score @s test.battle.awaiting_skill matches 7 run function test:battle/ui/item_poll
 execute if score @s test.battle.acting matches 1 if score @s test.battle.awaiting_target matches 1 run function test:battle/ui/target_poll

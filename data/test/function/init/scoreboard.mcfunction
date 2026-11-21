@@ -165,7 +165,6 @@ team modify test.dash nametagVisibility never
  scoreboard objectives add test.battle.chat_select trigger
  scoreboard objectives add test.battle.skill_select trigger
  scoreboard objectives add test.battle.skill_effect trigger
- scoreboard objectives add test.battle.skill_category trigger
  scoreboard objectives add test.battle.active_skill_select trigger
  scoreboard objectives add test.battle.item_select trigger
  scoreboard objectives add test.battle.awaiting_target dummy
@@ -173,8 +172,6 @@ team modify test.dash nametagVisibility never
  scoreboard objectives add test.battle.pending_target_action dummy
  scoreboard objectives add test.battle.target_max dummy
  scoreboard objectives add test.battle.turn_start_retry dummy
- scoreboard objectives add test.battle.weapon_aoe dummy
- scoreboard objectives add test.battle.weapon_aoe_multiplier dummy
  scoreboard objectives add test.arena.occupied dummy
  scoreboard objectives add test.battle.arena dummy
 

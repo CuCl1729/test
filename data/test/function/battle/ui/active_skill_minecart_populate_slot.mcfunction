@@ -1,21 +1,10 @@
 #> test:battle/ui/active_skill_minecart_populate_slot
-# @s = アクティブスキル選択中のプレイヤー。@macro job/node: 職業スキル参照1件
-# トロッコのスロット0〜25に並べ、26件を超える分は飛ばす
-
-execute if score #active_slot test.temporary matches 26.. run return 0
-$execute store result score #job_active test.job.work run function test:job/skill/is_battle_active {job:"$(job)",node:"$(node)"}
-execute if score #job_active test.job.work matches 0 run return 0
-
-$function test:job/skill/load_entry {job:"$(job)",node:"$(node)"}
-
-data modify storage test: job_work.mc_item set value {id:"nether_star",count:1,components:{"minecraft:custom_name":{text:"",italic:false,color:"light_purple"},"minecraft:custom_data":{test:{active_skill:1b}}}}
-data modify storage test: job_work.mc_item.components."minecraft:custom_name".text set from storage test: job_work.skill_entry.label
-execute store result storage test: job_work.mc_item.Slot byte 1 run scoreboard players get #active_slot test.temporary
-
-data modify entity @n[tag=active_skill_minecart] Items append from storage test: job_work.mc_item
-
-data modify entity @n[tag=battle_marker,distance=..64] data.turn.active_skill_slot append value {kind:"job",job:"",node:""}
-$data modify entity @n[tag=battle_marker,distance=..64] data.turn.active_skill_slot[-1].job set value "$(job)"
-$data modify entity @n[tag=battle_marker,distance=..64] data.turn.active_skill_slot[-1].node set value "$(node)"
-
-scoreboard players add #active_slot test.temporary 1
+# acp.q[0](一覧の1件)をトロッコに1つ置き、cart_map に控える。見た目は 魔法… 本 / 武器の技 鉄の剣 / 職業スキル ネザースター
+data modify storage test: acp.e set from storage test: acp.q[0]
+scoreboard players operation #acp_slot test.temporary = #acp_i test.temporary
+scoreboard players operation #acp_slot test.temporary -= #acp_from test.temporary
+execute store result storage test: acp.e.slot int 1 run scoreboard players get #acp_slot test.temporary
+data modify storage test: acp.e.item set value "minecraft:nether_star"
+execute if data storage test: acp.e{kind:"magic"} run data modify storage test: acp.e.item set value "minecraft:enchanted_book"
+execute if data storage test: acp.e{kind:"weapon"} run data modify storage test: acp.e.item set value "minecraft:iron_sword"
+function test:battle/ui/active_skill_minecart_put with storage test: acp.e

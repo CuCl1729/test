@@ -821,14 +821,14 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     repeated pulses never add stacks and only keep the time (`enchant/hit_buff_src_*`).
   - **Turn-based battle**: only weapons and equipment-proc magic carry enchants. Battle magic is built from the
     selection UI or job recipes, not from items.
-    - `attack_resolve` and `job_skill/sword_cast` put the turn weapon's `test.ench` in `storage test: battle_ench`.
-      `attack_hit` / `job_skill/hit_one` → `enchant/battle_hit_fx` run its hit effects with the attacker as caster.
+    - `attack_resolve` puts the turn weapon's `test.ench` in `storage test: battle_ench`. `attack_hit` →
+      `enchant/battle_hit_fx` runs its hit effects with the attacker as caster. Weapon skills apply the enchant the
+      way a right click does (`enchant/weapon_action`, `data.ench`).
     - `skill_cast/apply_projectile` / `apply_aoe` open one caster scope over all hits, with the proc magic's
       `data.ench`; `skill_cast/magic_hit` calls `enchant/hit`.
     - 範囲+ in battle (single-target normal attack and projectile magic): `enchant/battle_targets` tags `targets`
       more enemies of the same battle, nearest to the chosen target first, as `battle_target` + `ench_extra`.
       `enchant/battle_target_hit {fn}` scales `#damage` to `rate` % for those and restores it afterwards.
-    - `enchant/battle_mp` lowers the sword skill's MP.
 - **Smithing** (`smith/`, station `smith` 鍛冶台; slot 9 the weapon, slot 10 a material or a 2nd weapon, slot 26 the button):
   - Weapon data it relies on:
     - `custom_data.rare` (written at creation since this feature)
@@ -837,8 +837,8 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 
     `smith/read {key}` fills these in for older weapons: rarity from the name color, specials from `buff_on_hit` /
     `weapon_action.recipe`, the action list from `weapon_action` + `weapon[]` `aoe_*`. `smith/write` writes the copy
-    back and mirrors the first action into `test.weapon_action` and `weapon[]` `aoe_*`, which the battle sword skill
-    and the old lore still read. It also rebuilds `test.buff_on_hit` from the specials, at base + `growth` ×
+    back and mirrors the first action into `test.weapon_action` and `weapon[]` `aoe_*`, which the old lore still
+    reads. It also rebuilds `test.buff_on_hit` from the specials, at base + `growth` ×
     (lv − 1), then re-renders the lore and the name's level.
   - 改造 (`smith/modify`, one material, no XP): what the material does comes from the アイテム tab (`asset.material.<id>.modify`):
     - `element`: one element, each damage field keeping the highest value of the old elements
@@ -1026,7 +1026,23 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 - Player actions: 攻撃 / スキル / アイテム (`action/item` chat list or `ui/item_hover_*` minecart →
   `action/item_use` → `consumable/use`) / 防御 / 逃げる (`action/flee`; the last living player ending the
   battle without a result). An action with no valid target (`action/no_target`) re-shows the menu
-  without using the turn.
+  without using the turn, and so does a skill the player can't pay MP for (`action/mp_short`).
+- スキル is one list for chat and minecart alike (`action/skill_list/build` → `data.turn.active_skill_slot`):
+  - 「魔法…」 opens the type → effect screens.
+  - Every right-click action of the turn weapon follows (`weapon_skill/list`). Each is labeled 範囲攻撃 / 投射攻撃 /
+    自己強化, with a number when a label repeats.
+  - Battle-usable job skills come last.
+
+  Chat shows 10 a page. The cart shows up to 26; a longer list goes 24 a page, with 前へ / 次へ in slots 24 / 25
+  (`data.turn.cart_map`).
+- A weapon skill (`weapon_skill/fire`) runs its action's magic through `skill_cast/apply_*` on the **weapon route**
+  (`#battle_route` 1, `skill_cast/route_weapon`):
+  - damage is the weapon's six channels × the action's multiplier
+  - crits apply
+  - the weapon's on-hit buffs apply
+
+  Magic uses the magic route, with no crits. A weapon skill's MP is the action's flat cost. A projectile skill picks
+  a target (`pending_target_action` 4). Right-click weapon actions are refused in battle (`action/weapon/use_all`).
 - Battle minecarts (27 slots) list entries in slots 0–25; the confirm/cast button is slot 26.
 - Joining mid-battle: hitting the field's `battle_entrance` (shown with particles from `tick`) runs
   `battle/join` at it. `enter_arena` counts members on the marker with the same battle id.

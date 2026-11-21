@@ -30,8 +30,7 @@ execute as @a[scores={test.leave_game=1..}] at @s run function test:battle/rejoi
 execute in test:arena as @e[tag=battle_marker] at @s run function test:battle/tick
 # 戦闘中の入り口(フィールドに残る。叩くと途中参加できる)を見えるようにする
 execute in test:turn as @e[tag=battle_entrance,distance=0..] at @s run particle minecraft:portal ~ ~1 ~ 0.3 0.6 0.3 0 2
-execute as @e[tag=skill_minecart,tag=!skill_effect_minecart,tag=!target_minecart,tag=!skill_category_minecart,tag=!active_skill_minecart] at @s run function test:battle/ui/skill_type_cart_tick
-execute as @e[tag=skill_category_minecart] at @s run function test:battle/ui/skill_category_cart_tick
+execute as @e[tag=skill_minecart,tag=!skill_effect_minecart,tag=!target_minecart,tag=!active_skill_minecart] at @s run function test:battle/ui/skill_type_cart_tick
 execute as @e[tag=active_skill_minecart] at @s run function test:battle/ui/active_skill_cart_tick
 execute as @e[tag=skill_effect_minecart] at @s run function test:battle/ui/skill_effect_cart_tick
 execute as @e[tag=target_minecart] at @s run function test:battle/ui/target_cart_tick

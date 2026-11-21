@@ -7,7 +7,12 @@ execute unless function test:magic/battle_allowed run return 0
 
 # 消費MP(反動・魔導掌握込み)はリアルタイムと同じ test:magic/pay で払う
 scoreboard players set #skill_sufficient test.temporary 0
-execute store result score #skill_sufficient test.temporary run function test:magic/pay
+execute unless data storage test: magic.player{prepaid:1b} store result score #skill_sufficient test.temporary run function test:magic/pay
+# 武器の技はその技のMPを先に払ってある(test:battle/action/weapon_skill/cast)
+execute if data storage test: magic.player{prepaid:1b} run scoreboard players set #skill_sufficient test.temporary 1
+# MP不足を呼び出し元に知らせる(#battle_mp_short。メニューから選んだものは手番を使わずに選び直す)
+scoreboard players set #battle_mp_short test.temporary 0
+execute if score #skill_sufficient test.temporary matches 0 run scoreboard players set #battle_mp_short test.temporary 1
 execute if score #skill_sufficient test.temporary matches 0 run return run tellraw @s [{text:"MPが足りません",color:gray}]
 
 # 防具のセット効果(magic_cast)。自己タイプもリアルタイムと同じく詠唱したことになる

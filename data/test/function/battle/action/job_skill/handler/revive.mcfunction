@@ -8,7 +8,7 @@ execute if score #revive_found test.temporary matches 0 run return run function 
 $scoreboard players set #mp_cost test.job.work $(mp_cost)
 execute if score @s test.status.mp < #mp_cost test.job.work run tag @a remove revive_target
 execute if score @s test.status.mp < #mp_cost test.job.work run tellraw @s [{text:"MPが足りません",color:gray}]
-execute if score @s test.status.mp < #mp_cost test.job.work run return run function test:battle/turn_end
+execute if score @s test.status.mp < #mp_cost test.job.work run return run function test:battle/action/mp_short
 scoreboard players operation @s test.status.mp -= #mp_cost test.job.work
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" のスキル！",color:gold}]

@@ -1,0 +1,7 @@
+#> test:battle/action/weapon_skill/resolve
+# @s = 手番のプレイヤー。投射の武器の技の相手が決まったとき(target_minecart_resolve / target_confirm の pending_target_action 4)
+execute unless function test:battle/ui/current_actor run return 0
+execute unless score @s test.battle.pending_target_action matches 4 run return 0
+scoreboard players set @s test.battle.pending_target_action 0
+execute unless data entity @n[tag=battle_marker,distance=..64] data.turn.pending_weapon run return 0
+function test:battle/action/weapon_skill/fire with entity @n[tag=battle_marker,distance=..64] data.turn.pending_weapon

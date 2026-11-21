@@ -11,8 +11,6 @@ clear @s minecraft:shield[custom_data~{test:{battle_action:"defend"}}]
 clear @s minecraft:feather[custom_data~{test:{battle_action:"flee"}}]
 clear @s *[custom_data~{test:{active_skill:1b}}]
 clear @s *[custom_data~{test:{battle_item_pick:1b}}]
-clear @s *[custom_data~{test:{skill_category:"magic"}}]
-clear @s *[custom_data~{test:{skill_category:"active"}}]
 clear @s *[custom_data~{test:{skill_choice:"confirm"}}]
 clear @s *[custom_data~{test:{skill_effect:"cast"}}]
 clear @s *[custom_data~{test:{target_pick:"confirm"}}]
@@ -29,7 +27,6 @@ function test:battle/ui/clear_items_pick_loop
 scoreboard players reset @s test.battle.chat_select
 scoreboard players reset @s test.battle.skill_select
 scoreboard players reset @s test.battle.skill_effect
-scoreboard players reset @s test.battle.skill_category
 scoreboard players reset @s test.battle.active_skill_select
 scoreboard players reset @s test.battle.item_select
 scoreboard players reset @s test.battle.target_select

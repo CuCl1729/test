@@ -6,7 +6,7 @@
 function test:magic/prepare_damage
 
 # 防具のセット効果(magic_cast)。#damageへ写す前に詠唱者の属性ダメージをいじれる(リアルタイムのmagic/と同じ)
-execute if entity @s[type=player] run function test:equip/event {event:"magic_cast"}
+execute if entity @s[type=player] unless data storage test: magic.player.data.action{kind:"weapon"} run function test:equip/event {event:"magic_cast"}
 
 scoreboard players set #damage test.physics_damage 0
 scoreboard players operation #damage test.fire_damage = @s test.fire_damage
@@ -31,3 +31,8 @@ scoreboard players operation #damage test.earth_resist.pene = @s test.earth_resi
 scoreboard players operation #damage test.status.crit_rate = @s test.status.crit_rate
 scoreboard players operation #damage test.status.crit_damage = @s test.status.crit_damage
 scoreboard players operation #damage test.status.crit_damage /= #100 test.constant
+
+# ダメージのルート。武器の技(magic.player.data.action が武器の控え)は武器のルート: 物理ダメージを残し、
+# 会心率・会心ダメージ・貫通は控え(test:action/weapon/snapshot)のものを使う。それ以外は魔法のルート(会心なし)
+scoreboard players set #battle_route test.temporary 0
+execute if data storage test: magic.player.data.action{kind:"weapon"} run function test:battle/action/skill_cast/route_weapon

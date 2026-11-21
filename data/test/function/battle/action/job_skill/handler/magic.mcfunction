@@ -14,9 +14,11 @@ execute if score #job_magic_prepared test.job.work matches 0 run return run func
 # 自己/範囲は既存の届け方(届け方を増やしても型・効果側の表だけ直せばよい)にそのまま渡して手番を終える。
 # 投射と範囲の組み合わせも、飛翔体を持たないターン制では範囲側(敵全員)へ回す(apply_aoeのコメント参照)
 execute if data storage test: magic.player.type_flags{self:1b} run function test:battle/action/skill_cast/apply_self
+execute if data storage test: magic.player.type_flags{self:1b} if score #battle_mp_short test.temporary matches 1 run return run function test:battle/action/mp_short
 execute if data storage test: magic.player.type_flags{self:1b} run return run function test:battle/turn_end
 
 execute if data storage test: magic.player.type_flags{aoe:1b} run function test:battle/action/skill_cast/apply_aoe
+execute if data storage test: magic.player.type_flags{aoe:1b} if score #battle_mp_short test.temporary matches 1 run return run function test:battle/action/mp_short
 execute if data storage test: magic.player.type_flags{aoe:1b} run return run function test:battle/turn_end
 
 return run function test:battle/action/job_skill/magic/projectile with storage test: job_magic_handler

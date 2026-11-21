@@ -28,6 +28,7 @@ scoreboard players set @s test.battle.pending_target_action 0
 
 # 支払い・MP不足時の打ち切りは既存のapply_projectileに委ねる(ここで二重に払わない)
 function test:battle/action/skill_cast/apply_projectile
+execute if score #battle_mp_short test.temporary matches 1 run return run function test:battle/action/mp_short
 
 function test:battle/target/clear
 function test:battle/turn_end

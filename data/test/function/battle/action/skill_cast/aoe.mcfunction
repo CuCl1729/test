@@ -6,5 +6,6 @@ execute store result score #cast_ok test.temporary run function test:battle/acti
 execute unless score #cast_ok test.temporary matches 1 run return run function test:battle/action/skill_cast/refused
 
 function test:battle/action/skill_cast/apply_aoe
+execute if score #battle_mp_short test.temporary matches 1 run return run function test:battle/action/mp_short
 
 function test:battle/turn_end
