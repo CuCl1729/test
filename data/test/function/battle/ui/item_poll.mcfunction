@@ -1,5 +1,7 @@
 #> test:battle/ui/item_poll
-# @s = 戦闘マーカー。現在手番のプレイヤーが使うアイテムを選んでいれば処理する(チャット式、awaiting_skill=7)
+# 現在手番のプレイヤーが使うアイテムを選んでいれば処理する(チャット式、awaiting_skill=7)
+# @context 戦闘マーカー
+# @within function test:battle/tick
 
 scoreboard players operation #battle_turn test.battle.id = @s test.battle.id
 scoreboard players operation #battle_turn test.battle.current_turn = @s test.battle.current_turn

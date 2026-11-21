@@ -1,3 +1,5 @@
+#> test:trigger/right_click/offhand
+# @within advancement test:trigger/right_click/offhand
 function #oh_my_dat:please
 
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components."minecraft:custom_data".test{magic:1b} run \

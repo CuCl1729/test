@@ -1,3 +1,5 @@
+#> test:trigger/place
+# @within advancement test:trigger/place
 execute as @n[tag=summoned,tag=station] at @s run function test:station/place
 # 機械のエッグ(test:machine/give_egg)で置かれたマーカー。置いた人(@s)が研究で解放していない機械は、エッグを返して消える
 function #oh_my_dat:please

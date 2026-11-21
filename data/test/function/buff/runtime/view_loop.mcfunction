@@ -1,6 +1,9 @@
 #> test:buff/runtime/view_loop
 # 内部。正本の段のまとまりを1件ずつ消費して、表示用の写し
 # {id,stacks:<段数>,remaining:<段のうち最大の残り>,elapsed:<最も古い段の経過>} を組む
+# @within
+#   function test:buff/runtime/operate
+#   function test:buff/runtime/view_loop
 execute unless data storage test: buff_runtime.work.groups[0] run return 0
 
 scoreboard players set #rt_rem test.buff.work 0

@@ -1,7 +1,15 @@
 #> test:job/level_up
-# @s = 対象プレイヤー(please実行済み)。@macro id: 職業id。exp_coefficient省略時は50を使う
+# exp_coefficient省略時は50を使う
 # (test.status.exp用のlevel^2*50と同じ曲線を既定にする)。要求EXP(level^2*coefficient)を
 # 満たしていればレベルアップしてスキルポイントを1増やし、再帰する(status/level_up.mcfunctionのoh_my_dat版)
+# @context 対象プレイヤー(please実行済み)
+# @input
+#   macro {id}
+#       職業id
+# @within
+#   function test:debug/give_job_exp
+#   function test:job/grant_exp_entry
+#   function test:job/level_up
 
 scoreboard players set #coefficient test.job.work 50
 execute store result score #coefficient test.job.work run data get storage test: job_work.exp_entry.exp_coefficient

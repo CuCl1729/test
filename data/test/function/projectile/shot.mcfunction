@@ -1,6 +1,11 @@
-# @s = 撃つ人(詠唱者)。実行位置・向き = 撃ち出す所。
+#> test:projectile/shot
+# 実行位置・向き = 撃ち出す所。
 # 複数発射の数はプレイヤーの設定(test.multi_shot)。初回ログイン時に 1 を入れているが、
 # その仕組みより前から居るプレイヤーは 0 のままなので、ここで 1 に直す(0 本になるのを防ぐ)
+# @context 撃つ人(詠唱者)
+# @input
+#   macro {out}
+# @within function test:magic/projectile/cast
 execute unless score @s test.multi_shot matches 1.. run scoreboard players set @s test.multi_shot 1
 
 # 狙いを付けて撃つ(追尾の設置物)。向きはもう決まっているので散らさない

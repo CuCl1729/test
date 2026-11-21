@@ -1,4 +1,8 @@
 #> test:research/try_missing
-# @s = プレイヤー。@macro missing: 最初に足りなかったもの
+# @context プレイヤー
+# @input
+#   macro {missing}
+#       最初に足りなかったもの
+# @within function test:research/try
 
 $tellraw @s {text:"足りない: $(missing)",color:"red"}

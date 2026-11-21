@@ -1,6 +1,9 @@
 #> test:battle/enemy_ai/dispatch_gimmick_loop
 # enemy_ai_work.dispatch_queue(候補のコピー)を末尾から取り出し、#rollがその重み以下なら
 # そのギミックを実行して打ち切る。そうでなければ重みぶん#rollを減らして次へ進む
+# @within
+#   function test:battle/enemy_ai/decide
+#   function test:battle/enemy_ai/dispatch_gimmick_loop
 
 execute unless data storage test: enemy_ai_work.dispatch_queue[-1] run return 0
 

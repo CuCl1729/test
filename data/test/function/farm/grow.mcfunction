@@ -1,6 +1,11 @@
 #> test:farm/grow
-# @s = 魔法作物。@macro id/stage/next_at: 状態。ゲーム時間が next_at を過ぎていれば、過ぎた分の段階をまとめて進める
+# ゲーム時間が next_at を過ぎていれば、過ぎた分の段階をまとめて進める
 # (長く留守にした後でも、戻ってから1秒に1段階ずつ追いつくのではなく、すぐ今の段階になるように)
+# @context 魔法作物
+# @input
+#   macro {id, stage, next_at}
+#       状態
+# @within function test:farm/tick
 
 $data modify storage test: farm_work.def set from storage test: asset.magic_crop.$(id)
 execute store result score #farm_last test.temporary run data get storage test: farm_work.def.last

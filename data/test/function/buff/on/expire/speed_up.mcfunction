@@ -1,5 +1,7 @@
 #> test:buff/on/expire/speed_up
-# @s = バフ保持者。自分の移動速度修飾子を外すだけ(量は見なくてよい。applyが入れ直す形のため)
+# 自分の移動速度修飾子を外すだけ(量は見なくてよい。applyが入れ直す形のため)
+# @context バフ保持者
+# @within function test:buff/**
 
 # 新形式の正本があるときは、残った段ぶんを残して入れ直す(全部外してしまわないため)
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:2} run return run function test:buff/native/reconcile

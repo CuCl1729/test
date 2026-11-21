@@ -1,5 +1,10 @@
 #> test:item/magic_seed/give
-# @s = 受け取るプレイヤー。@macro id/count: 魔法作物のidと個数。種を作ってインベントリに直接渡す(test:item/material/give と同じ)
+# 種を作ってインベントリに直接渡す(test:item/material/give と同じ)
+# @context 受け取るプレイヤー
+# @input
+#   macro {id, count}
+#       魔法作物のidと個数
+# @within function test:debug/give_magic_seeds_loop
 
 scoreboard players set #seed_built test.temporary 0
 $execute store result score #seed_built test.temporary run function test:item/magic_seed/build {id:"$(id)"}

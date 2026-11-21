@@ -1,4 +1,8 @@
+#> test:action/finish
 # 先制攻撃で撃破した場合はアリーナのセットアップを省略し、その場で勝利扱いにする
+# @within
+#   function test:action/weapon/group
+#   function test:attack/damage
 execute if dimension test:turn if entity @e[tag=hit,tag=enemy,scores={test.status.hp=..0}] unless score @s test.battle.id matches 1.. run function test:battle/preemptive_kill
 execute unless entity @e[tag=hit,tag=enemy,scores={test.status.hp=..0}] if dimension test:turn if entity @e[tag=hit,tag=enemy] unless score @s test.battle.id matches 1.. run function test:battle/start
 

@@ -1,7 +1,9 @@
 #> test:battle/turn_skip
-# @s = 戦闘マーカー(at @s)。手番のプレイヤーがいない(ログアウトした・アリーナから離れた)ので、手番を飛ばす。
+# 手番のプレイヤーがいない(ログアウトした・アリーナから離れた)ので、手番を飛ばす。
 # turn_endは@sがマーカーでも動く(マーカーはbuffedではなく、戦闘IDを持っている)。
 # プレイヤーが1人もいなければ、check_endが@aだけを数えるので敗北で終わり、アリーナが空く
+# @context 戦闘マーカー(at @s)
+# @within function test:battle/turn_timer_tick
 
 tellraw @a[distance=..64] [{text:"手番のプレイヤーがいないため、手番を飛ばした",color:gray}]
 

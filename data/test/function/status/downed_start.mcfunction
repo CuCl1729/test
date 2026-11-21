@@ -1,5 +1,6 @@
 #> test:status/downed_start
-# @s = HPが0になったプレイヤー(アクション側)
+# @context HPが0になったプレイヤー(アクション側)
+# @within function test:damage/kill
 
 tag @s add downed
 scoreboard players set @s test.status.downed_timer 200

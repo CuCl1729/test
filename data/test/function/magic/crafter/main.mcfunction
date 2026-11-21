@@ -1,6 +1,8 @@
 #> test:magic/crafter/main
-# @s = 魔法台のマーカー(作成モード。barrelの位置、test:station/tickから毎tick呼ばれる)。各行のスロットが取られていないか
+# 各行のスロットが取られていないか
 # 確認して処理する(test:battle/ui/skill_effect_cart_tick と同じ「消えていたら処理」方式)
+# @context 魔法台のマーカー(作成モード。barrelの位置、test:station/tickから毎tick呼ばれる)
+# @within function test:station/**
 
 # 名前の枠(23)ができる前に置いた魔法台を、一度だけ直す
 execute unless data entity @s data.station.keep.s23 run function test:magic/crafter/keep_name_slot

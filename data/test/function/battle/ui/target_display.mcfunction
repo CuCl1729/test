@@ -1,5 +1,8 @@
 #> test:battle/ui/target_display
 # 対象選択中の表示をやり直す(トグルの度に呼ばれる)。@sには依存しない(@aへ直接表示するため)
+# @within
+#   function test:battle/ui/target_resolve
+#   function test:battle/ui/target_select
 
 tellraw @a[distance=..64] [{text:"攻撃対象を選んでください",color:light_purple}]
 

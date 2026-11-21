@@ -1,5 +1,9 @@
 #> test:status/level_up
-# @s = 経験値チェック対象のプレイヤー。必要経験値(レベル^2 * 50)を超えていればレベルアップを繰り返す
+# 必要経験値(レベル^2 * 50)を超えていればレベルアップを繰り返す
+# @context 経験値チェック対象のプレイヤー
+# @within
+#   function test:status/level_up
+#   function test:status/regene/
 
 scoreboard players operation #required test.temporary = @s test.status.level
 scoreboard players operation #required test.temporary *= #required test.temporary

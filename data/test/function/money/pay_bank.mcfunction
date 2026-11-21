@@ -1,5 +1,7 @@
 #> test:money/pay_bank
-# @s = プレイヤー。コインでは足りなかった。足りない分(#pn − #pc)を口座から引く
+# コインでは足りなかった。足りない分(#pn − #pc)を口座から引く
+# @context プレイヤー
+# @within function test:money/pay
 
 scoreboard players operation #pn test.temporary -= #pc test.temporary
 scoreboard players operation @s test.money -= #pn test.temporary

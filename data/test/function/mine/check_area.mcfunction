@@ -1,7 +1,11 @@
 #> test:mine/check_area
-# @macro id/dim/x1/y1/z1/dx/dy/dz: 鉱山のid・マップ(action / turn)・範囲。範囲の中に人がいるかを調べて
+# 範囲の中に人がいるかを調べて
 # storage test: mine_state.<dim>.<id>.occupied に書き、前回は誰もいなくて今は1人以上いて、
 # 次にリセットできる時刻(ready_at。#mine_now と同じゲーム内の時刻 tick)を過ぎていれば元に戻す
+# @input
+#   macro {id, dim, x1, y1, z1, dx, dy, dz}
+#       鉱山のid・マップ(action / turn)・範囲
+# @within function test:mine/check
 
 scoreboard players set #mine_in test.temporary 0
 $execute in test:$(dim) positioned $(x1) $(y1) $(z1) if entity @a[dx=$(dx),dy=$(dy),dz=$(dz)] run scoreboard players set #mine_in test.temporary 1

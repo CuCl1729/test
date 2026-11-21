@@ -1,5 +1,10 @@
 #> test:craft/equip_magic/apply_magic
-# @s = 付与台マーカー。@macro index/slot: 枠の番号とスロット。スロットの魔法を枠に入れ(kind:"magic")、魔法は消費する
+# スロットの魔法を枠に入れ(kind:"magic")、魔法は消費する
+# @context 付与台マーカー
+# @input
+#   macro {index, slot}
+#       枠の番号とスロット
+# @within function test:craft/equip_magic/apply_slot
 
 $function test:craft/equip_magic/slot_reset {index:$(index),kind:"magic"}
 

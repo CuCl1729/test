@@ -6,6 +6,15 @@
 # 1行は storage test: lore_work.line に部品を積んで作り(line_begin → 部品 → commit)、
 # 数値はnumが@n[tag=text](text_display)に通して文字列に解決してから部品にする
 # (text_displayはtextを読み込むときにscoreコンポーネントを解決するため)
+# @within
+#   function test:asset/equip/apply
+#   function test:asset/weapon/
+#   function test:craft/equip_magic/craft
+#   function test:enchant/apply_weapon
+#   function test:item/consumable/build
+#   function test:item/rune/build
+#   function test:item/weapon/level_up/
+#   function test:smith/write
 
 data modify storage test: loot.item.components."minecraft:lore" set value []
 data modify storage test: lore_work.data set from storage test: loot.item.components."minecraft:custom_data"

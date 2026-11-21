@@ -1,6 +1,8 @@
 #> test:battle/field_ai/wander_step
-# @s = 巡回中の敵。data.ai_field.wander_timer が尽きたらランダムな向きへ向き直し、前進する
+# data.ai_field.wander_timer が尽きたらランダムな向きへ向き直し、前進する
 # (未設定なら0扱いになり、初回tickで自動的に向きが決まる。crafter_ui等と同じ自己修復的な初期化)
+# @context 巡回中の敵
+# @within function test:battle/field_ai/tick
 
 scoreboard players set #wander_timer test.buff.work 0
 execute store result score #wander_timer test.buff.work run data get entity @s data.ai_field.wander_timer

@@ -1,5 +1,12 @@
 #> test:fish/token/give
-# @s = プレイヤー。@macro material/min/max: 選ばれた行。個数(rng のキー fish_count)ぶんの素材を足元に落とし、1を返す
+# 個数(rng のキー fish_count)ぶんの素材を足元に落とし、1を返す
+# @context プレイヤー
+# @input
+#   macro {material, min, max}
+#       選ばれた行
+# @within
+#   function test:fish/token/pick_loop
+#   function test:fish/token/roll
 
 $execute store result score #fish_count test.temporary run function test:rng/roll {key:"fish_count",min:$(min),max:$(max)}
 $execute store result score #fish_built test.temporary run function test:item/material/build {id:"$(material)"}

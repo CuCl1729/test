@@ -4,6 +4,7 @@
 #   data は召喚した敵の data タグにそのまま写る(material_drops / attack_element / buff_on_hit / equip_drops / ai_field_enabled / ai)。
 #   ドロップは倒したときに test:battle/grant_reward が rng/roll で抽選する(ルートテーブルは使わない)
 # 出すのは test:asset/enemy/spawn {id}(test:asset/enemy/load が #enemy と storage test: enemy を作り、asset/enemy/summon が召喚する)
+# @within function test:init/asset/
 
 data modify storage test: asset.enemy set value {}
 data modify storage test: asset.enemy_ids set value []

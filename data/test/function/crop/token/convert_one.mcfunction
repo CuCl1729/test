@@ -1,5 +1,10 @@
 #> test:crop/token/convert_one
-# @s = プレイヤー。@macro id: 作物。その目印を全部消し、消した個数の回数だけ、行ごとの個数を決めて渡す
+# その目印を全部消し、消した個数の回数だけ、行ごとの個数を決めて渡す
+# @context プレイヤー
+# @input
+#   macro {id}
+#       作物
+# @within function test:crop/token/convert_loop
 
 scoreboard players set #crop_n test.temporary 0
 $execute store result score #crop_n test.temporary run clear @s *[custom_data~{test:{crop_token:"$(id)"}}]

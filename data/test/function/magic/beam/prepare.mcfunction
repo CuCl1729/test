@@ -1,9 +1,13 @@
 #> test:magic/beam/prepare
 # 継続の魔法の「1パルスぶんの用意」。ビームだけでなく場(test:magic/field/pulse)も通る共通処理。
-# @s = ダメージの持ち主 = その値を持っているもの(プレイヤーのビームなら詠唱者、
 # 自動ビームならビーム本体、場なら場本体。どれも5属性のダメージを自分に持っている)。
 # ダメージ・バフの振り分け・行き止まり(または場の中心)の範囲の用意をする(magic/aoe/cast と同じ要領)。
 # magic.player はこのパルスのぶんに差し替えてから呼ぶこと
+# @context ダメージの持ち主 = その値を持っているもの(プレイヤーのビームなら詠唱者、
+# @within
+#   function test:magic/beam/auto_tick
+#   function test:magic/beam/tick
+#   function test:magic/field/pulse_body
 
 # action_hit は武器弾のパルスを跨いで持ち越さない。純粋な魔法のパルスならここで消したままになる
 data remove storage test: action_hit

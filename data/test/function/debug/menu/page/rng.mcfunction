@@ -1,6 +1,13 @@
 #> test:debug/menu/page/rng
-# @s = メニューを開いたプレイヤー。@macro p: ページ(0から)。乱数の宣言(init/asset/debug/rng)を8個ずつ出す
+# 乱数の宣言(init/asset/debug/rng)を8個ずつ出す
 # (1個に2行使うので、全部出すとチャットの1画面に収まらない)
+# @context メニューを開いたプレイヤー
+# @input
+#   macro {p}
+#       ページ(0から)
+# @within
+#   function test:debug/menu
+#   function test:debug/menu/rng_nav
 
 $scoreboard players set #rng_page test.temporary $(p)
 scoreboard players set #rng_left test.temporary 8

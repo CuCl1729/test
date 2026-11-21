@@ -1,9 +1,13 @@
 #> test:battle/action/job_skill/handler/damage_cone
-# @s = 詠唱者(手番)。@macro angle/multiplier/mp_cost/reach: このスキルのparamsがそのまま
 # macro展開されている(angle/reachはターン制では対象選択が無いため見た目上使わない。
 # リアルタイムと宣言を共通にするため受け取るだけ)。ターン制には実際の位置関係が無いため、
 # 生存している敵全員へ当てる(test:battle/action/skill_cast/aoeと同じ「対象選択を挟まず全体に
 # 当てる」形)。装備中の武器ではなく職業レベル由来の火力(test.status.atk×倍率)にする
+# @context 詠唱者(手番)
+# @input
+#   macro {multiplier, mp_cost}
+#       このスキルのparamsがそのまま
+# @within function test:battle/action/job_skill_dispatch
 
 $scoreboard players set #mp_cost test.job.work $(mp_cost)
 

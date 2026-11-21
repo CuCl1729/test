@@ -1,7 +1,9 @@
 #> test:magic/crafter/populate_preview
-# @s = クラフター本体(barrelの位置)。現時点の magic.loot.status(効果)と magic.loot.name(名前)から、
+# 現時点の magic.loot.status(効果)と magic.loot.name(名前)から、
 # 実際にクラフトした場合と同じ形式のプレビューアイテムを組み立ててスロット22へ表示する。
 # item/magic/give と同じ組み立て処理(item/magic/set_lore)を使い回すが、実際には渡さない
+# @context クラフター本体(barrelの位置)
+# @within function test:magic/crafter/rebuild
 
 data remove storage test: loot.item
 data modify storage test: loot.item.id set value "nether_star"

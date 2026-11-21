@@ -1,5 +1,9 @@
 #> test:debug/menu/page/watch
-# @s = メニューを開いたプレイヤー。デバッグメニューの「監視(サイドバー)」の欄(目次は test:debug/menu)
+# デバッグメニューの「監視(サイドバー)」の欄(目次は test:debug/menu)
+# @context メニューを開いたプレイヤー
+# @within
+#   function test:debug/menu
+#   function test:debug/menu/done
 
 tellraw @s ""
 tellraw @s [{text:"― 監視(サイドバー) ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]

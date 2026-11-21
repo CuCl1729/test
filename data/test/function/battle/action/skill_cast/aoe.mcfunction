@@ -1,5 +1,9 @@
 #> test:battle/action/skill_cast/aoe
-# @s = 詠唱者(手番)。選んだタイプ・効果で魔法を組み立て、範囲で唱えて(test:battle/action/skill_cast/apply_aoe)手番を終える
+# 選んだタイプ・効果で魔法を組み立て、範囲で唱えて(test:battle/action/skill_cast/apply_aoe)手番を終える
+# @context 詠唱者(手番)
+# @within
+#   function test:battle/action/skill_cast/projectile
+#   function test:battle/ui/skill_cast_dispatch
 
 function #oh_my_dat:please
 execute store result score #cast_ok test.temporary run function test:battle/action/skill_cast/build

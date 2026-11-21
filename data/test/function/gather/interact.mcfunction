@@ -1,7 +1,9 @@
 #> test:gather/interact
-# @s = interaction を右クリックしたプレイヤー(進捗 test:trigger/gather から)。近くの採取ポイントのうち、
+# 近くの採取ポイントのうち、
 # interaction のデータ(押した人のUUID)が自分のものを探して採る(test:gather/take)。
 # 処理したポイントの interaction のデータは消して、同じ押し下げを2回処理しないようにする
+# @context interaction を右クリックしたプレイヤー(進捗 test:trigger/gather から)
+# @within advancement test:trigger/gather
 
 advancement revoke @s only test:trigger/gather
 data modify storage test: gather_work.uuid set from entity @s UUID

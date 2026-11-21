@@ -1,6 +1,11 @@
 #> test:magic/crafter/stage_link
-# @s = クラフター本体。@macro id: つなぎの要素id。今の段を閉じ、前の段の形態がこのつなぎの after と合うかを見て、
+# 今の段を閉じ、前の段の形態がこのつなぎの after と合うかを見て、
 # つなぎの数値(magic.loot.link)と費用を取り、次の段を始める
+# @context クラフター本体
+# @input
+#   macro {id}
+#       つなぎの要素id
+# @within function test:magic/crafter/stage_step
 function test:magic/crafter/stage_close
 
 $data modify storage test: registry_work.link_id set value "$(id)"

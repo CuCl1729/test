@@ -1,4 +1,9 @@
-# @s = 取得者、実行位置 = 台。消費前に現在の材料と本人の研究を確認する。
+#> test:craft/custom/make
+# 消費前に現在の材料と本人の研究を確認する。
+# @context 取得者、実行位置 = 台
+# @input
+#   macro {recipe}
+# @within function test:station/**
 function #oh_my_dat:please
 function test:craft/custom/eval
 $execute unless data storage test: craft_work.match{recipe:"$(recipe)"} run return run tellraw @s {text:"材料が足りない",color:"red"}

@@ -1,7 +1,8 @@
 #> test:magic/cont/self_tick
-# @s = 自己持続の印(at @s。test:tick から毎 tick)。
 # 持ち主が使えない状態(死亡・ダウン・ログアウト・別の次元・ターン制の戦闘)になったら終わる。
 # パルスの間隔ごとに持ち主を回復する
+# @context 自己持続の印(at @s。test:tick から毎 tick)
+# @within function test:tick
 scoreboard players remove @s test.device.life 1
 execute if score @s test.device.life matches ..0 run return run function test:magic/root/kill
 

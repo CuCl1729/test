@@ -1,7 +1,9 @@
 #> test:buff/ledger/remove_source
-# @macro = buff_ledger.arg {id,src}。その付与元が付けた段だけを取り消す。
 # ほかの付与元(ふつうの付与 "-" や別の場、別の付与者の同じバフ)の段数・残り時間・時計はそのまま。
 # 効果時間の更新方式に関係なく働く
+# @input
+#   macro {id}
+# @within function test:buff/runtime/dispatch
 
 function test:buff/ledger/begin
 

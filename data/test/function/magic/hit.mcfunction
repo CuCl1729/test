@@ -1,5 +1,5 @@
 #> test:magic/hit
-# @s = 魔法が当たった対象。全ての魔法ダメージ(投射の命中・着弾範囲・自分中心の範囲)がここを通る
+# 全ての魔法ダメージ(投射の命中・着弾範囲・自分中心の範囲)がここを通る
 # 詠唱者は一時タグdamage_attackerで参照する(投射は着弾が詠唱の数tick後になるため、
 # projectile/moveがtest.ownerから詠唱者を引いてタグを付けている)
 #
@@ -7,6 +7,12 @@
 # その場合は通常攻撃と同じくbattle_member/battle_markerには当てず(先制攻撃のみ通す)、
 # 既に用意済みの会心率をそのまま使い、武器の命中時バフ(hit_buff)を1回だけ掛ける。
 # 武器の記録がなければ純粋な魔法(会心は出ない仕様。剣・職業スキルだけ会心がある)
+# @context 魔法が当たった対象
+# @within
+#   function test:magic/aoe/apply
+#   function test:magic/beam/ray_hit
+#   function test:projectile/move_body
+#   function test:projectile/on/hit_entity/on_land
 
 execute if data storage test: action_hit{kind:"weapon"} if entity @s[tag=battle_member] run return 0
 execute if data storage test: action_hit{kind:"weapon"} if entity @s[tag=battle_marker] run return 0

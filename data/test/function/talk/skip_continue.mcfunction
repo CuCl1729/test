@@ -1,4 +1,7 @@
 #> test:talk/skip_continue
+# @within
+#   function test:talk/finish
+#   function test:talk/skip
 function #oh_my_dat:please
 execute unless entity @s[tag=talking] run return run function test:talk/skip_stop
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.talk.next run return run function test:talk/skip_stop

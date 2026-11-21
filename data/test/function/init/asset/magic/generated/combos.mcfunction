@@ -1,9 +1,10 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/magic/generated/combos
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # 要素の組み合わせの表(スプレッドシートの「組み合わせ」タブ)。asset.magic.combos に1行ずつ足す。
 # クラフトの検証・魔法台の説明・実行時のディスパッチはすべて test:magic/combo/match でこの表を読む。
 #   require をすべて含み forbid を1つも含まない行が当たる(ほかの要素が増えても無効にならない)。
 #   当たる行が無い組み合わせは成立しない(魔法台は desc を使って理由を出す)
+# @within function test:init/**
 
 data modify storage test: asset.magic.combos set value []
 data modify storage test: asset.magic.combos append value {id:"shot",apply:"stage",require:["projectile"],forbid:["continuous","self","place"],emitter:"player",behavior:"shot",pay:"upfront",params:{},desc:"投射"}

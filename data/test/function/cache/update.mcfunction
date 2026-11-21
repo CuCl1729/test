@@ -1,3 +1,5 @@
+#> test:cache/update
+# @within advancement test:cache/change_inventory
 function #oh_my_dat:please
 
 # 鉱石を掘って拾った目印を原石に変える(player_data を写す前に行い、equip/recalc が変えた後の持ち物を見るようにする。

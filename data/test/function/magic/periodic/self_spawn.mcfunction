@@ -1,6 +1,8 @@
 #> test:magic/periodic/self_spawn
-# @s = 持ち主。持ち主に付いて回る発生源を置く。一定間隔で、持ち主の今の位置から次の段を起こす。
+# 持ち主に付いて回る発生源を置く。一定間隔で、持ち主の今の位置から次の段を起こす。
 # つなぎの数値は chain_work.peek(呼び出し元が magic.player.chain[0] から取ってある)
+# @context 持ち主
+# @within function test:magic/self/cast
 execute unless function test:magic/root/can_spawn run return 0
 execute unless function test:magic/root/commit run return 0
 

@@ -1,5 +1,9 @@
 #> test:debug/give_essences_loop
-# @s = プレイヤー。debug_work.give_queue(魔法作物のid)を1つずつ、そのエッセンスにして渡す
+# debug_work.give_queue(魔法作物のid)を1つずつ、そのエッセンスにして渡す
+# @context プレイヤー
+# @within
+#   function test:debug/give_essences
+#   function test:debug/give_essences_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 data modify storage test: debug_work.ess_arg set value {id:""}

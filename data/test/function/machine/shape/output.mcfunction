@@ -1,7 +1,12 @@
 #> test:machine/shape/output
-# 実行位置 = 搬出口。@macro x/y/z: 搬出口の、核からのずれ。置いたときの向き(facing)の隣を、送り先にする。
+# 実行位置 = 搬出口。
+# 置いたときの向き(facing)の隣を、送り先にする。
 # 送り先が機械の中(核からのずれが3方向とも -1..1)なら、内側を向いているので数えない(自分の搬入口へ戻る輪にならないように)。
 # 外向きなら数えて、machine_work.outputs に {x,y,z(搬出口), tx,ty,tz(送り先)} を足す(どちらも核からのずれ)
+# @input
+#   macro {x, y, z}
+#       搬出口の、核からのずれ
+# @within function test:machine/shape/part
 
 $scoreboard players set #port_x test.temporary $(x)
 $scoreboard players set #port_y test.temporary $(y)

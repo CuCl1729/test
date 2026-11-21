@@ -7,6 +7,7 @@
 #                  (data/minecraft/loot_table/blocks/<ブロック>.json。工場の外ではバニラと同じものが落ちる。中身を変えるときは両方そろえる)
 #   kind "wrench": レンチ。工場で #test:machine_breakable(筐体・搬入口・搬出口・核)をすぐ壊せて、正しい道具として落とす。耐久値は減らない
 #   筐体のアイテム(casing_<筐体のid>)は init/asset/machine/generated/casings が足す。ホッパーは普通のホッパーを使う
+# @within function test:init/asset/
 
 data modify storage test: asset.machine_item set value {}
 data modify storage test: asset.machine_item_ids set value []

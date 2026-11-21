@@ -1,5 +1,4 @@
 #> test:equip/event
-# @s = 装備している人(プレイヤー)。@macro event: 起きたこと(magic_cast / attack_hit / damaged)。
 # 4部位のセット効果(oh_my_dat の test.equip.effects、test:equip/recalcが集計)のうち、eventが一致するものを
 # test:equip/effect/<kind> へ振り分ける。各効果は {event, kind, params, desc} の形で、paramsがマクロ引数になる
 #
@@ -7,6 +6,17 @@
 #   magic_cast: storage test: magic.player(詠唱する魔法)。詠唱者の test.<属性>_damage を書き換えてよい
 #   attack_hit: 当たった相手に一時タグ equip_event_target が付いている
 #   damaged:    @s 自身がダメージを受けた直後
+# @context 装備している人(プレイヤー)
+# @input
+#   macro {event}
+#       起きたこと(magic_cast / attack_hit / damaged)
+# @within
+#   function test:action/cast
+#   function test:attack/hit_buff
+#   function test:battle/action/attack_hit_buff
+#   function test:battle/action/skill_cast/apply_self
+#   function test:battle/action/skill_cast/prepare_damage
+#   function test:damage/
 
 # 防具の自動発動の魔法は、ここでは予約(タグ)だけしてtickで唱える(test:equip/proc/queue)。
 # 自動発動した魔法自身の magic_cast では予約しない(連鎖を防ぐ)。ターン制の戦闘中は、予約を手番の終わり

@@ -1,5 +1,9 @@
 #> test:consumable/lore/revive
-# @macro percent/radius: effect/revive と同じ引数。「✚ 蘇生 HP30%」の1行を描く
+# 「✚ 蘇生 HP30%」の1行を描く
+# @input
+#   macro {percent}
+#       effect/revive と同じ引数
+# @within function test:item/weapon/lore/consumable_effect
 
 function test:item/weapon/lore/line_begin
 data modify storage test: lore_work.line append value {text:"✚ ",color:"green"}

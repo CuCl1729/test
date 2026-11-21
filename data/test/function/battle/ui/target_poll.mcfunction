@@ -1,5 +1,7 @@
 #> test:battle/ui/target_poll
-# @s = 戦闘マーカー。現在手番のプレイヤーが対象選択(トグル/決定)を行ったか確認する(チャット式)
+# 現在手番のプレイヤーが対象選択(トグル/決定)を行ったか確認する(チャット式)
+# @context 戦闘マーカー
+# @within function test:battle/tick
 
 scoreboard players operation #battle_turn test.battle.id = @s test.battle.id
 scoreboard players operation #battle_turn test.battle.current_turn = @s test.battle.current_turn

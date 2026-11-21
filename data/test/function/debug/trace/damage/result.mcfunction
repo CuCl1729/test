@@ -1,6 +1,8 @@
 #> test:debug/trace/damage/result
-# @s = ダメージを受けた対象。test:damage/の最後(HP減算後・撃破処理の前)に、ダメージログがオンのときだけ呼ばれる。
+# test:damage/の最後(HP減算後・撃破処理の前)に、ダメージログがオンのときだけ呼ばれる。
 # 値はtest:damage/が計算に使ったスコアをそのまま読む(#pene_total/#effective_pene/#victim test.status.defなど)
+# @context ダメージを受けた対象
+# @within function test:damage/
 
 execute if score #crit_hit test.temporary matches 1 run tellraw @a [{text:"[ダメージ] ",color:gold},{selector:"@s"},{text:"  会心 ",color:gray},{score:{name:"#crit_roll",objective:"test.temporary"},color:white},{text:" ≦ ",color:gray},{score:{name:"#damage",objective:"test.status.crit_rate"},color:white},{text:" → 発生",color:yellow}]
 execute if score #crit_hit test.temporary matches 0 run tellraw @a [{text:"[ダメージ] ",color:gold},{selector:"@s"},{text:"  会心 ",color:gray},{score:{name:"#crit_roll",objective:"test.temporary"},color:white},{text:" > ",color:gray},{score:{name:"#damage",objective:"test.status.crit_rate"},color:white},{text:" → なし",color:gray}]

@@ -1,6 +1,12 @@
 #> test:npc/cart/shop/sell_slot
-# @s = 店のトロッコ(test:shop/generated/sell/<店> から)。@macro slot/count/price: 売る枠と、その品物の個数・売値。
 # 置いた数を個数で割った回数分を売り、#sell_g(金額)・#sell_n(売った数)に足す。余りは枠に残す(後で持ち主に返す)
+# @context 店のトロッコ(test:shop/generated/sell/<店> から)
+# @input
+#   macro {slot, count, price}
+#       売る枠と、その品物の個数・売値
+# @within
+#   function test:npc/cart/populate_role
+#   function test:shop/generated/sell/general
 
 $execute store result score #sc test.temporary run data get entity @s Items[{Slot:$(slot)b}].count
 $scoreboard players set #sk test.temporary $(count)

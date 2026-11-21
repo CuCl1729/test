@@ -1,7 +1,11 @@
 #> test:battle/enemy_ai/gimmick/magic
-# @s = 手番の敵。@macro element/power/target/label: 属性(physics/fire/…)・威力(攻撃力の何%)・
 # 対象(one=一番近い1人 / all=全員)・魔法の名前。その属性の魔法でプレイヤーを攻撃する(魔法なので会心は出ない)。
 # プレイヤーの魔法の処理(MP・反動・神秘)は敵に合わないので使わず、ここで #damage を作る
+# @context 手番の敵
+# @input
+#   macro {element, power, target, label}
+#       属性(physics/fire/…)・威力(攻撃力の何%)・
+# @within function test:battle/enemy_ai/act_gimmick
 
 scoreboard players set #damage test.physics_damage 0
 scoreboard players set #damage test.fire_damage 0

@@ -4,6 +4,10 @@
 #       #delivery_count test.temporary (デリバリタイプの個数)
 # 出力: #combo_invalid test.temporary (0=成立 1=不正)
 # ルールはレジストリ(test:init/asset/magic/types)のデータ駆動なので、タイプを増やしても無改修
+# @within
+#   function test:battle/ui/skill_minecart_resolve
+#   function test:battle/ui/skill_type_confirm
+#   function test:magic/crafter/validate
 
 scoreboard players set #combo_invalid test.temporary 0
 

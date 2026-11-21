@@ -1,5 +1,6 @@
 #> test:battle/turn_start_player
-# @s = 現在手番のプレイヤー(実行位置は戦闘マーカー)
+# @context 現在手番のプレイヤー(実行位置は戦闘マーカー)
+# @within function test:battle/turn_start_actor
 
 # 手番の制限時間(tick)。test:battle/turn_timer_tickが減らし、0で自動的に防御させる
 execute store result score @e[tag=battle_marker,sort=nearest,limit=1] test.battle.turn_timer run data get storage test: asset.config.turn_time 20

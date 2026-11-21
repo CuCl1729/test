@@ -1,6 +1,12 @@
 #> test:station/build_egg
-# @macro id: ステーションの種類。ステーションを置けるスポーンエッグを loot.item に作る(test:station/give_egg とカスタムクラフターが使う)。
+# ステーションを置けるスポーンエッグを loot.item に作る(test:station/give_egg とカスタムクラフターが使う)。
 # custom_data.test.egg = "station:<id>" は、カスタムクラフターが取り返すときにほかのエッグと見分けるための目印
+# @input
+#   macro {id}
+#       ステーションの種類
+# @within
+#   function test:craft/custom/out/station_egg
+#   function test:station/give_egg
 
 data remove storage test: loot.item
 data modify storage test: loot.item.id set value "minecraft:allay_spawn_egg"

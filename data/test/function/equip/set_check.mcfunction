@@ -1,6 +1,10 @@
 #> test:equip/set_check
-# @s = プレイヤー。@macro id: シリーズid(宣言はstorage test: equip_work.setに入っている)。
 # 着ている部位数を数え、2部位以上ならbonus2のステータスを足し、4部位ならbonus4の特殊効果を一覧に積む
+# @context プレイヤー
+# @input
+#   macro {id}
+#       シリーズid(宣言はstorage test: equip_work.setに入っている)
+# @within function test:equip/set_loop
 
 $execute store result score #equip_set_count test.temporary if data storage test: equip_work.sets[{id:"$(id)"}]
 

@@ -3,6 +3,7 @@
 # 新しく乱数を使うときは、ここにキーを宣言してからtest:rng/roll {key:"<key>",...}で引く
 # - range: メニューに出す範囲の説明(実際の範囲は呼び出し側が渡す)
 # - fixable: 0bなら結果の固定を出さない(固定すると終わらなくなる引き直しループがある抽選)
+# @within function test:init/asset/
 
 data modify storage test: asset.debug.rng set value []
 data modify storage test: asset.debug.rng append value {key:"crit",label:"会心判定",range:"1..10000 (値≦会心率で発生)",fixable:1b}

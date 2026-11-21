@@ -1,5 +1,7 @@
 #> test:projectile/on/expire/aoe
-# @s = 射程が尽きた、範囲タイプと組み合わせた投射体。何にも当たらなくてもその場で爆発して消える
+# 何にも当たらなくてもその場で爆発して消える
+# @context 射程が尽きた、範囲タイプと組み合わせた投射体
+# @within function test:projectile/event_type
 
 function test:projectile/burst
 

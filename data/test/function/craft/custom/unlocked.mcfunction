@@ -1,7 +1,11 @@
 #> test:craft/custom/unlocked
-# @macro recipe: 当てはまったレシピ。craft_work.rec に定義を写し、作れるかを #cc_ok に入れる(1 作れる / 2 未研究)。
+# craft_work.rec に定義を写し、作れるかを #cc_ok に入れる(1 作れる / 2 未研究)。
 # どの研究にも入っていないレシピ(locked が無い)は最初から作れる。研究に入っているものは、近くのプレイヤーが
 # test.unlock.recipe.<id> を持っていれば作れる(oh_my_dat は呼び出し元でそのプレイヤーを指している)
+# @input
+#   macro {recipe}
+#       当てはまったレシピ
+# @within function test:craft/custom/make
 
 scoreboard players set #cc_ok test.temporary 2
 execute unless data storage test: craft_work.rec.locked run return run scoreboard players set #cc_ok test.temporary 1

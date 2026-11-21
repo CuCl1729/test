@@ -1,9 +1,13 @@
 #> test:magic/crafter/click_arrow
-# @s = クラフター本体。@macro dir: -1(前へ)/ 1(次へ)
 # 取った矢印がまだカーソルに乗っていれば普通のクリック=1件、それ以外(Shiftクリックで
 # Inventoryへ入った/インベントリが満杯でQキーで捨てた等)は全てページ送り=7件として扱う。
 # player.cursorはitemsサブコマンド専用のスロット指定で、GUI画面でカーソルに持っている
 # アイテムだけを直接見られる(生存モードのみ。クリエイティブモードでは使えない仕様)
+# @context クラフター本体
+# @input
+#   macro {dir}
+#       -1(前へ)/ 1(次へ)
+# @within function test:magic/crafter/process_clicks
 
 scoreboard players set #arrow_step test.buff.work 7
 execute if items entity @p[distance=..3] player.cursor arrow[custom_data~{test:{crafter_ui:1b}}] run scoreboard players set #arrow_step test.buff.work 1

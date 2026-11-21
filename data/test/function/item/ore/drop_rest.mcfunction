@@ -1,5 +1,7 @@
 #> test:item/ore/drop_rest
-# @s = 受け取るプレイヤー。持ち物に入りきらなかった #ore_chunk 個(loot.item の原石)を、@s の足元に落とす
+# 持ち物に入りきらなかった #ore_chunk 個(loot.item の原石)を、@s の足元に落とす
+# @context 受け取るプレイヤー
+# @within function test:item/ore/give_chunk
 
 execute store result storage test: loot.item.count int 1 run scoreboard players get #ore_chunk test.temporary
 execute in minecraft:overworld run item replace block 0 -64 0 container.0 with stone

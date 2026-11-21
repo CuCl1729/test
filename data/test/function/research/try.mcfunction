@@ -1,6 +1,10 @@
 #> test:research/try
-# @s = 研究の項目をクリックしたプレイヤー。@macro id: 研究のid。
 # 条件を全部満たしていればスキルポイントを払って研究し、解放のものを全部解放する。足りなければ最初に足りないものを1つ出す
+# @context 研究の項目をクリックしたプレイヤー
+# @input
+#   macro {id}
+#       研究のid
+# @within function test:station/**
 
 function #oh_my_dat:please
 $function test:research/eval {id:"$(id)"}

@@ -1,6 +1,9 @@
 #> test:buff/events/project/row_pass
 # 内部。全ユニットの「次の1行」だけを横並びで取る1周。
 # 行の番号が外側の並び、ユニットの並びが内側の並びになる(行優先の順序を作るため)
+# @within
+#   function test:buff/events/project/event
+#   function test:buff/events/project/row_pass
 
 scoreboard players set #bq_any test.buff.work 0
 

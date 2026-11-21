@@ -1,5 +1,7 @@
 #> test:debug/research_show
-# @s = プレイヤー。自分の知識の量と、調べ済みの観測を出す
+# 自分の知識の量と、調べ済みの観測を出す
+# @context プレイヤー
+# @within function test:debug/menu/page/research
 
 function #oh_my_dat:please
 tellraw @s {text:"― 知識 ―",color:"gold"}

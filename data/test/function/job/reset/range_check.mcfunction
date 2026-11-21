@@ -1,5 +1,9 @@
 #> test:job/reset/range_check
-# @s = 確認待ちのプレイヤー。@macro station: ステーションのUUID
+# @context 確認待ちのプレイヤー
+# @input
+#   macro {station}
+#       ステーションのUUID
+# @within function test:job/reset/range
 
 $execute if entity @e[tag=station,distance=..6,nbt={UUID:$(station)}] run return 0
 function test:job/reset/clear

@@ -1,6 +1,10 @@
 #> test:magic/field/cleanup_queue
-# @macro e: 見当たらない(オフラインの)相手の通し番号。field_work.leave.buff(この場が掛けていたぶん)と
+# field_work.leave.buff(この場が掛けていたぶん)と
 # field_work.fid(この場の通し番号)を、戻ってきたとき(test:magic/field/rejoin)に外せるよう永続化する
+# @input
+#   macro {e}
+#       見当たらない(オフラインの)相手の通し番号
+# @within function test:magic/field/leave_one
 execute unless data storage test: field_cleanup run data modify storage test: field_cleanup set value []
 $execute unless data storage test: field_cleanup[{e:$(e)}] run data modify storage test: field_cleanup append value {e:$(e),pending:[]}
 

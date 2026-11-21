@@ -1,6 +1,10 @@
 #> test:battle/action/skill_category_count
-# @s = 手番のプレイヤー。習得済み魔法タイプの数(#known_type_count、1種類ならregistry_work.only_type)と有無(#has_magic)を数える。
+# 習得済み魔法タイプの数(#known_type_count、1種類ならregistry_work.only_type)と有無(#has_magic)を数える。
 # スキルの一覧(test:battle/action/skill_list/build)と「魔法…」を選んだとき(skill_list/dispatch)に呼ぶ
+# @context 手番のプレイヤー
+# @within
+#   function test:battle/action/skill_list/build
+#   function test:battle/action/skill_list/dispatch
 
 function #oh_my_dat:please
 

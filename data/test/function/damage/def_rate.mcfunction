@@ -1,6 +1,11 @@
 #> test:damage/def_rate
-# @s = ダメージを受ける側。攻撃側の #damage test.def.pene と @s の防御から、防御の通過倍率(%)を
+# 攻撃側の #damage test.def.pene と @s の防御から、防御の通過倍率(%)を
 # #victim test.status.def に書く。test:damage/ と バフの属性付きダメージ(test:buff/resource/mitigate_unit)が共有する
+# @context ダメージを受ける側
+# @within
+#   function test:buff/resource/mitigate_unit
+#   function test:damage/
+#   function test:enchant/extra_one
 
 # 防御係数計算
 # ①合計貫通値    = 攻撃側def.pene + 防御側def.debuff

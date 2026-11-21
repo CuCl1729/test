@@ -1,3 +1,7 @@
+#> test:asset/magic/effect/blast
+# @input
+#   macro {power, lift, cost}
+# @within function test:asset/magic/run
 data modify storage test: magic.loot.status.effect append value "blast"
 
 # 範囲の爆発で、半径内のプレイヤーと敵を中心から外へ吹き飛ばす(test:magic/aoe/blast)。

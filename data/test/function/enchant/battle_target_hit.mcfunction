@@ -1,6 +1,12 @@
 #> test:enchant/battle_target_hit
-# @s = ターン制の戦闘で当てる相手。@macro fn: 1体ぶんの当てる関数(test: を省く)。
 # 範囲+ で増えた相手(ench_extra)には、#damage の6属性を #ent_rate % にしてから当て、あとで戻す
+# @context ターン制の戦闘で当てる相手
+# @input
+#   macro {fn}
+#       1体ぶんの当てる関数(test: を省く)
+# @within
+#   function test:battle/action/attack_resolve
+#   function test:battle/action/skill_cast/apply_projectile
 $execute unless entity @s[tag=ench_extra] run return run function test:$(fn)
 scoreboard players operation #ent_fire test.temporary = #damage test.fire_damage
 scoreboard players operation #ent_water test.temporary = #damage test.water_damage

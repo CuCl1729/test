@@ -4,6 +4,7 @@
 #   skills:[{id, label, requires_level, requires_nodes, cost, kind, params}
 #     | {…, kind:"stat_bonus", bonus:[{stat,amount}], lore:[説明文]}(パッシブ。取得済みなら常に加算)]}]
 # 並び順がJobステーションの表示順。前提条件はプレイヤー側のoh_my_datを見て判定する
+# @within function test:init/asset/
 
 data remove storage test: asset.job.jobs
 data modify storage test: asset.job.jobs set value []

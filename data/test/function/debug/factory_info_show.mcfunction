@@ -1,5 +1,9 @@
 #> test:debug/factory_info_show
-# @s = プレイヤー。@macro n/x0/z0/x1/z1/floor/ceil: 区画(factory_work.plot。ほかのキーも渡ってくるが使わない)
+# @context プレイヤー
+# @input
+#   macro {n, x0, z0, x1, z1, floor, ceil}
+#       区画(factory_work.plot。ほかのキーも渡ってくるが使わない)
+# @within function test:debug/factory_info
 
 scoreboard players set #fi_built test.temporary 0
 $execute if data storage test: factory_state.built.p$(n) run scoreboard players set #fi_built test.temporary 1

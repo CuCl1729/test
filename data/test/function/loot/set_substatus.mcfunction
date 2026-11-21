@@ -1,3 +1,12 @@
+#> test:loot/set_substatus
+# @input
+#   macro {substatus}
+# @within
+#   function test:asset/equip/apply
+#   function test:asset/weapon/sword/apply
+#   function test:asset/weapon/wand/wooden_wand
+#   function test:item/weapon/level_up/substatus
+#   function test:loot/set_substatus
 $data modify storage test: loot.temporary set from storage test: loot.table.substatus[$(substatus)]
 
 function test:loot/check_substatus with storage test: loot.temporary

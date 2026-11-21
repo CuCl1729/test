@@ -1,7 +1,10 @@
 #> test:battle/ui/skill_effect_display_line
-# @s = 効果選択中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
-# @macro id/label/color/max/index: レジストリの1件ぶん
 # maxが2ならON/OFF、3以上なら重ねがけ段階(×1〜)として表示する
+# @context 効果選択中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
+# @input
+#   macro {id, label, color, index}
+#       レジストリの1件ぶん
+# @within function test:battle/ui/skill_effect_display_loop
 
 scoreboard players set #select test.temporary 0
 $execute store result score #select test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect.$(id)

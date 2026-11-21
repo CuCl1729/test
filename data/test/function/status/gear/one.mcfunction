@@ -1,5 +1,4 @@
 #> test:status/gear/one
-# @s = プレイヤー。@macro status: ステータス名。
 # 装備だけから作る取り分を test.status.gear.<名前> に入れ直す(職業・レベルのボーナスとバフは含めない。
 # 合流は test:status/compose)。メインハンドは storage test: status_gear.weapon(本物の武器の custom_data。
 # test:status/gear が live / saved のどちらかを入れてある)、オフハンドと防具の集計は今の値を読む。
@@ -10,6 +9,11 @@
 # 部品は一つずつ storage test: status_gear.p に読み(スコアで += はしない)、小計は native の
 # 検査つき加算で作る。小計が収まらなかったときだけ test:status/gear/wide が部品のまま核へ渡すので、
 # 小計が32bitを出ても最終値が収まる装備は通り、最終値が出るものだけが 0 を返す
+# @context プレイヤー
+# @input
+#   macro {status}
+#       ステータス名
+# @within function test:status/gear
 
 function #oh_my_dat:please
 

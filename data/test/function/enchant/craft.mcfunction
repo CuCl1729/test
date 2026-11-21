@@ -1,8 +1,10 @@
 #> test:enchant/craft
-# @s = エンチャント台のマーカー(at 樽)。スロット26のボタンが取られたとき(test:station/press)。
+# スロット26のボタンが取られたとき(test:station/press)。
 # スロット9の武器か魔法アイテムに、スロット10の素材とバニラの経験値レベルを払ってエンチャントを付ける。
 # 1つのアイテムに1回だけ。付く数と種類はシートの重みで抽選し、同じものが出たらレベルが上がる(上限まで)。
 # 足りないものがあれば何も払わずに断る
+# @context エンチャント台のマーカー(at 樽)
+# @within function test:station/**
 function test:enchant/button with storage test: asset.config
 data remove storage test: ench_work
 execute unless data block ~ ~ ~ Items[{Slot:9b}] run return 0

@@ -1,9 +1,11 @@
 #> test:magic/field/pulse_body
-# @s = 場(at @s)。ダメージ・回復・蘇生・爆風の1パルスぶん。
+# ダメージ・回復・蘇生・爆風の1パルスぶん。
 # magic.player はこの場のぶんに差し替えてある(呼び出し元の test:magic/field/tick が読んである)
 #
 # バフ/デバフはこの経路に任せない: 場は「中に入ったときに掛け、出たときに外す」ので、
 # 毎パルス掛け直すと段数が毎秒増えてしまう。付け外しは test:magic/field/members が毎 tick 行う
+# @context 場(at @s)
+# @within function test:magic/field/pulse
 function test:magic/beam/prepare
 
 data modify storage test: magic_buff.buff set value []

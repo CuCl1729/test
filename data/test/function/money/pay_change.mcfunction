@@ -1,5 +1,7 @@
 #> test:money/pay_change
-# @s = プレイヤー。コインだけで払えた。差額(#pc − #pn)をお釣りとしてコインで返す
+# コインだけで払えた。差額(#pc − #pn)をお釣りとしてコインで返す
+# @context プレイヤー
+# @within function test:money/pay
 
 scoreboard players operation #pc test.temporary -= #pn test.temporary
 execute if score #pc test.temporary matches ..0 run return 1

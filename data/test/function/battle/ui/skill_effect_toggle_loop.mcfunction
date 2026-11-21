@@ -1,5 +1,9 @@
 #> test:battle/ui/skill_effect_toggle_loop
-# @s = 効果をトグルしたプレイヤー。クリックされた番号(#skill_effect)に対応する効果を探して切り替える
+# クリックされた番号(#skill_effect)に対応する効果を探して切り替える
+# @context 効果をトグルしたプレイヤー
+# @within
+#   function test:battle/ui/skill_effect_resolve
+#   function test:battle/ui/skill_effect_toggle_loop
 
 execute unless data storage test: registry_work.effect_queue[-1] run return 0
 

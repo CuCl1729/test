@@ -1,6 +1,8 @@
 #> test:equip/proc/cast_battle_projectile
-# @s = 防具の投射の魔法を唱えるプレイヤー(at @s)。当たった敵(equip_proc_target。test:equip/proc/queue が付ける)が
+# 当たった敵(equip_proc_target。test:equip/proc/queue が付ける)が
 # 生きていればその1体、いなければ一番近い生きている敵を狙う(どちらも同じ戦闘のものだけ)
+# @context 防具の投射の魔法を唱えるプレイヤー(at @s)
+# @within function test:equip/proc/cast_battle
 
 function test:battle/target/clear
 scoreboard players operation #proc_cast_battle test.battle.id = @s test.battle.id

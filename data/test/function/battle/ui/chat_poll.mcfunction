@@ -1,5 +1,7 @@
 #> test:battle/ui/chat_poll
-# @s = 戦闘マーカー。現在手番のプレイヤーがチャットUIで行動を選択済みなら処理する
+# 現在手番のプレイヤーがチャットUIで行動を選択済みなら処理する
+# @context 戦闘マーカー
+# @within function test:battle/tick
 
 scoreboard players operation #battle_turn test.battle.id = @s test.battle.id
 scoreboard players operation #battle_turn test.battle.current_turn = @s test.battle.current_turn

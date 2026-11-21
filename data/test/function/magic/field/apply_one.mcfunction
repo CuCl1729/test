@@ -1,9 +1,12 @@
 #> test:magic/field/apply_one
-# @s = 掛ける相手。@macro id / stacks(+ 任意で chance)。この場の名前で1件掛ける。
 #
 # 段数の引き算で後始末するのではなく、バフ側に「この場が掛けたぶん」として持たせる
 # (test:buff/apply_source)。だから出るときは同じ名前のぶんだけを外せばよく、
 # ほかの魔法や別の場が独立に掛けた同じidの効果は、段数も残り時間も一切触らない
+# @context 掛ける相手
+# @input
+#   macro {id, stacks}
+# @within function test:magic/field/apply_loop
 scoreboard players set #chance test.buff.work 100
 execute if data storage test: field_work.pending_one.chance store result score #chance test.buff.work run data get storage test: field_work.pending_one.chance
 scoreboard players set #roll test.buff.work 0

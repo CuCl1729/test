@@ -1,5 +1,8 @@
 #> test:machine/drop_here_loop
 # 実行位置に、machine_work.drop を1つずつアイテムとして落とす(test:item/drop_at)
+# @within
+#   function test:machine/broken
+#   function test:machine/drop_here_loop
 
 execute unless data storage test: machine_work.drop[0] run return 0
 data modify storage test: loot.item set from storage test: machine_work.drop[0]

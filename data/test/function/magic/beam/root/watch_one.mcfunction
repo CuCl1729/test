@@ -1,8 +1,11 @@
 #> test:magic/beam/root/watch_one
-# @macro owner/root/dimension: beam_root_work.watch_entry に乗っている1件が、まだ有効か確かめる。
 # 有効(元帳が保持中 held かつ、その次元にいる持ち主が今もこのルートのビームを出している)なら keep に残す。
 # 無効なら、持ち主が「今まさにこのルートの」ビームを出していたときだけ止める(ownerIDとbeam_rootの両方で
 # 絞るので、持ち主が切り替えた新しいビームを古い記録が止めてしまわない)。元帳の仮想の保持も外す(重複安全)
+# @input
+#   macro {owner, root, dimension}
+#       beam_root_work.watch_entry に乗っている1件が、まだ有効か確かめる
+# @within function test:magic/beam/root/watch_loop
 scoreboard players set #beam_root_valid test.temporary 0
 $execute if data storage test: magic_roots[{id:$(root),held:1b}] in $(dimension) as @a[distance=0..,scores={OhMyDatID=$(owner),test.magic.beam=1,test.magic.beam_root=$(root),test.status.hp=1..},tag=!downed] unless score @s test.battle.id matches 1.. run scoreboard players set #beam_root_valid test.temporary 1
 

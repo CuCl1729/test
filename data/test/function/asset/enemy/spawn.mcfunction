@@ -1,5 +1,12 @@
 #> test:asset/enemy/spawn
-# @macro id: 敵のid。実行位置に、asset.enemy.<id> の定義どおりの敵を召喚する。定義が無ければ何もしない
+# 実行位置に、asset.enemy.<id> の定義どおりの敵を召喚する。定義が無ければ何もしない
+# @input
+#   macro {id}
+#       敵のid
+# @within
+#   function test:debug/spawn_enemy
+#   function test:debug/spawn_enemy_id
+#   function test:debug/spawn_goblin
 
 $execute unless data storage test: asset.enemy.$(id) run return run function test:debug/log {msg:"敵「$(id)」の定義がありません"}
 

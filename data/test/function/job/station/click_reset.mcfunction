@@ -1,5 +1,7 @@
 #> test:job/station/click_reset
-# @s = Jobステーション。[スキルをリセット]を取った本人に、表示中の職業のリセット確認を出す
+# [スキルをリセット]を取った本人に、表示中の職業のリセット確認を出す
+# @context Jobステーション
+# @within function test:job/station/main_tree
 
 data modify storage test: station_action.args set value {}
 data modify storage test: station_action.args.job set from entity @s data.job_ui.job

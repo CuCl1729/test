@@ -1,7 +1,12 @@
 #> test:action/material/right_click
-# 実行位置 = 鍛冶で生成中の武器(loot.item)。@macro id,trigger,recipe,multiplier_min,multiplier_max:
+# 実行位置 = 鍛冶で生成中の武器(loot.item)。
 # 登録済みレシピ(asset.action.recipes.$(recipe))をコンパイルし、右クリックで発動する扇状の範囲攻撃として
 # 武器に焼き込む(倍率は作成時に一定範囲でランダム決定。半径は既存のreachをそのまま流用する)
+# @input
+#   macro {recipe, multiplier_min, multiplier_max}
+# @within
+#   function test:action/material/apply_loop
+#   function test:smith/special_action
 
 data remove storage test: magic_recipe
 $data modify storage test: magic_recipe.build set from storage test: asset.action.recipes.$(recipe).build

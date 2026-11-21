@@ -1,5 +1,6 @@
 #> test:battle/ui/skill_effect_resolve
-# @s = 効果選択(トグル/決定)を行ったプレイヤー(チャット式)
+# @context 効果選択(トグル/決定)を行ったプレイヤー(チャット式)
+# @within function test:battle/ui/skill_effect_poll
 
 scoreboard players operation #skill_effect test.battle.skill_effect = @s test.battle.skill_effect
 scoreboard players set @s test.battle.skill_effect 0

@@ -1,5 +1,4 @@
 #> test:buff/native/reconcile
-# @s = 効果を受ける側(受け手。OhMyDatID を持つこと)。
 # いまの正本(buff_state version 2)の台帳から合計を出し直し、自分の2つの修飾子だけを入れ直す。
 # 正本が無い旧形式では何もしない(旧来の個別コールバックに任せる)ので 0 を返す。
 #
@@ -8,6 +7,14 @@
 #   他のid(バニラのポーション等)には一切触れない。
 #   作業域は buff_native.arg / result / work / attr_arg。buff_work.attr_arg と
 #   コールバックの枠・公開イベントの文脈には触れない
+# @context 効果を受ける側(受け手。OhMyDatID を持つこと)
+# @within
+#   function test:buff/events/submit
+#   function test:buff/migrate
+#   function test:buff/on/apply/jump_up
+#   function test:buff/on/apply/speed_up
+#   function test:buff/on/expire/jump_up
+#   function test:buff/on/expire/speed_up
 
 function #oh_my_dat:please
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:2} run return 0

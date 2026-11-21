@@ -1,6 +1,10 @@
 #> test:battle/ui/skill_effect_minecart_toggle_apply
-# @s = 効果アイコンを取ったプレイヤー。@macro slot_pick: 取られたスロットが表す効果id
 # 加算してmaxで割った余りを取ることで循環させる(max=2ならON/OFF、max=4なら0〜3の重ねがけ)
+# @context 効果アイコンを取ったプレイヤー
+# @input
+#   macro {slot_pick}
+#       取られたスロットが表す効果id
+# @within function test:battle/ui/skill_effect_minecart_toggle
 
 function #oh_my_dat:please
 

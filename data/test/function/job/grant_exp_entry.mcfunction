@@ -1,6 +1,10 @@
 #> test:job/grant_exp_entry
-# @s = 対象プレイヤー(please実行済み)。@macro id: 職業レジストリ1件ぶん(job_work.exp_entryとして
 # 展開済み)。未解放ならスキップ、解放済みなら#reward test.temporaryぶんEXPを加算しレベルアップ判定
+# @context 対象プレイヤー(please実行済み)
+# @input
+#   macro {id}
+#       職業レジストリ1件ぶん(job_work.exp_entryとして
+# @within function test:job/grant_exp_loop
 
 scoreboard players set #unlocked test.job.work 0
 $execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.$(id) run scoreboard players set #unlocked test.job.work 1

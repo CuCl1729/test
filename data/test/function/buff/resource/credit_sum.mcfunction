@@ -2,6 +2,11 @@
 # 内部。マクロ {i:<宣言された行の添字>}。sum を削りながら、候補と身元の鍵が同じ単位の
 # 「生の」値を 10億を底にした3桁(hi,mid,lo)へ繰り上がり付きで足す。
 # 容量で切った値ではなく生の値で足す(切ると別人どうしが偽の同点になる)
+# @input
+#   macro {i}
+# @within
+#   function test:buff/resource/credit_cand
+#   function test:buff/resource/credit_sum
 
 data modify storage test: buff_resource.su set from storage test: buff_resource.sum[0]
 data remove storage test: buff_resource.sum[0]

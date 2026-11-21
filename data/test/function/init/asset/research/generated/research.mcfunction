@@ -1,7 +1,8 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/research/generated/research
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # 研究(スプレッドシートの「観測」「研究」タブ)。asset.scan.<id> / asset.scan_ids / asset.scan_{entity,block,item}(調べるときの照合用)、
 # asset.research.<id> / asset.research_ids、asset.knowledge_types(知識の6属性)。調べるのは test:research/scan/、研究は craft/magic/research/
+# @within function test:init/**
 
 data modify storage test: asset.knowledge_types set value [{id:"physics",label:"物理"},{id:"fire",label:"火"},{id:"water",label:"水"},{id:"wood",label:"木"},{id:"metal",label:"金"},{id:"earth",label:"土"}]
 data modify storage test: asset.scan.goblin set value {id:"goblin",name:"ゴブリン",kind:"enemy",target:"goblin",knowledge:[{el:"earth",label:"土",n:2},{el:"physics",label:"物理",n:2}],gain:"土+2 物理+2"}

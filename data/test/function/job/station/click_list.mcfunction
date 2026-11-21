@@ -1,4 +1,9 @@
-# @s = Jobステーション。選んだ人について職業の解放を試みる。
+#> test:job/station/click_list
+# 選んだ人について職業の解放を試みる。
+# @context Jobステーション
+# @input
+#   macro {index, slot}
+# @within function test:job/station/main_list
 data modify storage test: station_action.args set value {}
 $data modify storage test: station_action.args.id set from entity @s data.job_ui.page_ids[$(index)]
 $function test:station/action/accept {slot:$(slot),call:"job/station/click_list_try_unlock"}

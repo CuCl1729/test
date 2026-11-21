@@ -3,6 +3,7 @@
 # 台帳が実際に新しい連番を出したときだけ freeze が押す。
 # 継続時間は arg の上書き > レジストリ。段数の上限・周期・一度きりのタイマーはレジストリの写し
 # (無いキーは作らない。上限だけは台帳の約束どおり最低1段)
+# @within function test:buff/runtime/operate
 
 data modify storage test: buff_ledger.arg set value {count:1,src:"-",caster:-1,max_stacks:1,policy:"independent",eff:{}}
 data modify storage test: buff_ledger.arg.id set from storage test: buff_runtime.work.arg.id

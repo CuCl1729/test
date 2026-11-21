@@ -4,6 +4,9 @@
 #   sum = {dmg: 与ダメ+%, mp: MP消費−%, radius: 範囲+(ブロック), targets: 戦闘で余分に当たる数, rate: その倍率(%),
 #          range: 射程+(tick), heal: 撃破時に回復する最大HPの%, buff: [{id, stacks, chance}], extra: [{type, amount}]}
 # 種類ごとの足し方は enchant/kind/<種類>(シートにない id は飛ばす)
+# @within
+#   function test:enchant/craft
+#   function test:smith/fuse_enchants
 scoreboard players set #en_dmg test.temporary 0
 scoreboard players set #en_mp test.temporary 0
 scoreboard players set #en_radius test.temporary 0

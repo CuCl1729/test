@@ -1,4 +1,8 @@
 #> test:debug/quest_op_start
-# @s = プレイヤー。@macro id: クエストを受ける
+# @context プレイヤー
+# @input
+#   macro {id}
+#       クエストを受ける
+# @public
 
 $function test:quest/start {id:"$(id)"}

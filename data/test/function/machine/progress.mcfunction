@@ -1,6 +1,8 @@
 #> test:machine/progress
-# @s = 処理中の機械のマーカー。1秒ごとに筐体の処理速度(#machine_speed、%)ぶん進め(test.machine.progress は ×100)、
+# 1秒ごとに筐体の処理速度(#machine_speed、%)ぶん進め(test.machine.progress は ×100)、
 # 定義の time 秒 × 100 に達したら結果を出す
+# @context 処理中の機械のマーカー
+# @within function test:machine/run
 
 scoreboard players operation @s test.machine.progress += #machine_speed test.temporary
 execute store result score #machine_time test.temporary run data get storage test: machine_work.def.time

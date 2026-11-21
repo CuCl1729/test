@@ -1,11 +1,17 @@
 #> test:buff/actor/stat_one
-# 内部。@s = 対象。@macro stat: ステータス名。#ba_mode が
+# 内部。
+# #ba_mode が
 #   0: buff_actor.passives に {stat,value:<P>} を足す
 #   1: buff_actor.refs.<名前> に 参照値 P + R を書く(R = test.buff.flat.<名前>。純粋な固定値の行だけの合計。
 #      式の add も m の寄与も入らない)
 # プレイヤーは先に装備ぶんのキャッシュを作り直す。参照値は負にもなり得るので、個別のクランプはしない。
 # 作り直せない・受け身の取り分や P+R が32bitに収まらないときは #ba_err に理由(1: out_of_range /
 # 2: gear_unavailable)を立てて 0 を返す(当て推量の値は公開しない)
+# @context 対象
+# @input
+#   macro {stat}
+#       ステータス名
+# @within function test:buff/actor/stat_take
 
 scoreboard players set #ba_gear_ok test.buff.work 1
 $execute if entity @s[type=player] store result score #ba_gear_ok test.buff.work run function test:status/gear {status:"$(stat)"}

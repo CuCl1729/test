@@ -1,7 +1,9 @@
 #> test:battle/ui/target_minecart_populate_slot
-# @s = 表示対象の敵(1体)。#target_slot test.temporaryが現在の詰め先スロット番号(0始まり、最大7)
+# #target_slot test.temporaryが現在の詰め先スロット番号(0始まり、最大7)
 # スロットが表す対象のturn_orderをdata.turn.target_slotリストへ控えておく
 # (取られた時にどの対象かを引けるようにするため)
+# @context 表示対象の敵(1体)
+# @within function test:battle/ui/target_minecart_populate
 
 execute if score #target_slot test.temporary matches 8.. run return 0
 

@@ -1,7 +1,11 @@
 #> test:craft/equip_magic/apply_rune_def
-# @s = 付与台マーカー。@macro index/slot/id: 枠の番号・スロット・ルーンのid。
 # 枠を kind:"rune" にして、ルーンのidと、今の定義の能力(status)を写す(後で定義を変えても付与済みの装備は変わらない)。
 # ルーンは消費する。定義が見つからないルーンは入れない
+# @context 付与台マーカー
+# @input
+#   macro {index, slot, id}
+#       枠の番号・スロット・ルーンのid
+# @within function test:craft/equip_magic/apply_rune
 
 $execute unless data storage test: asset.rune.$(id) run return run tellraw @a[distance=..6] {text:"このルーンは定義が見つからないため付けられません",color:"red"}
 

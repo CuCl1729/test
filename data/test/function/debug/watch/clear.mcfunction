@@ -1,5 +1,6 @@
 #> test:debug/watch/clear
 # 監視をすべてやめ、サイドバーの行も消す
+# @within function test:debug/menu/page/watch
 
 data modify storage test: debug_work.watch_queue set value []
 data modify storage test: debug_work.watch_queue set from storage test: debug.watch

@@ -1,6 +1,8 @@
 #> test:talk/press
-# @s = /trigger test.talk を押したプレイヤー(test:tick から)。会話中で、押された値の通し番号が今のノードのもので、
+# 会話中で、押された値の通し番号が今のノードのもので、
 # その番号の選択肢があり、NPC から8ブロック以内なら、次のノードへ進む。違えば何もしない(値は0に戻して、また押せるようにする)
+# @context /trigger test.talk を押したプレイヤー(test:tick から)
+# @within function test:tick
 
 function #oh_my_dat:please
 scoreboard players operation #tp test.temporary = @s test.talk

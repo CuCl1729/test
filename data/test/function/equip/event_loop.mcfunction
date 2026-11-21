@@ -1,5 +1,11 @@
 #> test:equip/event_loop
-# @macro event: 処理中のイベント。一覧を先頭から見て、eventが一致する効果だけを振り分ける
+# 一覧を先頭から見て、eventが一致する効果だけを振り分ける
+# @input
+#   macro {event}
+#       処理中のイベント
+# @within
+#   function test:equip/event
+#   function test:equip/event_loop
 
 $execute unless data storage test: equip_work.event_queue.$(event)[0] run return 0
 

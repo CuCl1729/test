@@ -1,9 +1,13 @@
 #> test:action/weapon/snapshot
-# @s = 武器攻撃の所持者(オーナー)。#damage と storage test: attack.player は呼び出し元が
+# #damage と storage test: attack.player は呼び出し元が
 # 既に準備済み(AoE倍率等も反映後)。magic.player.data.action をこの武器の記録で丸ごと差し替える
 # だけで、手替えやターゲットループ後も元のダメージを再現できるようにする。
 # crit_damage は #damage 側で既に÷100済み(150=150%)なので、ここで再度正規化しない。
 # magic.player.data の他フィールドやオーナーの他スコア・所持品には触れない。
+# @context 武器攻撃の所持者(オーナー)
+# @within
+#   function test:action/weapon/use
+#   function test:battle/action/weapon_skill/fire
 
 data modify storage test: magic.player.data.action set value {kind:"weapon",damage:{},combat:{resist_pene:{}},weapon:{}}
 

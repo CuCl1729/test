@@ -1,6 +1,10 @@
 #> test:battle/ui/skill_type_minecart_toggle_apply
-# @s = タイプアイコンを取ったプレイヤー。@macro slot_pick: 取られたスロットが表すタイプid
 # 選択中なら外し、そうでなければ付ける(切り替え前の状態を先に控えてから書き換える)
+# @context タイプアイコンを取ったプレイヤー
+# @input
+#   macro {slot_pick}
+#       取られたスロットが表すタイプid
+# @within function test:battle/ui/skill_type_minecart_toggle
 
 function #oh_my_dat:please
 

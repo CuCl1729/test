@@ -1,4 +1,8 @@
 #> test:battle/end
+# @within
+#   function test:battle/action/flee
+#   function test:battle/end_defeat
+#   function test:battle/end_victory
 
 scoreboard players operation #battle_end test.battle.id = @s test.battle.id
 scoreboard players operation #battle_end test.battle.arena = @s test.battle.arena

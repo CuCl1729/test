@@ -1,4 +1,7 @@
-# @s = カスタムクラフター。材料の変化で作成ボタンを更新し、取られたら本人の持ち物へ渡す。
+#> test:craft/custom/main
+# 材料の変化で作成ボタンを更新し、取られたら本人の持ち物へ渡す。
+# @context カスタムクラフター
+# @within function test:station/**
 data modify storage test: craft_work.now set value {}
 data modify storage test: craft_work.now set from block ~ ~ ~ Items[{Slot:16b}]
 data remove storage test: craft_work.now.Slot

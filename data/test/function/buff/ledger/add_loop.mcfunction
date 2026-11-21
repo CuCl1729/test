@@ -1,6 +1,12 @@
 #> test:buff/ledger/add_loop
-# @macro = buff_ledger.arg。#lg_new 段ぶん、本当に新しい段を末尾(=一番新しい)へ足して apply を積む。
 # 固定した効果値(eff)は評価済みのものをそのまま写す。ここでは計算も付与者の参照もしない
+# @input
+#   macro {buff_ledger, arg, lg_new, apply}
+#   macro {src, caster, duration, id}
+# @within
+#   function test:buff/ledger/add_loop
+#   function test:buff/ledger/grant
+#   function test:buff/ledger/maintain
 
 execute if score #lg_new test.buff.work matches ..0 run return 0
 

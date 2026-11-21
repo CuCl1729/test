@@ -1,5 +1,9 @@
 #> test:debug/recipe_list_one
-# @s = プレイヤー。@macro id: レシピのid
+# @context プレイヤー
+# @input
+#   macro {id}
+#       レシピのid
+# @within function test:debug/recipe_list_loop
 
 $data modify storage test: debug_work.rl set from storage test: asset.recipe.$(id)
 data modify storage test: debug_work.rl.st set value "作れる"

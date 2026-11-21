@@ -78,6 +78,17 @@ There isn't any — verification is manual, in-game:
   stops the world from loading at all; `latest.log` names the exact file and key under
   `Registry loading errors`. A `.mcfunction` parse error doesn't block loading but shows up as
   `Failed to load function` on `/reload`.
+- **Every function starts with an IMP-Doc header**, in this order:
+  - `#> test:<path>`
+  - the description
+  - `# @context …` (who `@s` is)
+  - `# @input` / `#   macro {a, b}` / `#       …` (macro args)
+  - `# @within function …` or `# @public`
+
+  After adding, moving or calling a function, run `node tools/impdoc/impdoc.cjs`. It recomputes the access lines
+  (static calls, function tags, advancements, `$function test:<prefix>$(x)` with `x` named in a string, and
+  station / buff / quest name dispatch) and leaves the rest alone. `--check` exits 1 when something is out of date.
+  Generated files get theirs from `generate.ps1` (`Format-ImpDoc`, `Get-ImpAccess`).
 
 ## Entry points and per-tick flow
 

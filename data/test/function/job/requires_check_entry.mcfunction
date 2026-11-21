@@ -1,7 +1,11 @@
 #> test:job/requires_check_entry
-# @s = 判定対象のプレイヤー(please実行済み)。@macro job/level: 前提職業1件ぶん
 # (job_work.requires_entryとして展開済み)。プレイヤーのその職業のレベル(未解放なら0扱い)が
 # 足りていなければ#job_requires_ok test.job.workを0にする
+# @context 判定対象のプレイヤー(please実行済み)
+# @input
+#   macro {job}
+#       前提職業1件ぶん
+# @within function test:job/requires_check_loop
 
 scoreboard players set #have test.job.work 0
 $execute store result score #have test.job.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.$(job).level

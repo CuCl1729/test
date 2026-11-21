@@ -1,6 +1,11 @@
 #> test:machine/place_core
-# @s = 機械のマーカー(核の中心)。@macro id: 機械の種類。核のブロックを置き、番号(test.machine.id。ゴーストの持ち主の目印)を振り、
+# 核のブロックを置き、番号(test.machine.id。ゴーストの持ち主の目印)を振り、
 # 頭上の表示(text_display、tag=machine_label)を付ける
+# @context 機械のマーカー(核の中心)
+# @input
+#   macro {id}
+#       機械の種類
+# @within function test:machine/place
 
 $execute unless data storage test: asset.machine.$(id) run return run function test:machine/place_fail {id:"$(id)"}
 $data modify storage test: machine_work.def set from storage test: asset.machine.$(id)

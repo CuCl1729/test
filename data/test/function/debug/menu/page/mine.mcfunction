@@ -1,5 +1,7 @@
 #> test:debug/menu/page/mine
-# @s = メニューを開いたプレイヤー。デバッグメニューの「採掘」の欄(目次は test:debug/menu)
+# デバッグメニューの「採掘」の欄(目次は test:debug/menu)
+# @context メニューを開いたプレイヤー
+# @within function test:debug/menu
 
 tellraw @s ""
 tellraw @s [{text:"― 採掘 ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]

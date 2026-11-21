@@ -1,8 +1,15 @@
 #> test:job/skill/magic/prepare
-# @s = 詠唱者。@macro job/node: 職業スキル参照。選択中に凍結された古いmacroには頼らず、毎回レジストリから
+# 選択中に凍結された古いmacroには頼らず、毎回レジストリから
 # 今のノードを読み直し、学習済み/手番で使える種類(test:job/skill/is_battle_active)を確認してから、
 # 既存の組み立て(test:job/skill/magic/profile)だけを行う。支払い・ターン消費・届け方はここでは行わない
 # (呼び出し元が選んだ届け方へ magic.player をそのまま渡す)
+# @context 詠唱者
+# @input
+#   macro {job, node}
+#       職業スキル参照
+# @within
+#   function test:battle/action/job_skill/handler/magic
+#   function test:battle/action/job_skill/magic/resolve
 
 data remove storage test: magic.player
 function #oh_my_dat:please

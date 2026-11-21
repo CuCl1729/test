@@ -1,6 +1,10 @@
 #> test:enchant/bake_stage
 # ench_work.st(1つの段の status)に ench_work.sum を焼き込む
 # 威力: 魔法の与ダメ補正(%)に足す(test:magic/prepare_damage が 100 + これ を掛ける)
+# @within
+#   function test:enchant/apply_magic
+#   function test:enchant/bake_chain_loop
+#   function test:enchant/weapon_action
 execute store result score #en_x test.temporary run data get storage test: ench_work.st.magic_damage_bonus
 execute store result score #en_v test.temporary run data get storage test: ench_work.sum.dmg
 scoreboard players operation #en_x test.temporary += #en_v test.temporary

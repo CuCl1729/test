@@ -1,5 +1,8 @@
 #> test:item/weapon/lore/damage_term
-# @macro elem/key/label/unit: ダメージ式の1項(例: 「攻撃力の」+ 200 +「%」)
+# @input
+#   macro {elem, key, label, unit}
+#       ダメージ式の1項(例: 「攻撃力の」+ 200 +「%」)
+# @within function test:item/weapon/lore/damage_line
 
 execute if score #lore_terms test.temporary matches 1.. run data modify storage test: lore_work.line append value {text:" + ",color:"gray"}
 $data modify storage test: lore_work.line append value {text:"$(label)",color:"gray"}

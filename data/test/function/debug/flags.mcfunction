@@ -1,5 +1,9 @@
 #> test:debug/flags
-# @s = プレイヤー。ストーリーのフラグ(全員共通)と、自分のフラグの一覧と値を出す。値を変えるボタンはコマンドを入力欄に入れる
+# ストーリーのフラグ(全員共通)と、自分のフラグの一覧と値を出す。値を変えるボタンはコマンドを入力欄に入れる
+# @context プレイヤー
+# @within
+#   function test:debug/flag_set
+#   function test:debug/menu/page/npc
 
 function #oh_my_dat:please
 tellraw @s {text:"― フラグ ―",color:"gold"}

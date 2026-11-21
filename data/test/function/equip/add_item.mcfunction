@@ -1,6 +1,10 @@
 #> test:equip/add_item
-# @s = プレイヤー。storage test: equip_work.item(装備1つぶんのcustom_data)のステータスを集計値に足す。
+# storage test: equip_work.item(装備1つぶんのcustom_data)のステータスを集計値に足す。
 # 防具・アクセサリーはbase_statusを持たない方針だが、持っていても足せるようにしておく
+# @context プレイヤー
+# @within
+#   function test:equip/accessory_loop
+#   function test:equip/add_slot
 
 execute if data storage test: equip_work.item.status_bonus run data modify storage test: equip_work.entry set from storage test: equip_work.item.status_bonus
 execute if data storage test: equip_work.item.status_bonus run function test:equip/add_entry with storage test: equip_work.entry

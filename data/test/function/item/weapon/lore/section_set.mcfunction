@@ -1,6 +1,10 @@
 #> test:item/weapon/lore/section_set
-# @macro set: 防具のシリーズid。見出し「セット効果: <シリーズ名>」の下に、
+# 見出し「セット効果: <シリーズ名>」の下に、
 # (2部位)のステータスと、(4部位)の特殊効果の説明(bonus4[].desc)を描く
+# @input
+#   macro {set}
+#       防具のシリーズid
+# @within function test:item/weapon/lore/render
 
 data remove storage test: lore_work.set_def
 $data modify storage test: lore_work.set_def set from storage test: asset.equip.sets[{id:"$(set)"}]

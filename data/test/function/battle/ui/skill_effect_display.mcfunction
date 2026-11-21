@@ -1,6 +1,10 @@
 #> test:battle/ui/skill_effect_display
-# @s = 効果選択中のプレイヤー(チャット式)。現在の選択状態を表示し直す(トグルの度に呼ばれる)
+# 現在の選択状態を表示し直す(トグルの度に呼ばれる)
 # レジストリ(test:init/asset/magic/effects)を走査するので、効果を増やしてもここは無改修
+# @context 効果選択中のプレイヤー(チャット式)
+# @within
+#   function test:battle/ui/skill_effect_resolve
+#   function test:battle/ui/skill_effect_select
 
 tellraw @s [{text:"使う効果を選んでください(複数選択可)",color:light_purple}]
 

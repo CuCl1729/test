@@ -1,5 +1,10 @@
 #> test:debug/mine_status_line
-# @s = プレイヤー。@macro id/dim: 鉱山のidとマップ。「<id> <dim>: 人 有/無 / あと N秒」の1行を出す
+# 「<id> <dim>: 人 有/無 / あと N秒」の1行を出す
+# @context プレイヤー
+# @input
+#   macro {id, dim}
+#       鉱山のidとマップ
+# @within function test:debug/mine_status_loop
 
 scoreboard players set #mine_status_in test.temporary 0
 $execute store result score #mine_status_in test.temporary run data get storage test: mine_state.$(dim).$(id).occupied

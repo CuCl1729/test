@@ -15,6 +15,7 @@
 # stack_lifetime: independent = 段ごとに時間を持つ / refresh_all = 新しい段が付くと全段の残り時間を戻す
 # interval:   一定間隔(interval)の効果がある場合の間隔(秒)
 # effects:    効果の行(stat / function / heal / damage)
+# @within function test:init/asset/
 
 data remove storage test: asset.buff.types
 

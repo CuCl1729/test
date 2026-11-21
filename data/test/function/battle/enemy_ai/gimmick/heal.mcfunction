@@ -1,5 +1,10 @@
 #> test:battle/enemy_ai/gimmick/heal
-# @s = 手番の敵。@macro percent: 回復量(最大HPの何%)。自分のHPを回復する
+# 自分のHPを回復する
+# @context 手番の敵
+# @input
+#   macro {percent}
+#       回復量(最大HPの何%)
+# @within function test:battle/enemy_ai/act_gimmick
 
 scoreboard players operation #heal_before test.temporary = @s test.status.hp
 $function test:consumable/heal {stat:"hp",percent:$(percent),flat:0}

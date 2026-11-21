@@ -1,5 +1,8 @@
 #> test:buff/ledger/advance_group_loop
 # バフを1件ずつ進める。1段でも残っていれば元の並び順で台帳へ戻す
+# @within
+#   function test:buff/ledger/advance
+#   function test:buff/ledger/advance_group_loop
 
 execute unless data storage test: buff_ledger.work.groups[0] run return 0
 

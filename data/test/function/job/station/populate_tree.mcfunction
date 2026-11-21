@@ -1,6 +1,13 @@
 #> test:job/station/populate_tree
-# @s = Jobステーション本体。data.job_ui.jobで指定された職業のスキルツリーを表示する。
+# data.job_ui.jobで指定された職業のスキルツリーを表示する。
 # data.job_ui.page 件を読み飛ばして7件をスロット1〜7に並べ、矢印をスロット0/8、戻るをスロット18に置く
+# @context Jobステーション本体
+# @within
+#   function test:job/station/click_arrow
+#   function test:job/station/click_list
+#   function test:job/station/click_reset
+#   function test:job/station/click_tree
+#   function test:job/station/main
 
 data modify entity @s data.station.buttons set value {}
 execute as @p[distance=..6] run function #oh_my_dat:please

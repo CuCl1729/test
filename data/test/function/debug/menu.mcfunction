@@ -1,6 +1,8 @@
 #> test:debug/menu
-# @s = メニューを開いたプレイヤー。デバッグメニューの目次。欄ごとのページ(test:debug/menu/page/<欄>)を開くボタンを出す
+# デバッグメニューの目次。欄ごとのページ(test:debug/menu/page/<欄>)を開くボタンを出す
 # (全部を1回で出すと100行を超え、チャットの上の方がクリックできなくなるため)
+# @context メニューを開いたプレイヤー
+# @within function test:debug/**
 
 tellraw @s ""
 tellraw @s {text:"===== デバッグメニュー =====",color:gold}

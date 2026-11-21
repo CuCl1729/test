@@ -1,6 +1,9 @@
 #> test:battle/ui/skill_type_display_line
-# @s = タイプ選択中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
-# @macro id/label/color/index: レジストリの1件ぶん
+# @context タイプ選択中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
+# @input
+#   macro {id, label, color, index}
+#       レジストリの1件ぶん
+# @within function test:battle/ui/skill_type_display_loop
 
 $execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{$(id):1b} run return 0
 # 戦闘では使わない要素(battle:0b。設置・つなぎ)は出さない

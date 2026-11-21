@@ -1,6 +1,12 @@
 #> test:magic/pay
-# @s = 詠唱者。magic.player.cost の消費MPを払う。反動(burnout)のぶん高くなり、払った量×10÷魔導掌握が反動に加わる。
+# magic.player.cost の消費MPを払う。反動(burnout)のぶん高くなり、払った量×10÷魔導掌握が反動に加わる。
 # MPが足りなければ何も払わずに fail、払えたら 1 を返す(リアルタイムの test:magic/ とターン制の両方で使う)
+# @context 詠唱者
+# @within
+#   function test:action/cast
+#   function test:battle/action/skill_cast/apply_aoe
+#   function test:battle/action/skill_cast/apply_projectile
+#   function test:battle/action/skill_cast/apply_self
 
 execute store result score #cost test.status.mp run data get storage test: magic.player.cost
 function test:status/refresh {status:"magic_efficiency"}

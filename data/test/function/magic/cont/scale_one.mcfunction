@@ -1,6 +1,10 @@
 #> test:magic/cont/scale_one
-# @s = 持続物の本体。@macro ch: 属性の名前(fire / water / wood / metal / earth)。
 # その属性のダメージを1パルスぶんに縮め、割り切れないぶんを本体に持ち越す
+# @context 持続物の本体
+# @input
+#   macro {ch}
+#       属性の名前(fire / water / wood / metal / earth)
+# @within function test:magic/cont/scale
 $execute unless score @s test.magic.frac.$(ch) matches -2147483648..2147483647 run scoreboard players set @s test.magic.frac.$(ch) 0
 
 $scoreboard players operation #cont_v test.temporary = #damage test.$(ch)_damage

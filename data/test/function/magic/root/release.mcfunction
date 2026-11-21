@@ -1,6 +1,10 @@
 #> test:magic/root/release
-# @s = 持続物(弾・場・自己持続など)が消える直前。ルート元帳(magic_roots)からこの個体のぶんを引く。
+# ルート元帳(magic_roots)からこの個体のぶんを引く。
 # 所属していなければ何もしない(重複呼び出しでも安全)
+# @context 持続物(弾・場・自己持続など)が消える直前
+# @within
+#   function test:magic/root/kill
+#   function test:tick
 execute unless data entity @s data.magic_root run return 0
 
 data modify storage test: root_work.entity set from entity @s data.magic_root

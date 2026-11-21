@@ -1,5 +1,8 @@
 #> test:battle/turn_start
-# @s = 戦闘マーカー
+# @context 戦闘マーカー
+# @within
+#   function test:battle/tick
+#   function test:battle/turn_start
 
 scoreboard players operation #battle_turn test.battle.id = @s test.battle.id
 scoreboard players operation #battle_turn test.battle.current_turn = @s test.battle.current_turn

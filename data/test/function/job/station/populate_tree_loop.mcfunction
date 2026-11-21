@@ -1,6 +1,13 @@
 #> test:job/station/populate_tree_loop
-# @s = Jobステーション本体。@macro id: 表示対象の職業id。registry_work.tree_queueを末尾から詰める
+# registry_work.tree_queueを末尾から詰める
 # (スロット1〜7に詰める。8件目以降は次のページ)
+# @context Jobステーション本体
+# @input
+#   macro {id}
+#       表示対象の職業id
+# @within
+#   function test:job/station/populate_tree_load
+#   function test:job/station/populate_tree_loop
 
 execute unless data storage test: registry_work.tree_queue[-1] run return 0
 execute if score #tree_slot test.temporary matches 8.. run return 0

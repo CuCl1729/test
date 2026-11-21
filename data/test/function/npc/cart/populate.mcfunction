@@ -1,6 +1,14 @@
 #> test:npc/cart/populate
-# @s = トロッコ(実行位置も @s)。@macro npc: 店員・銀行員の NPC id。UIのアイテムを消して、その NPC の役割(asset.npc.<id>.role)の画面を描き、
+# UIのアイテムを消して、その NPC の役割(asset.npc.<id>.role)の画面を描き、
 # 空いているスロットを薄灰色の板ガラスで埋める(役割ごとの画面が、プレイヤーが物を置くスロットを cart_work.keep に入れる)
+# @context トロッコ(実行位置も @s)
+# @input
+#   macro {npc}
+#       店員・銀行員の NPC id
+# @within
+#   function test:npc/cart/populate_role
+#   function test:npc/cart/repop
+#   function test:npc/cart/switch
 
 data remove entity @s Items[{components:{"minecraft:custom_data":{test:{shop_ui:{}}}}}]
 $data modify storage test: cart_work.pop set value {npc:"$(npc)",pid:0,role:"",shop:""}

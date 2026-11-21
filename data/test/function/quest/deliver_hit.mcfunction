@@ -1,6 +1,11 @@
 #> test:quest/deliver_hit
-# @s = NPC に話しかけたプレイヤー(oh_my_dat は @s を指している)。@macro id/stage/need/pred: 納品の段階。今の段階なら、pred のアイテムを
+# 今の段階なら、pred のアイテムを
 # need 個以上持っていれば消して次の段階へ。足りなければ「あと◯個」と出す
+# @context NPC に話しかけたプレイヤー(oh_my_dat は @s を指している)
+# @input
+#   macro {id, stage, need, pred}
+#       納品の段階
+# @within function test:quest/generated/npc/herbalist
 
 $function test:quest/st_get {id:"$(id)"}
 execute unless data storage test: quest_work.st{state:"active"} run return 0

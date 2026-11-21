@@ -8,6 +8,9 @@
 #
 # #beam_apply test.temporary が 0 の tick は、見た目と壁の判定だけを行って誰にも当てない
 # (ダメージはパルスの間隔ごと、線は毎 tick という作りのため)
+# @within
+#   function test:magic/beam/fan_one
+#   function test:magic/beam/render_body
 data remove storage test: link_work.wall
 scoreboard players set #beam_step test.temporary 0
 # 射程は投射と同じ値(ブロック)。0.5 ブロックずつ進むので歩数は2倍

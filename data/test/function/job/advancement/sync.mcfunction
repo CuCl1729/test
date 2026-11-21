@@ -1,6 +1,12 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:job/advancement/sync
-# @s = 同期するプレイヤー。職業ツリーの見た目(アドバンスメント)を、今の解放・習得フラグに合わせて付与・剥奪するだけ(SP/MP・canonicalな状態は変えない)
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
+# 職業ツリーの見た目(アドバンスメント)を、今の解放・習得フラグに合わせて付与・剥奪するだけ(SP/MP・canonicalな状態は変えない)
+# @context 同期するプレイヤー
+# @within
+#   function test:init/**
+#   function test:job/**
+#   function test:load
+#   function test:tick
 
 function #oh_my_dat:please
 

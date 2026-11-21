@@ -1,6 +1,10 @@
 #> test:magic/chain/start
-# @s = 持ち主のプレイヤー。実行位置 = この段を始める所。chain_work.next = {link, link_params, stage}、chain_work.rest = その後の段。
+# 実行位置 = この段を始める所。chain_work.next = {link, link_params, stage}、chain_work.rest = その後の段。
 # この段を、唱えたときと同じく magic.player にして威力を用意し(MP は唱えたときに全段ぶん払ってある)、形態ごとに始める
+# @context 持ち主のプレイヤー
+# @within
+#   function test:magic/beam/link/dispatch
+#   function test:magic/chain/next
 function #oh_my_dat:please
 data modify storage test: magic.player set from storage test: chain_work.next.stage
 data remove storage test: magic.player.data.action

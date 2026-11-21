@@ -1,6 +1,10 @@
 #> test:battle/action/skill_cast/heal_target
-# @s = 回復する対象。magic/effect/healは@sのHPを増やす再帰関数なので、呼ぶ前後の差から
+# magic/effect/healは@sのHPを増やす再帰関数なので、呼ぶ前後の差から
 # 実際の回復量を求めて表示する(HPは内部で100倍値なので、表示時は100で割る)
+# @context 回復する対象
+# @within
+#   function test:battle/action/skill_cast/apply_aoe
+#   function test:battle/action/skill_cast/apply_self
 
 scoreboard players operation #heal_before test.temporary = @s test.status.hp
 

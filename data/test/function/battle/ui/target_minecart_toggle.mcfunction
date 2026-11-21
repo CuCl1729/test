@@ -1,5 +1,9 @@
 #> test:battle/ui/target_minecart_toggle
-# @s = 対象アイコンを取ったプレイヤー(トロッコ式)。$(index) = 取られたスロット番号(0〜7)
+# $(index) = 取られたスロット番号(0〜7)
+# @context 対象アイコンを取ったプレイヤー(トロッコ式)
+# @input
+#   macro {index}
+# @within function test:battle/ui/cart_answer
 
 $execute store result score #picked_turn_order test.temporary run data get entity @n[tag=battle_marker,distance=..64] data.turn.target_slot[$(index)]
 

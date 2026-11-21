@@ -1,6 +1,11 @@
 #> test:job/skill/use
-# @s = 発動するプレイヤー。@macro job/node: 職業id・ノードid。レジストリから該当ノードを読み、
+# レジストリから該当ノードを読み、
 # kind/paramsをそのままハンドラ(test:job/skill/handler/<kind>)へ渡して呼ぶ
+# @context 発動するプレイヤー
+# @input
+#   macro {job, node}
+#       職業id・ノードid
+# @within function test:job/skill/bundle_resolve_as_owner
 
 # ダウン中は使えない
 execute if entity @s[tag=downed] run return 0

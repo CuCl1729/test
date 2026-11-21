@@ -1,5 +1,8 @@
 #> test:magic/combo/require_loop
 # combo_work.need を1つずつ見て、1つでも欠けていれば #combo_ok を 0 にする
+# @within
+#   function test:magic/combo/match_row
+#   function test:magic/combo/require_loop
 execute unless data storage test: combo_work.need[0] run return 0
 
 data modify storage test: combo_work.arg.id set from storage test: combo_work.need[0]

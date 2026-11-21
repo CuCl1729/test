@@ -1,10 +1,14 @@
 #> test:battle/action/skill_cast/build
-# @s = 詠唱者(#oh_my_dat:pleaseは呼び出し元で実行済み)
 # 選択中のタイプ・効果からstorage test: magic.playerを組み立て、消費MPを#skill_cost test.temporaryへ返す
 #
 # クラフト時と同じアセット関数(test:asset/magic/type|effect|status/<id>)をそのまま呼ぶことで、
 # 戦闘中の消費MPや効果の内容がクラフトした魔法と必ず一致するようにしている。
 # レジストリ駆動なのでタイプ・効果を増やしてもここは無改修
+# @context 詠唱者(#oh_my_dat:pleaseは呼び出し元で実行済み)
+# @within
+#   function test:battle/action/skill_cast/aoe
+#   function test:battle/action/skill_cast/projectile_resolve
+#   function test:battle/action/skill_cast/self
 
 function test:asset/magic/reset
 

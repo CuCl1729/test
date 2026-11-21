@@ -1,6 +1,10 @@
 #> test:factory/go_try
-# @s = 工場の区画へ行こうとしているプレイヤー(tag=factory_going)。区画ができていれば(test:factory/ensure_built)、
+# 区画ができていれば(test:factory/ensure_built)、
 # 区画の真ん中の床の上へ移してタグを外す。まだなら何もしない(test:tick が次のtick以降にまた呼ぶ)
+# @context 工場の区画へ行こうとしているプレイヤー(tag=factory_going)
+# @within
+#   function test:factory/enter
+#   function test:tick
 
 data modify storage test: factory_work.plot_arg set value {n:0}
 execute store result storage test: factory_work.plot_arg.n int 1 run scoreboard players get @s test.factory.plot

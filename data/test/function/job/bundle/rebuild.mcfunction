@@ -1,8 +1,15 @@
 #> test:job/bundle/rebuild
-# @s = 対象プレイヤー(please実行済みであること)。oh_my_dat側のtest.job.skill_order(職業スキル
+# oh_my_dat側のtest.job.skill_order(職業スキル
 # 解放順の固定リスト。使用によって並びが変わることは無い)から職業スキルぶんの中身を反転した順序で
 # 組み立ててバンドルへ書き戻す。剣スキルは入れない(バンドルをメインハンドに持つと剣のデータを
 # 読めないため。範囲攻撃剣は剣自体の右クリックで発動する)
+# @context 対象プレイヤー(please実行済みであること)
+# @within
+#   function test:debug/give_skill_bundle
+#   function test:job/reset/run
+#   function test:job/skill/bundle_pick_front
+#   function test:job/skill/bundle_resolve_as_owner
+#   function test:job/skill/unlock
 
 data modify storage test: job_work.owner_uuid set from entity @s UUID
 

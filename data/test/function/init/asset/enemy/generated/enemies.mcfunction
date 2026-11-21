@@ -1,7 +1,8 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/enemy/generated/enemies
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # 敵の宣言(スプレッドシートの「敵」「敵のギミック」タブ)。asset.enemy.<id> = {name?, stats, resist, data}。
 # stats は内部の値(×100済み)。出すのは test:asset/enemy/spawn {id}(test:asset/enemy/load が #enemy と storage test: enemy を作る)
+# @within function test:init/**
 
 data modify storage test: asset.enemy.dummy set value {stats:{hp:100000,mp:0,atk:100,def:1000,coef:1000,crit_rate:0,crit_damage:0,exp:0,vexp:0},resist:{physics:20,fire:20,water:20,wood:20,metal:20,earth:20},data:{attack_element:"physics",buff_on_hit:[{id:"poison",stacks:1,chance:50}],material_drops:[{id:"bone",min:1,max:3}]}}
 data modify storage test: asset.enemy_ids append value "dummy"

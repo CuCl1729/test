@@ -1,8 +1,13 @@
 #> test:job/skill/magic/use
-# @s = プレイヤー。@macro recipe/job/node: test:job/skill/handler/magicが渡す。学習済み/アクティブ/
+# 学習済み/アクティブ/
 # ダウン判定は呼び出し元(test:job/skill/use)で済んでいる。ここは「同じジョブビームの選択はトグルで
 # 止める」「別のビームへ切り替えるときは古い方を先に止める」というジョブビーム専用の分岐だけを持ち、
 # 詠唱本体(MP/バーンアウト/解禁/演者/ダメージ/届け方)は既存のtest:magic/へそのまま渡して共通化する
+# @context プレイヤー
+# @input
+#   macro {recipe, job, node}
+#       test:job/skill/handler/magicが渡す
+# @within function test:job/skill/handler/magic
 
 # ターン制の戦闘中はリアルタイムのジョブビームは使えない(手番のスキルは別途実装する)
 execute if score @s test.battle.id matches 1.. run return 0

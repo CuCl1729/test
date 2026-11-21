@@ -1,6 +1,8 @@
 #> test:magic/dispatch
-# @s = 詠唱者。プレイヤーが直接唱えた段が「何になるか」を、組み合わせの表で決めて呼ぶ
+# プレイヤーが直接唱えた段が「何になるか」を、組み合わせの表で決めて呼ぶ
 # (タイプを増やしてもここは触らない。表に行を足すだけで済む)
+# @context 詠唱者
+# @within function test:action/cast
 data remove storage test: combo_work.flags
 data modify storage test: combo_work.flags set from storage test: magic.player.type_flags
 data modify storage test: combo_work.apply set value "stage"

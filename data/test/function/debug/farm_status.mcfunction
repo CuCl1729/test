@@ -1,5 +1,7 @@
 #> test:debug/farm_status
-# @s = プレイヤー。16ブロック以内の魔法作物の種類・段階・育ちきるまでの秒数を出す
+# 16ブロック以内の魔法作物の種類・段階・育ちきるまでの秒数を出す
+# @context プレイヤー
+# @within function test:debug/menu/page/farm
 
 tag @s add debug_farm_viewer
 execute store result score #farm_now test.temporary run time query gametime

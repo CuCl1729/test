@@ -1,5 +1,9 @@
 #> test:debug/give_runes_loop
-# @s = プレイヤー。debug_work.give_queue のidのルーンを1つずつ作って渡す
+# debug_work.give_queue のidのルーンを1つずつ作って渡す
+# @context プレイヤー
+# @within
+#   function test:debug/give_runes
+#   function test:debug/give_runes_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 

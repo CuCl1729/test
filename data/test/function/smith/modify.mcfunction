@@ -1,7 +1,9 @@
 #> test:smith/modify
-# @s = 鍛冶台のマーカー(at 樽)。改造モードのボタンが取られたとき。スロット9の武器を、スロット10の素材1個で改造する。
+# 改造モードのボタンが取られたとき。スロット9の武器を、スロット10の素材1個で改造する。
 # 素材の行の改造(asset.material.<id>.modify)が element なら属性を変え、reroll ならサブステの伸び方を振り直し、
 # 種類が特殊の素材ならその効果を足す(もう持っていればレベルが上がる)。何も変わらないときは何も払わずに断る
+# @context 鍛冶台のマーカー(at 樽)
+# @within function test:station/**
 data remove storage test: smith
 execute unless data block ~ ~ ~ Items[{Slot:9b}].components."minecraft:custom_data".base_status run return run function test:smith/refuse {msg:"武器を置いてください"}
 execute unless data block ~ ~ ~ Items[{Slot:10b}].components."minecraft:custom_data".test.material.kind run return run function test:smith/refuse {msg:"素材を置いてください"}

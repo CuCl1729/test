@@ -1,6 +1,8 @@
 #> test:battle/ui/target_cart_tick
-# @s = 対象選択トロッコ本体(test:tickから毎tick呼ばれる)。自分のスロットが取られたか確認する
+# 自分のスロットが取られたか確認する
 # (実際に対象が割り当てられているスロットのみ判定する。空きスロットは無視)
+# @context 対象選択トロッコ本体(test:tickから毎tick呼ばれる)
+# @within function test:tick
 
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.target[{Slot:0b}] unless entity @s[nbt={Items:[{Slot:0b}]}] run return run function test:battle/ui/cart_pick {screen:"target",slot:0,action:"target_minecart_toggle"}
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.target[{Slot:1b}] unless entity @s[nbt={Items:[{Slot:1b}]}] run return run function test:battle/ui/cart_pick {screen:"target",slot:1,action:"target_minecart_toggle"}

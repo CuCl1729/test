@@ -1,8 +1,13 @@
 #> test:projectile/burst
-# @s = 範囲タイプと組み合わせた投射体。その地点を中心に円状へ効果を出す
+# その地点を中心に円状へ効果を出す
 # (#damage系は呼び出し元のprojectile/moveが投射体の値から設定済み)
 # 弾を消すかどうかはここでは決めない。呼び出したハンドラが#event_resultで指示する
 # (「爆発するが弾は残って跳ね返る」といった挙動も書けるようにするため)
+# @context 範囲タイプと組み合わせた投射体
+# @within
+#   function test:projectile/on/expire/aoe
+#   function test:projectile/on/hit_block/aoe
+#   function test:projectile/on/hit_entity/aoe
 
 scoreboard players operation #aoe_radius test.temporary = @s test.aoe_radius
 

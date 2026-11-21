@@ -1,10 +1,16 @@
 #> test:item/pickaxe/build
-# @macro id: ツルハシのid。asset.pickaxe.<id> の定義から、ツルハシを storage test: loot.item に作る(item/material/build と同じ形)。
+# asset.pickaxe.<id> の定義から、ツルハシを storage test: loot.item に作る(item/material/build と同じ形)。
 # - can_break: 掘れる鉱山の鉱石ブロックだけ壊せる(アドベンチャーモード用)
 # - tool: そのブロックを speed で掘り、correct_for_drops を付ける(元のツルハシのランクに関係なく目印が落ちるように。
 #   バニラの鉱石は正しい道具で掘らないと何も落とさない)
 # - unbreakable: 耐久値は減らない(仮)
 # 定義が無いidなら0、作れたら1を返す
+# @input
+#   macro {id}
+#       ツルハシのid
+# @within
+#   function test:craft/custom/out/pickaxe
+#   function test:item/pickaxe/give
 
 $execute unless data storage test: asset.pickaxe.$(id) run return 0
 

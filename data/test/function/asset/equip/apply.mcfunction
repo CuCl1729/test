@@ -1,7 +1,14 @@
 #> test:asset/equip/apply
-# @s = アイテムを受け取る位置(ステーションのマーカーやプレイヤー)。@macro id: 作る装備(init/asset/equip/ の宣言)。
 # storage test: loot.rare(3〜5、無ければサブステータス無し)に応じてサブステータスを付け、説明文を作って渡す。
 # 武器の test:asset/weapon/sword/apply と同じ流れ(サブステータスは耐性を含む0..15から引く)
+# @context アイテムを受け取る位置(ステーションのマーカーやプレイヤー)
+# @input
+#   macro {id}
+#       作る装備(init/asset/equip/ の宣言)
+# @within
+#   function test:craft/equip/recipe/goblin_hide
+#   function test:craft/equip/recipe/mana_shard
+#   function test:equip/drop/give
 
 data remove storage test: loot.item
 $data modify storage test: loot.item.id set from storage test: asset.equip.items.$(id).item

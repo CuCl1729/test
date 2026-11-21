@@ -1,5 +1,9 @@
 #> test:debug/menu/page/log
-# @s = メニューを開いたプレイヤー。デバッグメニューの「ログ」の欄(目次は test:debug/menu)
+# デバッグメニューの「ログ」の欄(目次は test:debug/menu)
+# @context メニューを開いたプレイヤー
+# @within
+#   function test:debug/menu
+#   function test:debug/menu/done
 
 tellraw @s ""
 tellraw @s [{text:"― ログ ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]

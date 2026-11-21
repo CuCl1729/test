@@ -1,5 +1,6 @@
 #> test:battle/ui/skill_resolve
-# @s = タイプ選択(トグル/決定)を行ったプレイヤー(チャット式)
+# @context タイプ選択(トグル/決定)を行ったプレイヤー(チャット式)
+# @within function test:battle/ui/skill_poll
 
 scoreboard players operation #skill_select test.battle.skill_select = @s test.battle.skill_select
 scoreboard players set @s test.battle.skill_select 0

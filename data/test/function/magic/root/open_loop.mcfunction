@@ -2,6 +2,9 @@
 # root_work.chain を先頭から順に見て、「一定間隔」のつなぎ、または前の段(root_work.prev)が連続+投射で
 # 今回が「着弾」のときに止まる(root_work.found に 1b を残す)。どちらでもなければ、このつなぎの到達先
 # (entry.stage.type_flags)を次の判定の「前の段」にして続ける(ビームの段は鎖の先頭に限らずどこにあっても数える)
+# @within
+#   function test:magic/root/open
+#   function test:magic/root/open_loop
 execute unless data storage test: root_work.chain[0] run return 0
 
 data modify storage test: root_work.entry set from storage test: root_work.chain[0]

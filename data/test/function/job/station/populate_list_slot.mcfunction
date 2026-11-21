@@ -1,6 +1,9 @@
 #> test:job/station/populate_list_slot
-# @s = Jobステーション本体(please実行済み)。@macro id/label/color/requires/slot:
 # レジストリの1件ぶん(registry_work.job_entry)と詰め先スロット番号
+# @context Jobステーション本体(please実行済み)
+# @input
+#   macro {id}
+# @within function test:job/station/populate_list_loop
 
 data modify entity @s data.job_ui.page_ids append value ""
 $data modify entity @s data.job_ui.page_ids[-1] set value "$(id)"

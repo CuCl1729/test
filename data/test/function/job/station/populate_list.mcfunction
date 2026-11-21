@@ -1,6 +1,13 @@
 #> test:job/station/populate_list
-# @s = Jobステーション本体。asset.job.jobsを舐めて解放済み/解放可能/未解放を出し分ける。
+# asset.job.jobsを舐めて解放済み/解放可能/未解放を出し分ける。
 # data.job_ui.page 件を読み飛ばして7件をスロット1〜7に並べ、前/次のページの矢印をスロット0/8に置く
+# @context Jobステーション本体
+# @within
+#   function test:job/station/click_arrow
+#   function test:job/station/click_back
+#   function test:job/station/click_list
+#   function test:job/station/enter
+#   function test:job/station/main
 
 execute as @p[distance=..6] run function #oh_my_dat:please
 

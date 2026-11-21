@@ -1,4 +1,8 @@
 #> test:debug/recipe_materials_vanilla
-# @s = プレイヤー。@macro id/count: バニラのアイテム
+# @context プレイヤー
+# @input
+#   macro {id, count}
+#       バニラのアイテム
+# @within function test:debug/recipe_materials_give
 
 $give @s minecraft:$(id) $(count)

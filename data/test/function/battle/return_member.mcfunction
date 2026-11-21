@@ -1,5 +1,9 @@
 #> test:battle/return_member
-# @s = 戦闘から戻る参加者(勝敗が付いたときの生存者と、逃げた人)
+# @context 戦闘から戻る参加者(勝敗が付いたときの生存者と、逃げた人)
+# @within
+#   function test:battle/action/flee
+#   function test:battle/end
+#   function test:battle/rejoin
 
 # 戦闘中のバフ・デバフは持ち越さない(フィールドでは時間が進まないため、止まったまま次の戦闘に残ってしまう)。
 # 防具の自動発動の残った予約も、フィールドで実行しないよう消す

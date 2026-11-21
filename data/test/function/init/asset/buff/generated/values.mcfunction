@@ -1,9 +1,10 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/buff/generated/values
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # バフの数値(スプレッドシートの「バフの数値」タブ)。手書きの一覧(init/asset/buff/buffs)に duration・max_stacks・interval・params を足す。
 # params は内部の値(×100済み)で、関数の行(buff/on/<event>/<id>)がマクロ引数として受け取る
 # stack_lifetime は掛け直したときの時間の持ち方(independent / refresh_all)。
 # effects は「バフ効果」タブから作る効果の一覧(順番どおり)。test:buff/runtime が読む
+# @within function test:init/**
 
 data modify storage test: asset.buff.types[{id:"atk_up"}] merge value {duration:30,max_stacks:3,stack_lifetime:"refresh_all",params:{}}
 data modify storage test: asset.buff.types[{id:"poison"}] merge value {duration:30,max_stacks:3,interval:5,stack_lifetime:"refresh_all",params:{}}

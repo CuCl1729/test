@@ -1,5 +1,8 @@
 #> test:item/weapon/lore/proc_rune_loop
 # lore_work.rune_queue(ルーンの枠の能力)を先頭から1つずつ、作りかけの行に並べる
+# @within
+#   function test:item/weapon/lore/proc_rune
+#   function test:item/weapon/lore/proc_rune_loop
 
 execute unless data storage test: lore_work.rune_queue[0] run return 0
 

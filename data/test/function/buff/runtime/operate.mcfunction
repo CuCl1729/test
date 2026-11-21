@@ -1,5 +1,5 @@
 #> test:buff/runtime/operate
-# @s = 効果を受ける側(recipient)。storage test: buff_runtime.arg =
+# storage test: buff_runtime.arg =
 #   {op:"grant"|"maintain"|"advance"|"remove"|"remove_source"|"clear",
 #    id?,count?,src?,caster?,last_refs?,duration?,step?,initial?}
 #   新形式(buff_state version 2)だけを相手にする、1回ぶんの完結した取引。
@@ -13,6 +13,10 @@
 # arg は読むだけ。作業域は buff_runtime.work、buff_ledger / buff_prepare / buff_actor /
 # buff_layers / buff_eval / buff_math は呼び先の作業域として上書きされる。buff_work と
 # 公開イベントの文脈には触らない
+# @context 効果を受ける側(recipient)
+# @within
+#   function test:buff/events/submit
+#   function test:buff/migrate_src
 
 function #oh_my_dat:please
 

@@ -1,8 +1,10 @@
 #> test:magic/beam/render_body
-# @s = 持続ビームの実際の親(プレイヤー本人、または自動ビームの実体)。実行位置・向き = ビームの根元と向き。
+# 実行位置・向き = ビームの根元と向き。
 # 描く前に、抱えている beam_link があれば今回の render 1回ぶんの積荷(link_work/beam_events)を用意し、
 # 描き終えたら積荷の状態を書き戻してから(繋がっていれば)子を流す。
 # 経過 tick は、押し続けなら #beam_owed(0以下は0扱い)、自動なら常に1
+# @context 持続ビームの実際の親(プレイヤー本人、または自動ビームの実体)
+# @within function test:magic/beam/render
 scoreboard players set #beam_link_delta test.temporary 1
 execute if entity @s[type=player] run scoreboard players operation #beam_link_delta test.temporary = #beam_owed test.temporary
 execute if entity @s[type=player] if score #beam_link_delta test.temporary matches ..0 run scoreboard players set #beam_link_delta test.temporary 0

@@ -2,6 +2,7 @@
 # 繰り返しイベントを1回だけ積み、次回の発火時刻を経過時間の先へ進める。
 # ターン制は1手番で10秒進むため、interval が10以下のバフは毎手番きっちり1回の発火になる。
 # 1回の処理につき1回までなので機会は常に n:1。段ごとの発火年齢は内訳の at に残す
+# @within function test:buff/ledger/advance_unit_loop
 
 scoreboard players set #lg_next test.buff.work 0
 execute store result score #lg_next test.buff.work run data get storage test: buff_ledger.work.u.next_interval

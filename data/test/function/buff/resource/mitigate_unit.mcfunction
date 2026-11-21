@@ -1,7 +1,15 @@
 #> test:buff/resource/mitigate_unit
-# 内部。@s = 的。@macro type: 属性、i: 行の添字。mq の先頭の段を1件軽減して buff_event.units へ戻す。
+# 内部。
+# mq の先頭の段を1件軽減して buff_event.units へ戻す。
 # 与ダメージ補正(%)を掛けてから、既存のダメージ計算と同じ防御・耐性・被ダメージ増加率を掛ける
 # (test:damage/def_rate・type_scale。会心と神秘は通さない)。補正の得点を控えていない者は、補正100・貫通0
+# @context 的
+# @input
+#   macro {type, i}
+#       属性、i: 行の添字
+# @within
+#   function test:buff/resource/mitigate
+#   function test:buff/resource/mitigate_unit
 data modify storage test: buff_resource.mu set from storage test: buff_resource.mq[0]
 data remove storage test: buff_resource.mq[0]
 

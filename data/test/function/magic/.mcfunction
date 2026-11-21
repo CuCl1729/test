@@ -1,3 +1,9 @@
+#> test:magic/
+# @within
+#   function test:equip/proc/cast
+#   function test:job/skill/magic/use
+#   function test:trigger/right_click/mainhand
+#   function test:trigger/right_click/offhand
 function #oh_my_dat:please
 
 # ダウン中は唱えられない(自分を回復して起き上がれないように)

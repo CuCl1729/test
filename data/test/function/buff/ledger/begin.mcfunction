@@ -1,6 +1,13 @@
 #> test:buff/ledger/begin
 # 各操作の最初に呼ぶ。出力(status/events/next_seq)と内部作業領域を初期化する。
 # 台帳そのものは呼び出し側が読み込んで置く(無ければ空として扱う)
+# @within
+#   function test:buff/ledger/advance
+#   function test:buff/ledger/clear
+#   function test:buff/ledger/grant
+#   function test:buff/ledger/maintain
+#   function test:buff/ledger/remove
+#   function test:buff/ledger/remove_source
 
 data modify storage test: buff_ledger.status set value "ok"
 data modify storage test: buff_ledger.events set value []

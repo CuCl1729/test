@@ -1,6 +1,10 @@
 #> test:buff/on/apply/jump_up
-# @s = バフ保持者。#buff_stacks test.buff.work に付与後のスタック数が入っている
+# #buff_stacks test.buff.work に付与後のスタック数が入っている
 # 1スタックにつきジャンプ強度+per_stack(表示の単位がそのままadd_valueの量。per_stackは内部の100倍値なので÷100する)
+# @context バフ保持者
+# @input
+#   macro {per_stack}
+# @within function test:buff/**
 
 # 新形式の正本があるときは、この1件の件数ではなく正本の合計で入れ直す
 # (#buff_stacks はこの呼び出しで選ばれた段の数で、いまの総量ではない)

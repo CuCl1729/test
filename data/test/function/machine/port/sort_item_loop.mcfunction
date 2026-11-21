@@ -1,8 +1,12 @@
 #> test:machine/port/sort_item_loop
-# @s = 機械のマーカー(実行位置は搬入口)。machine_work.items(搬入口の中身のコピー)を1スロットずつ:
+# machine_work.items(搬入口の中身のコピー)を1スロットずつ:
 # - 燃料(asset.fuel にあるアイテムid)は、機械の中に蓄える(上限を超える分は搬入口に残す)
 # - この機械が受け付ける原石は、そのまま残す(test:machine/input/accepts)
 # - それ以外(原石でないもの・段階の合わない原石・目印など)は、出すもの(machine_work.drop)へ移す(自動化の列が詰まらないように)
+# @context 機械のマーカー(実行位置は搬入口)
+# @within
+#   function test:machine/port/sort_here
+#   function test:machine/port/sort_item_loop
 
 execute unless data storage test: machine_work.items[0] run return 0
 

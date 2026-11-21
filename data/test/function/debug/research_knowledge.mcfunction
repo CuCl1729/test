@@ -1,5 +1,7 @@
 #> test:debug/research_knowledge
-# @s = プレイヤー。知識を全属性に +10 する
+# 知識を全属性に +10 する
+# @context プレイヤー
+# @within function test:debug/menu/page/research
 
 function #oh_my_dat:please
 data modify storage test: debug_work.kt set from storage test: asset.knowledge_types

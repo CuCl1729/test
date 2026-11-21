@@ -1,5 +1,10 @@
 #> test:buff/ledger/refresh_loop
-# @macro = buff_ledger.arg。work.in の段を順番どおり work.out へ移しながら残り時間だけ戻す
+# @input
+#   macro {buff_ledger, arg, work, in, work, out}
+#   macro {duration}
+# @within
+#   function test:buff/ledger/refresh
+#   function test:buff/ledger/refresh_loop
 
 execute unless data storage test: buff_ledger.work.in[0] run return 0
 

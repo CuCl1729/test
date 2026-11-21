@@ -1,9 +1,11 @@
 #> test:gather/take
-# @s = 採るプレイヤー。対象は tag=gather_target の採取ポイント。
+# 対象は tag=gather_target の採取ポイント。
 # 1. 復活待ちなら「まだ採れない」と出して終える
 # 2. 手に持っている道具のランクを決める(その採取物の道具の種類なら、そのランク。それ以外は0)
 # 3. 中身の行を1行ずつ抽選する(test:gather/drop/loop)
 # 4. 何も当たらなくても採った扱いにし、復活の時刻を決めて、見た目を採った後のものに変える
+# @context 採るプレイヤー
+# @within function test:gather/interact
 
 data modify storage test: gather_work.t set from entity @n[type=interaction,tag=gather_target] data.gather
 execute store result score #gather_now test.temporary run time query gametime

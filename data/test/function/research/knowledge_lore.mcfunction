@@ -1,5 +1,7 @@
 #> test:research/knowledge_lore
-# @s = プレイヤー(oh_my_dat は @s を指している)。研究のGUIに出す「知識」の説明文を research_work.klore に作る(属性ごとの量と、スキルポイント)
+# 研究のGUIに出す「知識」の説明文を research_work.klore に作る(属性ごとの量と、スキルポイント)
+# @context プレイヤー(oh_my_dat は @s を指している)
+# @within function test:craft/magic/research/populate_top
 
 data modify storage test: research_work.klore set value []
 data modify storage test: research_work.kt set from storage test: asset.knowledge_types

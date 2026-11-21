@@ -1,8 +1,12 @@
 #> test:battle/action/job_skill/magic/projectile
-# @s = 詠唱者(手番)。@macro job/node: 発動した職業スキル参照(レシピはここでは持たない。
 # 対象決定後にtest:battle/action/job_skill/magic/resolveがtest:job/skill/magic/prepareで都度作り直す)。
 # test:battle/action/job_skill/handler/magicから、投射タイプ単体(範囲と組み合わせていない)のときだけ呼ばれる。
 # 対象を選ぶ間は支払わず、通常攻撃と同じ対象選択UIを間借りする
+# @context 詠唱者(手番)
+# @input
+#   macro {job, node}
+#       発動した職業スキル参照(レシピはここでは持たない。
+# @within function test:battle/action/job_skill/handler/magic
 
 function #oh_my_dat:please
 data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.pending_magic

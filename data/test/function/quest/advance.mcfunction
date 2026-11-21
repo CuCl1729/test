@@ -1,5 +1,12 @@
 #> test:quest/advance
-# @s = プレイヤー。@macro id: クエスト。次の段階へ進める(数は0から)。最後の段階を終えていれば完了にする
+# 次の段階へ進める(数は0から)。最後の段階を終えていれば完了にする
+# @context プレイヤー
+# @input
+#   macro {id}
+#       クエスト
+# @within
+#   function test:debug/quest_op_advance
+#   function test:quest/hit
 
 $function test:quest/st_get {id:"$(id)"}
 execute store result score #qs test.temporary run data get storage test: quest_work.st.stage

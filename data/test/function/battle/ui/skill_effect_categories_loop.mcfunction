@@ -1,5 +1,8 @@
 #> test:battle/ui/skill_effect_categories_loop
 # タイプを1件ずつ取り出し、選択中ならそのeffect_categoriesを集計へ加える
+# @within
+#   function test:battle/ui/skill_effect_categories
+#   function test:battle/ui/skill_effect_categories_loop
 
 execute unless data storage test: registry_work.type_queue[-1] run return 0
 

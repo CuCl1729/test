@@ -1,6 +1,10 @@
 #> test:item/weapon/lore/section_consumable
-# @macro consumable: 消耗品のid。消耗品のアイテムの説明文に、今の定義の効果(consumable/lore/<kind>)と、
+# 消耗品のアイテムの説明文に、今の定義の効果(consumable/lore/<kind>)と、
 # 装備の枠に設定したときの使われ方(イベント every 回ごとに1個)を書く
+# @input
+#   macro {consumable}
+#       消耗品のid
+# @within function test:item/weapon/lore/render
 
 $execute unless data storage test: asset.consumable.$(consumable) run return 0
 

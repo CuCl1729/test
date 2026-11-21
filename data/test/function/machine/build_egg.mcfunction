@@ -1,6 +1,12 @@
 #> test:machine/build_egg
-# @macro id: 機械の種類。機械を置けるスポーンエッグを loot.item に作る(test:machine/give_egg とカスタムクラフターが使う)。
+# 機械を置けるスポーンエッグを loot.item に作る(test:machine/give_egg とカスタムクラフターが使う)。
 # custom_data.test.egg = "machine:<id>" は、カスタムクラフターが取り返すときにほかのエッグと見分けるための目印
+# @input
+#   macro {id}
+#       機械の種類
+# @within
+#   function test:craft/custom/out/machine_egg
+#   function test:machine/give_egg
 
 data remove storage test: loot.item
 data modify storage test: loot.item.id set value "minecraft:allay_spawn_egg"

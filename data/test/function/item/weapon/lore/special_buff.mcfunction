@@ -1,7 +1,10 @@
 #> test:item/weapon/lore/special_buff
-# @macro id: 命中時に付与するバフ1件(stacks/chanceはstorage test: lore_work.buffから読む)。
 # 「☠ 命中時30%: 毒 x1」の形。アイコン・表示名・色はバフのレジストリ(asset.buff.types)から引く。
 # chanceが無ければ必ず付与されるので「命中時:」とだけ書く
+# @input
+#   macro {id}
+#       命中時に付与するバフ1件(stacks/chanceはstorage test: lore_work.buffから読む)
+# @within function test:item/weapon/lore/special_buff_loop
 
 function test:item/weapon/lore/line_begin
 $data modify storage test: lore_work.line append from storage test: asset.buff.types[{id:"$(id)"}].icon

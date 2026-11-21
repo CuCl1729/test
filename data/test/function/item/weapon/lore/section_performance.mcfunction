@@ -1,5 +1,6 @@
 #> test:item/weapon/lore/section_performance
 # 性能: 射程、属性ごとのダメージ式(test:damage/pre_attackが読むdamage.<属性>.{atk,hp_max,def,base})、杖の魔法ダメージ
+# @within function test:item/weapon/lore/render
 
 function test:item/weapon/lore/header {title:"性能"}
 

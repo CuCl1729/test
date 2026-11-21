@@ -1,5 +1,7 @@
 #> test:buff/ledger/remove
-# @macro = buff_ledger.arg {id}。そのバフの段をすべて取り消す。ほかのバフには触らない
+# @input
+#   macro {id}
+# @within function test:buff/runtime/dispatch
 
 function test:buff/ledger/begin
 

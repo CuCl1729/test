@@ -1,3 +1,5 @@
+#> test:uninstall
+# @public
 scoreboard objectives remove test.X0
 scoreboard objectives remove test.Y0
 scoreboard objectives remove test.Z0

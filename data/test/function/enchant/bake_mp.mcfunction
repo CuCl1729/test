@@ -1,5 +1,11 @@
 #> test:enchant/bake_mp
-# @macro key: ench_work.st の MP の値(cost / upkeep)。× (100 − sum.mp) ÷ 100(切り捨て。もとが1以上なら1は残す)
+# × (100 − sum.mp) ÷ 100(切り捨て。もとが1以上なら1は残す)
+# @input
+#   macro {key}
+#       ench_work.st の MP の値(cost / upkeep)
+# @within
+#   function test:enchant/apply_magic
+#   function test:enchant/weapon_action
 $execute store result score #en_x test.temporary run data get storage test: ench_work.st.$(key)
 scoreboard players operation #en_o test.temporary = #en_x test.temporary
 scoreboard players set #mp_p test.temporary 100

@@ -1,9 +1,11 @@
 #> test:battle/rejoin
-# @s = ログインし直したプレイヤー(test:tickから、at @s)。test.leave_game はログアウトするたびに増える。
+# test.leave_game はログアウトするたびに増える。
 # 戦闘中にログアウトしていた場合:
 # - 戦闘がまだ続いていれば、そのまま参加者として残す(手番はturn_startが次に回してくる)
 # - 留守の間に戦闘が終わっていれば、battle/endと同じように元の場所(倒れていたら安全地帯)へ戻す
 # どちらの場合も、手元に残った行動UIのアイテムは消す(戦闘マーカーの状態は他の人の手番なので触らない)
+# @context ログインし直したプレイヤー(test:tickから、at @s)
+# @within function test:tick
 
 scoreboard players reset @s test.leave_game
 execute unless score @s test.battle.id matches 1.. run return 0

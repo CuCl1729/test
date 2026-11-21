@@ -1,9 +1,14 @@
 #> test:factory/ensure_built
-# @macro n/x0/z0/x1/z1/floor/wall/ceil/cx/cz: 区画(test:factory/plot_area が作る factory_work.plot)。
 # 区画ができていれば1を返す。まだなら、区画のチャンクを forceload し(ずっとそのまま。誰もいなくても機械が動く)、
 # 読み込まれていれば床・壁・天井を置いて記録し(factory_state.built.p<n>)、1を返す。
 # forceload した直後は同じtickではまだ読み込まれていないことがあるので、そのときは0を返す(呼び出し側が次のtick以降に試し直す)。
 # 床は岩盤、壁(一番外側の列)と天井はバリア。どちらもサバイバルで壊せないので、区画の外へは出られない
+# @input
+#   macro {n, x0, z0, x1, z1, floor, wall, ceil, cx, cz}
+#       区画(test:factory/plot_area が作る factory_work.plot)
+# @within
+#   function test:debug/factory_goto
+#   function test:factory/go_try
 
 $execute if data storage test: factory_state.built.p$(n) run return 1
 

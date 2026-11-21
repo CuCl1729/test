@@ -9,6 +9,9 @@
 #   数えるのは固定済みの unit.eff だけ。イベントの件数も、いまのレジストリの定義も見ない
 #   (件数は「この取引で起きたこと」で、合計ではない。レジストリは後から書き換えられる)。
 #   作業域は buff_native.work、buff_math は呼び先の作業域として上書きされる
+# @within
+#   function test:buff/native/reconcile
+#   function test:buff/runtime/operate
 
 data remove storage test: buff_native.result
 data modify storage test: buff_native.work set value {groups:[],speed:[0],jump:[0]}

@@ -1,3 +1,7 @@
+#> test:class/cast
+# @input
+#   macro {class}
+# @within function test:projectile/
 data remove entity @n[predicate=test:projectile/is_class_manager] Tags[]
 
 execute unless data entity @s Tags[] run return run scoreboard players set @s test.boolean 0

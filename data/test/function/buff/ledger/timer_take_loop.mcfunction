@@ -1,5 +1,8 @@
 #> test:buff/ledger/timer_take_loop
 # いちばん早い秒のものだけを occ へ(並び順はそのまま)、残りは tocc へ戻す
+# @within
+#   function test:buff/ledger/timer_sort_loop
+#   function test:buff/ledger/timer_take_loop
 
 execute unless data storage test: buff_ledger.work.scan[0] run return 0
 

@@ -1,8 +1,10 @@
 #> test:buff/ledger/grant
-# @macro = buff_ledger.arg {id,count,src,caster,seq,duration,max_stacks,policy?,eff?,interval?,timers?}
 # ふつうの再付与。段を増やし、上限を超えたぶんは古い段から押し出して捨てる。
 # 押し出した段は待機させず、新しい段が切れても復活しない。
 # 契約と各フィールドの意味は requests/buff-ledger/contract.md を参照
+# @input
+#   macro {id, count, seq, max_stacks}
+# @within function test:buff/runtime/dispatch
 
 function test:buff/ledger/begin
 

@@ -1,7 +1,11 @@
 #> test:battle/ui/skill_effect_display_loop
-# @s = 効果選択中のプレイヤー。effect_queueを末尾から取り出し、表示条件を満たす効果だけ1行ずつ出す
+# effect_queueを末尾から取り出し、表示条件を満たす効果だけ1行ずつ出す
 # (#effect_indexがその効果のトリガー値。条件を満たさない効果でも番号は進めることで、
 #  習得状況や選択中のタイプが変わってもレジストリ内での番号が動かないようにする)
+# @context 効果選択中のプレイヤー
+# @within
+#   function test:battle/ui/skill_effect_display
+#   function test:battle/ui/skill_effect_display_loop
 
 execute unless data storage test: registry_work.effect_queue[-1] run return 0
 

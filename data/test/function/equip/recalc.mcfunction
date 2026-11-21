@@ -1,8 +1,10 @@
 #> test:equip/recalc
-# @s = プレイヤー(#oh_my_dat:please実行済み、player_dataは最新)。test:cache/updateがインベントリ変化のたびに呼ぶ。
+# test:cache/updateがインベントリ変化のたびに呼ぶ。
 # 防具4部位・アクセサリー・セット効果のステータスを test.equip.<type>(×100)へ集計し直し、
 # 4部位のセット効果(特殊効果)の一覧を oh_my_dat の test.equip.effects に入れる。
 # status/updateはこの集計値を足すだけなので、装備のNBTを毎回読まずに済む
+# @context プレイヤー(#oh_my_dat:please実行済み、player_dataは最新)
+# @within function test:cache/update
 
 function test:equip/reset
 

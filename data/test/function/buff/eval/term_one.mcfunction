@@ -1,6 +1,8 @@
 #> test:buff/eval/term_one
-# @macro stat/percent
 # data getの失敗は本物の0と区別できないため、refsの存在を先に見る。無ければ#be_errを立てて抜ける
+# @input
+#   macro {stat, percent}
+# @within function test:buff/eval/term_loop
 $execute unless data storage test: buff_eval.work.refs.$(stat) run scoreboard players set #be_err test.buff.work 1
 $execute unless data storage test: buff_eval.work.refs.$(stat) run return 0
 

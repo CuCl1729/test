@@ -1,5 +1,9 @@
 #> test:item/magic/set_lore
 # storage test: loot.item に組み立てた魔法アイテムへ、消費MP・タイプ・組み合わせたステータスのロアを追加する
+# @within
+#   function test:enchant/apply_magic
+#   function test:item/magic/give
+#   function test:magic/crafter/populate_preview
 
 data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"消費MP:"}]
 data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.cost"}

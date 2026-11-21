@@ -1,8 +1,12 @@
 #> test:battle/ui/clear_items
-# @s = プレイヤー。ターン制の行動UIで配ったアイテムと、トロッコから取ったアイコンを手元からすべて消し、
+# ターン制の行動UIで配ったアイテムと、トロッコから取ったアイコンを手元からすべて消し、
 # 行動選択用のトリガーを閉じる。手番の時間切れ(test:battle/ui/cleanup)と、戦闘中にログアウトして
 # 戻ったとき(test:battle/rejoin)に使う。行動アイテムを持ったままだとskill_hover_tickがトロッコを出し直して
 # 戦闘マーカーを選択待ちにしてしまうので、必ず消す
+# @context プレイヤー
+# @within
+#   function test:battle/rejoin
+#   function test:battle/ui/cleanup
 
 clear @s minecraft:iron_sword[custom_data~{test:{battle_action:"attack"}}]
 clear @s minecraft:blaze_powder[custom_data~{test:{battle_action:"skill"}}]

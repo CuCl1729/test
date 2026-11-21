@@ -1,7 +1,11 @@
 #> test:magic/beam/spawn
-# @s = 持ち主(プレイヤー)。実行位置・向き = ビームの根元と向き。自動ビームを1本出す。
+# 実行位置・向き = ビームの根元と向き。自動ビームを1本出す。
 # 押し続ける入力が無いので有限の時間だけ出て、向きは出たときのまま(追尾なら毎 tick 相手の方へ回る)。
 # 維持MPは取らない(起こされた段は無料)
+# @context 持ち主(プレイヤー)
+# @within
+#   function test:magic/beam/aim_loop
+#   function test:magic/beam/radial_one
 scoreboard players operation #beam_owner test.temporary = @s OhMyDatID
 scoreboard players set #beam_uid test.temporary 0
 execute store result score #beam_uid test.temporary run data get storage test: magic.player.uid

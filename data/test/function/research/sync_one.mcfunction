@@ -1,5 +1,10 @@
 #> test:research/sync_one
-# @s = プレイヤー。@macro id: 研究のid。済でなく、解放するものが1つ以上あって全部もう記録されていれば、済にする
+# 済でなく、解放するものが1つ以上あって全部もう記録されていれば、済にする
+# @context プレイヤー
+# @input
+#   macro {id}
+#       研究のid
+# @within function test:research/sync_loop
 
 $execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done.$(id) run return 0
 $execute unless data storage test: asset.research.$(id).unlock[0] run return 0

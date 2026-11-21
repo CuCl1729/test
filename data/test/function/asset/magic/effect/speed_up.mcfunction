@@ -1,4 +1,8 @@
+#> test:asset/magic/effect/speed_up
 # 加速のバフを付与する効果。仕組みはatk_upと同じで、素材の個数ぶん3スタックまで重ねがけできる
+# @input
+#   macro {max_stacks, cost}
+# @within function test:asset/magic/run
 scoreboard players set #speed_up_apply test.temporary 0
 $execute unless score #speed_up_stack test.temporary matches $(max_stacks).. run scoreboard players set #speed_up_apply test.temporary 1
 

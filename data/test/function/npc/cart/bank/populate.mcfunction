@@ -1,7 +1,12 @@
 #> test:npc/cart/bank/populate
-# @s = 銀行のトロッコ(実行位置も @s)。@macro npc/pid: 銀行員と持ち主の番号。銀行の画面を描く:
+# 銀行の画面を描く:
 #   0〜17 預ける枠(置いたコインはそのまま口座に入る。test:npc/cart/bank/tick)/ 18 所持金 / 20 [全部預ける] /
 #   22〜25 [1・10・100・1000引き出す] / 26 [全部引き出す]
+# @context 銀行のトロッコ(実行位置も @s)
+# @input
+#   macro {npc, pid}
+#       銀行員と持ち主の番号
+# @within function test:npc/cart/populate_role
 
 tag @s add cart_bank
 data modify storage test: cart_work.keep set value {s0:1b,s1:1b,s2:1b,s3:1b,s4:1b,s5:1b,s6:1b,s7:1b,s8:1b,s9:1b,s10:1b,s11:1b,s12:1b,s13:1b,s14:1b,s15:1b,s16:1b,s17:1b}

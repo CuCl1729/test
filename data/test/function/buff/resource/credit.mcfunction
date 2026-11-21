@@ -2,6 +2,7 @@
 # 内部。的(@s)の上で動く。この仕事の中で生の合計が一番大きい術者を選び、
 # 的の OhMyDat へ功績を残す(術者の側の状態は何も触らない)。
 # 合計は int32 を超えうるので 10億を底にした3桁で持ち、上の桁から比べる
+# @within function test:buff/resource/apply
 
 scoreboard players set #br_e9 test.buff.work 1000000000
 scoreboard players set #br_have test.buff.work 0

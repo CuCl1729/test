@@ -8,6 +8,7 @@
 #   level / max_level: 強化炉でのレベル
 #   equip.procs:  自動発動の枠 [{event, magic?, name?}, …]。eventは作るとき(test:asset/equip/apply)にレア度の数だけ
 #                 proc_eventsから抽選する。magic(魔法アイテムのcustom_data.test)とname(その名前)は魔法付与台(craft/equip_magic/)で入る
+# @within function test:init/asset/
 
 data modify storage test: asset.equip set value {items:{},sets:[]}
 

@@ -1,5 +1,8 @@
 #> test:equip/drop/give_loop
 # equip_work.give_queue を先頭から1件ずつ渡す
+# @within
+#   function test:equip/drop/give_all
+#   function test:equip/drop/give_loop
 
 execute unless data storage test: equip_work.give_queue[0] run return 0
 

@@ -1,5 +1,4 @@
 #> test:magic/beam/tick
-# @s = ビームを出しているプレイヤー(at @s。test:tick から毎 tick)。
 # 押すのをやめた・唱えられない状態になった・MPが尽きたら止める。
 #
 # 請求するのは「押していたと記録された tick の回数ぶん」だけ(test.magic.held を数え、
@@ -9,6 +8,8 @@
 #
 # ダメージは「間隔を丸ごと押し続けた後」に出る。押した瞬間に1回出すと、連打で1 tickごとに
 # 1パルスぶんのダメージを撒けてしまうため。線(見た目と壁の判定)は毎 tick 描く
+# @context ビームを出しているプレイヤー(at @s。test:tick から毎 tick)
+# @within function test:tick
 function #oh_my_dat:please
 
 # ジョブのビームは専用の仮想入力を毎tick通す。解禁解除・リセット・ノード種別の変更で続けられなくなったら、

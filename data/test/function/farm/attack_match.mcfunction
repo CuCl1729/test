@@ -1,5 +1,7 @@
 #> test:farm/attack_match
-# @s = 魔法作物。攻撃した人(attack.player)が gather_work.uuid と同じなら、データを消して抜く
+# 攻撃した人(attack.player)が gather_work.uuid と同じなら、データを消して抜く
+# @context 魔法作物
+# @within function test:farm/attacked
 
 data modify storage test: gather_work.cmp set from storage test: gather_work.uuid
 execute store success score #gather_diff test.temporary run data modify storage test: gather_work.cmp set from entity @s attack.player

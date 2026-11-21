@@ -1,7 +1,13 @@
 #> test:job/recalc_bonus
-# @s = 対象プレイヤー(please実行済みであること)。解放済みの全職業のgrowth×現在レベルと、取得済みのパッシブ
+# 解放済みの全職業のgrowth×現在レベルと、取得済みのパッシブ
 # (stat_bonus)を合算して test.job_bonus.<stat> をゼロから組み立て直す(test.buff.<stat>と同じくstatus/updateの最後で
 # 加算される)。毎回ゼロからなので何度呼んでも重ならない。実効ステータスまで直すときは test:job/refresh_bonus
+# @context 対象プレイヤー(please実行済みであること)
+# @within
+#   function test:init/player
+#   function test:job/grant_exp_all
+#   function test:job/refresh_bonus
+#   function test:job/unlock
 
 scoreboard players set @s test.job_bonus.atk 0
 scoreboard players set @s test.job_bonus.def 0

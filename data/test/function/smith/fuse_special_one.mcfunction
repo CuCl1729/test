@@ -1,5 +1,9 @@
 #> test:smith/fuse_special_one
-# @macro id / lv: 2本目の特殊素材。1本目に無ければ足し、あればレベルを合計する(上限があればそこまで)
+# 1本目に無ければ足し、あればレベルを合計する(上限があればそこまで)
+# @input
+#   macro {id, lv}
+#       2本目の特殊素材
+# @within function test:smith/fuse_specials_loop
 execute unless data storage test: smith.cd.test.specials run data modify storage test: smith.cd.test.specials set value []
 $execute unless data storage test: smith.cd.test.specials[{id:"$(id)"}] run return run data modify storage test: smith.cd.test.specials append value {id:"$(id)",lv:$(lv)}
 $execute store result score #sm_l test.temporary run data get storage test: smith.cd.test.specials[{id:"$(id)"}].lv

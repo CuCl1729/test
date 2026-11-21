@@ -1,3 +1,7 @@
+#> test:magic/self/cast
+# @within
+#   function test:magic/combo/behavior/self
+#   function test:magic/combo/behavior/self_sustain
 scoreboard players reset @s test.repeat
 execute if data storage test: {magic:{player:{effect:["heal"]}}} unless function test:magic/root/commit run return 0
 execute if data storage test: {magic:{player:{effect:["heal"]}}} run function test:magic/effect/heal

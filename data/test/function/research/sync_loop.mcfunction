@@ -1,5 +1,9 @@
 #> test:research/sync_loop
-# @s = プレイヤー。research_work.sync_ids を1件ずつ見る
+# research_work.sync_ids を1件ずつ見る
+# @context プレイヤー
+# @within
+#   function test:research/sync_known
+#   function test:research/sync_loop
 
 execute unless data storage test: research_work.sync_ids[0] run return 0
 data modify storage test: research_work.sa set value {id:""}

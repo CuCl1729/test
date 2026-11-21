@@ -1,5 +1,8 @@
 #> test:buff/refresh_icons_loop
 # buff_work.icon_queue を末尾から取り出して、レジストリのアイコンを buff_work.icons へ並べる
+# @within
+#   function test:buff/refresh_icons
+#   function test:buff/refresh_icons_loop
 
 execute unless data storage test: buff_work.icon_queue[-1] run return 0
 

@@ -1,5 +1,10 @@
 #> test:debug/quest_list_line
-# @s = プレイヤー。@macro id: クエスト。名前・種類・状態(state / stage / count)と、操作のボタン
+# 名前・種類・状態(state / stage / count)と、操作のボタン
+# @context プレイヤー
+# @input
+#   macro {id}
+#       クエスト
+# @within function test:debug/quest_list_loop
 
 $function test:quest/st_get {id:"$(id)"}
 data modify storage test: debug_work.qk set value "サブ"

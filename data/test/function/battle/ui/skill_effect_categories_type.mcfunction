@@ -1,5 +1,9 @@
 #> test:battle/ui/skill_effect_categories_type
-# @macro id: タイプid。選択中ならそのタイプが受け付けるcategoryを1件ずつフラグへ立てる
+# 選択中ならそのタイプが受け付けるcategoryを1件ずつフラグへ立てる
+# @input
+#   macro {id}
+#       タイプid
+# @within function test:battle/ui/skill_effect_categories_loop
 
 $execute unless data storage test: registry_work.combo.type_flags{$(id):1b} run return 0
 

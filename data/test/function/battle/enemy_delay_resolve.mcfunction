@@ -1,5 +1,7 @@
 #> test:battle/enemy_delay_resolve
-# @s = 戦闘マーカー。間が空けた後、実際に手番の敵へ行動させる
+# 間が空けた後、実際に手番の敵へ行動させる
+# @context 戦闘マーカー
+# @within function test:battle/enemy_delay_tick
 
 scoreboard players operation #battle_turn test.battle.id = @s test.battle.id
 scoreboard players operation #battle_turn test.battle.current_turn = @s test.battle.current_turn

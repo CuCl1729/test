@@ -1,5 +1,10 @@
 #> test:quest/list_one
-# @s = プレイヤー。@macro id: クエスト。受けていれば「名前(メイン): 段階の説明 数/必要数」を出す
+# 受けていれば「名前(メイン): 段階の説明 数/必要数」を出す
+# @context プレイヤー
+# @input
+#   macro {id}
+#       クエスト
+# @within function test:quest/list_loop
 
 $function test:quest/st_get {id:"$(id)"}
 execute unless data storage test: quest_work.st{state:"active"} run return 0

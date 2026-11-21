@@ -1,5 +1,9 @@
 #> test:smith/fuse_damage_el
-# @macro el: 属性。2本目にその属性があれば、1本目に無ければ写し、あれば項目ごとに高い方
+# 2本目にその属性があれば、1本目に無ければ写し、あれば項目ごとに高い方
+# @input
+#   macro {el}
+#       属性
+# @within function test:smith/fuse_damage
 $execute unless data storage test: smith.bd.damage.$(el) run return 0
 $execute unless data storage test: smith.cd.damage.$(el) run return run data modify storage test: smith.cd.damage.$(el) set from storage test: smith.bd.damage.$(el)
 $function test:smith/fuse_damage_field {el:"$(el)",f:"atk"}

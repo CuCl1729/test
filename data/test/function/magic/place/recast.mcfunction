@@ -1,6 +1,8 @@
 #> test:magic/place/recast
-# @s = 詠唱者。magic.player.uid の魔法の、自分が置いた「再使用で」の設置物か、飛んでいる「再使用で」の弾があれば
+# magic.player.uid の魔法の、自分が置いた「再使用で」の設置物か、飛んでいる「再使用で」の弾があれば
 # 全部起動して 1 を返す(無ければ 0)
+# @context 詠唱者
+# @within function test:action/cast
 scoreboard players set #recast_fired test.temporary 0
 scoreboard players operation #recast_owner test.temporary = @s OhMyDatID
 execute store result score #recast_uid test.temporary run data get storage test: magic.player.uid

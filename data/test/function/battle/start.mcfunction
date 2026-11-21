@@ -1,5 +1,8 @@
 #> test:battle/start
-# @s = 戦闘のきっかけとなったエンティティ(ターン制マップ側)
+# @context 戦闘のきっかけとなったエンティティ(ターン制マップ側)
+# @within
+#   function test:action/finish
+#   function test:battle/field_ai/contact
 
 execute if score @s test.battle.id matches 1.. run return 0
 

@@ -1,7 +1,10 @@
 #> test:magic/crafter/validate_type
-# @macro id: 検査するタイプid
 # このタイプが使われていなければ何もしない。使われていれば、conflictsに載っているタイプも
 # 一緒に使われていないかを1件ずつ調べる
+# @input
+#   macro {id}
+#       検査するタイプid
+# @within function test:magic/crafter/validate_loop
 
 $execute unless data storage test: registry_work.combo.type_flags{$(id):1b} run return 0
 

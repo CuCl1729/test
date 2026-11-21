@@ -1,7 +1,9 @@
 #> test:machine/ghost/update
-# @s = 機械のマーカー(実行位置は核の中心。#machine_owner = この機械の番号)。足りない位置(machine_work.missing)に
+# 足りない位置(machine_work.missing)に
 # ゴースト(block_display、tag=machine_ghost、test.machine.id が持ち主の番号)を出し、埋まった位置のものは消す。
 # 近くに人がいなければ全部消す。見せるブロックは見つかった筐体の種類(無ければ asset.casing_ids の最初)。種類が変わったら作り直す
+# @context 機械のマーカー(実行位置は核の中心。#machine_owner = この機械の番号)
+# @within function test:machine/tick_second
 
 data modify storage test: machine_work.ghost_casing set from storage test: machine_work.casing
 execute if data storage test: machine_work{casing:""} run data modify storage test: machine_work.ghost_casing set from storage test: asset.casing_ids[0]

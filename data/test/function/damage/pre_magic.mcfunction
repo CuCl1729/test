@@ -1,4 +1,6 @@
+#> test:damage/pre_magic
 # 戦闘中のアイテム式UIでは計算し直さない(test:status/refresh)
+# @within function test:magic/prepare_damage
 function test:status/refresh {status:"atk"}
 function test:status/refresh {status:"hp_max"}
 function test:status/refresh {status:"def"}

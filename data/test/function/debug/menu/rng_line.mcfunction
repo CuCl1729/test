@@ -1,6 +1,10 @@
 #> test:debug/menu/rng_line
-# @macro key/label/range: 抽選1つぶんの宣言。storage test: debug_work.rng_entryにも同じものが入っている(fixableの判定用)
+# storage test: debug_work.rng_entryにも同じものが入っている(fixableの判定用)
 # 1行目に今の状態(ランダム/固定、覚えているシード)、2行目に操作ボタンを出す
+# @input
+#   macro {key, label, range}
+#       抽選1つぶんの宣言
+# @within function test:debug/menu/rng_loop
 
 # 状態の文字列を組み立てる(値・シードは無ければnbtコンポーネントが空になるので、見出しの文字だけ出し分ける)。
 # 文字列タグをnbtコンポーネントでそのまま出すと引用符付きで表示されるため、見出しはテキストコンポーネントの

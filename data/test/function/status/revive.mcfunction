@@ -1,7 +1,17 @@
 #> test:status/revive
-# @s = 倒れたプレイヤー。@macro percent: 戻すHP(最大HPの何%。最低1)。HPを戻して起こす。
+# HPを戻して起こす。
 # ターン制では HP が1以上になれば次から手番が回ってくる。リアルタイムではダウン(downed)も終える。
 # 起こしたら1、倒れていなければ0を返す(蘇生の消耗品・魔法・職業スキルで共通)
+# @context 倒れたプレイヤー
+# @input
+#   macro {percent}
+#       戻すHP(最大HPの何%。最低1)
+# @within
+#   function test:battle/action/job_skill/handler/revive
+#   function test:battle/action/skill_cast/apply_aoe
+#   function test:consumable/effect/revive
+#   function test:job/skill/handler/revive
+#   function test:magic/aoe/revive
 
 execute if score @s test.status.hp matches 1.. run return 0
 

@@ -1,5 +1,5 @@
 #> test:buff/prepare
-# @s = 効果を受ける側(recipient)。storage test: buff_prepare.arg =
+# storage test: buff_prepare.arg =
 #   {id:"<バフid>",caster:<発生元の OhMyDatID / 無いなら -1>,caster_uuid?:<発生元の本物の UUID>,last_refs:{…}}
 #   caster_uuid を渡すと、IDが同じでも身元が違う実体は発生元と認めず last_refs に落ちる。
 #   成功したときは actor が決めた身元を eff.caster_uuid に凍らせる(caster は今までどおりID)
@@ -14,6 +14,8 @@
 # 効果行は値の写しで、あとから引く遅延参照ではない。スプレッドシートを直して再生成しても、
 # 既に掛かっている分の関数パス・resource・type・行の数が変わらないようにするため。
 # 行番号(row)は定義内の0始まりの並び順で、同じ種類の行を別々に宣言したものは別々のまま残る
+# @context 効果を受ける側(recipient)
+# @within function test:buff/runtime/freeze
 
 scoreboard players set #bp_i test.buff.work 0
 data remove storage test: buff_prepare.result

@@ -1,9 +1,11 @@
 #> test:magic/root/open
-# @s = 詠唱者。magic.player = 唱えた最初の段(magic.player.chain が後続、magic.player.cast が今回の通し番号)。
+# magic.player = 唱えた最初の段(magic.player.chain が後続、magic.player.cast が今回の通し番号)。
 # つないだ先(コピー)のどこかに「一定間隔」があるか、連続+投射の段のすぐ先が「着弾」であれば、
 # 今回のキャスト(cast)を発動ルートとして開く(上限は asset.config.magic_root_max_alive。繰り返す魔法すべてで共通。
 # 数えるのは子ステージが出す持続物のみ)。無ければ数える必要が無いので何もしない。
 # 元のmagic.player.chainは読むだけで変更しない
+# @context 詠唱者
+# @within function test:action/cast
 data remove storage test: magic.player.root
 execute unless data storage test: magic.player.chain[0] run return 0
 

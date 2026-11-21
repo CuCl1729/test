@@ -1,6 +1,10 @@
 #> test:battle/enemy_ai/gimmick/curse
-# @s = 手番の敵。@macro buff/stacks/chance/target: プレイヤーに付けるバフ・段数・確率(%)・
 # 対象(one=一番近い1人 / all=全員)。プレイヤーにデバフをかける
+# @context 手番の敵
+# @input
+#   macro {buff, stacks, chance, target}
+#       プレイヤーに付けるバフ・段数・確率(%)・
+# @public
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は呪いをかけた！",color:dark_purple}]
 

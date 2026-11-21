@@ -1,7 +1,12 @@
 #> test:money/pay
-# @s = プレイヤー。@macro n: 払う金額。店の買い物と処理 money:- が使う。持っているコインと口座の合計が足りなければ何もせず0を返す。
+# 店の買い物と処理 money:- が使う。持っているコインと口座の合計が足りなければ何もせず0を返す。
 # 足りれば、持っているコインを全部消してその合計から払い、足りない分を口座から引く。コインが多ければお釣りをコインで返す(1を返す)。
 # コインを全部消してからお釣りを返すので、銅貨・銀貨・金貨の組み合わせは変わることがある(合計は正しい)
+# @context プレイヤー
+# @input
+#   macro {n}
+#       払う金額
+# @within function test:npc/cart/shop/buy_do
 
 $scoreboard players set #pn test.temporary $(n)
 execute store result score #pc test.temporary run function test:money/coins

@@ -1,5 +1,9 @@
 #> test:debug/give_pickaxes_loop
-# @s = プレイヤー。debug_work.give_queue のidのツルハシを1本ずつ渡す
+# debug_work.give_queue のidのツルハシを1本ずつ渡す
+# @context プレイヤー
+# @within
+#   function test:debug/give_pickaxes
+#   function test:debug/give_pickaxes_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 

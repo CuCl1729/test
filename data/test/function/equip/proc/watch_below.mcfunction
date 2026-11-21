@@ -1,7 +1,12 @@
 #> test:equip/proc/watch_below
-# @s = プレイヤー(at @s)。@macro id: イベント / stat・max: 見張るスコア test.status.<stat> と最大値 test.status.<max> /
 # percent: しきい値(最大値の何%)。stat×100 が max×percent を「下回った瞬間」に1回だけ id のイベントを予約する。
 # 下回っている間はタグ equip_below.<id> を持ち、しきい値以上に戻ったら外す(また発動できるようになる)。
+# @context プレイヤー(at @s)
+# @input
+#   macro {id, stat, max}
+#       イベント / stat・max: 見張るスコア test.status.<stat> と最大値 test.status.<max> /
+#   macro {percent}
+# @within function test:equip/proc/watch_check_entry
 
 $scoreboard players operation #watch_now test.temporary = @s test.status.$(stat)
 scoreboard players operation #watch_now test.temporary *= #100 test.constant

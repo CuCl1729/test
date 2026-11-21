@@ -1,7 +1,8 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/recipe/generated/recipes
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # カスタムクラフターのレシピ(スプレッドシートの「レシピ」タブ)。asset.recipe.<id> = {id, name, shape_text, mat_text, out:{kind,id,count}, pred, locked?, inputs}、
 # asset.recipe_index."<9マスのキー>" = {recipe, need:[9マスの必要数]}(形を3×3の置ける位置すべてに置いたもの)。作るのは test:craft/custom/
+# @within function test:init/**
 
 data modify storage test: asset.recipe.factory_key set value {id:"factory_key",name:"工場の鍵",shape_text:".a./.a./.b.",mat_text:"a=material:copper_ingot; b=material:iron_ingot",out:{kind:"factory_key",id:"factory_key",count:1},pred:"*[minecraft:custom_data~{test:{factory_key:1b}}]",inputs:[{kind:"material",id:"copper_ingot",count:2},{kind:"material",id:"iron_ingot",count:1}]}
 data modify storage test: asset.recipe_ids append value "factory_key"

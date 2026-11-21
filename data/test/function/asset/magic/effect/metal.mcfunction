@@ -1,3 +1,7 @@
+#> test:asset/magic/effect/metal
+# @input
+#   macro {base, cost}
+# @within function test:asset/magic/run
 data modify storage test: magic.loot.status.effect append value "metal"
 
 # setではなくmergeを使う。setだとdata.magic.metalコンパウンド全体を上書きしてしまい、

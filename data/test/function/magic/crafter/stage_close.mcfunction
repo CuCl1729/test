@@ -1,6 +1,10 @@
 #> test:magic/crafter/stage_close
-# @s = クラフター本体。registry_work.stage_ids(今の段の要素)を今までどおり1つの status に組み立て、
+# registry_work.stage_ids(今の段の要素)を今までどおり1つの status に組み立て、
 # 段の決まりを確かめて registry_work.stages に積む
+# @context クラフター本体
+# @within
+#   function test:magic/crafter/stage_link
+#   function test:magic/recipe/compile
 function test:asset/magic/reset
 data modify storage test: registry_work.build_queue set from storage test: registry_work.stage_ids
 function test:magic/crafter/build_effect_loop

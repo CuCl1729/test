@@ -1,7 +1,13 @@
 #> test:magic/prepare_damage
-# @s = 詠唱者。magic.player から属性ダメージ(@s test.<属性>_damage)を決める。
+# magic.player から属性ダメージ(@s test.<属性>_damage)を決める。
 # 魔法の与ダメ補正(magic_damage_bonus)→ test:damage/pre_magic → 神秘(effect_damage)の順。
 # リアルタイムの test:magic/ とターン制(test:battle/action/skill_cast/prepare_damage)の両方で使う
+# @context 詠唱者
+# @within
+#   function test:action/cast
+#   function test:battle/action/skill_cast/prepare_damage
+#   function test:magic/beam/tick
+#   function test:magic/chain/start
 
 # 前回の武器弾のaction_hitが残っていると、今回の呪文(純粋な魔法)に誤って引き継がれるため先に消す
 data remove storage test: action_hit

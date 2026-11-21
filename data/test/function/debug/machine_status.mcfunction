@@ -1,5 +1,7 @@
 #> test:debug/machine_status
-# @s = プレイヤー。16ブロック以内の機械の状態(形・燃料の残り・処理中のもの・進み具合)を1台ずつ出す
+# 16ブロック以内の機械の状態(形・燃料の残り・処理中のもの・進み具合)を1台ずつ出す
+# @context プレイヤー
+# @within function test:debug/menu/page/machine
 
 tag @s add debug_machine_viewer
 tellraw @s {text:"― 近くの機械 ―",color:"gold"}

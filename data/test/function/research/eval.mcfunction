@@ -1,7 +1,14 @@
 #> test:research/eval
-# @s = プレイヤー(oh_my_dat は @s を指している)。@macro id: 研究のid。条件を調べ、GUIに置くアイテムを research_work.item に作る。
+# 条件を調べ、GUIに置くアイテムを research_work.item に作る。
 #   #rs_done = 済なら1、#rs_ok = 条件を全部満たしていれば1、research_work.missing = 最初に足りなかったもの(短い文)。
 #   説明文は コスト・前提・観測・知識 の順に1行ずつ(満たしていれば緑、足りなければ赤)。済なら条件は出さない
+# @context プレイヤー(oh_my_dat は @s を指している)
+# @input
+#   macro {id}
+#       研究のid
+# @within
+#   function test:craft/magic/research/populate_top_slot
+#   function test:research/try
 
 $data modify storage test: research_work.def set from storage test: asset.research.$(id)
 data modify storage test: research_work.lore set value []

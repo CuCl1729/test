@@ -1,5 +1,8 @@
 #> test:buff/actor/stat_take
 # 内部。work.stats(ステータス名の文字列の一覧)を1件ずつ取り、マクロ引数にできる複合へ移して stat_one を呼ぶ
+# @within
+#   function test:buff/actor/stat_loop
+#   function test:buff/actor/stat_take
 
 execute unless data storage test: buff_actor.work.stats[0] run return 0
 

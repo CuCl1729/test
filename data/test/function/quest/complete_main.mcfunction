@@ -1,5 +1,9 @@
 #> test:quest/complete_main
-# @macro id: 完了したメインクエスト。報酬をパーティの全員に行い、全員に知らせる
+# 報酬をパーティの全員に行い、全員に知らせる
+# @input
+#   macro {id}
+#       完了したメインクエスト
+# @within function test:quest/complete
 
 $execute as @a at @s run function test:quest/reward {id:"$(id)"}
 $tellraw @a [{text:"クエスト完了: ",color:"gold"},{storage:"test:",nbt:"asset.quest.$(id).name",interpret:true,color:"white"}]

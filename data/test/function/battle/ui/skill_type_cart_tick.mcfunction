@@ -1,7 +1,11 @@
 #> test:battle/ui/skill_type_cart_tick
-# @s = タイプ選択トロッコ本体(test:tickから毎tick呼ばれる)。自分のスロットが取られたか確認する
+# 自分のスロットが取られたか確認する
 # 現在の手番と、取ったボタンの印を照合して入力を受け付ける。
 # スロット番号とタイプidの対応はpopulate時にdata.turn.type_slotへ控えてある
+# @context タイプ選択トロッコ本体(test:tickから毎tick呼ばれる)
+# @within
+#   function test:battle/ui/skill_inventory_changed
+#   function test:tick
 
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.skill_type[{Slot:0b}] unless entity @s[nbt={Items:[{Slot:0b}]}] run return run function test:battle/ui/cart_pick {screen:"skill_type",slot:0,action:"skill_type_minecart_toggle"}
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.skill_type[{Slot:1b}] unless entity @s[nbt={Items:[{Slot:1b}]}] run return run function test:battle/ui/cart_pick {screen:"skill_type",slot:1,action:"skill_type_minecart_toggle"}

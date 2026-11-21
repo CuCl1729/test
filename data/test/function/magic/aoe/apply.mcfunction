@@ -1,6 +1,11 @@
 #> test:magic/aoe/apply
 # scanで拾った対象(hitタグ)へ、組み合わせた効果をまとめて適用する。
 # 攻撃効果は敵へ、回復効果は味方(プレイヤー)へ適用する
+# @within
+#   function test:magic/aoe/cast_body
+#   function test:magic/beam/ray_end
+#   function test:magic/field/pulse_body
+#   function test:projectile/burst
 
 # 旧剣AoE(武器コンテキストの明示的cone)はscan側で既に薙ぎ払いのパーティクル/音を出しているため、
 # ここでの爆発演出は二重発生になる。他のcone/魔法AoEでは従来通り鳴らす

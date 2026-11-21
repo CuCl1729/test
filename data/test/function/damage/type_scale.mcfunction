@@ -1,7 +1,14 @@
 #> test:damage/type_scale
-# @s = ダメージを受ける側。@macro type: fire | water | wood | metal | earth | physics
 # #victim test.<type>_damage(攻撃側の補正を掛けた生のダメージ)に、耐性・被ダメージ増加率・防御の通過倍率
 # (先に test:damage/def_rate)を掛ける。HPは引かない。test:damage/apply_type とバフの属性付きダメージが共有する
+# @context ダメージを受ける側
+# @input
+#   macro {type}
+#       fire | water | wood | metal | earth | physics
+# @within
+#   function test:buff/resource/mitigate_unit
+#   function test:damage/apply_type
+#   function test:enchant/extra_one
 
 $scoreboard players operation #victim test.$(type)_resist = @s test.$(type)_resist
 $scoreboard players operation #victim test.$(type)_damage_inc.bonus = @s test.$(type)_damage_inc.bonus

@@ -1,9 +1,13 @@
 #> test:craft/equip_magic/apply_item_def
-# @s = 付与台マーカー。@macro index/slot/id: 枠の番号・スロット・消耗品のid。
 # 枠を kind:"item" にして「どの消耗品を使うか」だけを設定する。枠にアイテムそのものは入れないので、
 # 置いた消耗品は消費せずにスロットに残す(使うときはプレイヤーの持ち物から1個減らす)。
 # 残った消耗品は次の装備にも入るので、同じ消耗品が設定済みの枠には何もしない。
 # 魔法が入っていた枠を上書きしたときは、魔法が戻らないことを知らせる
+# @context 付与台マーカー
+# @input
+#   macro {index, slot, id}
+#       枠の番号・スロット・消耗品のid
+# @within function test:craft/equip_magic/apply_item
 
 $execute unless data storage test: asset.consumable.$(id) run return run tellraw @a[distance=..6] {text:"この消耗品は定義が見つからないため設定できません",color:"red"}
 

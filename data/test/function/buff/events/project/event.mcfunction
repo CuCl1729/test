@@ -1,6 +1,9 @@
 #> test:buff/events/project/event
 # 内部。先頭のイベントを1件取り出して仕事へ写し、events が尽きるまで自分を呼び直す。
 # groups/units は1イベントごとの作業台なので、取り出した直後に空へ戻す
+# @within
+#   function test:buff/events/project
+#   function test:buff/events/project/event
 
 data remove storage test: buff_project.work.ev
 data modify storage test: buff_project.work.ev set from storage test: buff_project.work.events[0]

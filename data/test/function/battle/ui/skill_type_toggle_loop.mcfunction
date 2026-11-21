@@ -1,5 +1,9 @@
 #> test:battle/ui/skill_type_toggle_loop
-# @s = タイプをトグルしたプレイヤー。クリックされた番号(#skill_select)に対応するタイプを探して切り替える
+# クリックされた番号(#skill_select)に対応するタイプを探して切り替える
+# @context タイプをトグルしたプレイヤー
+# @within
+#   function test:battle/ui/skill_resolve
+#   function test:battle/ui/skill_type_toggle_loop
 
 execute unless data storage test: registry_work.type_queue[-1] run return 0
 

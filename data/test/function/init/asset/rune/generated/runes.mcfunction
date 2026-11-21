@@ -1,8 +1,9 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/rune/generated/runes
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # ルーンの宣言(スプレッドシートの「アイテム」タブの種類「ルーン」)。asset.rune.<id> = {item, name, status:[{type,value}…]}。
 # 付与台(craft/equip_magic/)で装備の自動発動の枠に入れると、statusが枠に写され、常に能力を上げる。
 # asset.rune_ids は全種類のidの一覧(デバッグで配るときに使う)
+# @within function test:init/**
 
 data modify storage test: asset.rune.power_rune set value {item:"amethyst_shard",name:"力のルーン",status:[{type:"atk_m",value:5}]}
 data modify storage test: asset.rune_ids append value "power_rune"

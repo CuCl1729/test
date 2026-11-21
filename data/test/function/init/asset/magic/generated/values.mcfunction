@@ -1,7 +1,8 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/magic/generated/values
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # 魔法の要素の数値(スプレッドシートの「魔法の数値」タブ)。手書きの一覧(init/asset/magic/types・effects)に cost と params を足す。
 # test:asset/magic/run が params と cost を asset/magic/<folder>/<id> にマクロ引数として渡す
+# @within function test:init/**
 
 data modify storage test: asset.magic.types[{id:"self"}] merge value {cost:20,params:{}}
 data modify storage test: asset.magic.types[{id:"projectile"}] merge value {cost:50,params:{speed:100,range:20}}

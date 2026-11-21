@@ -1,6 +1,7 @@
 #> test:battle/ui/skill_type_confirm
-# @s = タイプ選択を決定したプレイヤー(チャット式/トロッコ式共通)
 # 選択の組み合わせを検証し、妥当ならデリバリタイプを控えて効果選択へ進む
+# @context タイプ選択を決定したプレイヤー(チャット式/トロッコ式共通)
+# @within function test:battle/ui/skill_resolve
 
 function #oh_my_dat:please
 

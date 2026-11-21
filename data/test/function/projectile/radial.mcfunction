@@ -1,5 +1,6 @@
 #> test:projectile/radial
 # 起動ごとに水平の基準角を抽選し、各弾を基準角 + 360 × index / count に向ける。
+# @within function test:projectile/shot
 execute store result score #radial_count test.temporary run function test:magic/root/burst_count
 execute if score #radial_count test.temporary matches ..0 run return 0
 

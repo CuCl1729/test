@@ -1,6 +1,10 @@
+#> test:asset/magic/effect/atk_up
 # 攻撃力上昇のバフを付与する効果。クラフト中に使われた素材の個数(戦闘中は選択回数)ぶん
 # スタックが増え、3個まで重ねがけできる(#atk_up_stackはtest:asset/magic/resetで0リセットされる)
 # 加算するかどうかを先に確定させてから増やす(先に増やすと後続の行が増やした後の値を見てしまうため)
+# @input
+#   macro {max_stacks, cost}
+# @within function test:asset/magic/run
 scoreboard players set #atk_up_apply test.temporary 0
 $execute unless score #atk_up_stack test.temporary matches $(max_stacks).. run scoreboard players set #atk_up_apply test.temporary 1
 

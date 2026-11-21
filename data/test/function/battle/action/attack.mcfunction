@@ -1,5 +1,11 @@
 #> test:battle/action/attack
-# @s = 行動を選んだ攻撃者。対象を決定してからtest:battle/action/attack_resolveへ進む
+# 対象を決定してからtest:battle/action/attack_resolveへ進む
+# @context 行動を選んだ攻撃者
+# @within
+#   function test:battle/enemy_ai/decide
+#   function test:battle/enemy_ai/gimmick/enrage
+#   function test:battle/ui/chat_select
+#   function test:battle/ui/item_select
 
 # 敵(プレイヤーでない)の場合は今まで通り最も近いプレイヤーを自動選択する
 execute unless entity @s[type=player] as @a[tag=battle_member,distance=..64,scores={test.status.hp=1..},sort=nearest,limit=1] run tag @s add battle_target

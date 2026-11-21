@@ -1,6 +1,13 @@
 #> test:item/consumable/build
-# @macro id: 消耗品のid。asset.consumable.<id> の定義から、消耗品のアイテムを storage test: loot.item に作る
+# asset.consumable.<id> の定義から、消耗品のアイテムを storage test: loot.item に作る
 # (個数は呼び出し側が loot.item.count に入れ、渡すのは test:loot/give)。定義が無いidなら0、作れたら1を返す
+# @input
+#   macro {id}
+#       消耗品のid
+# @within
+#   function test:battle/ui/item_minecart_populate_slot
+#   function test:craft/custom/out/consumable
+#   function test:debug/give_consumable
 
 $execute unless data storage test: asset.consumable.$(id) run return 0
 

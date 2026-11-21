@@ -1,6 +1,9 @@
 #> test:battle/enemy_ai/gimmick_filter_loop
 # enemy_ai_work.gimmick_queue(data.ai.gimmicksのコピー)を末尾から取り出し、
 # 使用条件を満たすものだけ enemy_ai_work.candidates へ積む
+# @within
+#   function test:battle/enemy_ai/decide
+#   function test:battle/enemy_ai/gimmick_filter_loop
 
 execute unless data storage test: enemy_ai_work.gimmick_queue[-1] run return 0
 

@@ -1,5 +1,6 @@
 #> test:smith/write_mirror
 # 1つ目の右クリックの技を test.weapon_action と weapon[] の aoe_angle・aoe_multiplier・aoe_mp_cost に写す
+# @within function test:smith/write
 data modify storage test: smith.cd.test.weapon_action set from storage test: smith.cd.test.weapon_actions[0].action
 data modify storage test: smith.cd.test merge value {right_click:true,aoe_attack:1b}
 execute unless data storage test: smith.cd.weapon run data modify storage test: smith.cd.weapon set value []

@@ -1,5 +1,6 @@
 #> test:ui/status/check
-# @s = ステータスを確認したいプレイヤー
+# @context ステータスを確認したいプレイヤー
+# @within function test:trigger/right_click/mainhand
 
 tellraw @s [{text:"==== ステータス ====",color:gold}]
 tellraw @s ["",{text:"Lv.",color:gray},{score:{name:"@s",objective:"test.status.level"},color:aqua},{text:"  EXP:",color:gray},{score:{name:"@s",objective:"test.status.exp"},color:aqua},{text:"  SP:",color:gray},{score:{name:"@s",objective:"test.status.skill_point"},color:aqua}]

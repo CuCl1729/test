@@ -1,6 +1,12 @@
 #> test:projectile/event_type
-# @s = イベントが起きた投射体。@macro id: タイプid  @macro event: イベント名
 # 投射体がそのタイプを持ち、かつレジストリでそのイベントを宣言していればハンドラを呼ぶ
+# @context イベントが起きた投射体
+# @input
+#   macro {id}
+#       タイプid
+#   macro {event}
+#       イベント名
+# @within function test:projectile/event_loop
 
 $execute unless entity @s[tag=$(id)] run return 0
 $execute unless data storage test: asset.magic.types[{id:"$(id)"}].projectile_events.$(event) run return 0

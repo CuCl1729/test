@@ -1,5 +1,9 @@
 #> test:debug/research_all_loop
-# @s = プレイヤー。debug_work.give_queue(asset.research_ids のコピー)を1件ずつ済にする
+# debug_work.give_queue(asset.research_ids のコピー)を1件ずつ済にする
+# @context プレイヤー
+# @within
+#   function test:debug/research_all
+#   function test:debug/research_all_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 data modify storage test: debug_work.sa set value {id:""}

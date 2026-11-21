@@ -1,7 +1,10 @@
 #> test:magic/beam/link/dispatch
-# @macro owner/dimension/x/y/z/yaw/pitch (storage test: beam_event_work をそのまま渡される)。
 # 空の chain は無視する。持ち主が同じ次元に居て、hp1以上・ダウンしておらず、バトル中でなければ、
 # 捕まえた位置・向きのままその場でこの段を始める(持ち主の足元には飛ばさない)
+# @input
+#   macro {owner, dimension, x, y, z, yaw, pitch}
+#       beam_event_work をそのまま渡される)
+# @within function test:magic/beam/link/drain
 execute unless data storage test: beam_event_work.chain[0] run return 0
 
 data remove storage test: chain_work.next

@@ -1,6 +1,7 @@
 #> test:enchant/apply_weapon
 # ench_work.item(武器)に、抽選した一覧(test.enchants)と効果の合計(test.ench)を持たせて storage test: loot.item に置く。
 # 武器は合成でレベルが変わるので、効果は使うときに test.ench から読む(武器の数値には混ぜない)
+# @within function test:enchant/craft
 data modify storage test: loot.item set from storage test: ench_work.item
 data modify storage test: loot.item.components."minecraft:custom_data".test.enchants set from storage test: ench_work.list
 data modify storage test: loot.item.components."minecraft:custom_data".test.ench set from storage test: ench_work.sum

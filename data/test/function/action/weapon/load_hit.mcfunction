@@ -6,6 +6,10 @@
 # 発射済みの武器弾や多段ヒットで手替え前の毒武器などが正しく適用できる。
 # #damage のダメージ6チャンネルは呼び出し元がビーム/フィールドパルス用に既に調整済みのため
 # ここでは一切書き換えない。武器の記録でなければ何もせず return 0。
+# @within
+#   function test:magic/aoe/cast_body
+#   function test:magic/beam/prepare
+#   function test:projectile/move_body
 
 execute unless data storage test: action_hit{kind:"weapon"} run return 0
 

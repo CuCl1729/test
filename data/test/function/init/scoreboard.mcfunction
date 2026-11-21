@@ -1,6 +1,9 @@
 #> test:init/scoreboard
 #
 # @Within function test:init/
+# @input
+#   macro {status}
+# @within function test:init/
 
 scoreboard objectives add test.X0 dummy
 scoreboard objectives add test.impulse.x dummy

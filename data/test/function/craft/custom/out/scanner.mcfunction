@@ -1,4 +1,11 @@
 #> test:craft/custom/out/scanner
-# @macro id: (使わない)。観測鏡。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# 観測鏡。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# @input
+#   macro {id}
+#       (使わない)
+# @within
+#   function test:craft/custom/build_result
+#   function test:npc/cart/shop/buy_do
+#   function test:npc/cart/shop/display
 
 function test:item/scanner/build

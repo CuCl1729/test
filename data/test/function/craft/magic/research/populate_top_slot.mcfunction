@@ -1,6 +1,10 @@
 #> test:craft/magic/research/populate_top_slot
-# @s = 研究ステーション本体。@macro id/slot: 研究のidと詰め先スロット番号。
 # 近くのプレイヤーについて条件を調べ(test:research/eval が research_work.item を作る)、そのアイテムを置く
+# @context 研究ステーション本体
+# @input
+#   macro {id, slot}
+#       研究のidと詰め先スロット番号
+# @within function test:craft/magic/research/populate_top_slot_loop
 
 data modify entity @s data.research_ui.page_ids append value ""
 $data modify entity @s data.research_ui.page_ids[-1] set value "$(id)"

@@ -1,7 +1,10 @@
 #> test:item/weapon/lore/damage_line
-# @macro elem/icon/label/color: 属性1つぶんの表示定義(loot.table.element_display)。
 # damage.<elem>にある係数だけを「攻撃力の200% + HPの10% + 防御力の5% + 200」の形で並べる
 # (係数の意味はtest:damage/pre_attackと同じ。atk/hp_max/defは%、baseは固定値)
+# @input
+#   macro {elem, icon, label, color}
+#       属性1つぶんの表示定義(loot.table.element_display)
+# @within function test:item/weapon/lore/section_performance
 
 $execute unless data storage test: lore_work.data.damage.$(elem) run return 0
 

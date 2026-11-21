@@ -1,6 +1,12 @@
 #> test:gather/place/point
-# @macro id: ポイントのid。定義(gather_world.point.<id> + 採取物の見た目)を作り、test:action と test:turn のそれぞれで置く。
+# 定義(gather_world.point.<id> + 採取物の見た目)を作り、test:action と test:turn のそれぞれで置く。
 # 採取物がシートから消えていれば置かない
+# @input
+#   macro {id}
+#       ポイントのid
+# @within
+#   function test:gather/egg/add
+#   function test:gather/place/loop
 $data modify storage test: gather_work.p set from storage test: gather_world.point.$(id)
 function test:gather/place/def with storage test: gather_work.p
 execute unless data storage test: gather_work.p.block run return 0

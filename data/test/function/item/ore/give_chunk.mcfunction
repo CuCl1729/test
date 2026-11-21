@@ -1,5 +1,12 @@
 #> test:item/ore/give_chunk
-# @s = 受け取るプレイヤー。@macro id/rare: 原石の種類とレア度。#ore_give_left 個のうち最大64個を渡し、残りがあれば繰り返す
+# #ore_give_left 個のうち最大64個を渡し、残りがあれば繰り返す
+# @context 受け取るプレイヤー
+# @input
+#   macro {id, rare}
+#       原石の種類とレア度
+# @within
+#   function test:item/ore/give
+#   function test:item/ore/give_chunk
 
 execute if score #ore_give_left test.temporary matches ..0 run return 0
 scoreboard players set #ore_chunk test.temporary 64

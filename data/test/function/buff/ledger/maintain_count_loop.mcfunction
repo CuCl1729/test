@@ -1,6 +1,11 @@
 #> test:buff/ledger/maintain_count_loop
-# @macro = buff_ledger.arg。work.scan を読み切って、この付与元の段数を #lg_have に数える。
 # 台帳には触らない(下見なので、連番が足りないときに何も壊さずに断れる)
+# @input
+#   macro {buff_ledger, arg, work, scan, lg_have}
+#   macro {src}
+# @within
+#   function test:buff/ledger/maintain
+#   function test:buff/ledger/maintain_count_loop
 
 execute unless data storage test: buff_ledger.work.scan[0] run return 0
 

@@ -1,6 +1,13 @@
 #> test:npc/cart/act/sell
-# @s = [売る] を取ったプレイヤー(売る人)。@macro cart/npc: トロッコの持ち主の番号と店員。売る枠のうち、この店が買い取るものを全部売って
+# 売る枠のうち、この店が買い取るものを全部売って
 # 売る人の口座に入れる。余りと、買い取らないものは、売る人に返す
+# @context [売る] を取ったプレイヤー(売る人)
+# @input
+#   macro {cart, npc}
+#       トロッコの持ち主の番号と店員
+# @within
+#   function test:npc/cart/click_act
+#   function test:npc/cart/populate_role
 
 tag @s add npc_cart_clicker
 scoreboard players set #sell_g test.temporary 0

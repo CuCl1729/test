@@ -1,6 +1,8 @@
 #> test:battle/action/attack_hit
-# @s = ダメージを受ける対象(1体)。攻撃者は一時タグbattle_attackerで参照する。範囲攻撃で複数体を
+# 攻撃者は一時タグbattle_attackerで参照する。範囲攻撃で複数体を
 # 同時にループ処理する場合でも、対象ごとに個別のダメージ計算・メッセージ表示を行うための共通処理
+# @context ダメージを受ける対象(1体)
+# @within function test:battle/ui/item_select
 
 function test:damage/
 

@@ -1,7 +1,13 @@
 #> test:battle/action/skill_cast/apply_projectile
-# @s = 詠唱者。@e[tag=battle_target] = 決定済みの対象(1体)。組み立て済みの magic.player で魔法ダメージを与え、
+# @e[tag=battle_target] = 決定済みの対象(1体)。組み立て済みの magic.player で魔法ダメージを与え、
 # 選んだデバフを付ける。手番の行動(projectile_resolve)と防具の自動発動(test:equip/proc/cast_battle)の両方で使う。
 # 手番は終えず、対象のタグも外さない(呼び出し元が行う)
+# @context 詠唱者
+# @within
+#   function test:battle/action/job_skill/magic/resolve
+#   function test:battle/action/skill_cast/projectile_resolve
+#   function test:battle/action/weapon_skill/fire
+#   function test:equip/proc/cast_battle_projectile
 
 # リアルタイム専用の要素(battle:0b)は払う前に拒否する
 execute unless function test:magic/battle_allowed run return 0

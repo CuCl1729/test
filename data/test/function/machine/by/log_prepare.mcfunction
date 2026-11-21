@@ -1,5 +1,6 @@
 #> test:machine/by/log_prepare
 # 副産物の1行の抽選結果を test:debug/log に出す(#by_roll / #by_c / #by_hit と machine_work.by[0])
+# @within function test:machine/by/loop
 
 data modify storage test: machine_work.log set value {key:"",material:"",roll:0,chance:0,result:"出ない"}
 data modify storage test: machine_work.log.key set from storage test: machine_work.by_arg.key

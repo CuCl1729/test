@@ -2,6 +2,7 @@
 # 内部。work.row の数値行を既存の eval/evaluate で一度だけ評価して value を足す。
 # 小計の0クランプ・行ごとのmax・符号(既定1)は evaluate 側の決まったままで、ここでは何も変えない
 # (heal/damage に max は無い。コンパイル時点で禁じてある)
+# @within function test:buff/prepare/row_loop
 
 data modify storage test: buff_eval.arg set value {terms:[],flat:0}
 data modify storage test: buff_eval.arg.refs set from storage test: buff_prepare.work.refs

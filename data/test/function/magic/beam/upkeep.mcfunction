@@ -1,5 +1,5 @@
 #> test:magic/beam/upkeep
-# @s = ビームを出しているプレイヤー。押していた tick の回数ぶん(#beam_owed)の維持MPを払う。
+# 押していた tick の回数ぶん(#beam_owed)の維持MPを払う。
 # 払えなければ 0 を返す(= 全部止める)。払えなかったときは何も減らさない(端数も進めない)。
 #
 # 表示の数値は「1本・1秒あたり」なので、1 tick ぶんは 毎秒 × 本数 ÷ 20。
@@ -7,6 +7,8 @@
 # (捨てると、押してすぐ離すのを繰り返して実質無料で撃ててしまう)。
 # 端数は必ずプレイヤー個人の値として読む: 未設定のままだと作業用の値が別のプレイヤーのぶんを
 # 引き継いでしまうため、ここで0に作っておく
+# @context ビームを出しているプレイヤー
+# @within function test:magic/beam/tick
 execute unless score @s test.magic.mp_frac matches -2147483648..2147483647 run scoreboard players set @s test.magic.mp_frac 0
 
 scoreboard players set #beam_rate test.temporary 0

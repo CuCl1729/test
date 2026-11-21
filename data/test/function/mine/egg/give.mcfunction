@@ -1,6 +1,11 @@
 #> test:mine/egg/give
-# @s = 渡す相手。@macro id: 鉱脈のid。使った場所(その面の手前のブロックの角)に、両マップで鉱脈のアマスタを置く
+# 使った場所(その面の手前のブロックの角)に、両マップで鉱脈のアマスタを置く
 # スポーンエッグを渡す(使ったときは test:trigger/place → test:mine/egg/place)。名前はその鉱脈の原石
+# @context 渡す相手
+# @input
+#   macro {id}
+#       鉱脈のid
+# @within function test:debug/menu/vein_button
 data remove storage test: loot.item
 data modify storage test: loot.item.id set value "minecraft:silverfish_spawn_egg"
 $data modify storage test: loot.item.components.entity_data set value {id:"armor_stand",Tags:["vein_egg","summoned"],Marker:1b,Invisible:1b,data:{egg:"$(id)"}}

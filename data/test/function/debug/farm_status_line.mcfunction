@@ -1,5 +1,10 @@
 #> test:debug/farm_status_line
-# @s = 魔法作物。@macro id/stage/next_at: 状態。育ちきるまでの秒数 = (next_at − 今 + (last − stage − 1) × step) ÷ 20(育ちきっていれば0)
+# 育ちきるまでの秒数 = (next_at − 今 + (last − stage − 1) × step) ÷ 20(育ちきっていれば0)
+# @context 魔法作物
+# @input
+#   macro {id, stage, next_at}
+#       状態
+# @within function test:debug/farm_status
 
 $data modify storage test: farm_work.def set from storage test: asset.magic_crop.$(id)
 execute store result score #farm_last test.temporary run data get storage test: farm_work.def.last

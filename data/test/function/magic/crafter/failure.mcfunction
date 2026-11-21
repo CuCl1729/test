@@ -1,5 +1,7 @@
 #> test:magic/crafter/failure
-# @s = クラフター本体（アーマースタンド）。魔法作成失敗時の演出
+# 魔法作成失敗時の演出
+# @context クラフター本体（アーマースタンド）
+# @within function test:magic/crafter/click_craft
 
 playsound minecraft:block.barrel.close master @a[distance=..6] ~ ~ ~ 1 0.6
 

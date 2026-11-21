@@ -1,6 +1,8 @@
 #> test:magic/cont/self_spawn
-# @s = 持ち主。自己持続の印を置く。持ち主について回り、パルスごとに持ち主を回復する。
+# 自己持続の印を置く。持ち主について回り、パルスごとに持ち主を回復する。
 # 持ち主が居なくなったら(ログアウト・次元移動・死亡)終わる
+# @context 持ち主
+# @within function test:magic/combo/behavior/self_sustain
 scoreboard players operation #sustain_owner test.temporary = @s OhMyDatID
 
 # 同時に存在できる数の上限(つなぎ「一定間隔」の max_alive)。達していたら新しくは出さない

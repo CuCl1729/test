@@ -10,6 +10,11 @@
 #
 # require をすべて含み forbid を1つも含まない行が当たる。表に無い組み合わせは成立しない
 # (= 未定義の組み合わせは黙って既定動作に落ちず、必ず弾かれる)
+# @within
+#   function test:magic/chain/form
+#   function test:magic/crafter/stage_combo
+#   function test:magic/crafter/stage_link
+#   function test:magic/dispatch
 
 scoreboard players set #combo_found test.temporary 0
 data remove storage test: combo_work.hit

@@ -1,7 +1,9 @@
 #> test:battle/ui/active_skill_cart_tick
-# @s = アクティブスキル選択トロッコ本体(test:tickから毎tick呼ばれる)。取られたスロットを見て、
+# 取られたスロットを見て、
 # data.turn.active_skill_slotに控えておいた対応するスキルを発動する
 # (スロット番号とスキルの対応はpopulate時にdata.turn.active_skill_slotへ積んだ順のまま)
+# @context アクティブスキル選択トロッコ本体(test:tickから毎tick呼ばれる)
+# @within function test:tick
 
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.active_skill[{Slot:0b}] unless entity @s[nbt={Items:[{Slot:0b}]}] run return run function test:battle/ui/cart_pick {screen:"active_skill",slot:0,action:"active_skill_minecart_resolve"}
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.active_skill[{Slot:1b}] unless entity @s[nbt={Items:[{Slot:1b}]}] run return run function test:battle/ui/cart_pick {screen:"active_skill",slot:1,action:"active_skill_minecart_resolve"}

@@ -1,6 +1,7 @@
 #> test:buff/events/project/row
 # 内部。1行を groups へ振り分ける。配る種の行で、event がイベントと一致するものだけを拾う。
 # 同じ鍵(row+params)の候補は既存の group に合流させ、無ければ新しい group を作る
+# @within function test:buff/events/project/unit_step
 
 # 拾う種は function と資源の種(heal / damage。damage は防御無視の true も属性付きも)
 scoreboard players set #bq_res test.buff.work 0

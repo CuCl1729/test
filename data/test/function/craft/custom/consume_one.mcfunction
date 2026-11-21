@@ -1,5 +1,10 @@
 #> test:craft/custom/consume_one
-# 実行位置 = 樽。@macro slot/i: 材料の枠のスロットと、9マスの何番目か。need[i] 個減らし、0になったら消す
+# 実行位置 = 樽。
+# need[i] 個減らし、0になったら消す
+# @input
+#   macro {slot, i}
+#       材料の枠のスロットと、9マスの何番目か
+# @within function test:craft/custom/consume
 
 $execute store result score #cc_nd test.temporary run data get storage test: craft_work.match.need[$(i)]
 execute if score #cc_nd test.temporary matches ..0 run return 0

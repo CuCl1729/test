@@ -1,4 +1,10 @@
 #> test:debug/recipe_materials_give
-# @s = プレイヤー。@macro kind/id/count: 材料1種類(material / vanilla)
+# @context プレイヤー
+# @input
+#   macro {kind, id, count}
+#       材料1種類(material / vanilla)
+# @within
+#   function test:debug/recipe_materials_give
+#   function test:debug/recipe_materials_input
 
 $function test:debug/recipe_materials_$(kind) {id:"$(id)",count:$(count)}

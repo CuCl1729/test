@@ -1,6 +1,9 @@
 #> test:battle/setup
-# @s = 戦闘のきっかけとなったエンティティ(ターン制マップ側)
 # $(arena)=使用エリア番号 $(x)(y)(z)=そのエリアの座標
+# @context 戦闘のきっかけとなったエンティティ(ターン制マップ側)
+# @input
+#   macro {arena, x, y, z}
+# @within function test:battle/start
 
 $scoreboard players operation #arena_$(arena) test.arena.occupied = #battle test.battle.next_id
 $execute if score #log_battle test.debug.enabled matches 1 run function test:debug/trace/battle/setup {arena:$(arena)}

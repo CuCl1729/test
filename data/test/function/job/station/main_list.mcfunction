@@ -1,6 +1,8 @@
 #> test:job/station/main_list
-# @s = Jobステーション本体。一覧ビューでのクリック検知(スロット1〜7 ↔ data.job_ui.page_ids[0]〜[6]、
+# 一覧ビューでのクリック検知(スロット1〜7 ↔ data.job_ui.page_ids[0]〜[6]、
 # スロット0/8 = 前/次のページ。魔法台の研究と同じ形)
+# @context Jobステーション本体
+# @within function test:job/station/main
 
 execute unless entity @s[nbt={data:{job_ui:{page:0}}}] unless data block ~ ~ ~ Items[{Slot:0b}] run return run function test:job/station/click_arrow {dir:-1}
 execute if entity @s[nbt={data:{job_ui:{has_next:1b}}}] unless data block ~ ~ ~ Items[{Slot:8b}] run return run function test:job/station/click_arrow {dir:1}

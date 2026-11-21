@@ -1,10 +1,11 @@
 #> test:machine/tick_second
-# @s = 機械のマーカー(test:tick の1秒クロックから。実行位置は核の中心。ターン制のアリーナでは呼ばない)。
 # 読み込まれているチャンクの機械だけが動く(バニラのかまどと同じ)。
 # 1. 核が無ければ(レンチで壊されたら)エッグを落として消える
 # 2. 外側の26か所を判定する(test:machine/shape/check)。足りない位置には、近くに人がいればゴースト(ブロックディスプレイ)を出す
 # 3. 揃っていなければ止める(進み具合は残す): 未完成 / 筐体が混在 / 搬入口なし / 搬出口なし
 # 4. 揃っていれば動かす(test:machine/run)
+# @context 機械のマーカー(test:tick の1秒クロックから。実行位置は核の中心。ターン制のアリーナでは呼ばない)
+# @within function test:tick
 
 execute unless score @s test.machine.id matches 1.. run function test:machine/assign_id
 execute unless entity @s[tag=machine_bright] run function test:machine/brighten

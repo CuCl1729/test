@@ -1,7 +1,8 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/enchant/generated/enchants
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # エンチャント(スプレッドシートの「エンチャント」タブ)。asset.enchant.<id> = {id, name, target, weight, max, kind, params}。
 # asset.enchant_pool.<weapon|magic> = [{id, upto}] は重みの累計(1〜asset.enchant_total.<…> の目で、upto 以下の最初の行が出る)
+# @within function test:init/**
 
 data modify storage test: asset.enchant_pool set value {weapon:[{id:"power",upto:30},{id:"thrift",upto:50},{id:"spread",upto:65},{id:"reach",upto:80},{id:"venom",upto:90},{id:"strike",upto:105},{id:"drain",upto:115}],magic:[{id:"power",upto:30},{id:"thrift",upto:50},{id:"spread",upto:65},{id:"reach",upto:80},{id:"venom",upto:90},{id:"strike",upto:105},{id:"drain",upto:115}]}
 data modify storage test: asset.enchant_total set value {weapon:115,magic:115}

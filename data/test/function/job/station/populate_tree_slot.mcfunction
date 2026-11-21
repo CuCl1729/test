@@ -1,8 +1,11 @@
 #> test:job/station/populate_tree_slot
-# @s = Jobステーション本体(please実行済み)。@macro job/id(ノードid)/label/slot 他:
 # registry_work.tree_entryとして展開済み(1ノードぶん+job+slot)。解放済み/解放可能/未解放を
 # 出し分ける(解放可否判定はtest:job/skill/eligibility_checkを再利用する。既に解放済みなら
 # それを優先しeligibility_checkは呼ばない)
+# @context Jobステーション本体(please実行済み)
+# @input
+#   macro {job, id, label, slot}
+# @within function test:job/station/populate_tree_loop
 
 data modify entity @s data.job_ui.node_ids append value ""
 $data modify entity @s data.job_ui.node_ids[-1] set value "$(id)"

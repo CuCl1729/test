@@ -1,3 +1,5 @@
+#> test:cache/slot_check
+# @within function test:tick
 scoreboard players reset @s test.temporary
 scoreboard players operation @s test.temporary = @s test.slotnumber
 

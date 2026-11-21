@@ -1,6 +1,8 @@
 #> test:machine/ore_info
-# @s = 機械のマーカー。処理中の原石の custom_data.test.ore から machine_work.ore = {machine, kind, rare, stage} を作り、
+# 処理中の原石の custom_data.test.ore から machine_work.ore = {machine, kind, rare, stage} を作り、
 # #ore_rare1(レア度 − 1)と #ore_stage(段階。原石は0)をスコアにする
+# @context 機械のマーカー
+# @within function test:machine/finish
 
 data modify storage test: machine_work.ore set value {machine:"",kind:"",rare:1,stage:0}
 data modify storage test: machine_work.ore.machine set from storage test: machine_work.def.id

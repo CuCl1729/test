@@ -1,6 +1,11 @@
 #> test:gather/egg/give
-# @s = 渡す相手。@macro type: 採取物のid。使った場所に、その採取物の採取ポイントを置くスポーンエッグを渡す
+# 使った場所に、その採取物の採取ポイントを置くスポーンエッグを渡す
 # (使ったときは test:trigger/place → test:gather/egg/place)
+# @context 渡す相手
+# @input
+#   macro {type}
+#       採取物のid
+# @within function test:debug/give_gather_eggs_loop
 data remove storage test: loot.item
 data modify storage test: loot.item.id set value "minecraft:bee_spawn_egg"
 $data modify storage test: loot.item.components.entity_data set value {id:"armor_stand",Tags:["gather_egg","summoned"],Marker:1b,Invisible:1b,data:{egg:"$(type)"}}

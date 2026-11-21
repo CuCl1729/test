@@ -1,6 +1,11 @@
 #> test:battle/action/skill_cast/projectile_resolve
-# @s = 詠唱者(手番)。@e[tag=battle_target] = 決定済みの対象(1体)。選んだタイプ・効果で魔法を組み立てて唱え
+# @e[tag=battle_target] = 決定済みの対象(1体)。選んだタイプ・効果で魔法を組み立てて唱え
 # (test:battle/action/skill_cast/apply_projectile)、手番を終える
+# @context 詠唱者(手番)
+# @within
+#   function test:battle/action/skill_cast/projectile
+#   function test:battle/ui/target_confirm
+#   function test:battle/ui/target_minecart_resolve
 
 function #oh_my_dat:please
 execute store result score #cast_ok test.temporary run function test:battle/action/skill_cast/build

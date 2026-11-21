@@ -1,5 +1,9 @@
 #> test:crop/token/token_loop
-# @s = プレイヤー。#crop_n 回、目印1個ぶんの行を全部抽選する
+# #crop_n 回、目印1個ぶんの行を全部抽選する
+# @context プレイヤー
+# @within
+#   function test:crop/token/convert_one
+#   function test:crop/token/token_loop
 
 execute if score #crop_n test.temporary matches ..0 run return 0
 scoreboard players remove #crop_n test.temporary 1

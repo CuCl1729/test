@@ -1,5 +1,9 @@
 #> test:debug/give_magic_seeds_loop
-# @s = プレイヤー。debug_work.give_queue を1つずつ渡す
+# debug_work.give_queue を1つずつ渡す
+# @context プレイヤー
+# @within
+#   function test:debug/give_magic_seeds
+#   function test:debug/give_magic_seeds_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 data modify storage test: debug_work.give_arg set value {id:"",count:16}

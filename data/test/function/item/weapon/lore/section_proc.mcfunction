@@ -3,6 +3,7 @@
 #   ✦ 自動発動
 #     被ダメージ時: <魔法の名前> MP<cost>
 #     命中時: なし
+# @within function test:item/weapon/lore/render
 
 data modify storage test: loot.item.components."minecraft:lore" append value [{text:""}]
 function test:item/weapon/lore/line_begin

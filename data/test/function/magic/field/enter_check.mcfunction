@@ -1,8 +1,12 @@
 #> test:magic/field/enter_check
-# @s = 場の中に居る者。@macro e: その者の通し番号。
 # 初めて入ったのなら掛けて「この場が実際に増やせた段数」を覚える。
 # 既に掛けてある相手なら段数は足さず、切れていたものだけ掛け直す(test:magic/field/stay_check)。
 # 毎パルス素直に掛け直すと、重ねがけのバフが毎秒増えてしまうため
+# @context 場の中に居る者
+# @input
+#   macro {e}
+#       その者の通し番号
+# @within function test:magic/field/inside_one
 $execute if data storage test: field_work.members[{e:$(e)}] run return run function test:magic/field/stay_check with storage test: field_work.one
 execute unless data storage test: field_work.pending[0] run return 0
 

@@ -1,5 +1,6 @@
 #> test:buff/layers/sum
 # work.sumtermsをeval/signedへ丸投げして正確な符号付き合計を取る(u:10000は単位refなのでfloor(Σpercent·10000/10000)=Σpercentと一致する)
+# @within function test:buff/layers/emit_one
 data modify storage test: buff_eval.arg set value {terms:[],flat:0,refs:{u:10000}}
 data modify storage test: buff_eval.arg.terms set from storage test: buff_layers.work.sumterms
 function test:buff/eval/signed

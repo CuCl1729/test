@@ -1,5 +1,8 @@
 #> test:craft/custom/consume
 # 実行位置 = 樽。結果が取られ、材料が足りていた。材料の各枠を、索引の need(craft_work.match)の数だけ減らす
+# @within
+#   function test:craft/custom/deliver
+#   function test:craft/custom/taken
 
 function test:craft/custom/consume_one {slot:3,i:0}
 function test:craft/custom/consume_one {slot:4,i:1}

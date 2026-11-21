@@ -1,6 +1,8 @@
 #> test:magic/field/periodic_setup
-# @s = 持ち主。出したばかりの場(tag=field_new)を一定間隔の発生源にする。chain_work.peek = 次のつなぎ。
+# 出したばかりの場(tag=field_new)を一定間隔の発生源にする。chain_work.peek = 次のつなぎ。
 # test:magic/chain/next は @s の data.chain などを直接読むので、場の段(data.field)とは別に上の階層へ写す
+# @context 持ち主
+# @within function test:magic/field/spawn
 execute as @n[type=armor_stand,tag=field_new] run tag @s add field_periodic
 data modify entity @n[type=armor_stand,tag=field_new] data.chain set from storage test: magic.player.chain
 data modify entity @n[type=armor_stand,tag=field_new] data.uid set from storage test: magic.player.uid

@@ -1,7 +1,11 @@
 #> test:station/decorate
-# @s = ステーション本体(バレルの位置)。@macro name/color/icon: ステーション名・頭上の名前の色・目印のアイテムID
 # 見分けがつくよう、GUIのタイトル(バレルのCustomName)・頭上の名前(text_display)・目印(item_display)を付ける。
 # 飾りは本体に乗せるので、本体がkillタグで消えるとtick.mcfunctionの道連れ処理で一緒に消える
+# @context ステーション本体(バレルの位置)
+# @input
+#   macro {name, color, icon}
+#       ステーション名・頭上の名前の色・目印のアイテムID
+# @within function test:station/decorate_by_id
 
 # 既に置いてあるバレルの中身を消さないようsetblockではなくdata modifyで付ける。
 # GUIの背景は明るい灰色で色付き文字が読みにくいため、タイトルは色を付けない

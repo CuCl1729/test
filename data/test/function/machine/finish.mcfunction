@@ -1,6 +1,8 @@
 #> test:machine/finish
-# @s = 処理の終わった機械のマーカー。持っていた原石(data.machine.processing)の種類・レア度・段階で結果を決め、
+# 持っていた原石(data.machine.processing)の種類・レア度・段階で結果を決め、
 # 出すもの(machine_work.drop)に足す。前処理は test:machine/pre/finish、精錬炉は test:machine/smelt/finish
+# @context 処理の終わった機械のマーカー
+# @within function test:machine/progress
 
 function test:machine/ore_info
 execute if data storage test: machine_work.def{kind:"pre"} run function test:machine/pre/finish

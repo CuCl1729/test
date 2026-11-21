@@ -1,6 +1,12 @@
 #> test:npc/cart/fill
-# @s = トロッコ。@macro pid/npc: 持ち主の番号と NPC id(板ガラスの印に入れる。取られたら test:npc/cart/click がこれで描き直す)。
 # cart_work.keep に無い空きスロットを、名前も説明も出ない薄灰色の板ガラスで埋める(ステーションの test:station/fill_empty と同じ)
+# @context トロッコ
+# @input
+#   macro {pid, npc}
+#       持ち主の番号と NPC id(板ガラスの印に入れる。取られたら test:npc/cart/click がこれで描き直す)
+# @within
+#   function test:npc/cart/populate
+#   function test:npc/cart/populate_role
 
 $execute unless data storage test: cart_work.keep.s0 unless data entity @s Items[{Slot:0b}] run data modify entity @s Items append value {Slot:0b,id:"minecraft:light_gray_stained_glass_pane",count:1,components:{"minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_data":{test:{shop_ui:{cart:$(pid),npc:"$(npc)",act:"pane"}}}}}
 $execute unless data storage test: cart_work.keep.s1 unless data entity @s Items[{Slot:1b}] run data modify entity @s Items append value {Slot:1b,id:"minecraft:light_gray_stained_glass_pane",count:1,components:{"minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_data":{test:{shop_ui:{cart:$(pid),npc:"$(npc)",act:"pane"}}}}}

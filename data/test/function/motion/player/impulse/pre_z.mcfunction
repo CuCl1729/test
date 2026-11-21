@@ -1,3 +1,5 @@
+#> test:motion/player/impulse/pre_z
+# @within * test:move/add_impulse_z
 scoreboard players operation #motion test.temporary = @s test.impulse.z
 
 scoreboard players set #-1 test.Z0 0

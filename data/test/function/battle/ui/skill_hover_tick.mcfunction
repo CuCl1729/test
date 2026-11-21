@@ -1,6 +1,8 @@
 #> test:battle/ui/skill_hover_tick
-# @s = バトル参加中のプレイヤー(実行位置は@sに同期済み)。メインハンドが「スキル」アイテムかどうかで
+# メインハンドが「スキル」アイテムかどうかで
 # 頭に追従するトロッコの出し入れを行う
+# @context バトル参加中のプレイヤー(実行位置は@sに同期済み)
+# @within function test:battle/tick
 
 function #oh_my_dat:please
 

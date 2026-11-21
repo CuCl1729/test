@@ -1,7 +1,13 @@
 #> test:battle/ui/skill_type_minecart_populate
-# @s = タイプ選択中のプレイヤー(トロッコ式)。現在の選択状態を全スロットへ反映し直す
+# 現在の選択状態を全スロットへ反映し直す
 # (クラフター方式: アイコンは取っても消費されず、選択のON/OFFが名前に反映されてカートへ戻る)
 # レジストリ(test:init/asset/magic/types)を走査するので、タイプを増やしてもここは無改修
+# @context タイプ選択中のプレイヤー(トロッコ式)
+# @within
+#   function test:battle/ui/active_skill_minecart_resolve
+#   function test:battle/ui/skill_hover_summon
+#   function test:battle/ui/skill_minecart_resolve
+#   function test:battle/ui/skill_type_minecart_toggle
 
 data remove entity @n[tag=skill_minecart,tag=!target_minecart,tag=!skill_effect_minecart] Items
 

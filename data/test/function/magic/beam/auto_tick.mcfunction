@@ -1,8 +1,9 @@
 #> test:magic/beam/auto_tick
-# @s = 自動ビーム(at @s。test:tick から毎 tick)。
 # 終わるのは、続く時間が尽きた / 出した元が消えた / 持ち主が使えない状態になった のいずれか。
 # 場と違ってビームは元と一緒に終わる(根元の無いビームは残さない)。
 # 追尾なら相手の方へ 1 tick ぶん回る。線は毎 tick 描き、ダメージはパルスの間隔ごとに与える
+# @context 自動ビーム(at @s。test:tick から毎 tick)
+# @within function test:tick
 scoreboard players remove @s test.device.life 1
 execute if score @s test.device.life matches ..0 run return run function test:magic/root/kill
 

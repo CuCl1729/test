@@ -1,6 +1,10 @@
 #> test:item/weapon/lore/proc_item
-# @macro item/event: アイテムの枠に設定した消耗品のidと、枠のイベント。「<消耗品の名前>(<every>回ごと)」を作りかけの行に足す
+# 「<消耗品の名前>(<every>回ごと)」を作りかけの行に足す
 # (everyは今の定義から読む。定義が無いときや、instantのイベント(毎回使う)では回数を出さない)
+# @input
+#   macro {item, event}
+#       アイテムの枠に設定した消耗品のidと、枠のイベント
+# @within function test:item/weapon/lore/proc_line
 
 function test:item/weapon/lore/proc_name {color:"green"}
 

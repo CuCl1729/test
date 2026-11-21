@@ -1,5 +1,7 @@
 #> test:talk/range
-# @s = 会話中のプレイヤー(test:tick の1秒クロックから)。話している NPC から8ブロックより遠ければ、会話を終える
+# 話している NPC から8ブロックより遠ければ、会話を終える
+# @context 会話中のプレイヤー(test:tick の1秒クロックから)
+# @within function test:tick
 
 function #oh_my_dat:please
 data modify storage test: talk_work.r set value {npc:""}

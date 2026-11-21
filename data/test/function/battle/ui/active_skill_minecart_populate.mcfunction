@@ -1,7 +1,14 @@
 #> test:battle/ui/active_skill_minecart_populate
-# @s = スキル選択中のプレイヤー(トロッコ式)。@macro page: ページ(0から)。一覧(data.turn.active_skill_slot)を1スロット1件で並べる。
+# 一覧(data.turn.active_skill_slot)を1スロット1件で並べる。
 # 26件以下は0〜25に全部、それより多いときは1ページ24件(0〜23)で、24が [前へ]、25が [次へ]。
 # スロットと中身の対応は data.turn.cart_map.s<スロット>(ページ送りは {kind:"page", page})
+# @context スキル選択中のプレイヤー(トロッコ式)
+# @input
+#   macro {page}
+#       ページ(0から)
+# @within
+#   function test:battle/ui/active_skill_minecart_resolve
+#   function test:battle/ui/skill_hover_summon
 tag @n[tag=skill_minecart,tag=!target_minecart,tag=!skill_effect_minecart] add active_skill_minecart
 data modify entity @n[tag=active_skill_minecart] Items set value []
 data modify entity @n[tag=battle_marker,distance=..64] data.turn.cart_map set value {}

@@ -1,5 +1,10 @@
 #> test:debug/gather_status_line
-# @s = 採取ポイント。@macro point/type/dim: ポイント・採取物・マップ。復活までの秒数(0なら採れる)を出す
+# 復活までの秒数(0なら採れる)を出す
+# @context 採取ポイント
+# @input
+#   macro {point, type, dim}
+#       ポイント・採取物・マップ
+# @within function test:debug/gather_status
 
 scoreboard players set #gather_ready test.temporary 0
 $execute store result score #gather_ready test.temporary run data get storage test: gather_state.$(dim).$(point).ready_at

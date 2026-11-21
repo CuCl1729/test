@@ -1,7 +1,11 @@
 #> test:magic/beam/link/init
-# @s = 持ち主のプレイヤー。magic.player はまだ発動したばかりの持続ビーム。古い beam_link は捨てる。
+# magic.player はまだ発動したばかりの持続ビーム。古い beam_link は捨てる。
 # 最初のつなぎ(magic.player.chain[0])が「着弾で」か「一定間隔で」なら、ここでだけ beam_link を作る。
 # beam_events/link_work(待ち行列・作業場)はここでは触らない(子の構築中に親の待ち行列が別に進んでいることがあるため)
+# @context 持ち主のプレイヤー
+# @within
+#   function test:magic/beam/spawn
+#   function test:magic/combo/behavior/beam
 data remove storage test: magic.player.beam_link
 
 # magic.player.chain[0] に直接 {link:"..."} を付けて比べることはできない(添字の後の複合一致は無効)ので、

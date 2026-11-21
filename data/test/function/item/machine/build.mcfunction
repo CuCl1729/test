@@ -1,7 +1,14 @@
 #> test:item/machine/build
-# @macro id: 組み立てに使うアイテムのid(asset.machine_item.<id>)。storage test: loot.item に作る(item/material/build と同じ形。
+# storage test: loot.item に作る(item/material/build と同じ形。
 # 個数は呼び出し側)。置けるもの(kind "place")は custom_data と名前だけを持つ。工場の中で壊したときにルートテーブルが落とすものと
 # 中身をそろえてある(そろっていないと重ならない)。定義が無いidなら0、作れたら1を返す
+# @input
+#   macro {id}
+#       組み立てに使うアイテムのid(asset.machine_item.<id>)
+# @within
+#   function test:craft/custom/out/machine_part
+#   function test:craft/custom/out/wrench
+#   function test:item/machine/give
 
 $execute unless data storage test: asset.machine_item.$(id) run return 0
 

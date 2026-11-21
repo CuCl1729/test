@@ -1,8 +1,15 @@
 #> test:battle/action/weapon_skill/fire
-# @s = 手番のプレイヤー。@macro i: 武器の技。技に入っている魔法(属性・効果)を、戦闘の魔法の仕組み(skill_cast/apply_*)で使う。
+# 技に入っている魔法(属性・効果)を、戦闘の魔法の仕組み(skill_cast/apply_*)で使う。
 # ダメージは武器のルート: 手番の武器で準備した6属性(物理を含む)×その技の倍率を控え(magic.player.data.action)にし、
 # 会心も出る(test:battle/action/skill_cast/route_weapon)。MPはその技の値(エンチャントの MP節約 込み。反動などは掛けない)。
 # 戦闘はつなぎを使わないので1段目だけ。足りなければ手番を使わずに選び直す
+# @context 手番のプレイヤー
+# @input
+#   macro {i}
+#       武器の技
+# @within
+#   function test:battle/action/weapon_skill/cast
+#   function test:battle/action/weapon_skill/resolve
 data remove entity @n[tag=battle_marker,distance=..64] data.turn.pending_weapon
 $data modify storage test: battle_wf set from entity @n[tag=battle_marker,distance=..64] data.turn.wa[$(i)]
 

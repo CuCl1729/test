@@ -1,5 +1,9 @@
 #> test:farm/ray
-# @s = プレイヤー。実行位置を視線の先へ 0.1 ずつ進め、空気でないブロックに当たったら test:farm/plant_at を呼ぶ
+# 実行位置を視線の先へ 0.1 ずつ進め、空気でないブロックに当たったら test:farm/plant_at を呼ぶ
+# @context プレイヤー
+# @within
+#   function test:farm/plant
+#   function test:farm/ray
 
 execute unless block ~ ~ ~ #minecraft:air run return run function test:farm/plant_at
 scoreboard players remove #farm_ray test.temporary 1

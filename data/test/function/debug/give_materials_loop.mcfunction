@@ -1,5 +1,9 @@
 #> test:debug/give_materials_loop
-# @s = プレイヤー。debug_work.give_queue のidの素材を1種類ずつ作って渡す
+# debug_work.give_queue のidの素材を1種類ずつ作って渡す
+# @context プレイヤー
+# @within
+#   function test:debug/give_materials
+#   function test:debug/give_materials_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 

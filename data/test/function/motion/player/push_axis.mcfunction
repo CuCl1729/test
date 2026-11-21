@@ -1,6 +1,10 @@
 #> test:motion/player/push_axis
-# @s = プレイヤー。@macro tag: 視点の軸の目印 / out: 結果を入れるスコア。
 # 目印 − 原点(×1000)= その軸の単位ベクトル。速度(#motion test.X0/Y0/Z0)との内積を @s の out に入れる
+# @context プレイヤー
+# @input
+#   macro {tag, out}
+#       視点の軸の目印 / out: 結果を入れるスコア
+# @within function test:motion/player/push
 $execute store result score #push_ax test.temporary run data get entity @n[type=marker,tag=$(tag)] Pos[0] 1000
 $execute store result score #push_ay test.temporary run data get entity @n[type=marker,tag=$(tag)] Pos[1] 1000
 $execute store result score #push_az test.temporary run data get entity @n[type=marker,tag=$(tag)] Pos[2] 1000

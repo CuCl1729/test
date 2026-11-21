@@ -1,9 +1,11 @@
 #> test:craft/weapon/forge/craft
-# @s = 鍛冶場マーカー。スロット9の素材(kind)で武器の種類、スロット10の触媒(kind)でティアを決める。スロット9の個数はサブステータスのレアリティに影響する
+# スロット9の素材(kind)で武器の種類、スロット10の触媒(kind)でティアを決める。スロット9の個数はサブステータスのレアリティに影響する
 # 特殊素材は、素材・触媒以外の空きスロットのどこに置いても効く(以前はスロット11/12に固定していたが、
 # GUIに割り当てが書かれておらず、置き場所を間違えると何も付かなかったため)
 # 特殊素材効果(asset.action.materials)は forge_work.specials/active に収めてレシピ構築の間だけ存在させる。
 # 通常の武器生成(鍛冶以外)はこの forge_work を一切見ないので、ここで漏れることはない
+# @context 鍛冶場マーカー
+# @within function test:station/**
 
 data remove storage test: loot.item
 data remove storage test: loot.rare

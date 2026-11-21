@@ -1,5 +1,8 @@
 #> test:research/knowledge_lore_loop
 # research_work.kt(asset.knowledge_types のコピー)を1件ずつ、「火 12」の行にする
+# @within
+#   function test:research/knowledge_lore
+#   function test:research/knowledge_lore_loop
 
 execute unless data storage test: research_work.kt[0] run return 0
 data modify storage test: research_work.kh set value {el:"",label:""}

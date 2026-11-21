@@ -1,6 +1,11 @@
 #> test:buff/migrate_loop
-# 内部。@s = 受け手。古い一覧(mig.list)の先頭のバフを付け直す。
+# 内部。
+# 古い一覧(mig.list)の先頭のバフを付け直す。
 # 付与元の内訳(src)があればキーごとに、無ければ全体を「ふつうの付与」として
+# @context 受け手
+# @within
+#   function test:buff/migrate
+#   function test:buff/migrate_loop
 execute unless data storage test: buff_work.mig.list[0] run return 0
 data modify storage test: buff_work.mig.one set from storage test: buff_work.mig.list[0]
 data remove storage test: buff_work.mig.list[0]

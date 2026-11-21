@@ -1,5 +1,7 @@
 #> test:quest/list
-# @s = /trigger test.quest を押したプレイヤー。受けているクエストの名前・今の段階の説明・進み具合と、口座の残高・持っているコインを出す
+# 受けているクエストの名前・今の段階の説明・進み具合と、口座の残高・持っているコインを出す
+# @context /trigger test.quest を押したプレイヤー
+# @within function test:tick
 
 scoreboard players set @s test.quest 0
 scoreboard players enable @s test.quest

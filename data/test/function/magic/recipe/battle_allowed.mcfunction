@@ -1,7 +1,13 @@
 #> test:magic/recipe/battle_allowed
-# @macro recipe: 信頼済みレジストリID。asset.action.recipes.<recipe>.build の全要素が今の
+# asset.action.recipes.<recipe>.build の全要素が今の
 # asset.magic.types/effects に存在し、該当する宣言のどれにもbattle:0bが無ければ1を返す。
 # 手番でのタイプ・効果選択可否だけを見る判定で、組み合わせの妥当性は既存のtest:magic/recipe/compileが別途判定する
+# @input
+#   macro {recipe}
+#       信頼済みレジストリID
+# @within
+#   function test:battle/action/weapon_skill/list_loop
+#   function test:job/skill/is_battle_active
 
 data remove storage test: recipe_battle
 

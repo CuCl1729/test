@@ -1,6 +1,9 @@
 #> test:magic/beam/ray_step
 # 実行位置 = 線の上の点。0.5 ブロックずつ進む。壁に入ったら一歩戻った所で終わり、
 # 射程を使い切ったらその場で終わり。途中で触れた敵はその場で当てて、さらに進む
+# @within
+#   function test:magic/beam/ray
+#   function test:magic/beam/ray_step
 execute unless block ~ ~ ~ #minecraft:air run return run function test:magic/beam/wall_end
 
 particle minecraft:electric_spark ~ ~ ~ 0 0 0 0 1 force

@@ -2,6 +2,9 @@
 # registry_work.reverse_dst(combinedを反転させたもの)を末尾から取り出すと元の登録順になる。
 # 習得済みのものだけ registry_work.top_known へ登録順のまま積み直す
 # (#oh_my_dat:pleaseは呼び出し元(populate_top)でプレイヤーとして実行済み)
+# @within
+#   function test:magic/crafter/populate_top
+#   function test:magic/crafter/populate_top_filter_loop
 
 execute unless data storage test: registry_work.reverse_dst[-1] run return 0
 

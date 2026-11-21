@@ -1,5 +1,8 @@
 #> test:buff/eval/run
 # evaluateとsignedの共通本体。#be_signedで公開/内部の挙動差(sign・maxの無視)を切り替える
+# @within
+#   function test:buff/eval/evaluate
+#   function test:buff/eval/signed
 
 scoreboard players set #be_100 test.buff.work 100
 scoreboard players set #be_neg1 test.buff.work -1

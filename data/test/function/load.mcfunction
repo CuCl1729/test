@@ -1,6 +1,5 @@
 #> test:load
-# 
-# @private
+# @within tag/function minecraft:load
 
 function test:init/
 function oh_my_dat:sys/load

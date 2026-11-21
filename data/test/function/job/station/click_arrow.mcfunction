@@ -1,7 +1,14 @@
 #> test:job/station/click_arrow
-# @s = Jobステーション本体。@macro dir: -1(前へ)/ 1(次へ)。今のビュー(一覧/ツリー)のページを送る。
+# 今のビュー(一覧/ツリー)のページを送る。
 # 取った矢印がまだカーソルに乗っていれば普通のクリック=1件、それ以外(Shiftクリックなど)は7件動かす
 # (test:craft/magic/research/click_arrow と同じ)
+# @context Jobステーション本体
+# @input
+#   macro {dir}
+#       -1(前へ)/ 1(次へ)
+# @within
+#   function test:job/station/main_list
+#   function test:job/station/main_tree
 
 scoreboard players set #arrow_step test.buff.work 7
 execute if items entity @p[distance=..3] player.cursor arrow[custom_data~{test:{job_ui:1b}}] run scoreboard players set #arrow_step test.buff.work 1

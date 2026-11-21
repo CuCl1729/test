@@ -1,3 +1,10 @@
+#> test:asset/magic/reset
+# @within
+#   function test:asset/magic/run
+#   function test:battle/action/skill_cast/build
+#   function test:magic/crafter/stage_assemble
+#   function test:magic/crafter/stage_close
+#   function test:magic/crafter/stage_link
 data remove storage test: magic.loot
 data modify storage test: magic.loot.name set value [""]
 

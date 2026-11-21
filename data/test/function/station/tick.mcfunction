@@ -1,7 +1,8 @@
 #> test:station/tick
-# @s = ステーションのマーカー(test:tickから、プレイヤーが近くにいる間だけ毎tick。実行位置は樽)。
 # 種類ごとの違いは asset.station.<data.station.id>(init/asset/station)にあり、ここは全ステーション共通:
 # 樽の確認 → 飾り → モードに入る → モード切り替えボタン → 今のモード(ボタン型のcraftか、独自画面のmain)
+# @context ステーションのマーカー(test:tickから、プレイヤーが近くにいる間だけ毎tick。実行位置は樽)
+# @within function test:tick
 
 execute unless block ~ ~ ~ barrel run return run function test:station/no_barrel with entity @s data.station
 

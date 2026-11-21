@@ -1,5 +1,12 @@
 #> test:npc/cart/bank/slot
-# @s = 銀行のトロッコ(実行位置も @s)。@macro slot: 預ける枠。コインなら値×枚数を #bd に足して消し、コイン以外は持ち主(tag=npc_cart_owner)に返す
+# コインなら値×枚数を #bd に足して消し、コイン以外は持ち主(tag=npc_cart_owner)に返す
+# @context 銀行のトロッコ(実行位置も @s)
+# @input
+#   macro {slot}
+#       預ける枠
+# @within
+#   function test:npc/cart/bank/tick
+#   function test:npc/cart/populate_role
 
 $execute unless data entity @s Items[{Slot:$(slot)b}] run return 0
 $data modify storage test: cart_work.it set from entity @s Items[{Slot:$(slot)b}]

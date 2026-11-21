@@ -1,5 +1,12 @@
 #> test:quest/complete
-# @s = プレイヤー。@macro id: クエスト。完了にして報酬の処理を行い、「クエスト完了」と出す。メインクエストは、報酬をパーティの全員に行う
+# 完了にして報酬の処理を行い、「クエスト完了」と出す。メインクエストは、報酬をパーティの全員に行う
+# @context プレイヤー
+# @input
+#   macro {id}
+#       クエスト
+# @within
+#   function test:debug/quest_op_complete
+#   function test:quest/advance
 
 data modify storage test: quest_work.st.state set value "done"
 $function test:quest/st_set {id:"$(id)"}

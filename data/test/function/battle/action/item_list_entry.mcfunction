@@ -1,5 +1,10 @@
 #> test:battle/action/item_list_entry
-# @s = プレイヤー。@macro id: 消耗品のid。持っていれば data.turn.item_slot に {id, count} を足す
+# 持っていれば data.turn.item_slot に {id, count} を足す
+# @context プレイヤー
+# @input
+#   macro {id}
+#       消耗品のid
+# @within function test:battle/action/item_list_loop
 
 scoreboard players set #item_count test.temporary 0
 $execute store result score #item_count test.temporary run clear @s *[custom_data~{test:{consumable:"$(id)"}}] 0

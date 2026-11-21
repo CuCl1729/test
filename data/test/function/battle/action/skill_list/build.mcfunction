@@ -1,8 +1,12 @@
 #> test:battle/action/skill_list/build
-# @s = 手番のプレイヤー。ターン制の「スキル」の一覧を data.turn.active_skill_slot に作る(チャットとトロッコで共通)。
+# ターン制の「スキル」の一覧を data.turn.active_skill_slot に作る(チャットとトロッコで共通)。
 # 並びは「魔法…」(覚えた魔法の種類があれば。押すと種類 → 効果の画面へ)、武器の右クリックの技(test:battle/action/weapon_skill/list)、
 # 職業スキル(skill_order の新しい順。戦闘で使えるものだけ)。1件は {kind:"magic"|"weapon"|"job", label, i? / job?, node?}。
 # 件数を #skill_list_n に入れる
+# @context 手番のプレイヤー
+# @within
+#   function test:battle/action/skill
+#   function test:battle/ui/skill_hover_summon
 function test:battle/action/skill_category_count
 data modify storage test: skill_list set value {out:[]}
 execute if score #has_magic test.temporary matches 1 run data modify storage test: skill_list.out append value {kind:"magic",label:"魔法…"}

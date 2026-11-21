@@ -1,7 +1,9 @@
 #> test:craft/equip/craft
-# @s = 防具工房マーカー。スロット9の素材(kind)でシリーズ、スロット10の型紙(part)で部位を決めて作る。
+# スロット9の素材(kind)でシリーズ、スロット10の型紙(part)で部位を決めて作る。
 # スロット9の個数でレア度が決まる(鍛冶場と同じ: 5〜9個=3、10〜19個=4、20個以上=5)。
 # 素材は使い切り、型紙は何度でも使えるよう消費しない
+# @context 防具工房マーカー
+# @within function test:station/**
 
 data remove storage test: loot.item
 data remove storage test: loot.rare

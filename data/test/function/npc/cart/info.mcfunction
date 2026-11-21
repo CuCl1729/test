@@ -1,5 +1,14 @@
 #> test:npc/cart/info
-# @s = 店・銀行のトロッコ。@macro pid/npc: 持ち主の番号と NPC id。スロット18に、持ち主の口座の残高と持っているコインの合計(表示用)を置く
+# スロット18に、持ち主の口座の残高と持っているコインの合計(表示用)を置く
+# @context 店・銀行のトロッコ
+# @input
+#   macro {pid, npc}
+#       持ち主の番号と NPC id
+# @within
+#   function test:npc/cart/bank/deposited
+#   function test:npc/cart/bank/populate
+#   function test:npc/cart/populate_role
+#   function test:npc/cart/shop/populate
 
 scoreboard players operation #owner test.temporary = @s test.npc.cart_owner
 execute as @a if score @s test.pid = #owner test.temporary run tag @s add npc_cart_info

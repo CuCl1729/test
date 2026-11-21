@@ -1,5 +1,4 @@
 #> test:action/weapon/group
-# @s = 発射元(プレイヤー、またはtest.ownerを持つプレイヤー所有のアクター)。
 # 実行位置/ディメンションは呼び出し元(発射元)のものをそのまま使う(ここでは移動しない)。
 # $(body) = コードの定数で指定された内部関数ID(固定。シート/セル/ユーザー入力は不可)。
 #
@@ -7,6 +6,14 @@
 # 入れ子対応スコープ。bodyは再帰的にこの関数を呼んでよく、内側のreturn0/returnrunは
 # bodyの中だけに影響し、このスコープの後始末(深度のデクリメント・最外周の回収)は必ず行われる。
 #> #weapon_group_depth / #weapon_group_owner は test.temporary を使う(同期的な一時状態)
+# @context 発射元(プレイヤー、またはtest.ownerを持つプレイヤー所有のアクター)
+# @input
+#   macro {body}
+# @within
+#   function test:magic/aoe/cast
+#   function test:magic/beam/render
+#   function test:magic/field/pulse
+#   function test:projectile/move
 
 execute if score #weapon_group_depth test.temporary matches 0 run tag @e[tag=weapon_hit] remove weapon_hit
 execute if score #weapon_group_depth test.temporary matches 0 run scoreboard players set #weapon_group_owner test.temporary 0

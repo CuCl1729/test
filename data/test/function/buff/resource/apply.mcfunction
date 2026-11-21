@@ -3,6 +3,7 @@
 # 選ばれた単位ぶんまとめて一度だけ当てる。回復と防御無視(type:"true")は凍結された生の値をそのまま使う。
 # 属性付きのダメージだけ、段ごとに軽減してから当てる(test:buff/resource/mitigate。会心・神秘・乱数は無い)。
 # 容量は飽和する引き算で削るので、合計が int32 を超えても桁あふれしない
+# @within function test:buff/events/fire_at
 
 data remove storage test: buff_resource
 data modify storage test: buff_resource.arg set value {}

@@ -5,6 +5,11 @@
 #
 # 点の配置は共通処理のtest:scan/circle/に任せる。scan/circle/はAxisマーカーの回転を組み合わせて
 # 実行を分岐させるため、1回の呼び出しで円周上の多数の位置にCommandが走る
+# @within
+#   function test:magic/aoe/cast_body
+#   function test:magic/beam/ray_end
+#   function test:magic/field/pulse_body
+#   function test:projectile/burst
 
 data modify storage test: circle.Command set value "function test:magic/aoe/probe"
 data modify storage test: circle.Yaw set value 0.0f

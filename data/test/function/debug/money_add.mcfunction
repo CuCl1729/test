@@ -1,4 +1,6 @@
 #> test:debug/money_add
-# @s = プレイヤー。口座に 100G 足す
+# 口座に 100G 足す
+# @context プレイヤー
+# @within function test:debug/menu/page/npc
 
 function test:money/add {n:100}

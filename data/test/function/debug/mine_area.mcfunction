@@ -1,5 +1,11 @@
 #> test:debug/mine_area
-# @macro id: 鉱山のid。debug_work.mine_area = {id, x1, y1, z1, dx, dy, dz, x2, z2} にする(x2/z2 は反対側の角)
+# debug_work.mine_area = {id, x1, y1, z1, dx, dy, dz, x2, z2} にする(x2/z2 は反対側の角)
+# @input
+#   macro {id}
+#       鉱山のid
+# @within
+#   function test:debug/check_veins_mine
+#   function test:debug/mine_load_loop
 
 $data modify storage test: debug_work.mine_area set from storage test: asset.mine.$(id).area
 $data modify storage test: debug_work.mine_area.id set value "$(id)"

@@ -1,5 +1,4 @@
 #> test:magic/field/tick
-# @s = 場(at @s。test:tick から毎 tick)。
 #
 # 出入りの反映は**毎 tick**行う(ダメージのパルスとは別の周期)。出た瞬間にその場のバフが外れ、
 # パルス間隔(既定20tick)ぶん効果が残り続けることがないようにするため。
@@ -10,6 +9,8 @@
 #   ・持ち主が使えない状態になった(死亡・ダウン・ログアウト・別の次元・ターン制の戦闘)
 # 出した元(弾・設置物)が消えても場は終わらない。消えた瞬間の位置に取り残されて、
 # 残りの時間ぶんその場で効き続ける(弾 →着弾で→ 継続+範囲 のように、元が即座に消える場合も同じ)
+# @context 場(at @s。test:tick から毎 tick)
+# @within function test:tick
 scoreboard players remove @s test.device.life 1
 execute if score @s test.device.life matches ..0 run return run function test:magic/field/end
 

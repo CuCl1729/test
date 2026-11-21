@@ -1,5 +1,8 @@
 #> test:battle/ui/skill_effect_categories_cat_loop
 # category名を1件ずつ取り出してフラグへ立てる
+# @within
+#   function test:battle/ui/skill_effect_categories_cat_loop
+#   function test:battle/ui/skill_effect_categories_type
 
 execute unless data storage test: registry_work.category_queue[-1] run return 0
 

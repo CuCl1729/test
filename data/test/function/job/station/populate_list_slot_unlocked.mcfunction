@@ -1,6 +1,10 @@
 #> test:job/station/populate_list_slot_unlocked
-# @s = Jobステーション本体(please実行済み)。@macro id/label/color/slot: レジストリの1件ぶん
 # 解放済みの職業を緑色・レベル表示付きで置く。クリックでツリービューへ
+# @context Jobステーション本体(please実行済み)
+# @input
+#   macro {id, label, slot}
+#       レジストリの1件ぶん
+# @within function test:job/station/populate_list_slot
 
 scoreboard players set #lvl test.temporary 0
 $execute store result score #lvl test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.$(id).level

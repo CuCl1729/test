@@ -1,7 +1,10 @@
 #> test:asset/enemy/load
-# @macro id: 敵のid(asset.enemy.<id>。スプレッドシートの「敵」タブから生成)。
 # 定義から、test:asset/enemy/summon が読む storage test: enemy(Tags・名前・data)と #enemy のスコアを作る。
 # HP・MP は最大値と同じで始まる。被ダメージ増加率・与ダメージ倍率は100、貫通・デバフは0で固定
+# @input
+#   macro {id}
+#       敵のid(asset.enemy.<id>。スプレッドシートの「敵」タブから生成)
+# @within function test:asset/enemy/spawn
 
 data remove storage test: enemy
 $data modify storage test: enemy.Tags set value ["$(id)"]

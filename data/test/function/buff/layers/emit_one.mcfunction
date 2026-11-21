@@ -1,6 +1,8 @@
 #> test:buff/layers/emit_one
-# @macro stat/value
 # 寄与する行が無いstatは即座にP直送りで終える。limb演算は一切動かさない
+# @input
+#   macro {stat, value}
+# @within function test:buff/layers/emit_loop
 $execute unless data storage test: buff_layers.work.acc.$(stat) run data modify storage test: buff_layers.work.out.stats.$(stat) set value $(value)
 $execute unless data storage test: buff_layers.work.acc.$(stat) run data modify storage test: buff_layers.work.out.refs.$(stat) set value $(value)
 $execute unless data storage test: buff_layers.work.acc.$(stat) run data modify storage test: buff_layers.work.out.add.$(stat) set value 0

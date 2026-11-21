@@ -1,7 +1,9 @@
 #> test:magic/homing/look
-# @s = 狙う側(at @s)。今覚えている相手(test.homing.target)が生きていれば homing_target タグを付けて 1 を返す。
+# 今覚えている相手(test.homing.target)が生きていれば homing_target タグを付けて 1 を返す。
 # 居なくなった・倒された・戦闘に入ったときは 0 を返すので、呼び出し元が選び直す。
 # 距離では外さない(探す距離の外へ出ても、相手が生きている限り追い続ける)
+# @context 狙う側(at @s)
+# @within function test:magic/homing/tick
 tag @e remove homing_target
 scoreboard players set #homing_want test.temporary 0
 scoreboard players operation #homing_want test.temporary = @s test.homing.target

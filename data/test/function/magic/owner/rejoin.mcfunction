@@ -1,9 +1,11 @@
 #> test:magic/owner/rejoin
-# @s = test.leave_game中だったプレイヤー。戻ってきた瞬間に呼ぶ。
+# 戻ってきた瞬間に呼ぶ。
 # 本来は毎tickの owner/find がログアウトを検知してすぐ片付けるが、
 # ワールドが即停止して1tickも進まずに再ログインした場合はその検知が一度も走らない。
 # ここで、離れていた間ずっと残っていたこのプレイヤーの持ち分だけをまとめて片付ける。
 # 設置物(magic_device)と、周期性のない普通の弾はこの片付けの対象外(そのまま残す)
+# @context test.leave_game中だったプレイヤー
+# @within function test:tick
 function #oh_my_dat:please
 function test:magic/beam/stop
 

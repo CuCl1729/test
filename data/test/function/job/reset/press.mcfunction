@@ -1,6 +1,8 @@
 #> test:job/reset/press
-# @s = /trigger test.job_reset を押したプレイヤー(test:tick から)。今の確認待ちの番号のボタンなら、
+# 今の確認待ちの番号のボタンなら、
 # 確認待ちを消してから実行(1)かキャンセル(2)をする。古いボタンなら何もせず、今のボタンを押せるようにしておく
+# @context /trigger test.job_reset を押したプレイヤー(test:tick から)
+# @within function test:tick
 
 function #oh_my_dat:please
 scoreboard players operation #rp test.temporary = @s test.job_reset

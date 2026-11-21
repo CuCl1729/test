@@ -1,6 +1,13 @@
 #> test:magic/combo/behavior/beam_auto
-# @s = 持ち主。実行位置 = ビームの根元。@macro endpoint_aoe: 1 なら行き止まりで範囲の効果も出す。
+# 実行位置 = ビームの根元。
 # 設置物・弾・自分から自動で出るビーム。向きは持ち主のカメラによらず、発生源の位置だけで決まる
+# @context 持ち主
+# @input
+#   macro {endpoint_aoe}
+#       1 なら行き止まりで範囲の効果も出す
+# @within
+#   function test:magic/combo/run_entry
+#   function test:magic/periodic/fire_entry
 $data modify storage test: magic.player.endpoint_aoe set value $(endpoint_aoe)
 
 execute store result score #beam_count test.temporary run function test:magic/root/burst_count

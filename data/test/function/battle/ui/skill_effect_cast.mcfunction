@@ -1,5 +1,9 @@
 #> test:battle/ui/skill_effect_cast
-# @s = 詠唱を確定したプレイヤー。選択済みのタイプと効果を元に唱える
+# 選択済みのタイプと効果を元に唱える
+# @context 詠唱を確定したプレイヤー
+# @within
+#   function test:battle/ui/skill_effect_minecart_resolve
+#   function test:battle/ui/skill_effect_resolve
 
 scoreboard players set @e[tag=battle_marker,sort=nearest,limit=1] test.battle.awaiting_skill 0
 

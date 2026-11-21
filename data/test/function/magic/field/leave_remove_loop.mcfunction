@@ -1,7 +1,11 @@
 #> test:magic/field/leave_remove_loop
-# @s = 場から出た相手。この場が掛けたバフを1件ずつ、「この場の名前のぶんだけ」外す。
+# この場が掛けたバフを1件ずつ、「この場の名前のぶんだけ」外す。
 # 毒のような不利な効果もここで一緒に終わる。既に受けたダメージ・回復は取り消さない。
 # ほかの魔法が独立に掛けた同じidの効果は、バフ側が持ち主を分けて持っているので残る
+# @context 場から出た相手
+# @within
+#   function test:magic/field/leave_remove
+#   function test:magic/field/leave_remove_loop
 execute unless data storage test: field_work.rm[0] run return 0
 
 data modify storage test: field_work.rm_one set from storage test: field_work.rm[0]

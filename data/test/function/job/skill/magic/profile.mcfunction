@@ -1,7 +1,14 @@
 #> test:job/skill/magic/profile
-# @s = プレイヤー。@macro job/node/recipe: 信頼済みレジストリID。既存の魔法レシピ(asset.action.recipes.$(recipe))を
+# 既存の魔法レシピ(asset.action.recipes.$(recipe))を
 # コンパイルして magic.player を用意するだけの内部処理(詠唱・ダメージ・MP/バーンアウト/SP消費・解禁・
 # 演者生成・ステータス準備・ゲームメッセージ・レシピ書き換えはしない)
+# @context プレイヤー
+# @input
+#   macro {job, node, recipe}
+#       信頼済みレジストリID
+# @within
+#   function test:job/skill/magic/prepare
+#   function test:job/skill/magic/use
 
 data remove storage test: magic.player
 data remove storage test: magic_recipe

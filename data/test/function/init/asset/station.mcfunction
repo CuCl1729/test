@@ -13,6 +13,7 @@
 #     keep:          プレイヤーが物を置くスロット {s<番号>:1b,…}(任意)。それ以外の空きスロットは薄灰色の板ガラスで埋める
 #                    (test:station/fill_empty。切り替えボタン20・作るボタン26は自動で除く)。新しいモードも必ず書く
 # 関数はすべて test: を省いたパスで書く
+# @within function test:init/asset/
 
 data modify storage test: asset.station set value {}
 

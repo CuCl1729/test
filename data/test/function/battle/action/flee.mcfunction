@@ -1,7 +1,11 @@
 #> test:battle/action/flee
-# @s = 手番のプレイヤー。戦闘から必ず逃げられる。
+# 戦闘から必ず逃げられる。
 # - ほかに生きているプレイヤーがいなければ、戦闘そのものを終える(test:battle/end。敵もフィールドへ戻る。勝敗は付かない)
 # - いれば自分だけフィールドへ戻り(test:battle/return_member)、戦闘マーカーが手番を進める(test:battle/turn_end)
+# @context 手番のプレイヤー
+# @within
+#   function test:battle/ui/chat_select
+#   function test:battle/ui/item_select
 
 function test:battle/ui/cleanup
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は逃げ出した",color:gray}]

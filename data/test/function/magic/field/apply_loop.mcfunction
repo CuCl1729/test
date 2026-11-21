@@ -1,5 +1,9 @@
 #> test:magic/field/apply_loop
-# @s = 場に入った者。この場が掛けるバフを1件ずつ処理する
+# この場が掛けるバフを1件ずつ処理する
+# @context 場に入った者
+# @within
+#   function test:magic/field/apply_loop
+#   function test:magic/field/enter_check
 execute unless data storage test: field_work.apply_queue[0] run return 0
 
 data modify storage test: field_work.pending_one set from storage test: field_work.apply_queue[0]

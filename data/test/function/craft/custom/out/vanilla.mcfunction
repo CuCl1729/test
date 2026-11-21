@@ -1,5 +1,12 @@
 #> test:craft/custom/out/vanilla
-# @macro id: バニラのアイテムのid(minecraft: を省いたもの)。custom_data を付けない。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# custom_data を付けない。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# @input
+#   macro {id}
+#       バニラのアイテムのid(minecraft: を省いたもの)
+# @within
+#   function test:craft/custom/build_result
+#   function test:npc/cart/shop/buy_do
+#   function test:npc/cart/shop/display
 
 data remove storage test: loot.item
 $data modify storage test: loot.item.id set value "minecraft:$(id)"

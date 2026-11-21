@@ -1,7 +1,9 @@
 #> test:status/level_bonus
-# @s = プレイヤー。プレイヤーレベル(test.status.level)による共通の成長を test.level_bonus.<stat> にゼロから組み直す
+# プレイヤーレベル(test.status.level)による共通の成長を test.level_bonus.<stat> にゼロから組み直す
 # (1レベルごとの量 asset.level_growth.<stat> × max(レベル−1, 0)。職業によらない)。status/update の最後で test.job_bonus と
 # 一緒に足される。何度呼んでも同じ値になる。test.level_bonus.level は組み直したときのレベル(test:status/regene/ が見る)
+# @context プレイヤー
+# @within function test:job/refresh_bonus
 
 scoreboard players set #lv test.temporary 0
 execute if score @s test.status.level matches 1.. run scoreboard players operation #lv test.temporary = @s test.status.level

@@ -1,6 +1,13 @@
 #> test:npc/cart/shop/buy_do
-# @s = 買う人。@macro kind/id/count/buy: 品物。test:money/pay で払えれば(先に持っているコイン、足りない分を口座から)、本物を作って足元に落とす
+# test:money/pay で払えれば(先に持っているコイン、足りない分を口座から)、本物を作って足元に落とす
 # (持ち物がいっぱいでも落ちているので無くならない)。払えなければ「お金が足りない」
+# @context 買う人
+# @input
+#   macro {kind, id, count, buy}
+#       品物
+# @within
+#   function test:npc/cart/populate_role
+#   function test:npc/cart/shop/buy_load
 
 $scoreboard players set #bb test.temporary $(buy)
 execute if score #bb test.temporary matches ..-1 run return 0

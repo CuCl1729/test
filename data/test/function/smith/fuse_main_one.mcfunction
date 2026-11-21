@@ -1,5 +1,8 @@
 #> test:smith/fuse_main_one
-# @macro key / extra / type: smith.e(2本目の {type, value} 1件)を1本目に合わせる
+# @input
+#   macro {key, extra, type}
+#       smith.e(2本目の {type, value} 1件)を1本目に合わせる
+# @within function test:smith/fuse_main_loop
 $execute unless data storage test: smith.cd.$(key) run return run data modify storage test: smith.cd.$(key) set from storage test: smith.e
 $execute if data storage test: smith.cd.$(key){type:"$(type)"} run return run function test:smith/fuse_value_max {path:"$(key)"}
 $execute unless data storage test: smith.cd.$(extra) run data modify storage test: smith.cd.$(extra) set value []

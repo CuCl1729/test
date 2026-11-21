@@ -1,4 +1,7 @@
 #> test:battle/check_end
+# @within
+#   function test:battle/turn_end
+#   function test:battle/turn_start
 
 scoreboard players operation #battle_check test.battle.id = @s test.battle.id
 scoreboard players set #battle_check test.temporary 0

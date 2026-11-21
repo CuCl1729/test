@@ -1,3 +1,7 @@
+#> test:item/weapon/level_up/add_substatus
+# @input
+#   macro {type, substatus}
+# @within function test:item/weapon/level_up/substatus
 $execute store result score #substatus test.temporary run data get storage test: loot.table.substatus[{type:"$(type)"}].value 100
 
 scoreboard players operation #substatus test.temporary += #status test.temporary

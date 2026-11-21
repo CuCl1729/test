@@ -1,5 +1,7 @@
 #> test:battle/ui/target_confirm
-# @s = 決定ボタンを押したプレイヤー。@e[tag=battle_target]に選択済みの対象が1体以上いる
+# @e[tag=battle_target]に選択済みの対象が1体以上いる
+# @context 決定ボタンを押したプレイヤー
+# @within function test:battle/ui/target_resolve
 
 scoreboard players set @e[tag=battle_marker,sort=nearest,limit=1] test.battle.awaiting_target 0
 

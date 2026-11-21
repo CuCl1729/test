@@ -1,5 +1,7 @@
 #> test:magic/crafter/success
-# @s = クラフター本体（アーマースタンド）。魔法作成成功時の演出
+# 魔法作成成功時の演出
+# @context クラフター本体（アーマースタンド）
+# @within function test:magic/crafter/click_craft
 
 playsound minecraft:entity.player.levelup master @a[distance=..6] ~ ~ ~ 1 1.4
 particle minecraft:end_rod ~ ~1 ~ 0.4 0.5 0.4 0.02 40 force

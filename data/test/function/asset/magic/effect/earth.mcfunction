@@ -1,3 +1,7 @@
+#> test:asset/magic/effect/earth
+# @input
+#   macro {base, cost}
+# @within function test:asset/magic/run
 data modify storage test: magic.loot.status.effect append value "earth"
 
 # setではなくmergeを使う。setだとdata.magic.earthコンパウンド全体を上書きしてしまい、

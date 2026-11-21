@@ -1,5 +1,10 @@
 #> test:npc/cart/shop/place_loop
-# @s = 店のトロッコ。cart_work.sq の先頭から、スロット #slot(0〜13)に品物の見本を置く。#si = 品物の番号(店の items の何番目か)
+# cart_work.sq の先頭から、スロット #slot(0〜13)に品物の見本を置く。#si = 品物の番号(店の items の何番目か)
+# @context 店のトロッコ
+# @within
+#   function test:npc/cart/populate_role
+#   function test:npc/cart/shop/place_loop
+#   function test:npc/cart/shop/populate
 
 execute if score #slot test.temporary matches 14.. run return 0
 execute unless data storage test: cart_work.sq[0] run return 0

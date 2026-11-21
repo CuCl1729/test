@@ -1,5 +1,7 @@
 #> test:debug/inspect/nearest
-# @s = 操作したプレイヤー。16ブロック以内で最も近い、HPを持つプレイヤー以外のエンティティの状態を表示する
+# 16ブロック以内で最も近い、HPを持つプレイヤー以外のエンティティの状態を表示する
+# @context 操作したプレイヤー
+# @within function test:debug/menu/page/state
 
 execute at @s unless entity @e[type=!player,scores={test.status.hp_max=1..},distance=..16] run return run function test:debug/menu/done {msg:"16ブロック以内に対象がいません",page:"/page/state"}
 

@@ -1,6 +1,11 @@
 #> test:item/pickaxe/give
-# @s = 受け取るプレイヤー。@macro id: ツルハシのid。ツルハシを1本作って(test:item/pickaxe/build)インベントリに直接渡す
+# ツルハシを1本作って(test:item/pickaxe/build)インベントリに直接渡す
 # (test:item/material/give と同じ渡し方)。定義が無ければ0、渡したら1を返す
+# @context 受け取るプレイヤー
+# @input
+#   macro {id}
+#       ツルハシのid
+# @within function test:debug/give_pickaxes_loop
 
 scoreboard players set #pickaxe_built test.temporary 0
 $execute store result score #pickaxe_built test.temporary run function test:item/pickaxe/build {id:"$(id)"}

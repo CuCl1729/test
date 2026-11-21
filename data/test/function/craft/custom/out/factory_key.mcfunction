@@ -1,4 +1,11 @@
 #> test:craft/custom/out/factory_key
-# @macro id: (使わない)。工場の鍵。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# 工場の鍵。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# @input
+#   macro {id}
+#       (使わない)
+# @within
+#   function test:craft/custom/build_result
+#   function test:npc/cart/shop/buy_do
+#   function test:npc/cart/shop/display
 
 function test:item/factory_key/build

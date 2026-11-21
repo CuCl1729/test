@@ -1,6 +1,10 @@
 #> test:magic/crafter/populate_top
-# @s = クラフター本体(barrelの位置)。data.crafter_ui.page に応じた7件をスロット1〜7へ、
+# data.crafter_ui.page に応じた7件をスロット1〜7へ、
 # 矢印をスロット0/8へ描画する。習得済みの要素(タイプ+効果を結合)だけを対象にする
+# @context クラフター本体(barrelの位置)
+# @within
+#   function test:magic/crafter/enter
+#   function test:magic/crafter/process_clicks
 
 execute as @p[distance=..6] run function #oh_my_dat:please
 

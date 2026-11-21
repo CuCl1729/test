@@ -1,6 +1,10 @@
 #> test:job/unlock
-# @s = 解放しようとしているプレイヤー。@macro id: 解放する職業id
 # 既に解放済みなら何もしない(進行状況を壊さないためのガード。craft/magic/research/learnと同じ形)
+# @context 解放しようとしているプレイヤー
+# @input
+#   macro {id}
+#       解放する職業id
+# @within function test:job/station/click_list_try_unlock
 
 function #oh_my_dat:please
 

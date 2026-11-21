@@ -1,5 +1,6 @@
 #> test:battle/ui/skill_effect_minecart_resolve
-# @s = 詠唱確定アイコンを取ったプレイヤー(トロッコ式)
+# @context 詠唱確定アイコンを取ったプレイヤー(トロッコ式)
+# @within function test:battle/ui/cart_answer
 
 # 拾った効果アイコン/確定アイコン自体を手元から消す(どちらのルートでも不要)
 clear @s *[custom_data~{test:{skill_effect:"cast"}}]

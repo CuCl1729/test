@@ -1,5 +1,5 @@
 #> test:status/compose
-# @s = 対象。@macro status: ステータス名。受け身の取り分とバフの合計から公開用の実効値を作る。
+# 受け身の取り分とバフの合計から公開用の実効値を作る。
 #   test.status.<名前> = floor((P + A) × (10000 + M) / 10000)
 #     P = プレイヤー: test.status.gear.<名前>(装備ぶん。test:status/gear が作る) + test.job_bonus + test.level_bonus
 #         それ以外:   test.status.base.<名前>(召喚時の値。asset/enemy/summon 参照)
@@ -8,6 +8,11 @@
 # 受け身の取り分はすべてバフより前に入る。参照値(P + test.buff.flat)は test:buff/actor/reference が別に作る。
 # ステータス全体への0クランプはしない(0で止めるのはバフ1行ごと)。
 # 範囲に収まらなかったら(受け身の取り分の合計も含めて) 0 を返し、test.status.<名前> は前の値のまま残す
+# @context 対象
+# @input
+#   macro {status}
+#       ステータス名
+# @within function test:status/update
 
 $execute store result score #compose_p_ok test.buff.work run function test:status/passive {status:"$(status)"}
 execute if score #compose_p_ok test.buff.work matches 0 run return 0

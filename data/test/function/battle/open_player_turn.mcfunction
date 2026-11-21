@@ -1,5 +1,9 @@
 #> test:battle/open_player_turn
-# @s = 手番のプレイヤー。アリーナごとに、この手番だけの装備と選択肢を保持する。
+# アリーナごとに、この手番だけの装備と選択肢を保持する。
+# @context 手番のプレイヤー
+# @within
+#   function test:battle/turn_start_player
+#   function test:battle/ui/reopen_turn
 
 data modify entity @n[tag=battle_marker,distance=..64] data.turn set value {}
 function #oh_my_dat:please

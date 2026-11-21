@@ -1,5 +1,9 @@
 #> test:quest/list_show
-# @s = プレイヤー。@macro id/stage: 受けているクエストと今の段階
+# @context プレイヤー
+# @input
+#   macro {id, stage}
+#       受けているクエストと今の段階
+# @within function test:quest/list_one
 
 data modify storage test: quest_work.lk set value ""
 $execute if data storage test: asset.quest.$(id){main:1b} run data modify storage test: quest_work.lk set value "(メイン)"

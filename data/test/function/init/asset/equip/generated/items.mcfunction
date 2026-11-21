@@ -1,6 +1,7 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/equip/generated/items
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # 防具・アクセサリーの宣言(スプレッドシートの「防具」タブ)。asset.equip.items.<id> に置き、test:asset/equip/apply {id} が読む
+# @within function test:init/**
 
 data modify storage test: asset.equip.items.goblin_helmet set value {item:"leather_helmet",components:{"minecraft:custom_name":[{italic:0b,text:"Goblin Helmet "},{color:gray,text:"Level"},{color:aqua,text:"0"}],"minecraft:dyed_color":5143086,"minecraft:attribute_modifiers":[],"minecraft:custom_data":{equip:{slot:"head",set:"goblin"},status_bonus:{type:"hp_max_m",value:5},level:0,max_level:60}}}
 data modify storage test: asset.equip.items.goblin_chestplate set value {item:"leather_chestplate",components:{"minecraft:custom_name":[{italic:0b,text:"Goblin Chestplate "},{color:gray,text:"Level"},{color:aqua,text:"0"}],"minecraft:dyed_color":5143086,"minecraft:attribute_modifiers":[],"minecraft:custom_data":{equip:{slot:"chest",set:"goblin"},status_bonus:{type:"def_add",value:40},level:0,max_level:60}}}

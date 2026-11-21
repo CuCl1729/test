@@ -1,5 +1,5 @@
 #> test:status/gear
-# @s = プレイヤー。@macro status: ステータス名。装備だけから作る取り分(test.status.gear.<名前>)を
+# 装備だけから作る取り分(test.status.gear.<名前>)を
 # 作り直して 1 を返す。作り直せなかったら 0 を返し、前のキャッシュはそのまま残す。
 # そのとき理由を #gear_err test.buff.work に入れる(1: 32bitの範囲外 / 2: 本物の武器の控えが無い)。
 #
@@ -8,6 +8,13 @@
 # (このしくみが入る前からUIを持っていた人)だけ、手番の始めに目印へ控えた本物の武器から作り直す。
 # 職業・レベルのボーナスはキャッシュに入れないので、UIを持っている間にボーナスが変わっても
 # 古い合計を使い回すことはない(合流は test:status/compose)
+# @context プレイヤー
+# @input
+#   macro {status}
+#       ステータス名
+# @within
+#   function test:buff/actor/stat_one
+#   function test:status/update
 
 scoreboard players set #gear_err test.buff.work 0
 scoreboard players set #gear_ui test.buff.work 0

@@ -1,8 +1,14 @@
 #> test:magic/combo/behavior/beam
-# @s = 詠唱者。@macro endpoint_aoe: 1 なら行き止まりで範囲の効果も出す。
 # プレイヤーが押している間だけ続くビーム。実体は持たず、毎 tick に詠唱者の目から視線方向へ
 # 本数ぶんの線を引く(test:magic/beam/tick)。扇は視線を追うので、向きを覚える必要がない。
 # 唱えたときの費用(消費MP)は test:magic/ が払い済み。ここから先は押していた tick ぶんの維持MPだけ
+# @context 詠唱者
+# @input
+#   macro {endpoint_aoe}
+#       1 なら行き止まりで範囲の効果も出す
+# @within
+#   function test:magic/combo/run_entry
+#   function test:magic/periodic/fire_entry
 function #oh_my_dat:please
 
 $data modify storage test: magic.player.endpoint_aoe set value $(endpoint_aoe)

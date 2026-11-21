@@ -1,5 +1,8 @@
 #> test:buff/layers/collect_unit_loop
 # work.usを先頭から1件ずつ消費する
+# @within
+#   function test:buff/layers/collect_loop
+#   function test:buff/layers/collect_unit_loop
 
 execute unless data storage test: buff_layers.work.us[0] run return 0
 

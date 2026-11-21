@@ -1,6 +1,8 @@
 #> test:battle/grant_reward_to_player
-# @s = 報酬を受け取るプレイヤー。#reward と battle.temporary(material_hits・equip_hits)は test:battle/grant_reward が
+# #reward と battle.temporary(material_hits・equip_hits)は test:battle/grant_reward が
 # 抽選して用意する。ここでは配るだけ(装備のレア度などの中身だけは、受け取る人ごとに抽選する)
+# @context 報酬を受け取るプレイヤー
+# @within function test:battle/grant_reward
 
 scoreboard players operation @s test.status.exp += #reward test.temporary
 execute unless data storage test: battle.temporary{vanilla_exp:0} run function test:battle/grant_vanilla_exp with storage test: battle.temporary

@@ -1,6 +1,8 @@
 #> test:magic/aoe/cast_body
-# @s = 詠唱者。自分を中心とした円状に、組み合わせた効果を適用する(リアルタイム戦闘)
+# 自分を中心とした円状に、組み合わせた効果を適用する(リアルタイム戦闘)
 # ダメージ量は詠唱者に乗っている値をprojectile/move.mcfunctionと同じ要領で#damageへ移す
+# @context 詠唱者
+# @within function test:magic/aoe/cast
 
 # action_hit は武器弾の着弾を跨いで持ち越さない。純粋な魔法ならここで消したままになる
 data remove storage test: action_hit

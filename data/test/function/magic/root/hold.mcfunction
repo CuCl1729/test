@@ -1,6 +1,9 @@
 #> test:magic/root/hold
-# @macro id: 実体を持たない「仮想の保持」を1つ足す(ビームが今は持続物を1つも出していなくても、
 # このルートの元帳を消させないため)。既に保持済みなら何もしない(refsを二重に増やさないため)
+# @input
+#   macro {id}
+#       実体を持たない「仮想の保持」を1つ足す(ビームが今は持続物を1つも出していなくても、
+# @within function test:magic/beam/root/register
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 $execute if data storage test: magic_roots[{id:$(id),held:1b}] run return 1
 

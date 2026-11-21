@@ -1,5 +1,7 @@
 #> test:debug/menu/page/station
-# @s = メニューを開いたプレイヤー。デバッグメニューの「ステーション」の欄(目次は test:debug/menu)
+# デバッグメニューの「ステーション」の欄(目次は test:debug/menu)
+# @context メニューを開いたプレイヤー
+# @within function test:debug/menu
 
 tellraw @s ""
 tellraw @s [{text:"― ステーション ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]

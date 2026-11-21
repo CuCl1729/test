@@ -1,5 +1,9 @@
 #> test:battle/ui/skill_effect_minecart_populate_loop
-# @s = 効果選択中のプレイヤー。表示条件を満たす効果だけを空きスロットへ順に詰める
+# 表示条件を満たす効果だけを空きスロットへ順に詰める
+# @context 効果選択中のプレイヤー
+# @within
+#   function test:battle/ui/skill_effect_minecart_populate
+#   function test:battle/ui/skill_effect_minecart_populate_loop
 
 execute unless data storage test: registry_work.effect_queue[-1] run return 0
 

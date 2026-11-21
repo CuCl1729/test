@@ -1,8 +1,10 @@
 #> test:magic/field/spawn
-# @s = 持ち主(プレイヤー)。実行位置 = 場を出す所。
+# 実行位置 = 場を出す所。
 # 有限の時間だけ残り、一定間隔で円状に効果を出す場を1つ置く。
 # 場は「出した元」について動く: 直接唱えたときは持ち主、設置物から起きたときは設置物、
 # 飛んでいる弾から起きたときはその弾(持ち主に勝手に付け替えたりはしない)
+# @context 持ち主(プレイヤー)
+# @within function test:magic/combo/behavior/field
 scoreboard players operation #field_owner test.temporary = @s OhMyDatID
 scoreboard players set #field_uid test.temporary 0
 execute store result score #field_uid test.temporary run data get storage test: magic.player.uid

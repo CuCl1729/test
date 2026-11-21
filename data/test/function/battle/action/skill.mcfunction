@@ -1,6 +1,10 @@
 #> test:battle/action/skill
-# @s = 手番のプレイヤー。チャットの「スキル」。一覧(test:battle/action/skill_list/build)を出す。
+# チャットの「スキル」。一覧(test:battle/action/skill_list/build)を出す。
 # 何も無ければ今までどおり手番を終え、「魔法…」だけなら種類 → 効果の画面へそのまま進む
+# @context 手番のプレイヤー
+# @within
+#   function test:battle/ui/chat_select
+#   function test:battle/ui/item_select
 function test:battle/action/skill_list/build
 execute if score #skill_list_n test.temporary matches 0 run tellraw @s [{text:"使えるスキルがありません",color:gray}]
 execute if score #skill_list_n test.temporary matches 0 run return run function test:battle/turn_end

@@ -1,5 +1,9 @@
 #> test:debug/rng/set
-# @macro key/mode: 抽選のキーと固定の仕方(random=固定しない / min / max)。test:rng/rollがこの設定を読む
+# test:rng/rollがこの設定を読む
+# @input
+#   macro {key, mode}
+#       抽選のキーと固定の仕方(random=固定しない / min / max)
+# @within function test:debug/menu/rng_line
 
 $data remove storage test: debug.rng.$(key).value
 $data modify storage test: debug.rng.$(key).mode set value "$(mode)"

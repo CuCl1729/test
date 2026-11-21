@@ -1,5 +1,8 @@
 #> test:mine/tick_loop
 # mine_work.mine_queue(鉱山のid)を先頭から1件ずつ調べる
+# @within
+#   function test:mine/tick_loop
+#   function test:mine/tick_second
 
 execute unless data storage test: mine_work.mine_queue[0] run return 0
 

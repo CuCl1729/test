@@ -1,10 +1,11 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/generated/stats
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # ステータスの表(スプレッドシートの「ステータス」タブ)。test:init/set_table が呼ぶ。
 #   loot.table.substatus:   サブステータスの抽選表(抽選値が添字)。武器でも出るものが先(0..substatus_weapon_max)、
 #                           防具・アクセサリーは 0..substatus_armor_max を引く
 #   loot.table.stat_display: 説明文の表示(アイコン・名前・色・単位)
 #   loot.table.grow:         レベルアップ1回ぶんの伸び
+# @within function test:init/**
 
 data modify storage test: loot.table.substatus set value [{type:"atk_m",value:3d},{type:"atk_add",value:30d},{type:"def_m",value:3d},{type:"def_add",value:30d},{type:"hp_max_m",value:3d},{type:"hp_max_add",value:30d},{type:"crit_damage_add",value:4.8d},{type:"crit_rate_add",value:2.4d},{type:"effect_damage_add",value:10d},{type:"magic_efficiency_add",value:5d},{type:"fire_resist_add",value:3d},{type:"water_resist_add",value:3d},{type:"wood_resist_add",value:3d},{type:"metal_resist_add",value:3d},{type:"earth_resist_add",value:3d},{type:"physics_resist_add",value:3d}]
 data modify storage test: loot.table.substatus_weapon_max set value 9

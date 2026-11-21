@@ -1,6 +1,10 @@
 #> test:item/coin/build
-# @macro value: コインの値(1 / 10 / 100)。loot.item に作る(個数は呼び出し側)。元のアイテムは素材と同じ共通のもの、
+# loot.item に作る(個数は呼び出し側)。元のアイテムは素材と同じ共通のもの、
 # custom_data.test.coin = <値>、見た目と名前は asset.coin.v<値>
+# @input
+#   macro {value}
+#       コインの値(1 / 10 / 100)
+# @within function test:money/give_kind
 
 $execute unless data storage test: asset.coin.v$(value) run return 0
 data remove storage test: loot.item

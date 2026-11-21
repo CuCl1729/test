@@ -1,5 +1,8 @@
 #> test:buff/eval/propagate
 # 1列の繰り上げ(floor)をa0から順にa12へ伝える。a12自体は最上位桁で、符号を保つため%・/はしない
+# @within
+#   function test:buff/eval/cmp_bound
+#   function test:buff/eval/finish
 
 scoreboard players operation #be_c test.buff.work = #be_a0 test.buff.work
 scoreboard players operation #be_c test.buff.work /= #be_100 test.buff.work

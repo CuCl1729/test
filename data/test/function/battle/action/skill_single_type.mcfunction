@@ -1,6 +1,10 @@
 #> test:battle/action/skill_single_type
-# @s = 詠唱者。@macro id: 唯一習得しているタイプid
 # タイプ選択を飛ばし、そのタイプを選択済みにしてから効果選択へ進む
+# @context 詠唱者
+# @input
+#   macro {id}
+#       唯一習得しているタイプid
+# @within function test:battle/action/skill_magic_only
 
 function #oh_my_dat:please
 data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select

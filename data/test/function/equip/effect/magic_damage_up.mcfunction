@@ -1,6 +1,11 @@
 #> test:equip/effect/magic_damage_up
-# event: magic_cast。@s = 詠唱者。@macro type/percent: 詠唱する魔法(storage test: magic.player)のタイプに
+# event: magic_cast。
 # typeが含まれていれば(例: projectile)、詠唱者の属性ダメージをpercent%上げる
+# @context 詠唱者
+# @input
+#   macro {type, percent}
+#       詠唱する魔法(storage test: magic.player)のタイプに
+# @within function test:equip/effect_dispatch
 
 $execute unless data storage test: magic.player{types:["$(type)"]} run return 0
 

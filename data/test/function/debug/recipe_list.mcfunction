@@ -1,5 +1,7 @@
 #> test:debug/recipe_list
-# @s = プレイヤー。カスタムクラフターの全レシピを、作れるか(作れる / 未研究 / 研究済み)・形・材料・出るものと一緒に出す
+# カスタムクラフターの全レシピを、作れるか(作れる / 未研究 / 研究済み)・形・材料・出るものと一緒に出す
+# @context プレイヤー
+# @within function test:debug/menu/page/station
 
 function #oh_my_dat:please
 tellraw @s {text:"― レシピ ―",color:"gold"}

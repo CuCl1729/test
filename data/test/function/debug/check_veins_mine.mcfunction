@@ -1,5 +1,9 @@
 #> test:debug/check_veins_mine
-# @macro id: 鉱山のid。その鉱山の範囲の中のアマスタを、両方のマップから見て比べる
+# その鉱山の範囲の中のアマスタを、両方のマップから見て比べる
+# @input
+#   macro {id}
+#       鉱山のid
+# @within function test:debug/check_veins_loop
 
 $function test:debug/mine_area {id:"$(id)"}
 execute store result score #vein_ok test.temporary run function test:debug/check_veins_loaded with storage test: debug_work.mine_area

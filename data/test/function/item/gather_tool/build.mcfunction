@@ -1,6 +1,12 @@
 #> test:item/gather_tool/build
-# @macro id: 採取の道具のid(asset.gather_tool.<id>)。storage test: loot.item に作る。custom_data.test.gather_tool = {id, kind, rank}。
+# storage test: loot.item に作る。custom_data.test.gather_tool = {id, kind, rank}。
 # 元のアイテムは素材と同じ共通のもの(バニラの道具として使えないように)で、見た目は item_model。定義が無いidなら0、作れたら1を返す
+# @input
+#   macro {id}
+#       採取の道具のid(asset.gather_tool.<id>)
+# @within
+#   function test:craft/custom/out/gather_tool
+#   function test:item/gather_tool/give
 
 $execute unless data storage test: asset.gather_tool.$(id) run return 0
 data remove storage test: loot.item

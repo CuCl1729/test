@@ -1,5 +1,9 @@
 #> test:debug/menu/vein_loop
-# @s = メニューを開いたプレイヤー。debug_work.vein_queue(asset.vein_ids のコピー)を1件ずつ、設置ボタンにして出す
+# debug_work.vein_queue(asset.vein_ids のコピー)を1件ずつ、設置ボタンにして出す
+# @context メニューを開いたプレイヤー
+# @within
+#   function test:debug/menu/page/mine
+#   function test:debug/menu/vein_loop
 
 execute unless data storage test: debug_work.vein_queue[0] run return 0
 

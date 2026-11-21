@@ -1,6 +1,11 @@
 #> test:job/station/populate_tree_load
-# @s = Jobステーション本体。@macro id: 表示対象の職業id。そのskills[]を取り出し、data.job_ui.page 件を読み飛ばして
+# そのskills[]を取り出し、data.job_ui.page 件を読み飛ばして
 # ループへ渡す
+# @context Jobステーション本体
+# @input
+#   macro {id}
+#       表示対象の職業id
+# @within function test:job/station/populate_tree
 
 $data modify storage test: registry_work.reverse_src set from storage test: asset.job.jobs[{id:"$(id)"}].skills
 data remove storage test: registry_work.reverse_dst

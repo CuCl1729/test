@@ -1,5 +1,7 @@
 #> test:debug/inspect/self
-# @s = 操作したプレイヤー。自分の状態を表示する
+# 自分の状態を表示する
+# @context 操作したプレイヤー
+# @within function test:debug/menu/page/state
 
 tag @s add debug_viewer
 function test:debug/inspect/show

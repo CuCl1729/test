@@ -1,8 +1,13 @@
 #> test:magic/place/put
-# @s = 持ち主のプレイヤー。実行位置 = 置く所。magic.player = 設置の段(chain[0] が起動の条件のつなぎ、uid が魔法の通し番号)。
+# 実行位置 = 置く所。magic.player = 設置の段(chain[0] が起動の条件のつなぎ、uid が魔法の通し番号)。
 # 設置物は見えないアーマースタンド(頭にロードストーン)。それ自体は効果を持たず、起動すると次の段を始める
 # (test:magic/place/fire)。同じ持ち主・同じ魔法の設置物は、唱えた回(cast)ごとに残る。次の回に置くと、
 # 前の回のものは消える(複数発射した弾がそれぞれ置いた分は、同じ回なので全部残る)
+# @context 持ち主のプレイヤー
+# @within
+#   function test:magic/combo/behavior/device_at
+#   function test:magic/place/cast
+#   function test:magic/place/ray_hit
 execute unless function test:magic/root/can_spawn run return 0
 execute unless function test:magic/root/commit run return 0
 

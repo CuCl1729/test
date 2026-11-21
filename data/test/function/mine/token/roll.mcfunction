@@ -1,6 +1,10 @@
 #> test:mine/token/roll
-# @macro weight_total: 重みの合計(ほかのキーも渡ってくるが使わない)。1〜合計で1回引き、重みを順に足していって
+# 1〜合計で1回引き、重みを順に足していって
 # 当たったレア度の個数(#ore_r<レア度>)を1増やす
+# @input
+#   macro {weight_total}
+#       重みの合計(ほかのキーも渡ってくるが使わない)
+# @within function test:mine/token/roll_loop
 
 $execute store result score #ore_roll test.temporary run function test:rng/roll {key:"ore_rarity",min:1,max:$(weight_total)}
 scoreboard players set #ore_acc test.temporary 0

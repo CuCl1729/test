@@ -1,7 +1,8 @@
 #> test:research/scan/use
-# @s = 観測鏡で右クリックを押しているプレイヤー(test:trigger/right_click/mainhand から毎tick。oh_my_dat は @s を指している)。
 # 視線の先(5ブロックまで)のエンティティかブロック、何も無ければ左手のアイテムを調べる。同じものを20tick見続けると調べ終わる。
 # 観測鏡はエンティティに触れる距離を0にしてあるので、敵や採取ポイントに向けて押してもエンティティへの右クリックにならない
+# @context 観測鏡で右クリックを押しているプレイヤー(test:trigger/right_click/mainhand から毎tick。oh_my_dat は @s を指している)
+# @within function test:trigger/right_click/mainhand
 
 execute store result score #scan_now test.temporary run time query gametime
 # 押し始め(前に押していたのが2tickより前)なら、見ているものを忘れて数え直す

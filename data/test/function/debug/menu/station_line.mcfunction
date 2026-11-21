@@ -1,5 +1,10 @@
 #> test:debug/menu/station_line
-# @s = メニューを開いたプレイヤー。@macro id: ステーションの種類。「[名前]」(押すと足元に設置)の1行を出す
+# 「[名前]」(押すと足元に設置)の1行を出す
+# @context メニューを開いたプレイヤー
+# @input
+#   macro {id}
+#       ステーションの種類
+# @within function test:debug/menu/station_loop
 
 $data modify storage test: debug_work.station_arg.name set from storage test: asset.station.$(id).name
 $data modify storage test: debug_work.station_arg.color set from storage test: asset.station.$(id).color

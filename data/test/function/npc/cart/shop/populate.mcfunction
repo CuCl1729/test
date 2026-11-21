@@ -1,6 +1,11 @@
 #> test:npc/cart/shop/populate
-# @s = 店のトロッコ(実行位置も @s)。@macro npc/pid/shop: 店員・持ち主の番号・店のid。店の画面を描く:
+# 店の画面を描く:
 #   0〜13 品物の見本(14個ずつ。ページはトロッコのスコア test.npc.cart_page)/ 14〜17 売る枠(空けておく)/ 18 所持金 / 19 [売る] / 21・23 ページ送り
+# @context 店のトロッコ(実行位置も @s)
+# @input
+#   macro {npc, pid, shop}
+#       店員・持ち主の番号・店のid
+# @within function test:npc/cart/populate_role
 
 tag @s add cart_shop
 data modify storage test: cart_work.keep set value {s14:1b,s15:1b,s16:1b,s17:1b}

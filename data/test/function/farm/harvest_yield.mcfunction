@@ -1,5 +1,9 @@
 #> test:farm/harvest_yield
-# @s = プレイヤー。@macro essence/min/max/seed_chance: 魔法作物の定義(ほかのキーも渡ってくるが使わない)
+# @context プレイヤー
+# @input
+#   macro {essence, min, max, seed_chance}
+#       魔法作物の定義(ほかのキーも渡ってくるが使わない)
+# @within function test:farm/harvest_with
 
 $execute store result score #farm_yield test.temporary run function test:rng/roll {key:"crop_yield",min:$(min),max:$(max)}
 $execute store result score #farm_built test.temporary run function test:item/material/build {id:"$(essence)"}

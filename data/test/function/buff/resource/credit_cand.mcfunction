@@ -2,6 +2,9 @@
 # 内部。cands を削りながら、候補の術者を1人ぶん調べる。身元の鍵が同じ単位ぜんぶを
 # 足し合わせ(src の字面が違っていてもまとめる)、今までの最良と上の桁から比べる。
 # 同じ術者が二度候補に出たら足し合わせを飛ばす(結果は同じで、命令数だけ食う)
+# @within
+#   function test:buff/resource/credit
+#   function test:buff/resource/credit_cand
 
 data modify storage test: buff_resource.cand set from storage test: buff_resource.cands[0]
 data remove storage test: buff_resource.cands[0]

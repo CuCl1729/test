@@ -1,7 +1,12 @@
 #> test:battle/action/attack_resolve
-# @s = 攻撃者。@e[tag=battle_target] = 決定済みの対象(1体)。同じ戦闘エリア内の対象へダメージを与える
+# @e[tag=battle_target] = 決定済みの対象(1体)。同じ戦闘エリア内の対象へダメージを与える
 # プレイヤーはリアルタイムと同じく武器の damage(倍率・基礎値・属性)で計算する(test:battle/action/attack_damage_player)。
 # 敵は武器を持たないので、攻撃力をそのまま物理ダメージにする
+# @context 攻撃者
+# @within
+#   function test:battle/action/attack
+#   function test:battle/ui/target_confirm
+#   function test:battle/ui/target_minecart_resolve
 
 execute if entity @s[type=player] run function test:battle/action/attack_damage_player
 # 手番の武器のエンチャント(命中時の効果は test:enchant/battle_hit_fx が読む)

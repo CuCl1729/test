@@ -1,5 +1,7 @@
 #> test:battle/field_ai/wander_turn
-# @s = 巡回中の敵。ランダムな向きへ向き直し、次に向きを変えるまでのtick数を再設定する
+# ランダムな向きへ向き直し、次に向きを変えるまでのtick数を再設定する
+# @context 巡回中の敵
+# @within function test:battle/field_ai/wander_step
 
 scoreboard players set #yaw test.buff.work 0
 execute store result score #yaw test.buff.work run function test:rng/roll {key:"wander_yaw",min:-180,max:180}

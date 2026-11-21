@@ -1,5 +1,7 @@
 #> test:battle/ui/target_resolve
-# @s = 対象選択(トグル/決定)を行ったプレイヤー(チャット式)。決定は999固定、それ以外はturn_orderの値
+# 決定は999固定、それ以外はturn_orderの値
+# @context 対象選択(トグル/決定)を行ったプレイヤー(チャット式)
+# @within function test:battle/ui/target_poll
 
 scoreboard players operation #target_select test.battle.target_select = @s test.battle.target_select
 scoreboard players set @s test.battle.target_select 0

@@ -1,5 +1,10 @@
 #> test:research/scan/complete
-# @s = プレイヤー。@macro id/name/gain: 初めて調べ終えた観測(asset.scan.<id>)。知識を足し、調べ済みにする
+# 知識を足し、調べ済みにする
+# @context プレイヤー
+# @input
+#   macro {id, name, gain}
+#       初めて調べ終えた観測(asset.scan.<id>)
+# @within function test:research/scan/progress
 
 $data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.scanned.$(id) set value 1b
 $data modify storage test: research_work.kq set from storage test: asset.scan.$(id).knowledge

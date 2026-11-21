@@ -1,6 +1,10 @@
 #> test:job/recalc_bonus_entry
-# @s = 対象プレイヤー(please実行済み)。@macro id: 職業レジストリ1件ぶん(job_work.recalc_entryとして
 # 展開済み、growthも同じコンパウンドに入っている)。未解放ならスキップする
+# @context 対象プレイヤー(please実行済み)
+# @input
+#   macro {id}
+#       職業レジストリ1件ぶん(job_work.recalc_entryとして
+# @within function test:job/recalc_bonus_loop
 
 scoreboard players set #unlocked test.job.work 0
 $execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.$(id) run scoreboard players set #unlocked test.job.work 1

@@ -1,6 +1,10 @@
 #> test:magic/crafter/click_top
-# @s = クラフター本体。@macro index: 取られたスロットのpage_ids内インデックス(0〜6)
 # 中段が満杯(27件、9件ずつ3ページ)でなければ末尾に積んで組み立て直す。満杯なら追加せずメッセージだけ出す
+# @context クラフター本体
+# @input
+#   macro {index}
+#       取られたスロットのpage_ids内インデックス(0〜6)
+# @within function test:magic/crafter/process_clicks
 
 $data modify storage test: registry_work.click_id set from entity @s data.crafter_ui.page_ids[$(index)]
 

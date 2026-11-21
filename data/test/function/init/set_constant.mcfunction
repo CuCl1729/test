@@ -1,6 +1,9 @@
-#> test:init/constant
+#> test:init/set_constant
 #
 # @Within function test:init/scoreboard
+# @within
+#   function test:init/scoreboard
+#   function test:uninstall
 
 scoreboard players set #-1 test.constant -1
 

@@ -1,9 +1,11 @@
 #> test:craft/equip_magic/craft
-# @s = 付与台マーカー。スロット9の装備(防具・アクセサリー)の自動発動の枠に、スロット10・11・12に置いたもの
+# スロット9の装備(防具・アクセサリー)の自動発動の枠に、スロット10・11・12に置いたもの
 # (魔法・ルーン・消耗品)を1・2・3個目の枠の順に入れる。何も置かなかった枠は今のまま。
 # 入れた魔法・ルーンは使い切り。消耗品は「どれを使うか」の設定だけなので消費しない。
 # 枠の無い位置に置いたものは消費せずに残す。
 # 上書きした枠にルーンが入っていたら、そのルーンを返す
+# @context 付与台マーカー
+# @within function test:station/**
 
 execute unless data block ~ ~ ~ Items[{Slot:9b}] unless data block ~ ~ ~ Items[{Slot:10b}] unless data block ~ ~ ~ Items[{Slot:11b}] unless data block ~ ~ ~ Items[{Slot:12b}] run return 0
 

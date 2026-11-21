@@ -1,6 +1,10 @@
 #> test:job/skill/unlock
-# @s = 職業ステーションでポイントを割り振ろうとしているプレイヤー。@macro job/node: 職業id・ノードid
 # 解放可否を再検証してから、スキルポイントを消費してそのノードを解放し、スキルバンドルを再同期する
+# @context 職業ステーションでポイントを割り振ろうとしているプレイヤー
+# @input
+#   macro {job, node}
+#       職業id・ノードid
+# @within function test:station/**
 
 function #oh_my_dat:please
 

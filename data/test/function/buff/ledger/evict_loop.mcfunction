@@ -1,5 +1,10 @@
 #> test:buff/ledger/evict_loop
-# @macro = buff_ledger.arg。#lg_evict 段ぶん、一番古い段から取り除いて終了イベントを積む
+# @input
+#   macro {buff_ledger, arg, lg_evict}
+#   macro {id}
+# @within
+#   function test:buff/ledger/evict_loop
+#   function test:buff/ledger/grant
 
 execute if score #lg_evict test.buff.work matches ..0 run return 0
 

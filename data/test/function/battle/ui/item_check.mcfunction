@@ -7,6 +7,7 @@
 # 対象選択トロッコ(test:battle/ui/attack_hover_show)側で選ばせるため。敵が1体以下なら
 # 対象選択が不要なので右クリックで即座に確定する(範囲攻撃剣の自動全体攻撃は撤去し、
 # アクティブスキル一覧から選ぶ形に変更したため、attackの挙動は武器に関わらず常に同じ)
+# @within function test:trigger/right_click/mainhand
 
 execute unless function test:battle/ui/current_actor run return 0
 scoreboard players set #enemy_count test.temporary 0

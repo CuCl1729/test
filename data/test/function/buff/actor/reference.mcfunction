@@ -1,11 +1,15 @@
 #> test:buff/actor/reference
-# @s = 効果を出す側(caster)。式が見る参照値を一度だけ書く。失敗時に部分書き込みは残らない
+# 式が見る参照値を一度だけ書く。失敗時に部分書き込みは残らない
 #   storage test: buff_actor.result = {ok:1b,refs:{<asset.buff.stats の全ステータス>:<P+R>,hp:<今のHP>,mp:<今のMP>},
 #     caster_uuid:<@s の本物の UUID / IntArray>}
 #   範囲に収まらなければ {ok:0b,error:"out_of_range"}、本物の武器の控えが無くて装備ぶんを作れなければ
 #   {ok:0b,error:"gear_unavailable"}。どちらも refs は書かない
 # 最大HP/MP(hp_max・mp_max)は受け身の取り分＋純粋な固定値で、バフの乗率を掛けた実効値ではない。
 # 今のHP/MPは実際の資源をそのまま読む。敵は召喚時の基礎値＋固定値。参照値は負にもなり得る
+# @context 効果を出す側(caster)
+# @within
+#   function test:buff/actor/resolve_one
+#   function test:buff/from/snap
 
 scoreboard players set #ba_mode test.buff.work 1
 data modify storage test: buff_actor.refs set value {}

@@ -1,5 +1,9 @@
 #> test:debug/inspect/show
-# @s = 表示する対象。表示先はdebug_viewerタグの付いたプレイヤー(test:debug/inspect/self・nearestが付ける)
+# 表示先はdebug_viewerタグの付いたプレイヤー(test:debug/inspect/self・nearestが付ける)
+# @context 表示する対象
+# @within
+#   function test:debug/inspect/nearest
+#   function test:debug/inspect/self
 
 tellraw @a[tag=debug_viewer] [{text:"===== ",color:gold},{selector:"@s"},{text:" =====",color:gold}]
 tellraw @a[tag=debug_viewer] [{text:"HP ",color:gray},{score:{name:"@s",objective:"test.status.hp"},color:white},{text:"/",color:gray},{score:{name:"@s",objective:"test.status.hp_max"},color:white},{text:"  MP ",color:gray},{score:{name:"@s",objective:"test.status.mp"},color:white},{text:"/",color:gray},{score:{name:"@s",objective:"test.status.mp_max"},color:white}]

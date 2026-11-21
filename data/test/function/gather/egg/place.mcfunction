@@ -1,7 +1,12 @@
 #> test:gather/egg/place
-# @s = 採取ポイントのエッグを使ったプレイヤー(test:trigger/place から)。実行位置はエッグで出たアマスタ。@macro egg: 採取物のid。
+# 実行位置はエッグで出たアマスタ。
 # そのブロック(エッグを使った面の手前)を新しいポイント p<n> としてワールドの記録(gather_world)に足し、すぐ置く。
 # もう片方のマップは、読み込まれたときに test:gather/place/all が置く
+# @context 採取ポイントのエッグを使ったプレイヤー(test:trigger/place から)
+# @input
+#   macro {egg}
+#       採取物のid
+# @within function test:trigger/place
 execute as @n[type=armor_stand,tag=summoned,tag=gather_egg] at @s align xyz run tp @s ~ ~ ~
 data modify storage test: gather_work.new set value {}
 $data modify storage test: gather_work.new.type set value "$(egg)"

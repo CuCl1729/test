@@ -1,3 +1,5 @@
+#> test:projectile/reflect
+# @within function test:projectile/move_body
 execute if entity @s[tag=block_X] store result score @s test.temporary run data get entity @s Rotation[0] 100
 execute if entity @s[tag=block_X] store result entity @s Rotation[0] float -0.01 run scoreboard players get @s test.temporary
 

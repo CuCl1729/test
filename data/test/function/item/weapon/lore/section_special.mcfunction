@@ -1,5 +1,6 @@
 #> test:item/weapon/lore/section_special
 # 特殊効果: 素材で付いた能力(範囲攻撃の核 → 右クリックの範囲攻撃、毒の牙など → 命中時のバフ付与)
+# @within function test:item/weapon/lore/render
 
 function test:item/weapon/lore/header {title:"特殊効果"}
 

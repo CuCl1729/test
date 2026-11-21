@@ -1,9 +1,13 @@
 #> test:magic/dash/tick
-# @s = ダッシュ代理(mannequin, tag=magic_dash_proxy)。at @s で呼ぶこと。
+# at @s で呼ぶこと。
 # 持ち主がまだ使える状態(同じ次元・ダウンしておらず・HP1以上・ターン制の戦闘外)かを、
 # 共用の magic_owner タグは使わずに専用の magic_dash_owner タグで確かめる。
 # 使えない状態なら即始末。使える状態でも、ネイティブimpulseがそのtickで解決した
 # (test.dash.ready=1、test:magic/dash_ack が立てる)まではここでは何もしない。
+# @context ダッシュ代理(mannequin, tag=magic_dash_proxy)
+# @within
+#   function test:magic/dash/spawn
+#   function test:tick
 tag @a remove magic_dash_owner
 scoreboard players operation #dash_owner test.temporary = @s test.owner
 execute as @a[distance=0..,tag=!downed,scores={test.status.hp=1..}] if score @s OhMyDatID = #dash_owner test.temporary run tag @s add magic_dash_owner

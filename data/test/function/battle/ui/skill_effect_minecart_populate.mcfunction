@@ -1,7 +1,11 @@
 #> test:battle/ui/skill_effect_minecart_populate
-# @s = 効果選択中のプレイヤー(トロッコ式)。現在の選択状態を全スロットへ反映し直す
+# 現在の選択状態を全スロットへ反映し直す
 # (クラフター方式: アイコンは取っても消費されず、選択のON/OFFが名前に反映されてカートへ戻る)
 # レジストリ(test:init/asset/magic/effects)を走査するので、効果を増やしてもここは無改修
+# @context 効果選択中のプレイヤー(トロッコ式)
+# @within
+#   function test:battle/ui/skill_effect_minecart_toggle
+#   function test:battle/ui/skill_minecart_resolve
 
 data remove entity @n[tag=skill_effect_minecart] Items
 

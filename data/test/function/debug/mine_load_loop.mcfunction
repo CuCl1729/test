@@ -1,5 +1,8 @@
 #> test:debug/mine_load_loop
 # debug_work.mine_load_queue(asset.mine_ids のコピー)を1つずつ取り、その鉱山の範囲を forceload する(またはやめる)
+# @within
+#   function test:debug/mine_load
+#   function test:debug/mine_load_loop
 
 execute unless data storage test: debug_work.mine_load_queue[0] run return 0
 

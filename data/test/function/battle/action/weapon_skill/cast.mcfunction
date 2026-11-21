@@ -1,7 +1,11 @@
 #> test:battle/action/weapon_skill/cast
-# @s = 手番のプレイヤー。@macro i: スキルの一覧で選んだ武器の技(data.turn.wa の添字)。
 # 投射の技は1体を狙うので、敵が2体以上なら通常攻撃と同じく相手を選ばせ(pending_target_action 4)、
 # 選んだあとに test:battle/action/weapon_skill/resolve から撃つ。範囲・自己の技はすぐ撃つ
+# @context 手番のプレイヤー
+# @input
+#   macro {i}
+#       スキルの一覧で選んだ武器の技(data.turn.wa の添字)
+# @within function test:battle/action/skill_list/dispatch
 execute unless function test:battle/ui/current_actor run return 0
 $execute unless data entity @n[tag=battle_marker,distance=..64] data.turn.wa[$(i)] run return run function test:battle/action/skill_cast/refused
 $data modify entity @n[tag=battle_marker,distance=..64] data.turn.pending_weapon set value {i:$(i)}

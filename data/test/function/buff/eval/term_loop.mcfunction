@@ -1,5 +1,8 @@
 #> test:buff/eval/term_loop
 # work.termsを先頭から1件ずつ消費する(ledger/fold_loopと同じ消費ループの型)
+# @within
+#   function test:buff/eval/run
+#   function test:buff/eval/term_loop
 
 execute unless data storage test: buff_eval.work.terms[0] run return 0
 

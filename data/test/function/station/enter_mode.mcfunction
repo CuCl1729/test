@@ -1,7 +1,12 @@
 #> test:station/enter_mode
-# @s = ステーションのマーカー(実行位置は樽)。data.station.mode 番目のモードに入る:
+# data.station.mode 番目のモードに入る:
 # 樽の中のUIアイテムを消し、モードの関数を写し、切り替えボタン・作るボタン・GUIの題名を整えてから、モードの enter を呼ぶ。
 # UIアイテムは目印(station_ui / button / crafter_ui / job_ui)の付いた物だけを消す(プレイヤーが置いた物は残す)
+# @context ステーションのマーカー(実行位置は樽)
+# @within
+#   function test:station/next_mode
+#   function test:station/place
+#   function test:station/tick
 
 data remove block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{station_ui:1b}}}}]
 data remove block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{station_action:{}}}}}]

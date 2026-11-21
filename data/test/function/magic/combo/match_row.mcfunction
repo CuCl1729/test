@@ -1,6 +1,10 @@
 #> test:magic/combo/match_row
-# 表の1行が今の組み合わせに当たるかを見る。@macro apply / emitter: その行の適用と発生元
+# 表の1行が今の組み合わせに当たるかを見る。
 # (ほかのキーも渡ってくるが、require / forbid は combo_work.row から読む)
+# @input
+#   macro {apply, emitter}
+#       その行の適用と発生元
+# @within function test:magic/combo/match_loop
 
 # 適用(段 / つなぎ)が違う行は見ない
 $execute unless data storage test: combo_work{apply:"$(apply)"} run return 0

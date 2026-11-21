@@ -1,5 +1,4 @@
 #> test:magic/field/members
-# @s = 場(at @s)。@macro radius: 半径(ほかのキーも渡ってくるが使わない)。
 # **毎 tick** 走る(ダメージのパルスとは別)。出た瞬間にその場のバフを外すため、
 # パルス間隔(既定20tick)を待たない
 #
@@ -7,6 +6,11 @@
 # 掛けたかどうかの記録は場の data.members = [{e, buff:[{id},…]}]。
 # 実際の持ち主付けはバフ側(test:buff/apply_source / remove_source)が持つので、
 # ほかの魔法や別の場が掛けた同じidの効果は、段数も残り時間もそのまま残る
+# @context 場(at @s)
+# @input
+#   macro {radius}
+#       半径(ほかのキーも渡ってくるが使わない)
+# @within function test:magic/field/tick
 
 # この場を指す名前(付与元のキー)。場ごとに違う通し番号を使う
 execute store result storage test: field_work.fid int 1 run scoreboard players get @s test.magic.eid

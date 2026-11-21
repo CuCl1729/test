@@ -2624,7 +2624,8 @@ foreach ($key in $recipeIndex.Keys) {
 $genFns = [ordered]@{}
 # 職業スキルのツリー表示(アドバンスメント)を、canonical な解放・習得フラグに合わせて付与・剥奪するだけの関数。SP/MP・canonical な状態は変えない
 $genFns['job\advancement\sync.mcfunction'] = @(
-  '# @s = 同期するプレイヤー。職業ツリーの見た目(アドバンスメント)を、今の解放・習得フラグに合わせて付与・剥奪するだけ(SP/MP・canonicalな状態は変えない)',
+  '# 職業ツリーの見た目(アドバンスメント)を、今の解放・習得フラグに合わせて付与・剥奪するだけ(SP/MP・canonicalな状態は変えない)',
+  '# @context 同期するプレイヤー',
   '',
   'function #oh_my_dat:please',
   ''
@@ -2800,7 +2801,7 @@ $shopDecls = New-Object System.Collections.Generic.List[string]
 foreach ($sid in $shops.Keys) {
   $shopDecls.Add("data modify storage test: asset.shop.$sid set value {items:[$($shops[$sid].items -join ',')]}")
   $shopDecls.Add("data modify storage test: asset.shop_ids append value `"$sid`"")
-  $genFns["shop\generated\sell\$sid.mcfunction"] = @("# 店「$sid」の売り(@s = 店のトロッコ。売る枠 14〜17 のうち、この店が買い取るものを売る)", '') + $shops[$sid].sell
+  $genFns["shop\generated\sell\$sid.mcfunction"] = @("# 店「$sid」の売り(売る枠 14〜17 のうち、この店が買い取るものを売る)", '# @context 店のトロッコ', '') + $shops[$sid].sell
 }
 
 # ---------------------------------------------------------------- NPC
@@ -2894,7 +2895,7 @@ foreach ($id in $nodes.Keys) {
   if ($null -eq $af) { $ok = $false }
   if (-not $ok) { continue }
   $tgt = if ($all) { '@a[distance=..16]' } else { '@s' }
-  $lines = @("# 会話のノード「$id」(スプレッドシートの「会話」タブ)。@s = 話しかけた人、実行位置 = NPC", '')
+  $lines = @("# 会話のノード「$id」(スプレッドシートの「会話」タブ)。実行位置 = NPC", '# @context 話しかけた人', '')
   if ($all) { $lines += 'execute unless function test:talk/party_ready run return run function test:talk/not_ready' }
   $lines += "function test:talk/begin {node:`"$id`"}"
   if ($next -ne '') { $lines += "data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.talk.next set value `"$next`"" }
@@ -2915,7 +2916,7 @@ foreach ($nid in $npcs.Keys) {
     continue
   }
   $parts = @($np.entry -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
-  $lines = @("# NPC「$nid」の入口(スプレッドシートの「NPC」タブ)。@s = 話しかけた人", '')
+  $lines = @("# NPC「$nid」の入口(スプレッドシートの「NPC」タブ)", '# @context 話しかけた人', '')
   $ok = $true
   for ($k = 0; $k -lt $parts.Count; $k++) {
     if ($parts[$k] -notmatch '^(.*?)\s*=>\s*([a-z0-9_]+)$') { Add-Err $tab $n "「入口」の「$($parts[$k])」は 条件 => ノード の形で書いてください"; $ok = $false; continue }
@@ -2943,7 +2944,7 @@ foreach ($nid in $npcs.Keys) {
 #   reach  : test:quest/generated/reach(毎秒。両方のマップの範囲の中の人)
 #   deliver / talk: test:quest/generated/npc/<NPC>(その NPC に話しかけたとき、会話の前)
 $questDecls = New-Object System.Collections.Generic.List[string]
-$killLines = @('# 討伐の段階(@s = 倒した敵。test:battle/grant_reward から。報酬を受け取る人は tag=battle_reward_recipient)', '')
+$killLines = @('# 討伐の段階(test:battle/grant_reward から。報酬を受け取る人は tag=battle_reward_recipient)', '# @context 倒した敵', '')
 $reachLines = @('# 場所に行く段階(毎秒。test:action・test:turn の両方で、範囲の中にいる人)', '')
 $npcHookLines = [ordered]@{}
 foreach ($q in $quests.Keys) {
@@ -2995,7 +2996,7 @@ foreach ($q in $quests.Keys) {
 }
 $genFns['quest\generated\kill.mcfunction'] = $killLines
 $genFns['quest\generated\reach.mcfunction'] = $reachLines
-foreach ($nid in $npcHookLines.Keys) { $genFns["quest\generated\npc\$nid.mcfunction"] = @("# NPC「$nid」に話しかけたときに進む段階(会話の前。@s = 話しかけた人)", '') + $npcHookLines[$nid] }
+foreach ($nid in $npcHookLines.Keys) { $genFns["quest\generated\npc\$nid.mcfunction"] = @("# NPC「$nid」に話しかけたときに進む段階(会話の前)", '# @context 話しかけた人', '') + $npcHookLines[$nid] }
 
 # ---------------------------------------------------------------- NPC の書き出し(入口・クエストのフックの印を付ける)
 
@@ -3176,8 +3177,9 @@ $outputs[$rel] = $lines
 
 $rel = 'init\asset\status\generated\base.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
-  '# @s = プレイヤー。初期の能力値(スプレッドシートの「プレイヤー初期値」タブ。内部の値)。',
-  '# test:init/asset/status/vanilla(初めて入ったとき)と test:init/(/reload のとき今いるプレイヤー全員)が呼ぶ', '')
+  '# 初期の能力値(スプレッドシートの「プレイヤー初期値」タブ。内部の値)。',
+  '# test:init/asset/status/vanilla(初めて入ったとき)と test:init/(/reload のとき今いるプレイヤー全員)が呼ぶ',
+  '# @context プレイヤー', '')
 $outputs[$rel] = $lines + $baseLines
 
 $rel = 'init\asset\status\generated\growth.mcfunction'
@@ -3310,6 +3312,32 @@ $outputs[$rel] = $lines + $shopDecls
 # 条件・処理・会話のノード・クエストのフックなど、データの中身から作る関数(上の各節が $genFns に入れたもの)
 foreach ($gk in $genFns.Keys) { $outputs[$gk] = @($Header, "#> $(Fn-Name $gk)") + $genFns[$gk] }
 
+# IMP-Doc の呼び出し元(フォルダごと)。手書きの関数のものは tools/impdoc/impdoc.cjs が書く
+function Get-ImpAccess([string]$rel) {
+  $r = $rel -replace '\\', '/'
+  if ($r -like 'craft/equip/recipe/*') { return @('# @within function test:craft/equip/recipe') }
+  if ($r -like 'craft/weapon/forge/recipe/*') { return @('# @within function test:craft/weapon/forge/recipe') }
+  if ($r -like 'init/*') { return @('# @within function test:init/**') }
+  if ($r -like 'job/advancement/*') { return @('# @within', '#   function test:init/**', '#   function test:job/**', '#   function test:load', '#   function test:tick') }
+  if ($r -like 'npc/*' -or $r -like 'shop/*' -or $r -like 'quest/generated/npc/*') { return @('# @within function test:npc/**') }
+  if ($r -like 'quest/*') { return @('# @within', '#   function test:battle/grant_reward', '#   function test:tick') }
+  if ($r -like 'talk/*') { return @('# @within', '#   function test:npc/**', '#   function test:quest/**', '#   function test:talk/**') }
+  return @('# @public')
+}
+
+# IMP-Doc の形にする: 先頭行を #> の見出しにし、最初のコメントのまとまりの後ろに呼び出し元を足す
+function Format-ImpDoc([string]$rel, $lines) {
+  $lines = @($lines)
+  if ($lines.Count -lt 2 -or $lines[0] -ne $Header -or "$($lines[1])" -notlike '#> *') { return $lines }
+  $i = 2
+  while ($i -lt $lines.Count -and "$($lines[$i])".StartsWith('#')) { $i++ }
+  $doc = @($lines[1], $Header)
+  if ($i -gt 2) { $doc += $lines[2..($i - 1)] }
+  $doc += Get-ImpAccess $rel
+  if ($i -lt $lines.Count) { $doc += $lines[$i..($lines.Count - 1)] }
+  return $doc
+}
+
 # 管理しているフォルダから、今回作らない古い生成ファイル(見出し付きのものだけ)を消す
 $managedDirs = @('init\generated', 'init\asset\generated', 'init\asset\equip\generated', 'craft\weapon\forge\recipe', 'craft\equip\recipe', 'init\asset\rune\generated', 'init\asset\consumable\generated',
   'init\asset\material\generated', 'init\asset\enemy\generated', 'init\asset\job\generated', 'init\asset\magic\generated', 'init\asset\action\generated', 'init\asset\buff\generated', 'init\asset\status\generated',
@@ -3324,8 +3352,8 @@ foreach ($d in $managedDirs) {
   foreach ($f in Get-ChildItem $dir -Filter *.mcfunction) {
     $relPath = "$d\$($f.Name)"
     if ($outputs.Contains($relPath)) { continue }
-    $firstLine = ([IO.File]::ReadAllLines($f.FullName, [Text.Encoding]::UTF8) | Select-Object -First 1)
-    if ($firstLine -eq $Header) { Remove-Item $f.FullName; $removed += $relPath }
+    $firstLines = @([IO.File]::ReadAllLines($f.FullName, [Text.Encoding]::UTF8) | Select-Object -First 2)
+    if ($firstLines -contains $Header) { Remove-Item $f.FullName; $removed += $relPath }
   }
 }
 
@@ -3333,7 +3361,7 @@ foreach ($relPath in $outputs.Keys) {
   $path = Join-Path $fnRoot $relPath
   $dir = Split-Path $path -Parent
   if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
-  [IO.File]::WriteAllText($path, (($outputs[$relPath] -join "`n") + "`n"), $utf8)
+  [IO.File]::WriteAllText($path, (((Format-ImpDoc $relPath $outputs[$relPath]) -join "`n") + "`n"), $utf8)
 }
 
 # 鉱石ブロックのルートテーブル(JSON)。JSONには見出しを書けないので、古いファイルの掃除はしない

@@ -1,5 +1,9 @@
 #> test:crop/token/convert_loop
-# @s = プレイヤー。crop_work.queue(asset.crop_ids のコピー)を1つずつ変える
+# crop_work.queue(asset.crop_ids のコピー)を1つずつ変える
+# @context プレイヤー
+# @within
+#   function test:crop/token/convert
+#   function test:crop/token/convert_loop
 
 execute unless data storage test: crop_work.queue[0] run return 0
 data modify storage test: crop_work.arg set value {id:""}

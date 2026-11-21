@@ -2,6 +2,12 @@
 # #mp_x test.temporary に #mp_p test.temporary (%) を掛ける(x × p ÷ 100、切り捨て)。p は 0 以上。
 # そのまま掛けると 2^31 を超えて値が回るので、x = 100q + r に分けて q×p + r×p÷100 で計算する(結果は同じ)。
 # 本当の答えが 2^31−1 を超えるときは 2^31−1 にする
+# @within
+#   function test:buff/resource/mitigate_unit
+#   function test:damage/type_scale
+#   function test:enchant/bake_mp
+#   function test:enchant/bake_mp_rate
+#   function test:enchant/weapon_damage_one
 scoreboard players operation #mp_q test.temporary = #mp_x test.temporary
 scoreboard players operation #mp_q test.temporary /= #100 test.constant
 scoreboard players operation #mp_x test.temporary %= #100 test.constant

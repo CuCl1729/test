@@ -3,6 +3,10 @@
 #   #cc_ok = 0 不一致 / 1 一致。研究条件はボタンを取った人について make が確かめる。
 # 9マスを1マスの文字(素材 m:<id> / custom_data の無いアイテム v:<id> / 空)にして , でつなぎ、asset.recipe_index を引く
 # (索引には、生成スクリプトが形を3×3の置ける位置すべてに置いたキーを入れてあるので、ずらして置いても当たる)
+# @within
+#   function test:craft/custom/eval_place
+#   function test:craft/custom/make
+#   function test:craft/custom/taken
 
 scoreboard players set #cc_ok test.temporary 0
 data remove storage test: craft_work.match

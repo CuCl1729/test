@@ -1,6 +1,7 @@
 #> test:buff/eval/cmp_bound
 # a2..a12(大きさ)とc0..c4(境界の桁)を非破壊で比較する。差を取って繰り上げ処理に通し、
 # 最上位桁が負なら「以下」、0以上かつどれかの桁が非0なら「真に超える」
+# @within function test:buff/eval/finish
 
 scoreboard players operation #be_b2 test.buff.work = #be_a2 test.buff.work
 scoreboard players operation #be_b3 test.buff.work = #be_a3 test.buff.work

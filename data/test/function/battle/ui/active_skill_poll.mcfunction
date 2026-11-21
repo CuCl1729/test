@@ -1,5 +1,7 @@
 #> test:battle/ui/active_skill_poll
-# @s = 戦闘マーカー。現在手番のプレイヤーがアクティブスキルを選択済みなら処理する(チャット式)
+# 現在手番のプレイヤーがアクティブスキルを選択済みなら処理する(チャット式)
+# @context 戦闘マーカー
+# @within function test:battle/tick
 
 scoreboard players operation #battle_turn test.battle.id = @s test.battle.id
 scoreboard players operation #battle_turn test.battle.current_turn = @s test.battle.current_turn

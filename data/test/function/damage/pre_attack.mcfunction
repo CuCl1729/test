@@ -1,3 +1,5 @@
+#> test:damage/pre_attack
+# @within function test:attack/prepare_damage
 execute if entity @s[type=player,tag=!attack_bonus_split] run function test:damage/migrate_attack_bonus
 
 function test:status/refresh {status:"atk"}

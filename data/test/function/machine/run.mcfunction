@@ -1,5 +1,5 @@
 #> test:machine/run
-# @s = 形の揃った機械のマーカー(実行位置は核の中心)。machine_work.def = 機械の定義(+id)、machine_work.casing_def = 筐体の性能、
+# machine_work.def = 機械の定義(+id)、machine_work.casing_def = 筐体の性能、
 # machine_work.inputs = 搬入口の位置、machine_work.outputs = 搬出口と送り先の位置。
 # 1. 搬入口の中身を整理する: 燃料は機械の中に蓄え(上限まで)、受け付ける原石は残し、それ以外は出すもの(machine_work.drop)へ
 # 2. 処理中なら筐体の処理速度ぶん進め、終わったら結果を出す
@@ -8,6 +8,8 @@
 #    それが残っている間は 2・3 を止める(「搬出口がいっぱい」)
 # 5. 搬出口の中身を、向いている先の入れ物に送る(test:machine/port/out/push_all。入れ物が無ければ搬出口の中に残る)
 # 6. 状態を表示する
+# @context 形の揃った機械のマーカー(実行位置は核の中心)
+# @within function test:machine/tick_second
 
 scoreboard players set #machine_pending test.temporary 0
 execute store result score #machine_pending test.temporary run data get entity @s data.machine.pending

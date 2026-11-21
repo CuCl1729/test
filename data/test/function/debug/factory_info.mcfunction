@@ -1,5 +1,7 @@
 #> test:debug/factory_info
-# @s = プレイヤー。自分の工場の区画の番号・角の座標・作り終えたか・forceload されているかを出す
+# 自分の工場の区画の番号・角の座標・作り終えたか・forceload されているかを出す
+# @context プレイヤー
+# @within function test:debug/menu/page/factory
 
 execute unless score @s test.factory.plot matches 1.. run return run tellraw @s {text:"工場の区画はまだ無い(鍵で工場へ行くと割り当てる)",color:"gray"}
 data modify storage test: factory_work.plot_arg set value {n:0}

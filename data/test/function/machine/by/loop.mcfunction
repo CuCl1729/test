@@ -2,6 +2,10 @@
 # machine_work.by(副産物の行 [{material, chance, chance_rare, chance_stage?, count}])を1行ずつ判定する。
 # 確率(%) = chance + chance_rare × (レア度−1) + chance_stage × 段階(100で頭打ち)。1..100 を引き(rng のキーは
 # machine_work.by_arg.key)、確率以下なら count 個を出すもの(machine_work.drop)に足す。前処理の行は chance_stage を持たない(0)
+# @within
+#   function test:machine/by/loop
+#   function test:machine/pre/finish
+#   function test:machine/smelt/finish
 
 execute unless data storage test: machine_work.by[0] run return 0
 

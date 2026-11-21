@@ -1,5 +1,9 @@
 #> test:job/station/populate_list_loop
-# @s = Jobステーション本体(please実行済み)。registry_work.job_queueを末尾から、スロット1〜7に詰める
+# registry_work.job_queueを末尾から、スロット1〜7に詰める
+# @context Jobステーション本体(please実行済み)
+# @within
+#   function test:job/station/populate_list
+#   function test:job/station/populate_list_loop
 
 execute unless data storage test: registry_work.job_queue[-1] run return 0
 execute if score #job_slot test.temporary matches 8.. run return 0

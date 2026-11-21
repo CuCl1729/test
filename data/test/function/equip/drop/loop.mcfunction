@@ -1,5 +1,8 @@
 #> test:equip/drop/loop
 # equip_work.drop_queue を先頭から1件ずつ抽選する(test:equip/drop/roll)
+# @within
+#   function test:equip/drop/loop
+#   function test:equip/drop/roll_all
 
 execute unless data storage test: equip_work.drop_queue[0] run return 0
 

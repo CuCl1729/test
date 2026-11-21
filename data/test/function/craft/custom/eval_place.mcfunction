@@ -1,4 +1,6 @@
+#> test:craft/custom/eval_place
 # 出力枠は作成ボタン。研究の有無はボタンを取った人について確定時に判定する。
+# @within function test:craft/custom/main
 function test:craft/custom/eval
 execute if data entity @s data.crafter.show run data remove block ~ ~ ~ Items[{Slot:16b}]
 data remove entity @s data.crafter.show

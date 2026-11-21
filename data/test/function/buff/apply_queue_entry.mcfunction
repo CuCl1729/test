@@ -1,6 +1,9 @@
 #> test:buff/apply_queue_entry
-# @s = 付与対象。@macro = 付与する1件 {id,stacks} (+ 任意で chance)
 # chance を書いた場合はその確率(%)でだけ付与する。書かなければ必ず付与する
+# @context 付与対象
+# @input
+#   macro {id, stacks}
+# @within function test:buff/apply_queue_loop
 
 # chanceが書かれていなければ100%。既定値を潰さないよう、キーがある場合だけ読み込むこと
 # (execute store resultは「コマンドが失敗したら0を書き込む」ため、

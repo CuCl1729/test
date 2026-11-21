@@ -1,3 +1,5 @@
+#> test:item/weapon/level_up/
+# @within function test:craft/weapon/upgrade/apply_levels
 
 execute store result score #level test.status.level run data get storage test: loot.item.components."minecraft:custom_data".level
 execute store result score #max test.status.level run data get storage test: loot.item.components."minecraft:custom_data".max_level

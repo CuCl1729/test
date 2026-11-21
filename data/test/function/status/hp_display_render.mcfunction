@@ -1,9 +1,11 @@
 #> test:status/hp_display_render
-# @s = 敵に騎乗しているtext_display本体。#hp_display_visible/#hp_display_filled/#hp_display_cur/#hp_display_max
+# #hp_display_visible/#hp_display_filled/#hp_display_cur/#hp_display_max
 # (いずれもtest.temporary)は呼び出し元(status/hp_display_tick)が計算済み。数値は「@sの持つスコア」として
 # text_display自身に持たせ、score型のテキストコンポーネント(name:"@s")で参照する。これは
 # 一時的な共有スコア(test.temporary)を直接参照すると、同tick内で処理される他の敵の値に上書きされてしまい
 # 表示が壊れるため(実際にこの方式で数値が表示されない不具合が発生した経緯がある)
+# @context 敵に騎乗しているtext_display本体
+# @within function test:status/hp_display_tick
 
 # HP/HP_MAXは内部的に100倍値で保持されているため、表示時は100で割って実数値に戻す
 scoreboard players operation @s test.hp_display.cur = #hp_display_cur test.temporary

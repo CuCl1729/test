@@ -1,4 +1,6 @@
+#> test:projectile/move_body
 # 片付け済み(owner/rejoinなどがこのtick中に既にkillタグを付けた)なら、tick終わりの除去より先に動いたり撃ったりしない
+# @within function test:projectile/move
 execute if entity @s[tag=kill] run return 0
 
 execute if entity @s[tag=periodic] unless function test:magic/owner/find run return run function test:projectile/kill

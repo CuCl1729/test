@@ -1,3 +1,7 @@
+#> test:asset/magic/effect/fire
+# @input
+#   macro {base, cost}
+# @within function test:asset/magic/run
 data modify storage test: magic.loot.status.effect append value "fire"
 
 # setではなくmergeを使う。setだとdata.magic.fireコンパウンド全体を上書きしてしまい、

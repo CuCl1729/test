@@ -1,8 +1,15 @@
 #> test:damage/display
-# @s = ダメージを受けた対象。攻撃者は一時タグdamage_attackerで参照する
-# @macro verb: メッセージの文言(剣は" の攻撃！ "、魔法は" の魔法！ ")
+# 攻撃者は一時タグdamage_attackerで参照する
 # 攻撃者の設定(test.settings.damage_display: 1=チャット 2=頭上ポップアップ 3=両方)に応じて表示する
 # (プレイヤーが敵に与えるダメージのみ表示するため、対象が敵でなければ何もしない)
+# @context ダメージを受けた対象
+# @input
+#   macro {verb}
+#       メッセージの文言(剣は" の攻撃！ "、魔法は" の魔法！ ")
+# @within
+#   function test:attack/hit_apply
+#   function test:battle/action/job_skill/hit_one
+#   function test:magic/hit
 
 execute unless entity @s[tag=enemy] run return 0
 

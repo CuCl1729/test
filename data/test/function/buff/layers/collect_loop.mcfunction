@@ -1,5 +1,8 @@
 #> test:buff/layers/collect_loop
 # work.ledgerを先頭から1件ずつ消費する(eval/term_loopと同じ消費ループの型)
+# @within
+#   function test:buff/layers/collect_loop
+#   function test:buff/layers/evaluate
 
 execute unless data storage test: buff_layers.work.ledger[0] run return 0
 

@@ -1,6 +1,9 @@
 #> test:buff/prepare/row_loop
 # 内部。work.rows を先頭から1件ずつ消費して work.out へ控える。
 # function 行は評価せずそのまま写し、stat/heal/damage は value を足す
+# @within
+#   function test:buff/prepare
+#   function test:buff/prepare/row_loop
 
 execute unless data storage test: buff_prepare.work.rows[0] run return 0
 

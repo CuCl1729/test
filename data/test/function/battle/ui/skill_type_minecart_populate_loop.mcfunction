@@ -1,5 +1,9 @@
 #> test:battle/ui/skill_type_minecart_populate_loop
-# @s = タイプ選択中のプレイヤー。習得済みのタイプだけを空きスロットへ順に詰める
+# 習得済みのタイプだけを空きスロットへ順に詰める
+# @context タイプ選択中のプレイヤー
+# @within
+#   function test:battle/ui/skill_type_minecart_populate
+#   function test:battle/ui/skill_type_minecart_populate_loop
 
 execute unless data storage test: registry_work.type_queue[-1] run return 0
 

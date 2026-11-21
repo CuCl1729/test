@@ -1,5 +1,12 @@
 #> test:money/give_kind
-# @s = プレイヤー。@macro value: コインの値。#gk 枚を、64枚ずつ足元に落とす
+# #gk 枚を、64枚ずつ足元に落とす
+# @context プレイヤー
+# @input
+#   macro {value}
+#       コインの値
+# @within
+#   function test:money/give_coins
+#   function test:money/give_kind
 
 execute unless score #gk test.temporary matches 1.. run return 0
 scoreboard players operation #gc test.temporary = #gk test.temporary

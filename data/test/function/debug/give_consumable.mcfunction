@@ -1,5 +1,10 @@
 #> test:debug/give_consumable
-# @s = プレイヤー。@macro id: 消耗品のid。16個作って渡す(loot.context は呼び出し側が "inventory" にしてある)
+# 16個作って渡す(loot.context は呼び出し側が "inventory" にしてある)
+# @context プレイヤー
+# @input
+#   macro {id}
+#       消耗品のid
+# @within function test:debug/give_consumables_loop
 
 scoreboard players set #consumable_built test.temporary 0
 $execute store result score #consumable_built test.temporary run function test:item/consumable/build {id:"$(id)"}

@@ -1,6 +1,11 @@
 #> test:crop/token/give
-# @s = プレイヤー。@macro item/min/max: 1行。個数を決めて(rng のキー crop_drop)、普通のバニラのアイテムを渡す
+# 個数を決めて(rng のキー crop_drop)、普通のバニラのアイテムを渡す
 # (custom_data は付けない。食べ物としてそのまま使える。give は入りきらない分を足元に落とすので消えない)
+# @context プレイヤー
+# @input
+#   macro {item, min, max}
+#       1行
+# @within function test:crop/token/row_loop
 
 $execute store result score #crop_count test.temporary run function test:rng/roll {key:"crop_drop",min:$(min),max:$(max)}
 execute if score #crop_count test.temporary matches ..0 run return 0

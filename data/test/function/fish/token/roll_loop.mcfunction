@@ -1,5 +1,9 @@
 #> test:fish/token/roll_loop
-# @s = プレイヤー。#fish_n 回、素材を1つ選んで渡す
+# #fish_n 回、素材を1つ選んで渡す
+# @context プレイヤー
+# @within
+#   function test:fish/token/convert_one
+#   function test:fish/token/roll_loop
 
 execute if score #fish_n test.temporary matches ..0 run return 0
 scoreboard players remove #fish_n test.temporary 1

@@ -1,6 +1,9 @@
 #> test:magic/root/burst_count_entry
-# @macro id / source: magic_rootsのidの空き枠(max_alive-このsourceのalive)で#burst_countを切り詰めて返す。
 # 元帳が無いか空きが無ければ0
+# @input
+#   macro {id, source}
+#       magic_rootsのidの空き枠(max_alive-このsourceのalive)で#burst_countを切り詰めて返す
+# @within function test:magic/root/burst_count
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 
 $data modify storage test: root_work.slot set value {id:$(id),source:$(source)}

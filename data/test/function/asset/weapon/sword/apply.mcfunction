@@ -1,5 +1,10 @@
 #> test:asset/weapon/sword/apply
-# @macro material: wooden_sword | iron_sword | diamond_sword
+# @input
+#   macro {material}
+#       wooden_sword | iron_sword | diamond_sword
+# @within
+#   function test:craft/weapon/forge/recipe/bone
+#   function test:debug/give_test_weapon
 
 data remove storage test: loot.item
 # 武器のサブステータスは耐性を含まない0..9から引く(test:loot/roll_substatus_type)

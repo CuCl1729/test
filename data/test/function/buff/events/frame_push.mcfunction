@@ -1,6 +1,9 @@
 #> test:buff/events/frame_push
 # 内部。1件ぶんの入り口の状態を、入れ子でも混ざらない積み(buff_frames.stack[0]が一番上)へ退避する。
 # 鍵を作らないことで「無かったもの」は無かったまま戻せる(得点だけは別に印を持つ)
+# @within
+#   function test:buff/events/fire_at
+#   function test:buff/events/submit
 
 execute unless data storage test: buff_frames.stack run data modify storage test: buff_frames.stack set value []
 data modify storage test: buff_frames.stack prepend value {}

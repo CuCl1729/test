@@ -1,5 +1,7 @@
 #> test:battle/enemy_delay_tick
-# @s = 戦闘マーカー。敵の行動までの間を1tickずつ減らし、0になったら実際に行動させる
+# 敵の行動までの間を1tickずつ減らし、0になったら実際に行動させる
+# @context 戦闘マーカー
+# @within function test:battle/tick
 
 scoreboard players remove @s test.battle.enemy_delay 1
 

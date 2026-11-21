@@ -1,5 +1,8 @@
 #> test:machine/shape/casing_find_loop
 # 実行位置 = 筐体のブロック。machine_work.casing_queue を1つずつ試し、見つかったら終える
+# @within
+#   function test:machine/shape/casing_find
+#   function test:machine/shape/casing_find_loop
 
 execute unless data storage test: machine_work.casing_queue[0] run return 0
 data modify storage test: machine_work.casing_arg set value {id:""}

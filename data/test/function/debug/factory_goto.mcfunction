@@ -1,6 +1,11 @@
 #> test:debug/factory_goto
-# @s = プレイヤー(クリエイティブ向け)。@macro n: 区画の番号。その区画へ移る(元の場所は記録しない)。
+# その区画へ移る(元の場所は記録しない)。
 # 区画がまだできていなければ作り始め、もう一度押すよう知らせる
+# @context プレイヤー(クリエイティブ向け)
+# @input
+#   macro {n}
+#       区画の番号
+# @within function test:debug/menu/page/factory
 
 $data modify storage test: factory_work.plot_arg set value {n:$(n)}
 function test:factory/plot_area with storage test: factory_work.plot_arg

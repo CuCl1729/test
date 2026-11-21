@@ -1,4 +1,7 @@
 #> test:item/weapon/lore/special_actions_loop
+# @within
+#   function test:item/weapon/lore/special_actions
+#   function test:item/weapon/lore/special_actions_loop
 execute unless data storage test: lore_work.act_q[0] run return 0
 function test:item/weapon/lore/line_begin
 data modify storage test: lore_work.line append value {text:"✹ ",color:"gold"}

@@ -1,5 +1,6 @@
 #> test:buff/eval/finish
 # flatの加算から確定値の書き出しまで(手順4-10)。resultはここで一度だけ書く
+# @within function test:buff/eval/run
 
 # flatは生の値のまま加えると桁オーバーの恐れがあるため、桁に分けてa2..a6(除算前の列)へ足す
 scoreboard players operation #be_v test.buff.work = #be_flat test.buff.work

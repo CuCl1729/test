@@ -1,6 +1,10 @@
 #> test:magic/root/release_entry
-# @macro id / child / source: 外れた個体のぶんをmagic_rootsから引く(発生源ごとの枠も引く)。refsが0になったら、
+# refsが0になったら、
 # そのルートの元帳自体を消す(初回配布で持続物を1つも出さなかったルートは、これでただちに片付く)。元帳が既に無ければ何もしない
+# @input
+#   macro {id, child, source}
+#       外れた個体のぶんをmagic_rootsから引く(発生源ごとの枠も引く)
+# @within function test:magic/root/release
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 
 scoreboard players set #root_refs test.temporary 0

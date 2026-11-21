@@ -1,5 +1,11 @@
 #> test:projectile/event_loop
-# @s = イベントが起きた投射体。タイプレジストリを1件ずつ取り出してハンドラの有無を調べる
+# タイプレジストリを1件ずつ取り出してハンドラの有無を調べる
+# @context イベントが起きた投射体
+# @input
+#   macro {id, event}
+# @within
+#   function test:projectile/event
+#   function test:projectile/event_loop
 
 execute unless data storage test: registry_work.type_queue[-1] run return 0
 

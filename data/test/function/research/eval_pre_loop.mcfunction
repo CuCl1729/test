@@ -1,5 +1,9 @@
 #> test:research/eval_pre_loop
-# @s = プレイヤー。research_work.q(前提の研究のid)を1件ずつ調べる
+# research_work.q(前提の研究のid)を1件ずつ調べる
+# @context プレイヤー
+# @within
+#   function test:research/eval
+#   function test:research/eval_pre_loop
 
 execute unless data storage test: research_work.q[0] run return 0
 data modify storage test: research_work.qa set value {id:""}

@@ -1,7 +1,13 @@
 #> test:magic/field/cleanup_drain
-# @s = 戻ってきたプレイヤー。@macro e: その人の通し番号。
 # test:field_cleanup に積んである自分の持ち分を1件ずつ test:magic/field/leave_remove で外し、
 # 処理した分だけ記録を減らす。空になったら自分の欄も消す。ほかの人・ほかの場の分は触らない
+# @context 戻ってきたプレイヤー
+# @input
+#   macro {e}
+#       その人の通し番号
+# @within
+#   function test:magic/field/cleanup_drain
+#   function test:magic/field/rejoin
 $execute unless data storage test: field_cleanup[{e:$(e)}] run return 0
 
 $execute unless data storage test: field_cleanup[{e:$(e)}].pending[0] run return run data remove storage test: field_cleanup[{e:$(e)}]

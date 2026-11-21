@@ -1,7 +1,11 @@
 #> test:battle/ui/skill_effect_cart_tick
-# @s = 効果選択トロッコ本体(test:tickから毎tick呼ばれる)。自分のスロットが取られたか確認する
+# 自分のスロットが取られたか確認する
 # 現在の手番と、取ったボタンの印を照合して入力を受け付ける。
 # スロット番号と効果idの対応はpopulate時にdata.turn.effect_slotへ控えてある
+# @context 効果選択トロッコ本体(test:tickから毎tick呼ばれる)
+# @within
+#   function test:battle/ui/skill_inventory_changed
+#   function test:tick
 
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.skill_effect[{Slot:0b}] unless entity @s[nbt={Items:[{Slot:0b}]}] run return run function test:battle/ui/cart_pick {screen:"skill_effect",slot:0,action:"skill_effect_minecart_toggle"}
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.skill_effect[{Slot:1b}] unless entity @s[nbt={Items:[{Slot:1b}]}] run return run function test:battle/ui/cart_pick {screen:"skill_effect",slot:1,action:"skill_effect_minecart_toggle"}

@@ -1,6 +1,8 @@
 #> test:battle/turn_start_enemy
-# @s = 現在手番の敵。行動は少し待ってから test:battle/enemy_delay_resolve → test:battle/enemy_ai/decide で決める
+# 行動は少し待ってから test:battle/enemy_delay_resolve → test:battle/enemy_ai/decide で決める
 # 即座に行動すると一瞬でターンが終わってしまうため、少し間を置いてから行動する
+# @context 現在手番の敵
+# @within function test:battle/turn_start_actor
 
 tellraw @a[distance=..64] ["",{text:"敵のターン",color:red},{text:" ― 行動を選んでいます...",color:gray}]
 

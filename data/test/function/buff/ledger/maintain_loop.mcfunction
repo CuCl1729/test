@@ -1,6 +1,11 @@
 #> test:buff/ledger/maintain_loop
-# @macro = buff_ledger.arg。work.in の段を順番どおり work.out へ移しながら、
 # 同じ付与元の段だけ入れ直す。終わらせる段(#lg_drop)は積み直さない
+# @input
+#   macro {buff_ledger, arg, work, in, work, out}
+#   macro {src}
+# @within
+#   function test:buff/ledger/maintain
+#   function test:buff/ledger/maintain_loop
 
 execute unless data storage test: buff_ledger.work.in[0] run return 0
 

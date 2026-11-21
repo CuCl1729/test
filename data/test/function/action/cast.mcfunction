@@ -1,6 +1,10 @@
 #> test:action/cast
-# @s = 詠唱者。magic.player が組み立て済みであること(純粋な魔法の test:magic/、または
+# magic.player が組み立て済みであること(純粋な魔法の test:magic/、または
 # magic.player.data.action{kind:"weapon"} を積んだ武器アダプタの両方から呼ばれる共通の発動本体)
+# @context 詠唱者
+# @within
+#   function test:action/weapon/use
+#   function test:magic/
 
 # 継続(ビーム・場・自己持続)は押している間ずっと効くので、押し続けを毎 tick 記録しておく。
 # ビームはこれが途切れたら止まる(test:magic/beam/tick)

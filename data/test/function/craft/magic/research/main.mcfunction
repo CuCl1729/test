@@ -1,5 +1,6 @@
 #> test:craft/magic/research/main
-# @s = 魔法台のマーカー(研究モード。barrelの位置、test:station/tickから毎tick呼ばれる)
+# @context 魔法台のマーカー(研究モード。barrelの位置、test:station/tickから毎tick呼ばれる)
+# @within function test:station/**
 
 # 上段の矢印(0=先頭ページでは非表示 / 8=続きが無ければ非表示)
 execute unless data entity @s data.station.buttons run function test:craft/magic/research/populate_top

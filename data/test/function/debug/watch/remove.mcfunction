@@ -1,5 +1,9 @@
 #> test:debug/watch/remove
-# @macro name/objective: 監視をやめるスコア。サイドバーの行も消す
+# サイドバーの行も消す
+# @input
+#   macro {name, objective}
+#       監視をやめるスコア
+# @within function test:debug/menu/watch_line
 
 $data remove storage test: debug.watch[{name:"$(name)",objective:"$(objective)"}]
 $scoreboard players reset $(objective)/$(name) test.debug.display

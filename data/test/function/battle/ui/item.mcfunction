@@ -1,4 +1,11 @@
 #> test:battle/ui/item
+# @within
+#   function test:battle/action/mp_short
+#   function test:battle/action/no_target
+#   function test:battle/action/passive_refused
+#   function test:battle/action/skill_cast/refused
+#   function test:battle/open_player_turn
+#   function test:battle/ui/cart_answer
 
 # ステータスは、行動アイテムを配る前に test:battle/turn_start_player で組み直してある
 

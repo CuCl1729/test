@@ -1,6 +1,7 @@
 #> test:smith/special_action
 # 右クリックの特殊素材(smith.sp)の技を、工房と同じ作り方(test:action/material/right_click)で空の武器の上に作り、
 # できた技(weapon_action と aoe_angle・aoe_multiplier・aoe_mp_cost)を smith.cd.test.weapon_actions に1つ足す。成功で1
+# @within function test:smith/mod_special
 data modify storage test: smith.keep set from storage test: loot.item
 data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{},weapon:[]}}}
 scoreboard players set #material_invalid test.temporary 0

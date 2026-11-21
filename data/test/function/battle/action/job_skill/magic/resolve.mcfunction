@@ -1,8 +1,13 @@
 #> test:battle/action/job_skill/magic/resolve
-# @s = 決定した詠唱者(手番)。@e[tag=battle_target] = 決定済みの対象。test:battle/ui/target_confirm/
+# @e[tag=battle_target] = 決定済みの対象。test:battle/ui/target_confirm/
 # target_minecart_resolveのpending_target_action=3から呼ばれる。レジストリ変更・未習得化・種類変更など、
 # 対象選択中に手番の前提が崩れていないかをtest:job/skill/magic/prepareで再確認し、崩れていれば
 # 支払い・ターン消費をせずに選び直しへ戻す(passive_refusedを使い回す)
+# @context 決定した詠唱者(手番)
+# @within
+#   function test:battle/action/job_skill/magic/projectile
+#   function test:battle/ui/target_confirm
+#   function test:battle/ui/target_minecart_resolve
 
 execute unless function test:battle/ui/current_actor run return 0
 execute unless score @s test.battle.pending_target_action matches 3 run return 0

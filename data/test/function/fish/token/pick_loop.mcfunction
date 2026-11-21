@@ -1,5 +1,9 @@
 #> test:fish/token/pick_loop
-# @s = プレイヤー。fish_work.entries の重みを順に足し、#fish_roll 以下になった行を渡して1を返す(無ければ0)
+# fish_work.entries の重みを順に足し、#fish_roll 以下になった行を渡して1を返す(無ければ0)
+# @context プレイヤー
+# @within
+#   function test:fish/token/pick_loop
+#   function test:fish/token/roll
 
 execute unless data storage test: fish_work.entries[0] run return 0
 execute store result score #fish_w test.temporary run data get storage test: fish_work.entries[0].weight

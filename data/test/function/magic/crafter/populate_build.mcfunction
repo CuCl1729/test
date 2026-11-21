@@ -1,9 +1,11 @@
 #> test:magic/crafter/populate_build
-# @s = クラフター本体(barrelの位置)。data.crafter_ui.build のうち、中段のページ bpage(9件ずつ、最大3ページ)の分を
+# data.crafter_ui.build のうち、中段のページ bpage(9件ずつ、最大3ページ)の分を
 # スロット9〜17へ描画し直し、出した id の並びを data.crafter_ui.view に控える(test:magic/crafter/main がクリックの検知に使う)。
 # 下段のページ送り(19=前 / 20はモード / 21=次)と固定ボタン(18=全て消去 / 26=クラフト)もあわせて置き直す
 # (どれもクリックで取られると空になり、次に検知されたクリックを毎tick誤検知し続けてしまうため、
 #  状態が変わるたびに必ずここで置き直す)
+# @context クラフター本体(barrelの位置)
+# @within function test:magic/crafter/rebuild
 
 # ページを範囲に収める(最後のページ = (件数 − 1) ÷ 9。要素を消して空になったページや、追加時の 99 を直す)
 execute store result score #b_len test.buff.work run data get entity @s data.crafter_ui.build

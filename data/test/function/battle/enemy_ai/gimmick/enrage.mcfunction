@@ -1,5 +1,10 @@
 #> test:battle/enemy_ai/gimmick/enrage
-# @s = 手番の敵。@macro buff/stacks: 自分に付けるバフと段数。バフを付けてから通常攻撃する(「怒り」演出)
+# バフを付けてから通常攻撃する(「怒り」演出)
+# @context 手番の敵
+# @input
+#   macro {buff, stacks}
+#       自分に付けるバフと段数
+# @within function test:battle/enemy_ai/act_gimmick
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は怒りに震えている！",color:red}]
 

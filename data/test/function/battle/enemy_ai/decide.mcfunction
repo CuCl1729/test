@@ -1,7 +1,9 @@
 #> test:battle/enemy_ai/decide
-# @s = 手番の敵。攻撃/防御/固有ギミックを重み付き抽選で選び、対応する行動を実行する。
+# 攻撃/防御/固有ギミックを重み付き抽選で選び、対応する行動を実行する。
 # enemy.data.ai(asset/enemy/<name>/.mcfunctionが宣言する。宣言が無くても攻撃と最低限の防御だけの
 # シンプルな敵として動く)を読んで候補と重みを組み立てる
+# @context 手番の敵
+# @within function test:battle/enemy_delay_resolve
 
 scoreboard players set #hp_percent test.buff.work 100
 scoreboard players set #hp_cur test.buff.work 0

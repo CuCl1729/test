@@ -1,5 +1,8 @@
 #> test:buff/ledger/clear_loop
 # 台帳を先頭から1バフずつ取り崩す(表示順のままイベントが並ぶ)
+# @within
+#   function test:buff/ledger/clear
+#   function test:buff/ledger/clear_loop
 
 execute unless data storage test: buff_ledger.ledger[0] run return 0
 

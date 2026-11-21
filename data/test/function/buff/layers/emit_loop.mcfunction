@@ -1,5 +1,8 @@
 #> test:buff/layers/emit_loop
 # work.passivesを先頭から1件ずつ消費してemit_oneへ渡す。エラーが立ったら即座に抜ける
+# @within
+#   function test:buff/layers/emit_loop
+#   function test:buff/layers/evaluate
 
 execute unless data storage test: buff_layers.work.passives[0] run return 0
 

@@ -1,5 +1,9 @@
 #> test:debug/recipe_materials_loop
-# @s = プレイヤー。debug_work.give_queue(asset.recipe_ids のコピー)を1件ずつ、その材料を渡す
+# debug_work.give_queue(asset.recipe_ids のコピー)を1件ずつ、その材料を渡す
+# @context プレイヤー
+# @within
+#   function test:debug/recipe_materials
+#   function test:debug/recipe_materials_loop
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 data modify storage test: debug_work.sa set value {id:""}

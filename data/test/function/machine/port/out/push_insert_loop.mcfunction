@@ -1,6 +1,9 @@
 #> test:machine/port/out/push_insert_loop
 # 実行位置 = 送り先。machine_work.stack を1個ずつ入れ、入るたびに #stack_left と #push_budget を1減らす。
 # 入らなければ #push_full = 1 にして終える
+# @within
+#   function test:machine/port/out/push_insert_loop
+#   function test:machine/port/out/push_into
 
 execute if score #stack_left test.temporary matches ..0 run return 0
 execute if score #push_budget test.temporary matches ..0 run return 0

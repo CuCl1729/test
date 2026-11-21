@@ -1,5 +1,8 @@
 #> test:item/weapon/lore/set_desc_loop
 # lore_work.desc_queue(シリーズのbonus4のコピー)を先頭から1件ずつ、説明文(desc)として描く
+# @within
+#   function test:item/weapon/lore/section_set
+#   function test:item/weapon/lore/set_desc_loop
 
 execute unless data storage test: lore_work.desc_queue[0] run return 0
 

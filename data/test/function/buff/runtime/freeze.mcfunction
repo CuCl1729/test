@@ -1,7 +1,10 @@
 #> test:buff/runtime/freeze
-# 内部。@s = 受け手。台帳が新しく出した連番の段に、掛けた時点の発生元で固定した eff を押す。
+# 内部。
+# 台帳が新しく出した連番の段に、掛けた時点の発生元で固定した eff を押す。
 # prepare は1回だけ呼ぶ。成功で 1、断られたら理由を work.err に入れて 0
 # (生き残った古い段は作り直さない。発生元の参照値が変わっても古い写しは動かさないため)
+# @context 受け手
+# @within function test:buff/runtime/operate
 
 data modify storage test: buff_prepare.arg set value {caster:-1}
 data modify storage test: buff_prepare.arg.id set from storage test: buff_runtime.work.arg.id

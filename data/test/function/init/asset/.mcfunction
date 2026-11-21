@@ -1,4 +1,6 @@
+#> test:init/asset/
 # 定数(手番の制限時間・アクセサリーの数など)はスプレッドシートから生成している(tools/datasheet/generate.ps1)
+# @within function test:init/
 function test:init/asset/generated/config
 
 # 武器の宣言はスプレッドシートから生成している(tools/datasheet/generate.ps1)

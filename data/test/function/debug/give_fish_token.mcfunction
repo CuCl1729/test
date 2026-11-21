@@ -1,5 +1,10 @@
 #> test:debug/give_fish_token
-# @s = プレイヤー。@macro id: 中身のid。釣りの目印(ルートテーブルが落とすものと同じ)を1個、足元に落とす(拾うと素材に変わる)
+# 釣りの目印(ルートテーブルが落とすものと同じ)を1個、足元に落とす(拾うと素材に変わる)
+# @context プレイヤー
+# @input
+#   macro {id}
+#       中身のid
+# @within function test:debug/menu/fish_button
 
 data remove storage test: loot.item
 data modify storage test: loot.item.id set from storage test: asset.fish_token_item.item

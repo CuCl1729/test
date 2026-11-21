@@ -1,5 +1,7 @@
 #> test:battle/ui/item_resolve
-# @s = アイテムを選んだプレイヤー(チャット式)。選んだ番号(1から)を data.turn.item_slot の位置(0から)にして使う
+# 選んだ番号(1から)を data.turn.item_slot の位置(0から)にして使う
+# @context アイテムを選んだプレイヤー(チャット式)
+# @within function test:battle/ui/item_poll
 
 scoreboard players operation #item_index test.temporary = @s test.battle.item_select
 scoreboard players set @s test.battle.item_select 0

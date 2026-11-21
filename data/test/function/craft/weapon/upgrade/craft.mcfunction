@@ -1,6 +1,8 @@
 #> test:craft/weapon/upgrade/craft
-# @s = 強化炉マーカー。スロット9の武器を、スロット10の素材の個数分だけ強化する。
+# スロット9の武器を、スロット10の素材の個数分だけ強化する。
 # 最大レベルまでの残り回数を超える素材は消費せずスロット10に残す
+# @context 強化炉マーカー
+# @within function test:station/**
 
 execute unless data block ~ ~ ~ Items[{Slot:9b}].components."minecraft:custom_data".level run return 0
 

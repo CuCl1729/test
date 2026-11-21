@@ -1,6 +1,10 @@
 #> test:debug/check_veins_one
-# @s = 鉱脈のアマスタ。@macro dim/other: このアマスタのマップと、もう片方のマップ。
 # 位置(ブロックの座標)と鉱脈のidを debug_work.check に入れて比べる
+# @context 鉱脈のアマスタ
+# @input
+#   macro {dim, other}
+#       このアマスタのマップと、もう片方のマップ
+# @within function test:debug/check_veins_area
 
 $data modify storage test: debug_work.check set value {dim:"$(dim)",other:"$(other)",vein:""}
 data modify storage test: debug_work.check.vein set from entity @s data.vein

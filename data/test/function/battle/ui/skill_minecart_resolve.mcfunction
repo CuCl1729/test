@@ -1,5 +1,7 @@
 #> test:battle/ui/skill_minecart_resolve
-# @s = 「決定する」アイコンを取ったプレイヤー(トロッコ式)。タイプ選択を確定する
+# タイプ選択を確定する
+# @context 「決定する」アイコンを取ったプレイヤー(トロッコ式)
+# @within function test:battle/ui/cart_answer
 
 # トロッコ経由の確定はtest:battle/ui/item_selectを通らないため、他の行動アイテムをここで片付ける
 # (skillアイテム自体はまだ手元に残す。効果選択カートが終わるまでhover_tickの追従に使うため、

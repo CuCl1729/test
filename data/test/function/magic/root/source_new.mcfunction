@@ -1,5 +1,8 @@
 #> test:magic/root/source_new
-# @macro id: その元帳に新しい発生源IDを1つ作って storage test: root_work.source_out に入れる(元帳が無ければ0)
+# @input
+#   macro {id}
+#       その元帳に新しい発生源IDを1つ作って storage test: root_work.source_out に入れる(元帳が無ければ0)
+# @within function test:magic/root/source_self
 data modify storage test: root_work.source_out set value 0
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 $execute unless data storage test: magic_roots[{id:$(id)}].next_source run data modify storage test: magic_roots[{id:$(id)}].next_source set value 1

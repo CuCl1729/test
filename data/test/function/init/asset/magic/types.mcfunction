@@ -27,6 +27,7 @@
 # folder:           アセット関数の置き場所(test:asset/magic/<folder>/<id>)。タイプは常に"type"だが、
 #                   効果のレジストリと同じ形にしておくことで、要素id→呼び出す関数の解決を
 #                   タイプ/効果どちらでも同じ経路(test:magic/crafter/build_effect_entry)で行える
+# @within function test:init/asset/
 
 data remove storage test: asset.magic.types
 

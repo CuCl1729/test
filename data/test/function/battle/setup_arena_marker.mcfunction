@@ -1,5 +1,6 @@
 #> test:battle/setup_arena_marker
 # 呼び出し元で in test:arena + positioned 済み
+# @within function test:battle/setup
 
 summon marker ~ ~ ~ {Tags:[battle_marker]}
 scoreboard players operation @e[tag=battle_marker,sort=nearest,limit=1] test.battle.id = #battle test.battle.next_id

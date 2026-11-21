@@ -1,7 +1,14 @@
 #> test:item/machine/give
-# @s = 受け取るプレイヤー。@macro id/count: 組み立てに使うアイテムのidと個数。インベントリに直接渡す
+# インベントリに直接渡す
 # (test:item/material/give と同じ。test:loot/give は tooltip_display を足して、壊して拾ったものと重ならなくなるので通さない)。
 # 定義が無ければ0、渡したら1を返す
+# @context 受け取るプレイヤー
+# @input
+#   macro {id, count}
+#       組み立てに使うアイテムのidと個数
+# @within
+#   function test:debug/menu/casing_button_add
+#   function test:debug/menu/page/machine
 
 scoreboard players set #machine_built test.temporary 0
 $execute store result score #machine_built test.temporary run function test:item/machine/build {id:"$(id)"}

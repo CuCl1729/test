@@ -1,6 +1,8 @@
 #> test:magic/cont/scale_heal
-# @s = 持続物の本体。回復量(= 再生を何回ぶん掛けるか)を1パルスぶんに縮め、
+# 回復量(= 再生を何回ぶん掛けるか)を1パルスぶんに縮め、
 # 割り切れないぶんを本体に持ち越す。回復量1・間隔1tick なら、20回ぶんでちょうど1回ぶんになる
+# @context 持続物の本体
+# @within function test:magic/cont/scale
 execute unless data storage test: magic.player.heal.power run return 0
 execute unless score @s test.magic.frac.heal matches -2147483648..2147483647 run scoreboard players set @s test.magic.frac.heal 0
 

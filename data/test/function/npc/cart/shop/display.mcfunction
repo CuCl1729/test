@@ -1,6 +1,13 @@
 #> test:npc/cart/shop/display
-# @s = 店のトロッコ。@macro kind/id/count/buy/sell/slot/i/pid/npc: 品物1つ。本物と同じ見た目・名前の見本を作り、説明文に値段を足して置く。
+# 本物と同じ見た目・名前の見本を作り、説明文に値段を足して置く。
 # custom_data は UI の印(test.shop_ui)だけにする(本物の印が無いので、見本が本物として数えられることはない)。買えないものは act:"none"
+# @context 店のトロッコ
+# @input
+#   macro {kind, id, count, buy, sell, slot, i, pid, npc}
+#       品物1つ
+# @within
+#   function test:npc/cart/populate_role
+#   function test:npc/cart/shop/place_loop
 
 $function test:craft/custom/out/$(kind) {id:"$(id)"}
 $data modify storage test: loot.item.count set value $(count)

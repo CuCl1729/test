@@ -2,6 +2,9 @@
 # 内部。buff_native.work.units の先頭の段を1回だけ数える。
 # 同じ行が二重に宣言されていても寄与は1回(行の有無だけを見る)。
 # 行が合うのに per_stack が無い段は、黙って飛ばさずに断る(半端な量を入れてしまわないため)
+# @within
+#   function test:buff/native/group_loop
+#   function test:buff/native/unit_loop
 
 scoreboard players set #bn_hit test.buff.work 0
 execute if data storage test: buff_native.work.units[0].eff.effects[{kind:"function",event:"apply",tag:false,path:"test:buff/on/apply/speed_up"}] run scoreboard players set #bn_hit test.buff.work 1

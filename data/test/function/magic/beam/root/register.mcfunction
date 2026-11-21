@@ -1,6 +1,8 @@
 #> test:magic/beam/root/register
-# @s = 詠唱者(ビームの持ち主)。combo/behavior/beam から、endpoint_aoe等を決めた後・test.beamを保存する前に呼ぶ。
+# combo/behavior/beam から、endpoint_aoe等を決めた後・test.beamを保存する前に呼ぶ。
 # リンク無しの単発ビームでも、毎tickのダメージ適用先次元を覚えるため beam_dimension は必ず刻む
+# @context 詠唱者(ビームの持ち主)
+# @within function test:magic/combo/behavior/beam
 data modify storage test: magic.player.beam_dimension set from entity @s Dimension
 
 scoreboard players set #beam_root_incoming test.temporary 0

@@ -1,6 +1,9 @@
 #> test:action/material/apply_loop
 # 実行位置 = 鍛冶で生成中の武器(loot.item)。material_work.queue を先頭から1件ずつ適用し、
 # 無効化(#material_invalid=1)されたか空になったら止まる。発動条件(trigger)は right_click / on_hit の2つだけ
+# @within
+#   function test:action/material/apply
+#   function test:action/material/apply_loop
 
 execute if score #material_invalid test.temporary matches 1 run return 0
 execute unless data storage test: material_work.queue[0] run return 0

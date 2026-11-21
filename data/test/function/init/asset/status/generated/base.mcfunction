@@ -1,7 +1,9 @@
-# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 #> test:init/asset/status/generated/base
-# @s = プレイヤー。初期の能力値(スプレッドシートの「プレイヤー初期値」タブ。内部の値)。
+# 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
+# 初期の能力値(スプレッドシートの「プレイヤー初期値」タブ。内部の値)。
 # test:init/asset/status/vanilla(初めて入ったとき)と test:init/(/reload のとき今いるプレイヤー全員)が呼ぶ
+# @context プレイヤー
+# @within function test:init/**
 
 scoreboard players set @s test.status.base.atk 500
 scoreboard players set @s test.status.base.def 250

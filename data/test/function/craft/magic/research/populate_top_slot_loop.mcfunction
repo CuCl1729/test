@@ -1,5 +1,8 @@
 #> test:craft/magic/research/populate_top_slot_loop
 # registry_work.top_known(研究のid)を先頭から、スロット #top_slot(1〜7)へ詰める
+# @within
+#   function test:craft/magic/research/populate_top
+#   function test:craft/magic/research/populate_top_slot_loop
 execute unless data storage test: registry_work.top_known[0] run return 0
 execute if score #top_slot test.buff.work matches 8.. run return 0
 

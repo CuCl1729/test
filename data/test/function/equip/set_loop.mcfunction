@@ -1,5 +1,9 @@
 #> test:equip/set_loop
-# @s = プレイヤー。storage test: equip_work.set_queue(シリーズのレジストリのコピー)を1件ずつ見る
+# storage test: equip_work.set_queue(シリーズのレジストリのコピー)を1件ずつ見る
+# @context プレイヤー
+# @within
+#   function test:equip/recalc
+#   function test:equip/set_loop
 
 execute unless data storage test: equip_work.set_queue[0] run return 0
 

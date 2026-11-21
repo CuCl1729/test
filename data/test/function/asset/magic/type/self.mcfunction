@@ -1,5 +1,9 @@
+#> test:asset/magic/type/self
 # デリバリタイプはmagic_typeを無条件に上書きする(修飾子タイプは未設定のときだけ書き込むため、
 # 素材を置くスロットの順番に関係なくデリバリ側が勝つ)
+# @input
+#   macro {cost}
+# @within function test:asset/magic/run
 data modify storage test: magic.loot.status.magic_type set value "self"
 
 # 組み合わせ検証で「どのタイプが使われたか」を引けるようにフラグを立てる

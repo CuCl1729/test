@@ -1,5 +1,12 @@
 #> test:consumable/lore/heal
-# @macro label: "HP" / "MP"、percent/flat: 回復量。「✚ HP回復 20%+10」の1行を描く(0の方は出さない)
+# 「✚ HP回復 20%+10」の1行を描く(0の方は出さない)
+# @input
+#   macro {label, percent, flat}
+#       "HP" / "MP"、percent/flat: 回復量
+# @within
+#   function test:consumable/lore/heal_hp
+#   function test:consumable/lore/heal_mp
+#   function test:item/weapon/lore/consumable_effect
 
 $scoreboard players set #lore_heal_pct test.temporary $(percent)
 $scoreboard players set #lore_heal_flat test.temporary $(flat)

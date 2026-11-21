@@ -1,6 +1,10 @@
 #> test:smith/write_hit
-# @macro id / lv: 特殊素材とレベル。命中時のものなら、段数・確率に「レベルごとの成長」×(レベル−1)を足して
+# 命中時のものなら、段数・確率に「レベルごとの成長」×(レベル−1)を足して
 # test.buff_on_hit に1件足す(確率は100で止まる)。今のシートの定義から作る
+# @input
+#   macro {id, lv}
+#       特殊素材とレベル
+# @within function test:smith/write_hits_loop
 $execute unless data storage test: asset.action.materials[{id:"$(id)",trigger:"on_hit"}] run return 0
 $data modify storage test: smith.h set from storage test: asset.action.materials[{id:"$(id)"}]
 $scoreboard players set #sm_l test.temporary $(lv)

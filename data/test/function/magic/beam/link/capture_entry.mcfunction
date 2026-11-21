@@ -1,7 +1,11 @@
 #> test:magic/beam/link/capture_entry
-# @macro index: 今回の光線の番号。@s・実行位置は capture と同じ(光線の到達点とその向き)。
+# @s・実行位置は capture と同じ(光線の到達点とその向き)。
 # link_work.states から index のぶんを探し(無ければ新規)、着弾/一定間隔の状態を1回だけ進め、
 # 要るときだけその場で emit を呼ぶ。最後に古い分を外して更新した分だけ積み直す(他の光線の分はそのまま残す)
+# @input
+#   macro {index}
+#       今回の光線の番号
+# @within function test:magic/beam/link/capture
 $data modify storage test: link_state_work set value {index:$(index)}
 scoreboard players set #beam_link_found test.temporary 0
 $execute store success score #beam_link_found test.temporary run data modify storage test: link_state_work set from storage test: link_work.states[{index:$(index)}]

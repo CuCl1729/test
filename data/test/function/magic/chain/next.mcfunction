@@ -1,7 +1,16 @@
 #> test:magic/chain/next
-# @s = 段を運んでいた物(弾・設置物)。実行位置 = 次の段を始める所。
+# 実行位置 = 次の段を始める所。
 # @s の data.chain(残りの段。[0] が次)から次の段を取り出し、持ち主(test.owner = 詠唱者の OhMyDatID)として、
 # この位置でその段を始める(test:magic/chain/start)。持ち主がいなければ何もしない
+# @context 段を運んでいた物(弾・設置物)
+# @within
+#   function test:magic/periodic/emit
+#   function test:magic/place/fire
+#   function test:magic/projectile/link_fire
+#   function test:magic/timer/tick
+#   function test:projectile/on/expire/on_land
+#   function test:projectile/on/hit_block/on_land
+#   function test:projectile/on/hit_entity/on_land
 execute unless data entity @s data.chain[0] run return 0
 data modify storage test: chain_work.rest set from entity @s data.chain
 data remove storage test: chain_work.uid

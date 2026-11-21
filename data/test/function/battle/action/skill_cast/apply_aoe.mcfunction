@@ -1,7 +1,13 @@
 #> test:battle/action/skill_cast/apply_aoe
-# @s = 詠唱者。組み立て済みの magic.player を範囲で唱える。対象選択を挟まず、攻撃効果は敵全員へ、回復効果は
+# 組み立て済みの magic.player を範囲で唱える。対象選択を挟まず、攻撃効果は敵全員へ、回復効果は
 # 味方全員へ適用する(ターン制には実際の飛翔体が無いため、投射と組み合わせた場合もここへ来る)。
 # 手番の行動(test:battle/action/skill_cast/aoe)と防具の自動発動(test:equip/proc/cast_battle)の両方で使う。手番は終えない
+# @context 詠唱者
+# @within
+#   function test:battle/action/job_skill/handler/magic
+#   function test:battle/action/skill_cast/aoe
+#   function test:battle/action/weapon_skill/fire
+#   function test:equip/proc/cast_battle
 
 # リアルタイム専用の要素(battle:0b)は手番で払う前に拒否する
 execute unless function test:magic/battle_allowed run return 0

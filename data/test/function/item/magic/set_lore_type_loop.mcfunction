@@ -1,6 +1,9 @@
 #> test:item/magic/set_lore_type_loop
 # レジストリを末尾から1件ずつ取り出し、そのタイプが使われていればロアに1行足す
 # (先頭から削ると後続要素が毎回ずれて重いため、末尾[-1]から削る)
+# @within
+#   function test:item/magic/set_lore
+#   function test:item/magic/set_lore_type_loop
 
 execute unless data storage test: registry_work.lore_type_queue[-1] run return 0
 

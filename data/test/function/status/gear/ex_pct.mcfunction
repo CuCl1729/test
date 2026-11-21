@@ -1,5 +1,8 @@
 #> test:status/gear/ex_pct
 # 内部。今の参照値(ex.v / ex.i)に ex.p の係数を一つずつ掛けた項を作る。0 の係数は飛ばす
+# @within
+#   function test:status/gear/ex_pct
+#   function test:status/gear/ex_ref
 execute unless data storage test: status_gear.ex.p[0] run return 0
 data modify storage test: status_gear.ex.c set from storage test: status_gear.ex.p[0]
 data remove storage test: status_gear.ex.p[0]

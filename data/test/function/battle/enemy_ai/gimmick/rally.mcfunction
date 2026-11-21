@@ -1,5 +1,10 @@
 #> test:battle/enemy_ai/gimmick/rally
-# @s = 手番の敵。@macro buff/stacks: 付けるバフと段数。同じ戦闘で生きている敵全員(自分も含む)にバフを付ける
+# 同じ戦闘で生きている敵全員(自分も含む)にバフを付ける
+# @context 手番の敵
+# @input
+#   macro {buff, stacks}
+#       付けるバフと段数
+# @public
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は仲間を鼓舞した！",color:gold}]
 

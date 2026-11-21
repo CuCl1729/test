@@ -1,5 +1,7 @@
 #> test:battle/ui/target_minecart_resolve
-# @s = 決定アイコンを取ったプレイヤー(トロッコ式)。@e[tag=battle_target]に選択済みの対象がいる想定
+# @e[tag=battle_target]に選択済みの対象がいる想定
+# @context 決定アイコンを取ったプレイヤー(トロッコ式)
+# @within function test:battle/ui/cart_answer
 
 # 自分の対象選択トロッコだけを片付ける(他のアリーナのトロッコまで消さない。item.mcfunctionなどと同じ範囲)
 execute as @e[tag=target_minecart,distance=..8] run data remove entity @s Items

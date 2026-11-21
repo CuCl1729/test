@@ -1,6 +1,11 @@
 #> test:equip/proc/clear_queue
-# @s = プレイヤー。自動発動の予約(equip_proc_queued と、各イベントの equip_proc.<id>)をすべて消す。
+# 自動発動の予約(equip_proc_queued と、各イベントの equip_proc.<id>)をすべて消す。
 # 実行した後(test:equip/proc/run)と、戦闘から戻ったとき(残った予約をフィールドで実行しないため)に使う
+# @context プレイヤー
+# @within
+#   function test:battle/return_member
+#   function test:battle/return_member_defeated
+#   function test:equip/proc/run
 
 tag @s remove equip_proc_queued
 # 各イベントの予約タグ equip_proc.<id> は、イベントの一覧(asset.equip.proc_events)から外す

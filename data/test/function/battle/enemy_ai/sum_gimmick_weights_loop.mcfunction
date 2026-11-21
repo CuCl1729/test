@@ -1,5 +1,8 @@
 #> test:battle/enemy_ai/sum_gimmick_weights_loop
 # enemy_ai_work.weight_sum_queue(候補のコピー)を末尾から取り出し、#total_weightへ重みを合算する
+# @within
+#   function test:battle/enemy_ai/decide
+#   function test:battle/enemy_ai/sum_gimmick_weights_loop
 
 execute unless data storage test: enemy_ai_work.weight_sum_queue[-1] run return 0
 

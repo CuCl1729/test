@@ -1,6 +1,8 @@
 #> test:magic/aoe/blast_dir
-# @s = 吹き飛ばす相手。実行位置 = 爆発の中心。中心から相手の足元への単位ベクトル(×1000)に #blast_power を掛けて
+# 実行位置 = 爆発の中心。中心から相手の足元への単位ベクトル(×1000)に #blast_power を掛けて
 # #motion test.X0/Y0/Z0 に足す(Y0 には呼び出し元が lift を入れてある)。単位ベクトルは中心に出した2つの目印の差から取る
+# @context 吹き飛ばす相手
+# @within function test:magic/aoe/blast_one
 summon marker ~ ~ ~ {Tags:["blast_o"]}
 execute facing entity @s feet run summon marker ^ ^ ^1 {Tags:["blast_d"]}
 execute store result score #blast_ox test.temporary run data get entity @n[type=marker,tag=blast_o] Pos[0] 1000

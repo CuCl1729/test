@@ -1,5 +1,6 @@
 #> test:battle/action/skill_list/chat_prev
 # [前へ]: 1000 + 前のページ
+# @within function test:battle/action/skill_list/chat
 scoreboard players operation #slc_p test.temporary = #slc_page test.temporary
 scoreboard players remove #slc_p test.temporary 1
 scoreboard players add #slc_p test.temporary 1000

@@ -1,7 +1,10 @@
 #> test:battle/ui/skill_effect_minecart_populate_slot
-# @s = 効果選択中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
-# @macro id/label/item/slot: レジストリの1件ぶんと詰め先スロット番号
 # maxが2ならON/OFF、3以上なら重ねがけ段階(×1〜)として名前に反映する
+# @context 効果選択中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
+# @input
+#   macro {id, label, item, slot}
+#       レジストリの1件ぶんと詰め先スロット番号
+# @within function test:battle/ui/skill_effect_minecart_populate_loop
 
 # トロッコのスロット0〜25に並べる(26は詠唱ボタン)。26件を超える分は飛ばす
 execute if score #effect_slot test.temporary matches 26.. run return 0

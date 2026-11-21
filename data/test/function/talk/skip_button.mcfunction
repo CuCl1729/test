@@ -1,4 +1,5 @@
 #> test:talk/skip_button
+# @within function test:talk/finish
 scoreboard players operation #tv test.temporary = @s test.talk_seq
 scoreboard players operation #tv test.temporary *= #10 test.constant
 data modify storage test: talk_work.b set value {v:0,label:"スキップ"}

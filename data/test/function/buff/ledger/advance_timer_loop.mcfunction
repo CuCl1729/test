@@ -3,6 +3,9 @@
 # 1ステップで複数のタイマー地点を跨いだ場合は、跨いだぶんすべて発火する(それぞれ別の機会)。
 # 機会はこのステップの何秒目に鳴ったか(n = 予定時刻 - 進める前の経過時間)で区別する。
 # 同じ秒に鳴ったものは年齢が違ってもまとめ、違う秒に鳴ったものは何回目の跨ぎでも分ける
+# @within
+#   function test:buff/ledger/advance_timer_loop
+#   function test:buff/ledger/advance_unit_loop
 
 execute unless data storage test: buff_ledger.work.u.timers[0] run return 0
 

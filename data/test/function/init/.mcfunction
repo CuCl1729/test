@@ -1,6 +1,5 @@
 #> test:init/
-#
-# @private
+# @within function test:load
 forceload add 0 0 0 0
 
 # test:arena の各アリーナ座標(戦闘マーカー/構造物が置かれる場所)を常時ロードしておく

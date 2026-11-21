@@ -1,5 +1,7 @@
 #> test:debug/reset_mine
-# @s = プレイヤー。今いるマップ(test:action / test:turn)で、範囲の中にいる鉱山を、リセット間隔を無視して今すぐ元に戻す
+# 今いるマップ(test:action / test:turn)で、範囲の中にいる鉱山を、リセット間隔を無視して今すぐ元に戻す
+# @context プレイヤー
+# @within function test:debug/menu/page/mine
 
 data modify storage test: mine_work.here set value {dim:""}
 execute at @s if dimension test:action run data modify storage test: mine_work.here.dim set value "action"

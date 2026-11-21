@@ -1,5 +1,7 @@
 #> test:magic/field/inside_one
-# @s = 場の中に居る者。通し番号を振って inside に積み、この場がまだ掛けていなければ掛ける
+# 通し番号を振って inside に積み、この場がまだ掛けていなければ掛ける
+# @context 場の中に居る者
+# @within function test:magic/field/members
 execute unless score @s test.magic.eid matches 1.. run scoreboard players add #eid test.time 1
 execute unless score @s test.magic.eid matches 1.. run scoreboard players operation @s test.magic.eid = #eid test.time
 

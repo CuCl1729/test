@@ -1,5 +1,9 @@
 #> test:enchant/roll_add
-# @macro id: 出たエンチャント。初めてならレベル1で足し、もうあればレベルを1上げる(上限で止まる)
+# 初めてならレベル1で足し、もうあればレベルを1上げる(上限で止まる)
+# @input
+#   macro {id}
+#       出たエンチャント
+# @within function test:enchant/roll_one
 $execute unless data storage test: ench_work.list[{id:"$(id)"}] run return run data modify storage test: ench_work.list append value {id:"$(id)",lv:1}
 $execute store result score #en_l test.temporary run data get storage test: ench_work.list[{id:"$(id)"}].lv
 $execute store result score #en_m test.temporary run data get storage test: asset.enchant.$(id).max

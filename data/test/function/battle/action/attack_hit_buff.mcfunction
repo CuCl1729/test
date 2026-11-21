@@ -1,9 +1,14 @@
 #> test:battle/action/attack_hit_buff
-# @s = ダメージを受けた対象。攻撃者は一時タグbattle_attackerで参照する
+# 攻撃者は一時タグbattle_attackerで参照する
 # 攻撃者が「命中時に付与するバフ」を持っていれば対象へ付与する
 #
 # 1件の形は魔法側と同じ {id:"poison",stacks:1,chance:50}(chanceは省略可=必ず付与)。
 # 確率判定はtest:buff/apply_queue_entryが行うので、ここは一覧を渡すだけでよい
+# @context ダメージを受けた対象
+# @within
+#   function test:battle/action/attack_hit
+#   function test:battle/action/job_skill/hit_one
+#   function test:battle/action/skill_cast/magic_hit
 
 # 倒した相手に付けても意味がないので、生きている場合だけ
 execute unless entity @s[scores={test.status.hp=1..}] run return 0

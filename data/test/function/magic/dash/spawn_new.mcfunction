@@ -1,8 +1,9 @@
 #> test:magic/dash/spawn_new
-# @s = 今summonされたmannequin(呼び出し元の `execute summon mannequin run function ...` で直接束縛)。
 # 水平ダッシュを運ぶだけの使い捨ての代理として初期化する。yawは常に0に固定するので、
 # test:move/add_impulse_x/y/z のローカルXYZ(視点基準)がそのまま世界座標のベクトルになる。
 # immovable:0bにしておかないとimpulseを受けても動かない。
+# @context 今summonされたmannequin(呼び出し元の `execute summon mannequin run function ...` で直接束縛)
+# @within function test:magic/dash/spawn
 data merge entity @s {Rotation:[0f,0f],NoGravity:1b,immovable:0b,Invulnerable:1b,Silent:1b,Tags:["magic_dash_proxy"]}
 effect give @s minecraft:invisibility infinite 0 true
 team join test.dash @s

@@ -1,10 +1,17 @@
 #> test:battle/ui/target_minecart
-# @s = 対象を選ぶプレイヤー(トロッコ式)。既存の効果選択トロッコがあれば使い回し、なければ新規召喚する
+# 既存の効果選択トロッコがあれば使い回し、なければ新規召喚する
 # (通常攻撃からの場合は既存トロッコが無いので新規召喚になる。敵が2体以上いる場合のみ呼ばれる想定)
 #
 # 変換するのは「効果選択トロッコ」だけに絞る。以前は近くのskill_minecartをまとめてtarget_minecart扱いに
 # していたため、無関係なカート(タイプ選択用など)まで対象選択タグを持ってしまい、
 # skill_hover_hideの掃除対象からも外れて中身が食い違ったまま残り続ける不具合になっていた
+# @context 対象を選ぶプレイヤー(トロッコ式)
+# @within
+#   function test:battle/action/attack
+#   function test:battle/action/job_skill/magic/projectile
+#   function test:battle/action/weapon_skill/cast
+#   function test:battle/ui/attack_hover_show
+#   function test:battle/ui/skill_effect_minecart_resolve
 
 execute if entity @e[tag=skill_effect_minecart,distance=..3] run tag @e[tag=skill_effect_minecart,distance=..3] add target_minecart
 execute if entity @e[tag=skill_effect_minecart,distance=..3] run tag @e[tag=skill_effect_minecart,distance=..3] remove skill_effect_minecart

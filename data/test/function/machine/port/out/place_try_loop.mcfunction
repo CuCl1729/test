@@ -1,5 +1,9 @@
 #> test:machine/port/out/place_try_loop
-# @s = 機械のマーカー。machine_work.stack の残り(#stack_left 個)を、(out_rr + #out_try) 番目の搬出口から順に入れてみる
+# machine_work.stack の残り(#stack_left 個)を、(out_rr + #out_try) 番目の搬出口から順に入れてみる
+# @context 機械のマーカー
+# @within
+#   function test:machine/port/out/place_all
+#   function test:machine/port/out/place_try_loop
 
 execute if score #stack_left test.temporary matches ..0 run return 0
 execute if score #out_try test.temporary >= #out_n test.temporary run return 0

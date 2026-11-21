@@ -1,6 +1,11 @@
 #> test:machine/smelt/hit
-# @macro material/count/count_stage: 選ばれた主産物の行(ほかのキーも渡ってくるが使わない)。
 # 個数 = count + count_stage × 段階 の素材を、出すもの(machine_work.drop)に足す
+# @input
+#   macro {material, count, count_stage}
+#       選ばれた主産物の行(ほかのキーも渡ってくるが使わない)
+# @within
+#   function test:machine/smelt/finish
+#   function test:machine/smelt/pick_loop
 
 scoreboard players set #main_hit test.temporary 1
 $scoreboard players set #machine_give_count test.temporary $(count)

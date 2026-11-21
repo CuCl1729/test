@@ -1,5 +1,9 @@
 #> test:debug/research_show_scans
-# @s = プレイヤー。debug_work.give_queue(asset.scan_ids のコピー)を1件ずつ、調べ済みなら名前を出す
+# debug_work.give_queue(asset.scan_ids のコピー)を1件ずつ、調べ済みなら名前を出す
+# @context プレイヤー
+# @within
+#   function test:debug/research_show
+#   function test:debug/research_show_scans
 
 execute unless data storage test: debug_work.give_queue[0] run return 0
 data modify storage test: debug_work.sa set value {id:""}

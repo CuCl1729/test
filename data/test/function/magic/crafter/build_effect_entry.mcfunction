@@ -1,7 +1,11 @@
 #> test:magic/crafter/build_effect_entry
-# @s = クラフター本体。@macro build_id: 処理する要素id
 # タイプ/効果どちらのレジストリにあるかを問わず、folderフィールドを見て
 # test:asset/magic/<folder>/<id> を呼ぶ(タイプ側もfolder:"type"を持つため同じ経路で処理できる)
+# @context クラフター本体
+# @input
+#   macro {build_id}
+#       処理する要素id
+# @within function test:magic/crafter/build_effect_loop
 
 data modify storage test: registry_work.build_dispatch set value {id:"",folder:""}
 $data modify storage test: registry_work.build_dispatch.id set value "$(build_id)"

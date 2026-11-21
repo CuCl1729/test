@@ -1,7 +1,11 @@
 #> test:machine/port/fuel_in
-# @s = 機械のマーカー(実行位置は搬入口)。@macro id/count/Slot: 燃料のスロット(ほかのキーも渡ってくるが使わない)。
 # 1個 = asset.fuel."<id>".count 回分(×100)を、蓄えた燃料(test.machine.fuel)に足す。上限(#machine_fuel_max)までに入る個数だけ取り込み、
 # 取り込んだ分だけ搬入口から減らす(全部入ればスロットごと消える)
+# @context 機械のマーカー(実行位置は搬入口)
+# @input
+#   macro {id, count}
+#       燃料のスロット(ほかのキーも渡ってくるが使わない)
+# @within function test:machine/port/sort_item_loop
 
 scoreboard players set #fuel_per test.temporary 0
 $execute store result score #fuel_per test.temporary run data get storage test: asset.fuel."$(id)".count

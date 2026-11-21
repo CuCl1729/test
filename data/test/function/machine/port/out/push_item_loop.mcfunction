@@ -1,6 +1,10 @@
 #> test:machine/port/out/push_item_loop
-# @s = 機械のマーカー。machine_work.push_items(搬出口の中身のコピー)の1スロットずつ、入らなくなるか16個送るまで送る。
+# machine_work.push_items(搬出口の中身のコピー)の1スロットずつ、入らなくなるか16個送るまで送る。
 # 送った数だけ、搬出口のそのスロットを減らす
+# @context 機械のマーカー
+# @within
+#   function test:machine/port/out/push
+#   function test:machine/port/out/push_item_loop
 
 execute unless data storage test: machine_work.push_items[0] run return 0
 execute if score #push_budget test.temporary matches ..0 run return 0

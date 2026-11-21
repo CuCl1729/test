@@ -1,5 +1,14 @@
 #> test:battle/ui/current_actor
-# @s = 入力するプレイヤー。近くのアリーナで、現在の手番を持つかを返す。
+# 近くのアリーナで、現在の手番を持つかを返す。
+# @context 入力するプレイヤー
+# @within
+#   function test:battle/action/job_skill/magic/resolve
+#   function test:battle/action/job_skill_cast
+#   function test:battle/action/weapon_skill/cast
+#   function test:battle/action/weapon_skill/resolve
+#   function test:battle/tick
+#   function test:battle/ui/cart_answer
+#   function test:battle/ui/item_check
 
 execute unless entity @s[type=player,tag=battle_member] run return 0
 execute unless score @n[tag=battle_marker,distance=..64] test.battle.acting matches 1 run return 0

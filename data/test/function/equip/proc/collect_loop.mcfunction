@@ -1,5 +1,8 @@
 #> test:equip/proc/collect_loop
 # equip_work.slot_queue(装備1つぶんの自動発動の枠のコピー)を先頭から1枠ずつ見る。#proc_idx が枠番号(0から)
+# @within
+#   function test:equip/add_item
+#   function test:equip/proc/collect_loop
 
 execute unless data storage test: equip_work.slot_queue[0] run return 0
 

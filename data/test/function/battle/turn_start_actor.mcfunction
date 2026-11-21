@@ -1,5 +1,6 @@
 #> test:battle/turn_start_actor
-# @s = 現在手番のエンティティ
+# @context 現在手番のエンティティ
+# @within function test:battle/turn_start
 
 execute if score #log_battle test.debug.enabled matches 1 run function test:debug/trace/battle/turn_start
 

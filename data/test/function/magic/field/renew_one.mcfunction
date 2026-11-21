@@ -1,7 +1,11 @@
 #> test:magic/field/renew_one
-# @s = 場の中に居続けている者。@macro id: この場が掛けたバフ。
 # この場の名前のぶんを維持する(段数は増やさず、付与時イベントも出さない。ほかの付与元に押し出されて
 # 減っていれば、上限が空いたときだけ足りないぶんを補う)。段数はこの場が掛けるはずの段数
+# @context 場の中に居続けている者
+# @input
+#   macro {id}
+#       この場が掛けたバフ
+# @within function test:magic/field/renew_loop
 data remove storage test: buff_work.src_arg
 $data modify storage test: buff_work.src_arg set value {id:"$(id)",stacks:1,key:"f0",duration:1,initial:0b}
 data modify storage test: buff_work.src_arg.duration set from storage test: field_work.secs

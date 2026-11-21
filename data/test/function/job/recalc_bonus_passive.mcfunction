@@ -1,5 +1,10 @@
 #> test:job/recalc_bonus_passive
-# @s = 対象プレイヤー(please実行済み)。@macro job/id: パッシブ1件(job_work.passive_entry)。取得済みなら bonus を1倍で足す
+# 取得済みなら bonus を1倍で足す
+# @context 対象プレイヤー(please実行済み)
+# @input
+#   macro {job, id}
+#       パッシブ1件(job_work.passive_entry)
+# @within function test:job/recalc_bonus_passive_loop
 
 $execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.$(job).skills{$(id):1b} run return 0
 

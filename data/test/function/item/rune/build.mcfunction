@@ -1,6 +1,13 @@
 #> test:item/rune/build
-# @macro id: ルーンのid。asset.rune.<id> の定義から、ルーンのアイテムを storage test: loot.item に作る(渡すのは呼び出し側が
+# asset.rune.<id> の定義から、ルーンのアイテムを storage test: loot.item に作る(渡すのは呼び出し側が
 # test:loot/give で行う)。定義が無いidなら何も作らずに0を返し、作れたら1を返す
+# @input
+#   macro {id}
+#       ルーンのid
+# @within
+#   function test:craft/custom/out/rune
+#   function test:craft/equip_magic/return_rune
+#   function test:debug/give_rune
 
 $execute unless data storage test: asset.rune.$(id) run return 0
 

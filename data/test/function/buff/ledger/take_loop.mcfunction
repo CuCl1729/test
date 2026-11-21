@@ -1,6 +1,11 @@
 #> test:buff/ledger/take_loop
-# @macro = buff_ledger.arg。work.in のうち指定した付与元の段だけ終了イベントへ回し、
 # ほかの段は順番どおり work.out へ残す
+# @input
+#   macro {buff_ledger, arg, work, in}
+#   macro {src}
+# @within
+#   function test:buff/ledger/remove_source
+#   function test:buff/ledger/take_loop
 
 execute unless data storage test: buff_ledger.work.in[0] run return 0
 

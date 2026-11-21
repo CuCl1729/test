@@ -1,6 +1,7 @@
 #> test:buff/events/project
 # 入口。渡されたイベント列(arg.events)を仕事列(result.jobs)へ写すだけの純粋な関数。
 # 作業域(work)しか触らない。待ち行列を触るのは enqueue の役目
+# @within function test:buff/events/collect
 
 data remove storage test: buff_project.work
 data modify storage test: buff_project.work set value {jobs:[],events:[]}

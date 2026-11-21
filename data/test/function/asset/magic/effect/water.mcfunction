@@ -1,3 +1,7 @@
+#> test:asset/magic/effect/water
+# @input
+#   macro {base, cost}
+# @within function test:asset/magic/run
 data modify storage test: magic.loot.status.effect append value "water"
 
 # setではなくmergeを使う。setだとdata.magic.waterコンパウンド全体を上書きしてしまい、

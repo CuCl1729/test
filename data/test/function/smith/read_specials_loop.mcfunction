@@ -1,4 +1,7 @@
 #> test:smith/read_specials_loop
+# @within
+#   function test:smith/read_specials
+#   function test:smith/read_specials_loop
 execute unless data storage test: smith.q[0] run return 0
 data modify storage test: smith.ea set value {bid:"",recipe:""}
 data modify storage test: smith.ea.id set from storage test: smith.q[0].id

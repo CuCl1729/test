@@ -1,6 +1,9 @@
 #> test:magic/root/commit_entry
-# @macro id: magic_rootsのidのぶんを1回消費し、今のステージ(magic.player.root)を「数えた」ことにする。
 # 元帳が無い・残りが無い場合は何もせず0を返す(呼び出し元は数えない)
+# @input
+#   macro {id}
+#       magic_rootsのidのぶんを1回消費し、今のステージ(magic.player.root)を「数えた」ことにする
+# @within function test:magic/root/commit
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 
 scoreboard players set #root_remaining test.temporary 0

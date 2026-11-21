@@ -1,6 +1,5 @@
 #> test:tick
-# 
-# @private
+# @within tag/function minecraft:tick
 
 
 

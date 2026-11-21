@@ -1,6 +1,16 @@
 #> test:battle/ui/cleanup
-# @s = 手番のプレイヤー(at @s)。行動を選び終えないまま手番を終えるとき(時間切れ)に、行動UIを丸ごと片付ける。
+# 行動を選び終えないまま手番を終えるとき(時間切れ)に、行動UIを丸ごと片付ける。
 # 選択待ち(awaiting_*)が残ると戦闘マーカーが次の手番に進めないので、必ず0に戻す
+# @context 手番のプレイヤー(at @s)
+# @within
+#   function test:battle/action/flee
+#   function test:battle/action/item_use
+#   function test:battle/action/mp_short
+#   function test:battle/action/no_target
+#   function test:battle/action/passive_refused
+#   function test:battle/action/skill_cast/refused
+#   function test:battle/turn_timeout
+#   function test:battle/ui/reopen_turn
 
 function test:battle/ui/clear_items
 

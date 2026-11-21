@@ -1,9 +1,15 @@
 #> test:station/enter_mode_def
-# @macro id/mode: ステーションの種類とモード番号。今のモードと次のモードの定義を storage test: station_work に用意する
+# 今のモードと次のモードの定義を storage test: station_work に用意する
 #   station_work.def:  ステーションの定義
 #   station_work.mode: 今のモードの定義
 #   station_work.arg:  {name, label, next_label, next_icon}(題名と切り替えボタン用)
 #   #station_modes:    モードの数
+# @input
+#   macro {id, mode}
+#       ステーションの種類とモード番号
+# @within
+#   function test:station/enter_mode
+#   function test:station/next_mode
 
 $data modify storage test: station_work.def set from storage test: asset.station.$(id)
 $data modify storage test: station_work.mode set from storage test: asset.station.$(id).modes[$(mode)]

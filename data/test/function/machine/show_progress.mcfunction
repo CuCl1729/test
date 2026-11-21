@@ -1,5 +1,7 @@
 #> test:machine/show_progress
-# @s = 処理中の機械のマーカー。「処理中 <進み>%」と表示する(進み = test.machine.progress ÷ time。progress は ×100)
+# 「処理中 <進み>%」と表示する(進み = test.machine.progress ÷ time。progress は ×100)
+# @context 処理中の機械のマーカー
+# @within function test:machine/show
 
 execute store result score #machine_time test.temporary run data get storage test: machine_work.def.time
 scoreboard players operation #machine_pct test.temporary = @s test.machine.progress

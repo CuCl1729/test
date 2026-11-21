@@ -1,5 +1,8 @@
 #> test:buff/ledger/timer_min_loop
 # 残っている中でいちばん早い秒を #lg_min に取る
+# @within
+#   function test:buff/ledger/timer_min_loop
+#   function test:buff/ledger/timer_sort_loop
 
 execute unless data storage test: buff_ledger.work.scan[0] run return 0
 

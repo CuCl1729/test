@@ -2,6 +2,9 @@
 # storage test: smith.cd を1本目の武器(smith.a)の custom_data として storage test: loot.item に置き、説明文と名前のレベルを作り直す。
 # 1つ目の右クリックの技は、今までの読み手(戦闘の剣の技・説明文の特殊効果・右クリック)のために
 # test.weapon_action と weapon[] の aoe_* にも写す。命中時のバフ(test.buff_on_hit)は、特殊素材の記録とレベルから作り直す
+# @within
+#   function test:smith/fuse
+#   function test:smith/modify
 execute if data storage test: smith.cd.test.weapon_actions[0] run function test:smith/write_mirror
 data remove storage test: smith.cd.test.buff_on_hit
 data modify storage test: smith.q set from storage test: smith.cd.test.specials

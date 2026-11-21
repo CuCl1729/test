@@ -1,5 +1,9 @@
 #> test:talk/press_go
-# @s = プレイヤー。@macro i/npc: 押された選択肢の番号と、話している NPC
+# @context プレイヤー
+# @input
+#   macro {i, npc}
+#       押された選択肢の番号と、話している NPC
+# @within function test:talk/press
 
 $execute unless entity @e[type=interaction,tag=npc_i,tag=npc.$(npc),distance=..8] run return run function test:talk/end
 execute if data storage test: talk_work.p{i:0} run return run function test:talk/skip

@@ -1,3 +1,7 @@
+#> test:asset/magic/type/aoe
+# @input
+#   macro {radius, cost}
+# @within function test:asset/magic/run
 $data modify storage test: magic.loot.status.aoe merge value {radius:$(radius)}
 
 # 組み合わせ検証で「どのタイプが使われたか」を引けるようにフラグを立てる

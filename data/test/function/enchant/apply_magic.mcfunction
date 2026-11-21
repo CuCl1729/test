@@ -2,6 +2,7 @@
 # ench_work.item(魔法アイテム)に効果を焼き込み、storage test: loot.item に置く。
 # 魔法は付け直しも合成もしないので、威力・範囲・射程・MPは各段の数値そのものに足す(つないだ後の段・設置物・
 # 防具の枠に入れたときも、今までの数値の読み方のまま効く)。命中時の効果は各段の data.ench に置き、当たったときに読む
+# @within function test:enchant/craft
 data modify storage test: loot.item set from storage test: ench_work.item
 data modify storage test: ench_work.st set from storage test: loot.item.components."minecraft:custom_data".test
 function test:enchant/bake_stage

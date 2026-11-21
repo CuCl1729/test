@@ -1,8 +1,13 @@
 #> test:battle/ui/skill_effect_visible
-# @s = 詠唱中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
-# @macro id/category: レジストリの1件ぶん(requires_typeは任意)
 # その効果をUIに出すかどうかを #effect_visible test.temporary に0/1で返す。条件は
 #   習得済み / 選択中のタイプが受け付けるcategory / requires_typeがあればそのタイプも選択中
+# @context 詠唱中のプレイヤー(#oh_my_dat:pleaseは呼び出し元で実行済み)
+# @input
+#   macro {id, category}
+#       レジストリの1件ぶん(requires_typeは任意)
+# @within
+#   function test:battle/ui/skill_effect_display_loop
+#   function test:battle/ui/skill_effect_minecart_populate_loop
 
 scoreboard players set #effect_visible test.temporary 0
 

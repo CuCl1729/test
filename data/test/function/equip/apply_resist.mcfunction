@@ -1,5 +1,7 @@
 #> test:equip/apply_resist
-# @s = プレイヤー。装備の属性耐性(×100)を、被ダメージ計算が読む test.<属性>_resist(%)へ入れる
+# 装備の属性耐性(×100)を、被ダメージ計算が読む test.<属性>_resist(%)へ入れる
+# @context プレイヤー
+# @within function test:equip/recalc
 
 scoreboard players operation @s test.fire_resist = @s test.equip.fire_resist_add
 scoreboard players operation @s test.fire_resist /= #100 test.constant

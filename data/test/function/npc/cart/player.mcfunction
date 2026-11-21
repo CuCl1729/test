@@ -1,7 +1,10 @@
 #> test:npc/cart/player
-# @s = 店員・銀行員(tag=npc_counter)の6ブロック以内にいるプレイヤー(test:tick から毎tick。実行位置も @s)。
 # 目線の先(4.5ブロックまで)が店員・銀行員なら、頭の位置にその店・銀行のトロッコを出して付いてこさせる(右クリックで画面が開く)。
 # スニーク中は出さない(Shift+右クリックがトロッコに邪魔されず NPC に届き、会話できるように)。目線が10tick続けて外れたら片付ける
+# @context 店員・銀行員(tag=npc_counter)の6ブロック以内にいるプレイヤー(test:tick から毎tick。実行位置も @s)
+# @within
+#   function test:npc/cart/populate_role
+#   function test:tick
 
 function #oh_my_dat:please
 scoreboard players operation #pid test.temporary = @s test.pid

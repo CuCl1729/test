@@ -1,6 +1,8 @@
 #> test:status/hp_display_tick
-# @s = 敵1体(tag=enemy)。頭上に騎乗させているtext_displayへ表示するHPバーの充填数・表示可否を計算して渡す
+# 頭上に騎乗させているtext_displayへ表示するHPバーの充填数・表示可否を計算して渡す
 # test:arenaディメンション内では戦闘中(battle_member)のみ表示、それ以外の場所では常時表示する
+# @context 敵1体(tag=enemy)
+# @within function test:tick
 
 scoreboard players operation #hp_display_cur test.temporary = @s test.status.hp
 scoreboard players operation #hp_display_max test.temporary = @s test.status.hp_max

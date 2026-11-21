@@ -2,7 +2,10 @@
 #
 # 指定した属性(type)について、抵抗力・ダメージ増加率・防御係数を適用し、
 # 対象のHPを減算する。damage/ から属性ごとに呼び出される。
-# @macro type: fire | water | wood | metal | earth | physics
+# @input
+#   macro {type}
+#       fire | water | wood | metal | earth | physics
+# @within function test:damage/
 
 $function test:damage/type_scale {type:"$(type)"}
 

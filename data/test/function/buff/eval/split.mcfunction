@@ -1,6 +1,9 @@
 #> test:buff/eval/split
 # #be_v -> #be_s(符号) + #be_d0..d4(大きさの桁)。absを計算しないのはINT_MINのabsが
 # int32に収まらないため。floorの%・/はスコアボード演算がそのまま与える
+# @within
+#   function test:buff/eval/finish
+#   function test:buff/eval/term_one
 
 scoreboard players set #be_s test.buff.work 1
 execute if score #be_v test.buff.work matches ..-1 run scoreboard players set #be_s test.buff.work -1

@@ -1,5 +1,8 @@
 #> test:debug/menu/set_sidebar
-# @macro value: 1=表示 / 0=非表示(既存のtest:debug/on・offを呼ぶ)
+# @input
+#   macro {value}
+#       1=表示 / 0=非表示(既存のtest:debug/on・offを呼ぶ)
+# @within function test:debug/menu
 
 $scoreboard players set #sidebar_request test.temporary $(value)
 execute if score #sidebar_request test.temporary matches 1 run function test:debug/on

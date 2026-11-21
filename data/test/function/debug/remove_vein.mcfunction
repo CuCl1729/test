@@ -1,6 +1,8 @@
 #> test:debug/remove_vein
-# @s = プレイヤー。足元のブロックの角から2ブロック以内の鉱脈のアマスタを、test:action と test:turn の
+# 足元のブロックの角から2ブロック以内の鉱脈のアマスタを、test:action と test:turn の
 # 両方の同じ範囲から消す。もう片方のマップが読み込まれていないときは何もせず [鉱山を読み込む] を出す
+# @context プレイヤー
+# @within function test:debug/menu/page/mine
 
 execute unless dimension test:action unless dimension test:turn run return run tellraw @s [{text:"test:action か test:turn で使う",color:gray}]
 

@@ -1,6 +1,12 @@
 #> test:craft/magic/research/populate_top
-# @s = 研究ステーション本体(barrelの位置)。data.research_ui.page に応じた研究の項目(asset.research_ids)7件をスロット1〜7へ、
+# data.research_ui.page に応じた研究の項目(asset.research_ids)7件をスロット1〜7へ、
 # 矢印をスロット0/8へ、自分の知識の量をスロット13へ描画する。各項目は近くのプレイヤーの状態(済・研究できる・足りない)で色を変える
+# @context 研究ステーション本体(barrelの位置)
+# @within
+#   function test:craft/magic/research/click_arrow
+#   function test:craft/magic/research/click_top
+#   function test:craft/magic/research/enter
+#   function test:craft/magic/research/main
 
 # 研究を入れる前の進み具合を移す(1人1回だけ。2回目からは何もしない)。どちらでも oh_my_dat はこのプレイヤーを指したままになる
 data modify entity @s data.station.buttons set value {}

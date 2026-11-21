@@ -1,6 +1,10 @@
 #> test:battle/action/job_skill/handler/revive
-# @s = 詠唱者(手番)。@macro mp_cost/percent/radius: このスキルのparams(radius はリアルタイム用で、ここでは使わない)。
 # 同じ戦闘で倒れている味方を1人、HP percent% で起こす。相手がいなければ何も使わずに行動の選び直しに戻す
+# @context 詠唱者(手番)
+# @input
+#   macro {mp_cost, percent, radius}
+#       このスキルのparams(radius はリアルタイム用で、ここでは使わない)
+# @within function test:battle/action/job_skill_dispatch
 
 $execute store result score #revive_found test.temporary run function test:status/revive_pick {radius:$(radius)}
 execute if score #revive_found test.temporary matches 0 run return run function test:battle/action/no_target

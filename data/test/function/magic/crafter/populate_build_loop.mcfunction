@@ -1,6 +1,10 @@
 #> test:magic/crafter/populate_build_loop
-# @s = クラフター本体。registry_work.build_render_queue を先頭[0]から取り出し、追加順どおりに中段(スロット9〜17)へ
+# registry_work.build_render_queue を先頭[0]から取り出し、追加順どおりに中段(スロット9〜17)へ
 # 左詰めで出す。中段は9件まで(続きは次のページ)。出した id は data.crafter_ui.view に積む
+# @context クラフター本体
+# @within
+#   function test:magic/crafter/populate_build
+#   function test:magic/crafter/populate_build_loop
 execute unless data storage test: registry_work.build_render_queue[0] run return 0
 execute if score #build_slot test.buff.work matches 18.. run return 0
 data modify storage test: registry_work.build_render_entry set value {id:""}

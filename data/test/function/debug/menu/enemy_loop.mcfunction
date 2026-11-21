@@ -1,5 +1,9 @@
 #> test:debug/menu/enemy_loop
-# @s = メニューを開いたプレイヤー。debug_work.enemy_queue(asset.enemy_ids のコピー)を1件ずつ、召喚ボタンにして出す
+# debug_work.enemy_queue(asset.enemy_ids のコピー)を1件ずつ、召喚ボタンにして出す
+# @context メニューを開いたプレイヤー
+# @within
+#   function test:debug/menu/enemy_loop
+#   function test:debug/menu/page/enemy
 
 execute unless data storage test: debug_work.enemy_queue[0] run return 0
 

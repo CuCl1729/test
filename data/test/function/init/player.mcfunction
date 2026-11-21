@@ -1,5 +1,7 @@
 #> test:init/player
-# @s = 初期化対象のプレイヤー。基礎ステータスを設定し、実効値(status/update)とHP/MPの初期値を反映する
+# 基礎ステータスを設定し、実効値(status/update)とHP/MPの初期値を反映する
+# @context 初期化対象のプレイヤー
+# @within function test:status/regene/
 
 function test:init/asset/status/vanilla
 

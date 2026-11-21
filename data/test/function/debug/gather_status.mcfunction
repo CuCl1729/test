@@ -1,5 +1,7 @@
 #> test:debug/gather_status
-# @s = プレイヤー。16ブロック以内の採取ポイントの種類と、復活までの秒数を出す
+# 16ブロック以内の採取ポイントの種類と、復活までの秒数を出す
+# @context プレイヤー
+# @within function test:debug/menu/page/gather
 
 tag @s add debug_gather_viewer
 execute store result score #gather_now test.temporary run time query gametime

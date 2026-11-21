@@ -1,3 +1,5 @@
+#> test:item/magic/give
+# @within function test:magic/crafter/click_craft
 data remove storage test: loot.item
 
 data modify storage test: loot.item.id set value nether_star

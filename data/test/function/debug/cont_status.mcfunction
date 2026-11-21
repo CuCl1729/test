@@ -1,9 +1,11 @@
 #> test:debug/cont_status
-# @s = 実行したプレイヤー(at @s)。近く(64ブロック)の持続物の状態を出す。
+# 近く(64ブロック)の持続物の状態を出す。
 # 残る時間・次のパルスまでの tick・持ち主の番号を見られるようにして、
 # 「止まっているのか消えたのか」「乗っている元が消えて取り残されたのか」を切り分ける
 #
 # 1行ずつ出すのは持続物を as にした実行なので、出す相手(自分)には一時タグで印を付けておく
+# @context 実行したプレイヤー(at @s)
+# @within function test:debug/menu/page/magic
 tag @s add debug_cont_view
 
 tellraw @s ""

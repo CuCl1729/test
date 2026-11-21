@@ -1,6 +1,8 @@
 #> test:battle/action/skill_cast/projectile
-# @s = 詠唱者。対象を決定してからtest:battle/action/skill_cast/projectile_resolveへ進む
+# 対象を決定してからtest:battle/action/skill_cast/projectile_resolveへ進む
 # (アイテム式は効果選択トロッコの確定時に対象決定済みなのでここを経由しない。test:battle/ui/skill_effect_cast参照)
+# @context 詠唱者
+# @within function test:battle/ui/skill_cast_dispatch
 
 # 範囲タイプと組み合わせている場合は対象を選ばず、範囲側の処理(敵全員)へ回す
 function #oh_my_dat:please

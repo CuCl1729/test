@@ -1,3 +1,8 @@
+#> test:magic/projectile/cast
+# @within
+#   function test:magic/combo/behavior/aimed
+#   function test:magic/combo/behavior/radial
+#   function test:magic/combo/behavior/shot
 data remove storage test: status
 
 # 確定ビームの待ち行列から起きた弾は、乗せ替え+1.75ではなく実行位置にそのまま出す

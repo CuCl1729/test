@@ -1,3 +1,7 @@
+#> test:asset/magic/type/projectile
+# @input
+#   macro {speed, range, cost}
+# @within function test:asset/magic/run
 $data modify storage test: magic.loot.status.projectile merge value {speed:$(speed),range:$(range)}
 
 # デリバリタイプはmagic_typeを無条件に上書きする(修飾子タイプは未設定のときだけ書き込むため、

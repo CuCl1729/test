@@ -1,6 +1,8 @@
 #> test:battle/ui/item_hover_summon
-# @s = 「アイテム」を持っているプレイヤー。持っている消耗品があればトロッコを出して並べ、無ければ actionbar で知らせる。
+# 持っている消耗品があればトロッコを出して並べ、無ければ actionbar で知らせる。
 # トロッコには item_minecart のタグだけを付ける(skill_minecart を付けると test:battle/ui/skill_hover_hide に消される)
+# @context 「アイテム」を持っているプレイヤー
+# @within function test:battle/ui/item_hover_show
 
 execute store result score #item_kinds test.temporary run function test:battle/action/item_list
 execute if score #item_kinds test.temporary matches 0 run return run execute store success score @s test.ui.bar_shown run title @s actionbar {text:"使えるアイテムがない",color:"gray"}

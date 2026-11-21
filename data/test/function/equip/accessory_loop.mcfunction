@@ -1,6 +1,10 @@
 #> test:equip/accessory_loop
-# @s = プレイヤー。storage test: equip_work.accessories(インベントリのアクセサリー)を先頭から、
+# storage test: equip_work.accessories(インベントリのアクセサリー)を先頭から、
 # #equip_acc_left個まで集計値に足す
+# @context プレイヤー
+# @within
+#   function test:equip/accessory_loop
+#   function test:equip/recalc
 
 execute unless score #equip_acc_left test.temporary matches 1.. run return 0
 execute unless data storage test: equip_work.accessories[0] run return 0

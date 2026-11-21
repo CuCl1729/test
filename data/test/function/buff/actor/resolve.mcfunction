@@ -1,5 +1,5 @@
 #> test:buff/actor/resolve
-# @s = 効果を受ける側(recipient)。storage test: buff_actor.arg =
+# storage test: buff_actor.arg =
 #   {caster:<発生元の OhMyDatID>,caster_uuid?:<発生元の本物の UUID / IntArray>,last_refs:{…}}
 #   caster は引き当てる鍵。caster_uuid があるときだけ、IDと UUID の両方が合う生きた実体を
 #   発生元と認める(死んだ非プレイヤーのIDは使い回されるため)。無いときは今までどおり
@@ -12,6 +12,8 @@
 #   live は「今の発生元から取れたか」。この単位では利用者の関数は動かさない
 # 呼び出し元の文脈は壊さない: buff_work・buff_ledger とイベントの文脈には触らず、
 # 他人の参照値を取ったあとは受け手の OhMyDat のカーソルを戻す
+# @context 効果を受ける側(recipient)
+# @within function test:buff/prepare
 
 scoreboard players set #ba_live test.buff.work 0
 execute if data storage test: buff_actor.arg.caster run function test:buff/actor/resolve_find with storage test: buff_actor.arg

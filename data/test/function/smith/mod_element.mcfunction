@@ -1,6 +1,10 @@
 #> test:smith/mod_element
-# @macro element: 変える属性。武器のダメージの属性を全部この属性1つにし、各項目(atk・hp_max・def・base)は
+# 武器のダメージの属性を全部この属性1つにし、各項目(atk・hp_max・def・base)は
 # 今のどの属性のものより大きい方を引き継ぐ。属性が無い(杖など)・もうその属性だけのときは断る
+# @input
+#   macro {element}
+#       変える属性
+# @within function test:smith/modify_by
 execute unless data storage test: smith.cd.damage run return run function test:smith/refuse {msg:"属性が無い"}
 scoreboard players set #sm_n test.temporary 0
 execute if data storage test: smith.cd.damage.physics run scoreboard players add #sm_n test.temporary 1

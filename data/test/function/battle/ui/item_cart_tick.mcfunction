@@ -1,6 +1,8 @@
 #> test:battle/ui/item_cart_tick
-# @s = アイテムのトロッコ本体(test:tickから毎tick、at @s)。取られたスロットの消耗品を、取ったプレイヤーが使う
+# 取られたスロットの消耗品を、取ったプレイヤーが使う
 # (スロット番号は data.turn.item_slot の位置。test:battle/ui/item_hover_summon が並べた順)
+# @context アイテムのトロッコ本体(test:tickから毎tick、at @s)
+# @within function test:tick
 
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.item[{Slot:0b}] unless entity @s[nbt={Items:[{Slot:0b}]}] run return run function test:battle/ui/cart_pick {screen:"item",slot:0,action:"item_pick"}
 execute if data entity @n[tag=battle_marker,distance=..64] data.turn.menus.item[{Slot:1b}] unless entity @s[nbt={Items:[{Slot:1b}]}] run return run function test:battle/ui/cart_pick {screen:"item",slot:1,action:"item_pick"}

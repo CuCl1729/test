@@ -1,9 +1,13 @@
 #> test:equip/proc/use_item
-# @s = プレイヤー(#oh_my_dat:please実行済み)。@macro key: 枠を見分けるキー / item: 使う消耗品のid / event: イベント。
 # 予約が実行された回数を枠ごとに数え(test.equip.proc_count.<キー>。recalcで作り直す一覧の外に置くので、
 # アイテムを使ったり拾ったりしても0に戻らない)、消耗品の every 回に達したら1個使う(test:equip/proc/consume)。
 # 達したら、使えたかどうかに関係なく数を0に戻す。
 # イベントが instant(asset.equip.proc_events)なら、数えずに毎回使う
+# @context プレイヤー(#oh_my_dat:please実行済み)
+# @input
+#   macro {key, item, event}
+#       枠を見分けるキー / item: 使う消耗品のid / event: イベント
+# @within function test:equip/proc/run_entry
 
 $execute unless data storage test: asset.consumable.$(item) run return run function test:debug/log {msg:"自動使用: 消耗品「$(item)」の定義がありません"}
 

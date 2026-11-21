@@ -1,5 +1,6 @@
 #> test:battle/turn_end
-# @s = 行動を終えたエンティティ
+# @context 行動を終えたエンティティ
+# @within function test:battle/**
 
 execute if score #log_battle test.debug.enabled matches 1 run function test:debug/trace/battle/turn_end
 

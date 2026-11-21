@@ -1,7 +1,11 @@
 #> test:job/reset/request
-# @s = [スキルをリセット]を押したプレイヤー。@macro job/station: 職業id・ステーションのUUID。
 # 確認待ち(test.job.reset = {job, station, seq})を記録し、内容と[実行][キャンセル]を本人だけに出す。
 # 押し直すと番号が変わり、前の確認ボタンは効かなくなる
+# @context [スキルをリセット]を押したプレイヤー
+# @input
+#   macro {job, station}
+#       職業id・ステーションのUUID
+# @within function test:station/**
 
 function #oh_my_dat:please
 execute if score @s test.battle.id matches 1.. run return run tellraw @s {text:"戦闘中はリセットできない",color:"red"}

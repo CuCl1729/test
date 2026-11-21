@@ -1,4 +1,11 @@
 #> test:craft/custom/out/pickaxe
-# @macro id: ツルハシのid。loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# loot.item に作る(個数は test:craft/custom/place_out が入れる)
+# @input
+#   macro {id}
+#       ツルハシのid
+# @within
+#   function test:craft/custom/build_result
+#   function test:npc/cart/shop/buy_do
+#   function test:npc/cart/shop/display
 
 $function test:item/pickaxe/build {id:"$(id)"}

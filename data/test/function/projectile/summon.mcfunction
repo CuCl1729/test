@@ -1,3 +1,11 @@
+#> test:projectile/summon
+# @input
+#   macro {out}
+# @within
+#   function test:projectile/aimed_loop
+#   function test:projectile/pre_summon
+#   function test:projectile/radial_one
+#   function test:projectile/summon
 execute unless function test:magic/root/can_spawn run return 0
 execute unless function test:magic/root/commit run return 0
 

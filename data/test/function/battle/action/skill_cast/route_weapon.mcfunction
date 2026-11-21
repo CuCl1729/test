@@ -1,6 +1,7 @@
 #> test:battle/action/skill_cast/route_weapon
 # 武器のルート(武器の技)。test:magic/prepare_damage が @s に戻した武器の6属性のうち物理も #damage に入れ、
 # 会心と貫通は技を準備したときの控え(magic.player.data.action.combat)にする(@s の今の値ではない)
+# @within function test:battle/action/skill_cast/prepare_damage
 scoreboard players set #battle_route test.temporary 1
 scoreboard players operation #damage test.physics_damage = @s test.physics_damage
 execute store result score #damage test.status.crit_rate run data get storage test: magic.player.data.action.combat.crit_rate

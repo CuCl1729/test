@@ -1,6 +1,9 @@
 #> test:buff/events/project/group_scan
 # 内部。scan を groups へ回転させながら、候補の鍵と同じ最初の group へ合流させる。
 # 「何も変わらなかった」判定で鍵の等しさを見る(#bq_ne=0 なら等しい)。並びは保つ
+# @within
+#   function test:buff/events/project/group_scan
+#   function test:buff/events/project/row
 
 data remove storage test: buff_project.work.g
 data modify storage test: buff_project.work.g set from storage test: buff_project.work.scan[0]

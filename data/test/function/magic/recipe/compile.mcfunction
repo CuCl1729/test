@@ -8,6 +8,10 @@
 # 組み立て列はつなぎ(types の role:"link")で「段」に区切る。段ごとに今までどおり1つの status を組み立て、
 # 1段目を magic.loot.status に、2段目以降を magic.loot.status.chain = [{link, link_params, stage}] に入れる
 # (つなぎの無い魔法は今までと全く同じ形になる)。段やつなぎの決まりに合わなければ magic.loot.invalid を立てる
+# @within
+#   function test:action/material/right_click
+#   function test:job/skill/magic/profile
+#   function test:magic/crafter/calculate
 
 scoreboard players set #cost_total test.temporary 0
 scoreboard players set #stage_invalid test.temporary 0

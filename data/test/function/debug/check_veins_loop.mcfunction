@@ -1,5 +1,8 @@
 #> test:debug/check_veins_loop
 # debug_work.check_queue(asset.mine_ids のコピー)を1つずつ取り、その鉱山を調べる
+# @within
+#   function test:debug/check_veins
+#   function test:debug/check_veins_loop
 
 execute unless data storage test: debug_work.check_queue[0] run return 0
 

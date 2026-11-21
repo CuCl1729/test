@@ -1,5 +1,4 @@
 #> test:buff/events/submit
-# @s = 効果を受ける側(recipient。OhMyDatID を持つこと)。
 # storage test: buff_runtime.arg は test:buff/runtime/operate と同じ(ここでは読むだけ)。
 #
 #   1回ぶんの取引をそのまま走らせ、成功したイベントのうち関数行ぶんを仕事へ写し、
@@ -7,6 +6,8 @@
 #   戻り値は operate と同じ 1/0。失敗した取引は仕事をひとつも作らない。
 #   呼び出し元から見える buff_runtime.result は「この呼び出しの」結果で、
 #   利用者の関数の中で起きた入れ子の結果ではない
+# @context 効果を受ける側(recipient。OhMyDatID を持つこと)
+# @within function test:buff/op
 
 function test:buff/events/frame_push
 execute store result score #bq_ok test.buff.work run function test:buff/runtime/operate

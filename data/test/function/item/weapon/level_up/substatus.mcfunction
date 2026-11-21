@@ -1,3 +1,7 @@
+#> test:item/weapon/level_up/substatus
+# @input
+#   macro {substatus}
+# @within function test:item/weapon/level_up/
 execute store result score #level test.temporary if data storage test: loot.item.components."minecraft:custom_data".substatus[]
 
 execute unless score #level test.temporary matches 4.. run scoreboard players set #level test.substatus 1

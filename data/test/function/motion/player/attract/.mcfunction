@@ -1,3 +1,5 @@
+#> test:motion/player/attract/
+# @public
 tag @s add attract
 
 execute store result score #motion test.X1 run data get entity @s Pos[0] 100

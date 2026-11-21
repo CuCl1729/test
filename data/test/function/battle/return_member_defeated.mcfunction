@@ -1,5 +1,8 @@
 #> test:battle/return_member_defeated
-# @s = 戦闘終了時点で死亡している参加者
+# @context 戦闘終了時点で死亡している参加者
+# @within
+#   function test:battle/end
+#   function test:battle/rejoin
 
 # 戦闘中のバフ・デバフと、防具の自動発動の残った予約を消す(test:battle/return_member と同じ)
 function test:buff/clear {reason:"battle_end"}

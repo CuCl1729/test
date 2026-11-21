@@ -1,3 +1,5 @@
+#> test:motion/player/attract/main
+# @within function test:tick
 
 execute store result score #motion test.X1 run data get entity @s Pos[0] 100
 execute store result score #motion test.Y1 run data get entity @s Pos[1] 100

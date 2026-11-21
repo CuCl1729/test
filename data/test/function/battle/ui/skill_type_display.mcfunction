@@ -1,6 +1,11 @@
 #> test:battle/ui/skill_type_display
-# @s = タイプ選択中のプレイヤー(チャット式)。現在の選択状態を表示し直す(トグルの度に呼ばれる)
+# 現在の選択状態を表示し直す(トグルの度に呼ばれる)
 # レジストリ(test:init/asset/magic/types)を走査するので、タイプを増やしてもここは無改修
+# @context タイプ選択中のプレイヤー(チャット式)
+# @within
+#   function test:battle/ui/skill_resolve
+#   function test:battle/ui/skill_type_confirm
+#   function test:battle/ui/skill_type_select
 
 tellraw @s [{text:"使う魔法のタイプを選んでください(組み合わせ可)",color:light_purple}]
 

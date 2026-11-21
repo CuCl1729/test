@@ -1,7 +1,14 @@
 #> test:item/weapon/lore/stat_line
-# @macro type/sign: ステータスの種類と符号("" / "+")。値・強化回数はstorage test: lore_work.stat.value/.growから読む。
+# 値・強化回数はstorage test: lore_work.stat.value/.growから読む。
 # 表示(アイコン・名前・色・単位)はinit/set_tableのloot.table.stat_displayから引く。
 # 強化回数(grow)が1以上なら、後ろに金色の +N を付ける
+# @input
+#   macro {type, sign}
+#       ステータスの種類と符号("" / "+")
+# @within
+#   function test:item/weapon/lore/extra_main_loop
+#   function test:item/weapon/lore/stat_entry_main
+#   function test:item/weapon/lore/substatus_loop
 
 function test:item/weapon/lore/line_begin
 $function test:item/weapon/lore/stat_parts {type:"$(type)",sign:"$(sign)"}

@@ -1,5 +1,7 @@
 #> test:equip/reset
-# @s = プレイヤー。装備の集計値(test.equip.*)をすべて0に戻す(init/scoreboardで追加したものと同じ並び)
+# 装備の集計値(test.equip.*)をすべて0に戻す(init/scoreboardで追加したものと同じ並び)
+# @context プレイヤー
+# @within function test:equip/recalc
 
 scoreboard players set @s test.equip.atk_add 0
 scoreboard players set @s test.equip.atk_m 0

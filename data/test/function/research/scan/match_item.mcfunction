@@ -1,5 +1,9 @@
 #> test:research/scan/match_item
-# @s = プレイヤー。research_work.q を先頭から見て、左手のアイテムに最初に合う観測を research_work.found に入れる
+# research_work.q を先頭から見て、左手のアイテムに最初に合う観測を research_work.found に入れる
+# @context プレイヤー
+# @within
+#   function test:research/scan/match_item
+#   function test:research/scan/offhand
 
 execute unless data storage test: research_work.q[0] run return 0
 function test:research/scan/match_item_one with storage test: research_work.q[0]

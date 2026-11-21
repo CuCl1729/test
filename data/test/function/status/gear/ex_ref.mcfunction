@@ -1,6 +1,9 @@
 #> test:status/gear/ex_ref
 # 内部。storage test: status_gear.ex.refs の値を一つずつ取り出し、ex.pct の係数ぶんの項を作る
 # (項は buff_eval.arg へ。参照名は r1 から通し番号)。0 の部品は項を作らない(無駄な項を増やさない)
+# @within
+#   function test:status/gear/ex_ref
+#   function test:status/gear/wide
 execute unless data storage test: status_gear.ex.refs[0] run return 0
 data modify storage test: status_gear.ex.v set from storage test: status_gear.ex.refs[0]
 data remove storage test: status_gear.ex.refs[0]

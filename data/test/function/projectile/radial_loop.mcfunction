@@ -1,3 +1,7 @@
+#> test:projectile/radial_loop
+# @within
+#   function test:projectile/radial
+#   function test:projectile/radial_loop
 scoreboard players operation #radial_angle test.temporary = #radial_index test.temporary
 scoreboard players operation #radial_angle test.temporary *= #radial_circle test.temporary
 scoreboard players operation #radial_angle test.temporary /= #radial_count test.temporary

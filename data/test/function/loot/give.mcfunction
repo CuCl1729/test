@@ -1,3 +1,5 @@
+#> test:loot/give
+# @public
 execute in minecraft:overworld run item replace block 0 -64 0 container.0 with stone
 
 execute in minecraft:overworld run data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item

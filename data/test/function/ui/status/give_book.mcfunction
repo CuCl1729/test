@@ -1,5 +1,6 @@
 #> test:ui/status/give_book
-# @s = ステータスの本を受け取りたいプレイヤー
+# @context ステータスの本を受け取りたいプレイヤー
+# @within function test:debug/give_status_book
 
 data remove storage test: loot.stat
 execute store result storage test: loot.stat.level int 1 run scoreboard players get @s test.status.level

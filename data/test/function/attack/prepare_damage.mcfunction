@@ -1,6 +1,11 @@
 #> test:attack/prepare_damage
-# @s = 攻撃者(プレイヤー)。storage test: attack.player(武器の custom_data)の damage から、通常攻撃のダメージを
+# storage test: attack.player(武器の custom_data)の damage から、通常攻撃のダメージを
 # #damage に載せる。リアルタイムの test:attack/prepare と、ターン制の通常攻撃・剣のスキルで使う
+# @context 攻撃者(プレイヤー)
+# @within
+#   function test:attack/prepare
+#   function test:battle/action/attack_damage_player
+#   function test:battle/action/weapon_skill/fire
 
 function test:damage/pre_attack
 function test:status/refresh {status:"crit_rate"}

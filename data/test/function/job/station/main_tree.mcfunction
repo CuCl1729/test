@@ -1,6 +1,8 @@
 #> test:job/station/main_tree
-# @s = Jobステーション本体。ツリービューでのクリック検知(スロット1〜7 ↔ data.job_ui.node_ids[0]〜[6]、
+# ツリービューでのクリック検知(スロット1〜7 ↔ data.job_ui.node_ids[0]〜[6]、
 # スロット0/8 = 前/次のページ、スロット18 = 戻る、スロット26 = スキルをリセット)
+# @context Jobステーション本体
+# @within function test:job/station/main
 
 execute unless entity @s[nbt={data:{job_ui:{page:0}}}] unless data block ~ ~ ~ Items[{Slot:0b}] run return run function test:job/station/click_arrow {dir:-1}
 execute if entity @s[nbt={data:{job_ui:{has_next:1b}}}] unless data block ~ ~ ~ Items[{Slot:8b}] run return run function test:job/station/click_arrow {dir:1}

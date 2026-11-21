@@ -1,8 +1,19 @@
 #> test:magic/root/retain
-# @s = 新しく出した持続物(弾・場・自己持続など)。@macro id / child / source: どのルートの、何段目(0=直接, 1=子ステージ)、
 # どの発生源から出たか(発生源ごとに数えること。source=0 は直接/古い元帳との互換)。
 # 呼び出し元は出す前にtest:magic/root/can_spawnで枠を確認済みのはず。ここでは上限は見ない(出した後に数えるだけ)。
 # 既にdata.magic_rootが付いていれば何もしない(同じ個体を二重に数えないため)
+# @context 新しく出した持続物(弾・場・自己持続など)
+# @input
+#   macro {id, child, source}
+#       どのルートの、何段目(0=直接, 1=子ステージ)、
+# @within
+#   function test:magic/beam/spawn
+#   function test:magic/cont/self_spawn
+#   function test:magic/field/spawn
+#   function test:magic/periodic/self_spawn
+#   function test:magic/place/put
+#   function test:magic/timer/spawn
+#   function test:projectile/summon
 execute if data entity @s data.magic_root run return 1
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 

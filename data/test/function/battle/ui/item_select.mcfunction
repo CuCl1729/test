@@ -1,5 +1,9 @@
 #> test:battle/ui/item_select
-# @s = 行動を選んだプレイヤー。$(action) = 選んだ行動
+# $(action) = 選んだ行動
+# @context 行動を選んだプレイヤー
+# @input
+#   macro {action}
+# @within function test:battle/ui/item_check
 
 clear @s minecraft:iron_sword[custom_data~{test:{battle_action:"attack"}}]
 clear @s minecraft:potion[custom_data~{test:{battle_action:"item"}}]

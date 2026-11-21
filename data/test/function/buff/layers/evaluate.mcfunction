@@ -1,5 +1,6 @@
 #> test:buff/layers/evaluate
 # 公開エントリ。収集→発行の順で一度だけresultを書く。失敗時でも部分書き込みが残らない
+# @within function test:buff/runtime/operate
 scoreboard players set #bl_err test.buff.work 0
 data modify storage test: buff_layers.work set value {ledger:[],passives:[],acc:{},out:{ok:1b,stats:{},refs:{},add:{},m:{},flat:{}}}
 execute if data storage test: buff_layers.arg.ledger run data modify storage test: buff_layers.work.ledger set from storage test: buff_layers.arg.ledger

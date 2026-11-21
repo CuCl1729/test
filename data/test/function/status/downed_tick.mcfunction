@@ -1,5 +1,6 @@
 #> test:status/downed_tick
-# @s = ダウン状態のプレイヤー
+# @context ダウン状態のプレイヤー
+# @within function test:tick
 
 execute unless score @s test.status.hp matches ..0 run function test:status/downed_end_revived
 execute if score @s test.status.hp matches ..0 run scoreboard players remove @s test.status.downed_timer 1

@@ -1,7 +1,14 @@
 #> test:factory/plot_area
-# @macro n: 区画の番号。区画の位置を factory_work.plot = {n, x0, z0, x1, z1, floor, wall, ceil, cx, cz} にする
+# 区画の位置を factory_work.plot = {n, x0, z0, x1, z1, floor, wall, ceil, cx, cz} にする
 # (x0/z0 = 角、x1/z1 = 反対の角、floor = 床の高さ、wall = 壁の下端(床の1つ上)、ceil = 天井の高さ、cx/cz = 中心)。
 # n 番目の区画の角は (n × 間隔, 0)。大きさ・間隔・高さは「定数」タブ(asset.config.factory_*)
+# @input
+#   macro {n}
+#       区画の番号
+# @within
+#   function test:debug/factory_goto
+#   function test:debug/factory_info
+#   function test:factory/go_try
 
 $scoreboard players set #fp_n test.temporary $(n)
 execute store result score #fp_size test.temporary run data get storage test: asset.config.factory_plot_size

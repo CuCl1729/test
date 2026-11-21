@@ -1,8 +1,15 @@
 #> test:job/skill/eligibility_check
-# @s = 判定対象のプレイヤー(please実行済み)。呼び出し前にjob_work.skill_entryへ
-# test:job/skill/load_entryで対象ノードを読み込んでおくこと。@macro job: そのノードが属する職業id
+# 呼び出し前にjob_work.skill_entryへ
+# test:job/skill/load_entryで対象ノードを読み込んでおくこと。
 # (oh_my_datパスの構築にだけ使う)。解放可否を#job_skill_ok test.job.workへ0/1で返す
 # (既に解放済みかどうかはここでは見ない。呼び出し元で除外すること)
+# @context 判定対象のプレイヤー(please実行済み)
+# @input
+#   macro {job}
+#       そのノードが属する職業id
+# @within
+#   function test:job/skill/unlock
+#   function test:job/station/populate_tree_slot
 
 scoreboard players set #job_skill_ok test.job.work 1
 

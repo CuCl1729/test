@@ -11,5 +11,6 @@
 # 「unless dimension」が見るのは@sの居場所ではなく“実行中の”ディメンションなので、
 # asの後に必ずat @sを挟むこと。これが無いとtest:tickの実行位置(オーバーワールド)のまま判定され、
 # 条件が常に真になってアリーナ内でも毎秒減ってしまう
+# @within function test:tick
 
 execute as @e[tag=buffed] at @s unless dimension test:turn unless dimension test:arena run function test:buff/tick_second

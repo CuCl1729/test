@@ -1,6 +1,11 @@
 #> test:mine/token/convert_one
-# @s = プレイヤー。@macro id: 鉱脈のid。その鉱脈の目印を全部消し、消した個数ぶん原石のレア度を抽選して
+# その鉱脈の目印を全部消し、消した個数ぶん原石のレア度を抽選して
 # (rng のキー ore_rarity。重みは asset.vein.<id>.weights)、レア度ごとにまとめて原石を渡す
+# @context プレイヤー
+# @input
+#   macro {id}
+#       鉱脈のid
+# @within function test:mine/token/convert_loop
 
 $execute unless data storage test: asset.vein.$(id) run return run function test:debug/log {msg:"目印: 鉱脈「$(id)」の定義がありません"}
 

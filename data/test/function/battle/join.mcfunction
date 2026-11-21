@@ -1,5 +1,8 @@
 #> test:battle/join
 # @s を、最も近くの入り口マーカーの戦闘へ参加させ、対応するエリアへ転送する
+# @within
+#   function test:action/finish
+#   function test:battle/setup
 
 execute if entity @s[type=player] unless score @s test.settings.battle_ui matches 1.. run scoreboard players set @s test.settings.battle_ui 2
 

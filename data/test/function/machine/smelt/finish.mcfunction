@@ -1,8 +1,10 @@
 #> test:machine/smelt/finish
-# @s = 精錬炉のマーカー。machine_work.ore = 処理した原石(種類・レア度・段階)。どちらも test:rng/roll を通す。
+# machine_work.ore = 処理した原石(種類・レア度・段階)。どちらも test:rng/roll を通す。
 # 1. 主産物: asset.refine.<原石>.main から必ず1つ重みで選ぶ(rng のキー refine_main、1..重みの合計)。
 #    重み = weight + weight_rare × (レア度−1)、個数 = count + count_stage × 段階
 # 2. 副産物: asset.refine.<原石>.by を1行ずつ判定する(rng のキー refine_by。test:machine/by/loop)
+# @context 精錬炉のマーカー
+# @within function test:machine/finish
 
 data modify storage test: machine_work.main set value []
 data modify storage test: machine_work.by set value []

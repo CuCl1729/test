@@ -1,6 +1,10 @@
 #> test:battle/ui/target_toggle
-# @s = クリック/選択された対象(1体)。手番の人のtest.battle.target_max(呼び出し元が #target_max に控える)が
+# 手番の人のtest.battle.target_max(呼び出し元が #target_max に控える)が
 # 1ならラジオボタン式(既存の選択を解除してから付け直す)、2以上なら単純トグル(複数選択可、将来の多段ヒット魔法用)
+# @context クリック/選択された対象(1体)
+# @within
+#   function test:battle/ui/target_minecart_toggle
+#   function test:battle/ui/target_resolve
 
 execute store success score #was_selected test.temporary if entity @s[tag=battle_target]
 

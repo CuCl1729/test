@@ -1,6 +1,7 @@
 #> test:battle/ui/active_skill_resolve
-# @s = チャットでスキルを選んだ手番のプレイヤー(test:battle/ui/active_skill_poll から)。
 # 1000 以上はページ送り(1000 + 行き先のページ)、それ以外は一覧(data.turn.active_skill_slot)の番号(1から)
+# @context チャットでスキルを選んだ手番のプレイヤー(test:battle/ui/active_skill_poll から)
+# @within function test:battle/ui/active_skill_poll
 scoreboard players operation #target_index test.temporary = @s test.battle.active_skill_select
 scoreboard players set @s test.battle.active_skill_select 0
 scoreboard players set @e[tag=battle_marker,sort=nearest,limit=1] test.battle.awaiting_skill 0

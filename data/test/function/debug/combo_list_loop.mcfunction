@@ -1,5 +1,9 @@
 #> test:debug/combo_list_loop
-# @s = 実行したプレイヤー。debug_work.combo_queue を1行ずつ出す
+# debug_work.combo_queue を1行ずつ出す
+# @context 実行したプレイヤー
+# @within
+#   function test:debug/combo_list
+#   function test:debug/combo_list_loop
 execute unless data storage test: debug_work.combo_queue[0] run return 0
 
 data modify storage test: debug_work.combo_one set from storage test: debug_work.combo_queue[0]

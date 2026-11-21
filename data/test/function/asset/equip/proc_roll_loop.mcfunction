@@ -1,6 +1,9 @@
 #> test:asset/equip/proc_roll_loop
 # 作っている装備(storage test: loot.item)に、自動発動の枠を #proc_left 個付ける。
 # イベントは asset.equip.proc_events の何番目かを抽選する(同じイベントが重なってもよい)
+# @within
+#   function test:asset/equip/apply
+#   function test:asset/equip/proc_roll_loop
 
 execute unless score #proc_left test.temporary matches 1.. run return 0
 

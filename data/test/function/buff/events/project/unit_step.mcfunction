@@ -3,6 +3,9 @@
 # #bq_take は「このユニットから抜けたか」の印(抜いた後の rows[0] で見ると状態がずれる)。
 # #bq_any は周ぜんたいで1本でも抜けたかの印で、次の周を回すかどうかに使う
 # 残り(cur)はそのまま units へ戻す(ユニットの並びと残り行の状態を次の周へ持ち越す)
+# @within
+#   function test:buff/events/project/row_pass
+#   function test:buff/events/project/unit_step
 
 data remove storage test: buff_project.work.cur
 data modify storage test: buff_project.work.cur set from storage test: buff_project.work.pending[0]

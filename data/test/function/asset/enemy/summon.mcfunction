@@ -1,3 +1,7 @@
+#> test:asset/enemy/summon
+# @input
+#   macro {id}
+# @within function test:asset/enemy/spawn
 $summon $(id) ~ ~ ~ {Tags:[summoned],Invulnerable:1b}
 
 

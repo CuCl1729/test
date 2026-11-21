@@ -1,5 +1,8 @@
 #> test:magic/build_name_loop
 # registry_work.reverse_dst(元のbuildを反転させたもの)を末尾から取り出すと元の追加順になる
+# @within
+#   function test:magic/build_name
+#   function test:magic/build_name_loop
 
 execute unless data storage test: registry_work.reverse_dst[-1] run return 0
 

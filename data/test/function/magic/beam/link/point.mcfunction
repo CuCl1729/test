@@ -1,7 +1,9 @@
 #> test:magic/beam/link/point
-# @s = emit がちょうど出した捨てマーカー。summon だけでは実行時の向きを引き継がない(26.3 で確認済み)ので、
+# summon だけでは実行時の向きを引き継がない(26.3 で確認済み)ので、
 # ~ ~ ~ ~ ~ で今の実行の向きを自分の Pos/Rotation に写し取り、その値を link_work.event に写してから
 # beam_events へ積み、自分自身だけを消す(他のマーカーには触らない)
+# @context emit がちょうど出した捨てマーカー
+# @within function test:magic/beam/link/emit
 teleport @s ~ ~ ~ ~ ~
 
 data modify storage test: link_work.event.x set from entity @s Pos[0]

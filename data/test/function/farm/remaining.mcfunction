@@ -1,6 +1,10 @@
 #> test:farm/remaining
-# @s = プレイヤー。@macro next_at: 育ちきっていない魔法作物の次の段階の時刻(ほかのキーも渡ってくるが使わない)。
 # 育ちきるまでの残り = (next_at − 今) + (育ちきる段階 − 今の段階 − 1) × 1段階の時間 を、「あと 1分20秒」の形で出す
+# @context プレイヤー
+# @input
+#   macro {next_at}
+#       育ちきっていない魔法作物の次の段階の時刻(ほかのキーも渡ってくるが使わない)
+# @within function test:farm/harvest_with
 
 $scoreboard players set #farm_left test.temporary $(next_at)
 scoreboard players operation #farm_left test.temporary -= #farm_now test.temporary

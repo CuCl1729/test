@@ -1,11 +1,13 @@
 #> test:buff/ledger/maintain
-# @macro = buff_ledger.arg {id,count,src,caster,seq,duration,max_stacks,initial?,policy?,eff?,interval?,timers?}
 # 場のような「同じ付与元からの維持更新」。count はその付与元が持ちたい段数(増分ではない)。
 # 既に持っている段は身元も時計もそのままに、残り時間と捕まえ直した値だけ入れ直す(イベントは出さない)。
 # 多すぎれば古い段から終わらせ(新しい段を残す)、足りなければ足す。count:0 はその付与元を全部終わらせる
 # (ふつうの付与 grant の「0は何もしない」はそのまま)。
 # initial:0b = 継続中の維持更新。足した段でも apply を出さない(付与時イベントは場に入った初回だけ)。
 # initial:1b または省略 = その場への初回侵入として扱う
+# @input
+#   macro {id, count, seq, max_stacks}
+# @within function test:buff/runtime/dispatch
 
 function test:buff/ledger/begin
 

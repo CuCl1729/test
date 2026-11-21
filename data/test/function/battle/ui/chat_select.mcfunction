@@ -1,5 +1,6 @@
 #> test:battle/ui/chat_select
-# @s = チャットUIで行動を選択したプレイヤー
+# @context チャットUIで行動を選択したプレイヤー
+# @within function test:battle/ui/chat_poll
 
 scoreboard players operation #chat_select test.battle.chat_select = @s test.battle.chat_select
 scoreboard players set @s test.battle.chat_select 0

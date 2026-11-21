@@ -1,5 +1,6 @@
 #> test:buff/events/project/group_new
 # 内部。row で合流先が見つからなかった候補から、新しい group を作って並びの末尾へ足す
+# @within function test:buff/events/project/row
 
 data modify storage test: buff_project.work.new set value {}
 data modify storage test: buff_project.work.new.key set from storage test: buff_project.work.cand.key

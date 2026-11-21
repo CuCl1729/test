@@ -1,5 +1,6 @@
 #> test:debug/reset_battle_state
-# @s = 戦闘状態をリセットしたい対象(プレイヤー・敵どちらでも)
+# @context 戦闘状態をリセットしたい対象(プレイヤー・敵どちらでも)
+# @within function test:debug/reset_arena
 
 scoreboard players set @s test.battle.id 0
 scoreboard players set @s test.battle.turn_order 0

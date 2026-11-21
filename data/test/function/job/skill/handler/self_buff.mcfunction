@@ -1,6 +1,12 @@
 #> test:job/skill/handler/self_buff
-# @s = 発動するプレイヤー(職業スキル)。@macro buff_id/stacks: このスキルのparamsがそのまま
 # macro展開されている。既存のtest:buff/apply_listへそのまま渡すだけ(リアルタイム/ターン制で共通)
+# @context 発動するプレイヤー(職業スキル)
+# @input
+#   macro {buff_id, stacks}
+#       このスキルのparamsがそのまま
+# @within
+#   function test:battle/action/job_skill/handler/self_buff
+#   function test:job/skill/dispatch
 
 data modify storage test: buff_work.pending set value [{id:"",stacks:0}]
 $data modify storage test: buff_work.pending[0].id set value "$(buff_id)"

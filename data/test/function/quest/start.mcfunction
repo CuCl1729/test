@@ -1,6 +1,15 @@
 #> test:quest/start
-# @s = プレイヤー(oh_my_dat は @s を指している)。@macro id: 受けるクエスト(処理 start:)。まだ受けていなければ段階1から始める。
+# まだ受けていなければ段階1から始める。
 # メインクエストはパーティで共有(全員に知らせる)
+# @context プレイヤー(oh_my_dat は @s を指している)
+# @input
+#   macro {id}
+#       受けるクエスト(処理 start:)
+# @within
+#   function test:debug/quest_op_start
+#   function test:talk/generated/act/a1
+#   function test:talk/generated/act/a2
+#   function test:talk/generated/act/a5
 
 $function test:quest/st_get {id:"$(id)"}
 execute unless data storage test: quest_work.st{state:"none"} run return 0

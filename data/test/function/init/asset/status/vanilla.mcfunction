@@ -1,3 +1,5 @@
+#> test:init/asset/status/vanilla
+# @within function test:init/player
 
 function test:init/asset/status/attack_bonus
 

@@ -1,7 +1,12 @@
 #> test:action/weapon/use
-# @s = プレイヤー。右クリックで発動する武器アダプタの共通入口(旧 test:attack/aoe の扇状範囲攻撃を含む)。
+# 右クリックで発動する武器アダプタの共通入口(旧 test:attack/aoe の扇状範囲攻撃を含む)。
 # attack.player/#damage/test.repeat は test:attack/prepare が1回だけ整える(会心150正規化・射程込み)。
 # 武器に凍結済みの magic.player.data.action.status があれば読み込み、無ければ旧コーン限定の互換値を組み立てる
+# @context プレイヤー
+# @within
+#   function test:action/weapon/use_all
+#   function test:action/weapon/use_more
+#   function test:attack/aoe
 
 function #oh_my_dat:please
 function test:attack/prepare

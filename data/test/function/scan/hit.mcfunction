@@ -1,3 +1,8 @@
+#> test:scan/hit
+# @within
+#   function test:magic/aoe/probe
+#   function test:scan/aoe/probe
+#   function test:scan/ray_cast/
 
 # hit タグは範囲に入った全部に付ける(乱入用のマーカー battle_entrance を叩いて途中参加する処理なども使うため)
 tag @s add hit

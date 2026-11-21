@@ -1,7 +1,9 @@
 #> test:magic/crafter/click_craft
-# @s = クラフター本体。確定ボタンが取られた。組み合わせを検証し、成立していればアイテムを渡す
+# 確定ボタンが取られた。組み合わせを検証し、成立していればアイテムを渡す
 # 確定時にこの台から再計算する。別の台や詠唱処理も同じ作業領域を使うため。
 # 不正な場合は素材(=中段の要素)を消費しない。既存の実装が物理素材を消費しなかったのと同じ結果にするため
+# @context クラフター本体
+# @within function test:magic/crafter/process_clicks
 
 function test:magic/crafter/calculate
 function test:magic/crafter/validate

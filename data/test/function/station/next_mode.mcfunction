@@ -1,7 +1,9 @@
 #> test:station/next_mode
-# @s = ステーションのマーカー(実行位置は樽)。スロット20のボタンが取られたので、次のモードに切り替える。
+# スロット20のボタンが取られたので、次のモードに切り替える。
 # 樽の中にプレイヤーの物(UIアイテム以外)が残っているときは切り替えない
 # (例: 付与モードで置いた魔法が、強化モードで強化の素材として使われてしまうのを防ぐ)
+# @context ステーションのマーカー(実行位置は樽)
+# @within function test:station/tick
 
 # 作業用の定義(station_work)は他のステーションと共有なので、このステーションのものを読み直す
 function test:station/enter_mode_def with entity @s data.station

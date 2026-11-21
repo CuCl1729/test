@@ -1,3 +1,7 @@
+#> test:asset/magic/type/place
+# @input
+#   macro {life, cost}
+# @within function test:asset/magic/run
 $data modify storage test: magic.loot.status.place set value {life:$(life)}
 
 # 設置は届け方。置いた物(test:magic/place/)はそれ自体は効果を持たず、後ろのつなぎで次の段を始める

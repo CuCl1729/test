@@ -1,6 +1,9 @@
 #> test:buff/ledger/advance_unit_loop
 # work.in の段を1件ずつ進める。段ごとに残り時間が独立しているので、
 # 片方の付与元が切れても、もう一方はそのまま続く
+# @within
+#   function test:buff/ledger/advance_group_loop
+#   function test:buff/ledger/advance_unit_loop
 
 execute unless data storage test: buff_ledger.work.in[0] run return 0
 

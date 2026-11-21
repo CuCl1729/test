@@ -1,7 +1,11 @@
 #> test:battle/ui/target_minecart_populate
-# @s = 対象選択中のプレイヤー(トロッコ式)。生存している対象候補を全スロットへ反映し直す
+# 生存している対象候補を全スロットへ反映し直す
 # (最大8体まで。各スロットが表す対象のturn_orderをストレージへ控えておき、
 #  取られた時にどの対象かを引けるようにする)
+# @context 対象選択中のプレイヤー(トロッコ式)
+# @within
+#   function test:battle/ui/target_minecart
+#   function test:battle/ui/target_minecart_toggle
 
 data remove entity @n[tag=target_minecart] Items
 data remove entity @n[tag=battle_marker,distance=..64] data.turn.target_slot

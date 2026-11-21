@@ -1,6 +1,10 @@
 #> test:npc/cart/bank/tick
-# @s = 銀行のトロッコ(test:npc/cart/cart_tick から毎tick。持ち主は tag=npc_cart_owner)。預ける枠 0〜17 に置かれたコインを持ち主の口座に入れ、
+# 預ける枠 0〜17 に置かれたコインを持ち主の口座に入れ、
 # コイン以外は持ち主に返す。UI のアイテムは 18〜26 の9個なので、それより多いときだけ枠を見る
+# @context 銀行のトロッコ(test:npc/cart/cart_tick から毎tick。持ち主は tag=npc_cart_owner)
+# @within
+#   function test:npc/cart/cart_tick
+#   function test:npc/cart/populate_role
 
 execute store result score #bi test.temporary run data get entity @s Items
 execute if score #bi test.temporary matches ..9 run return 0

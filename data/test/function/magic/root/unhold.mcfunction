@@ -1,6 +1,12 @@
 #> test:magic/root/unhold
-# @macro id: test:magic/root/hold で足した仮想の保持を1つ外す。保持していなければ何もしない(2回呼んでも安全)。
+# 保持していなければ何もしない(2回呼んでも安全)。
 # held を先に消してから refs を引く(他の子の実体ぶんの refs が残っていれば元帳はそのまま)
+# @input
+#   macro {id}
+#       test:magic/root/hold で足した仮想の保持を1つ外す
+# @within
+#   function test:magic/beam/root/stop
+#   function test:magic/beam/root/watch_one
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 $execute unless data storage test: magic_roots[{id:$(id),held:1b}] run return 0
 

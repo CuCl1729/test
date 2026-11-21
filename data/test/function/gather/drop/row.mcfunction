@@ -1,6 +1,11 @@
 #> test:gather/drop/row
-# @s = 採るプレイヤー。@macro material/chance/chance_rank/min/max: 中身の1行。当たったら、個数(rng のキー gather_count)ぶんの素材を
+# 当たったら、個数(rng のキー gather_count)ぶんの素材を
 # 足元に落とす(すぐ拾う。持ち物がいっぱいでも消えない。素材は item/material/build で作るので、ほかで手に入れた同じ素材と重なる)
+# @context 採るプレイヤー
+# @input
+#   macro {material, chance, chance_rank, min, max}
+#       中身の1行
+# @within function test:gather/drop/loop
 
 $scoreboard players set #gather_chance test.temporary $(chance_rank)
 scoreboard players operation #gather_chance test.temporary *= #gather_rank test.temporary

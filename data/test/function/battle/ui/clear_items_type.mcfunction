@@ -1,4 +1,7 @@
 #> test:battle/ui/clear_items_type
-# @macro id: 手元から消すタイプアイコンのid
+# @input
+#   macro {id}
+#       手元から消すタイプアイコンのid
+# @within function test:battle/ui/clear_items_type_loop
 
 $clear @s *[custom_data~{test:{skill_choice:"$(id)"}}]

@@ -1,7 +1,9 @@
 #> test:battle/action/job_skill/handler/magic
-# @s = 詠唱者(手番)。test:battle/action/job_skill_cast が読み込んだ job_work.skill_entry から
+# test:battle/action/job_skill_cast が読み込んだ job_work.skill_entry から
 # ジョブ/ノードを取り直し、都度レジストリ再読込みの test:job/skill/magic/prepare へそのまま渡す
 # (このハンドラへmacro展開済みのparamsは古いレシピを握ったままになり得るため、ここでは使わない)
+# @context 詠唱者(手番)
+# @within function test:battle/action/job_skill_dispatch
 
 data remove storage test: job_magic_handler
 data modify storage test: job_magic_handler.job set from storage test: job_work.skill_entry.job

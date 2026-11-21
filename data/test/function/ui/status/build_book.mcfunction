@@ -1,5 +1,8 @@
 #> test:ui/status/build_book
-# @macro level,exp,skill_point,hp,hp_max,mp,mp_max,atk,def,crit_rate,crit_damage: 表示するステータス値
+# @input
+#   macro {level, exp, skill_point, hp, hp_max, mp, mp_max, atk, def, crit_rate, crit_damage}
+#       表示するステータス値
+# @within function test:ui/status/give_book
 
 data remove storage test: loot.item
 data modify storage test: loot.item.id set value written_book

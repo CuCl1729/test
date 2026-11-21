@@ -1,5 +1,8 @@
 #> test:magic/root/has_remaining
-# @macro id: magic_rootsのidの元帳が有り、remainingが残っているかだけを返す(消費はしない)
+# @input
+#   macro {id}
+#       magic_rootsのidの元帳が有り、remainingが残っているかだけを返す(消費はしない)
+# @within function test:magic/chain/start
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0
 
 scoreboard players set #root_remaining test.temporary 0

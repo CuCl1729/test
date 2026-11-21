@@ -1,7 +1,9 @@
 #> test:smith/fuse
-# @s = 鍛冶台のマーカー(at 樽)。合成モードのボタンが取られたとき。スロット10の武器をスロット9の武器に合わせる。
+# 合成モードのボタンが取られたとき。スロット10の武器をスロット9の武器に合わせる。
 # 見た目は1本目のまま、名前は「1本目・2本目」。数値は項目ごとに高い方(test:smith/fuse_*)。
 # バニラの経験値レベル(定数 fuse_xp_levels)を払い、2本目は無くなる。先に1本目を書き換えてから2本目を消し、経験値は最後に払う
+# @context 鍛冶台のマーカー(at 樽)
+# @within function test:station/**
 function test:smith/button_fuse with storage test: asset.config
 data remove storage test: smith
 execute unless data block ~ ~ ~ Items[{Slot:9b}].components."minecraft:custom_data".base_status run return run function test:smith/refuse {msg:"武器を2本置いてください"}
