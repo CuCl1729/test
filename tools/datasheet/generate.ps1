@@ -67,7 +67,7 @@ $Tabs = [ordered]@{
 #   その種類で使わない列に値があれば誤り。unique_id ならタブ全体で id が重なってはいけない
 $Merged = [ordered]@{
   items = @{ kind = '種類'; unique_id = $true; rows = @(
-    @{ kinds = @('素材', '触媒', '特殊', '型紙', 'エッセンス'); to = 'materials'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; 種類 = '種類'; 部位 = '部位' } },
+    @{ kinds = @('素材', '触媒', '特殊', '型紙', 'エッセンス'); to = 'materials'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; 種類 = '種類'; 部位 = '部位'; 改造 = '効果'; 改造params = 'params' } },
     @{ kinds = @('原石'); to = 'ores'; cols = [ordered]@{ id = 'id'; 名前 = '名前'; アイテム = '見た目' } },
     @{ kinds = @('ルーン'); to = 'runes'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; 能力 = '能力' } },
     @{ kinds = @('消耗品'); to = 'consumables'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; every = 'every'; 効果 = '効果'; params = 'params' } }
@@ -213,7 +213,7 @@ $RequiredHeaders = @{
   magic_values     = @('要素','コスト','params')
   combos           = @('id','適用','必須要素','禁止要素','発生元','挙動','支払い','params','説明')
   action_recipes   = @('id','段','要素','params','MPコスト','次のつなぎ','つなぎparams','つなぎMPコスト')
-  special_material_effects = @('素材','発動条件','魔法構成','params')
+  special_material_effects = @('素材','発動条件','魔法構成','params','レベルごとの成長','上限')
   enchants         = @('id','名前','対象','重み','上限','種類','params')
   buff_values      = @('バフ','時間','最大段数','間隔','params')
   buff_effects     = @('バフ','効果','イベント','params')
@@ -453,7 +453,21 @@ foreach ($r in $data.materials) {
   # 元のアイテムは全素材 $CommonBaseItem。「元アイテム」列は見た目(item_model)に使う
   $model = if ($item -match ':') { $item } else { "minecraft:$item" }
   $materials[$id] = @{ role = $role; model = $model; name = $name }
-  $materialDecls.Add("data modify storage test: asset.material.$id set value {item:`"$CommonBaseItem`",model:`"$model`",name:`"$(Esc $name)`",role:`"$role`",data:{$snbt}}")
+  # 改造(鍛冶台): 種類が 素材 の行だけ。効果 element(params の element を属性にする)/ reroll(サブステの伸び方を振り直す)
+  $modKind = Cell $r '改造'; $modSnbt = ''
+  $modParams = Parse-Pairs $tab $n 'params' (Cell $r '改造params') ';'
+  if ($modKind -ne '') {
+    if ($role -ne 'material') { Add-Err $tab $n '「効果」(改造)は種類が 素材 の行だけに書けます' }
+    elseif ($modKind -ceq 'element') {
+      $el = $modParams['element']
+      $els = @('physics', 'fire', 'water', 'wood', 'metal', 'earth')
+      if ($els -cnotcontains $el) { Add-Err $tab $n "改造 element の params の element($el) は $($els -join ' / ') のどれかにしてください" }
+      else { $modSnbt = ",modify:{kind:`"element`",element:`"$el`"}" }
+    }
+    elseif ($modKind -ceq 'reroll') { $modSnbt = ',modify:{kind:"reroll"}' }
+    else { Add-Err $tab $n "素材の「効果」(改造)は element / reroll のどちらかにしてください($modKind)" }
+  } elseif ($modParams.Count -gt 0) { Add-Err $tab $n '「params」は「効果」(改造)を書いた素材の行だけに書けます' }
+  $materialDecls.Add("data modify storage test: asset.material.$id set value {item:`"$CommonBaseItem`",model:`"$model`",name:`"$(Esc $name)`",role:`"$role`",data:{$snbt}$modSnbt}")
   $materialDecls.Add("data modify storage test: asset.material_ids append value `"$id`"")
 }
 $specialMaterialIds = @($materials.Keys | Where-Object { $materials[$_].role -eq 'special' })
@@ -1540,6 +1554,24 @@ foreach ($r in $data.special_material_effects) {
     $materialEffects[$id] = @{ trigger = $trigger; buff = @{ id = $buffId; stacks = $stacks; chance = $chance } }
   }
 }
+# レベルごとの成長(鍛冶台で同じ特殊素材が重なったとき): 1レベルごとに足す値。キー=値 を ; で区切って複数書ける。上限は空なら無し
+$MaterialGrowthKeys = @{ right_click = @('multiplier'); on_hit = @('stacks', 'chance') }
+foreach ($r in $data.special_material_effects) {
+  $tab = $Tabs.special_material_effects; $n = $r.__row
+  $id = Cell $r '素材'
+  if (-not $materialEffects.Contains($id)) { continue }
+  $e = $materialEffects[$id]
+  Check-NoDupKeys $tab $n 'レベルごとの成長' (Cell $r 'レベルごとの成長') ';'
+  $g = Parse-Pairs $tab $n 'レベルごとの成長' (Cell $r 'レベルごとの成長') ';'
+  $gs = New-Object System.Collections.Generic.List[string]
+  foreach ($k in $g.Keys) {
+    if ($MaterialGrowthKeys[$e.trigger] -cnotcontains $k) { Add-Err $tab $n "「レベルごとの成長」のキー「$k」は使えません(発動条件 $($e.trigger) で使えるのは $($MaterialGrowthKeys[$e.trigger] -join ' / '))"; continue }
+    if (Check-Int $tab $n "レベルごとの成長 の $k" $g[$k] 0) { $gs.Add("$($k):$($g[$k])") }
+  }
+  $e.growth = $gs -join ','
+  $cap = Cell $r '上限'
+  if ($cap -ne '' -and (Check-Int $tab $n '上限' $cap 1)) { $e.max = $cap }
+}
 foreach ($id in $specialMaterialIds) { if (-not $materialEffects.Contains($id)) { Add-Err $Tabs.special_material_effects 0 "特殊素材「$id」の行がありません(すべての特殊素材に効果の定義が要ります)" } }
 
 $materialEffectDecls = New-Object System.Collections.Generic.List[string]
@@ -1547,9 +1579,9 @@ $materialEffectDecls.Add('data modify storage test: asset.action.materials set v
 foreach ($id in $materialEffects.Keys) {
   $e = $materialEffects[$id]
   if ($e.trigger -eq 'right_click') {
-    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"right_click`",recipe:`"$($e.recipe)`",multiplier_min:$($e.multiplier_min),multiplier_max:$($e.multiplier_max)}")
+    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"right_click`",recipe:`"$($e.recipe)`",multiplier_min:$($e.multiplier_min),multiplier_max:$($e.multiplier_max),growth:{$($e.growth)}$(if ($e.max) { ",max:$($e.max)" })}")
   } else {
-    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"on_hit`",buff:{id:`"$($e.buff.id)`",stacks:$($e.buff.stacks),chance:$($e.buff.chance)}}")
+    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"on_hit`",buff:{id:`"$($e.buff.id)`",stacks:$($e.buff.stacks),chance:$($e.buff.chance)},growth:{$($e.growth)}$(if ($e.max) { ",max:$($e.max)" })}")
   }
 }
 
@@ -1670,7 +1702,8 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_plot_size = 16; factory_plot_spacing = 16; factory_floor_y = -63; factory_top_y = -62
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
-  enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0 }   # キー => 最小値
+  enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
+  fuse_xp_levels = 0 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }
 $constCfg = [ordered]@{}
@@ -3172,7 +3205,7 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '#   magic_fan_angle: 複数発射が広がる扇の角度(度。全体の幅) / magic_root_limit: キャスト1回につき子ステージが合計で使える発動回数の上限 /',
   '#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通) /',
   '#   enchant_material / enchant_material_count / enchant_xp_levels: エンチャント1回の費用(素材・個数・バニラの経験値レベル) /',
-  '#   enchant_count_1〜3: エンチャントが1〜3個付く重み', '',
+  '#   enchant_count_1〜3: エンチャントが1〜3個付く重み / fuse_xp_levels: 鍛冶台の合成1回に使うバニラの経験値レベル', '',
   "data modify storage test: asset.config set value {$cfgSnbt}")
 $outputs[$rel] = $lines
 

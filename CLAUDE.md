@@ -751,6 +751,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   | `job` Jobステーション | one mode, `job/station/{main,enter}` (7 per page: slots 1–7, arrows 0/8, 戻る 18) |
   | `crafter` カスタムクラフター (breakable) | one mode, `craft/custom/{main,enter}` (see "Custom crafter") |
   | `enchant` エンチャント台 | one mode, `enchant/{craft,enter}` (see "Enchants") |
+  | `smith` 鍛冶台 | 改造 `smith/modify` / 合成 `smith/fuse` (see "Smithing") |
   - Markers are tagged `station` with `data.station = {id, mode, main|craft}`; `tick` has one line for all of
     them → `station/tick`: re-place a missing barrel (or, if `breakable`, return a spawn egg via
     `station/give_egg` and remove itself), decorate (`station/decorate`), enter the mode
@@ -768,7 +769,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     station with modes. Only add a separate station when no existing one fits. The exceptions so far:
     - `crafter`: it needs its own screen (a 3×3 grid of input slots plus a result slot) that doesn't fit any
       existing station's layout.
-    - `enchant` エンチャント台 and the planned forge (改造 / 合成): the user chose to make them their own stations.
+    - `enchant` エンチャント台 and `smith` 鍛冶台 (改造 / 合成): the user chose to make them their own stations.
   - **Empty slots are filled with light gray glass panes** (`minecraft:light_gray_stained_glass_pane`, `tooltip_display`
     `hide_tooltip`, `station_ui`) by `station/fill_empty`, called at the end of every `station/tick`. Only the
     mode's `keep` slots (`keep:{s<n>:1b,…}` in the registry: the slots players put items into) stay empty;
@@ -828,6 +829,38 @@ generic driver — it means adding a declaration plus a small per-id handler fun
       more enemies of the same battle, nearest to the chosen target first, as `battle_target` + `ench_extra`.
       `enchant/battle_target_hit {fn}` scales `#damage` to `rate` % for those and restores it afterwards.
     - `enchant/battle_mp` lowers the sword skill's MP.
+- **Smithing** (`smith/`, station `smith` 鍛冶台; slot 9 the weapon, slot 10 a material or a 2nd weapon, slot 26 the button):
+  - Weapon data it relies on:
+    - `custom_data.rare` (written at creation since this feature)
+    - `test.specials = [{id, lv}]` (special materials used; `action/material/apply_loop` records them)
+    - `test.weapon_actions = [{special, action, multiplier, angle, cost}]` (every right-click action)
+
+    `smith/read {key}` fills these in for older weapons: rarity from the name color, specials from `buff_on_hit` /
+    `weapon_action.recipe`, the action list from `weapon_action` + `weapon[]` `aoe_*`. `smith/write` writes the copy
+    back and mirrors the first action into `test.weapon_action` and `weapon[]` `aoe_*`, which the battle sword skill
+    and the old lore still read. It also rebuilds `test.buff_on_hit` from the specials, at base + `growth` ×
+    (lv − 1), then re-renders the lore and the name's level.
+  - 改造 (`smith/modify`, one material, no XP): what the material does comes from the アイテム tab (`asset.material.<id>.modify`):
+    - `element`: one element, each damage field keeping the highest value of the old elements
+    - `reroll`: keeps the total `grow`, redistributes it with rng `substatus_regrow`, value = table × (1 + grow)
+    - a special material: adds its effect, or raises its level up to the sheet's 上限. A right-click one adds another
+      action, built like the 工房 does on a blank item (`smith/special_action`).
+
+    When nothing would change it refuses without consuming anything.
+  - 合成 (`smith/fuse`, constant `fuse_xp_levels`; the 2nd weapon is consumed):
+    - The first weapon's item id is kept. The name becomes 「1本目・2本目」 and its color follows the merged rarity.
+    - `level`, `max_level`, `rare`, `tier` and `magic_damage_bonus` take the higher value.
+    - `base_status` / `status_bonus`: same type → the higher value; another type goes to `base_extra` /
+      `bonus_extra`. `status/gear/one`, the lore and level-up read those lists too.
+    - `weapon[]`: union; higher value, lower for `aoe_mp_cost`.
+    - Damage: union of elements, highest per field.
+    - Substats: same type → the higher entry, `grow` included. The first weapon's come first, then the second's
+      other types up to 4.
+    - Specials: levels add up, to the cap. Right-click actions of the same special keep the higher multiplier.
+    - Enchants: levels add up, to each cap; `test.ench` is recomputed. Nothing is written when neither weapon had any.
+  - Right click runs every action: `trigger/right_click/mainhand` → `action/weapon/use_all`. Actions after the first
+    go through `action/weapon/use` with `weapon_use.entry`, which swaps in that action after `attack/prepare`, so each
+    action prepares its own damage.
 - **Custom crafter** (`craft/custom/`, station `crafter`): a workbench with fixed-shape recipes from the sheet's
   レシピ tab. **Everything that has no other way to be obtained is made here; to add a way to get something,
   add a recipe.** Town crafters are placed on the map (they re-place their barrel); in the factory one is placed

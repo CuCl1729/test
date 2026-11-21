@@ -20,3 +20,4 @@ enchant_xp_levels,5,エンチャント1回に使うバニラの経験値レベ�
 enchant_count_1,60,エンチャントが1個付く重み
 enchant_count_2,30,2個付く重み
 enchant_count_3,10,3個付く重み
+fuse_xp_levels,10,鍛冶台の合成1回に使うバニラの経験値レベル

@@ -48,5 +48,12 @@ data modify storage test: asset.station.enchant set value {name:"エンチャン
   {id:"enchant",label:"付与",icon:"experience_bottle",craft:"enchant/craft",enter:"enchant/enter",keep:{s9:1b,s10:1b}}\
 ]}
 
+# 鍛冶台: 武器(9)を素材1個(10)で改造する(test:smith/modify)/ 2本目の武器(10)と経験値で合成する(test:smith/fuse)。
+# 工房が金床を使っているので見た目は鍛冶台。利用者の選択で別のステーションにした
+data modify storage test: asset.station.smith set value {name:"鍛冶台",color:"gray",icon:"smithing_table",modes:[\
+  {id:"modify",label:"改造",icon:"smithing_table",craft:"smith/modify",keep:{s9:1b,s10:1b}},\
+  {id:"fuse",label:"合成",icon:"anvil",craft:"smith/fuse",enter:"smith/enter_fuse",keep:{s9:1b,s10:1b}}\
+]}
+
 # デバッグメニューの「ステーション」欄に並べる順
-data modify storage test: asset.station_ids set value ["smithy","enhance","magic","job","crafter","enchant"]
+data modify storage test: asset.station_ids set value ["smithy","enhance","magic","job","crafter","enchant","smith"]

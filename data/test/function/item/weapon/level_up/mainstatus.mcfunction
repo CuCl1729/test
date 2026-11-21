@@ -5,3 +5,5 @@
 
 execute if data storage test: loot.item.components."minecraft:custom_data".status_bonus run function test:item/weapon/level_up/grow_main {key:"status_bonus"}
 execute if data storage test: loot.item.components."minecraft:custom_data".base_status run function test:item/weapon/level_up/grow_main {key:"base_status"}
+function test:item/weapon/level_up/grow_extra {list:"base_extra"}
+function test:item/weapon/level_up/grow_extra {list:"bonus_extra"}

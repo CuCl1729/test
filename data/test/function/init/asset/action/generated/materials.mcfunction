@@ -4,5 +4,5 @@
 # 毎回まるごと組み直す(reset)。既存の鍛冶・戦闘コードは次の単位まで aoe_core / poison_fang をコードに直書きしたまま使う
 
 data modify storage test: asset.action.materials set value []
-data modify storage test: asset.action.materials append value {id:"aoe_core",trigger:"right_click",recipe:"core_cone",multiplier_min:50,multiplier_max:150}
-data modify storage test: asset.action.materials append value {id:"poison_fang",trigger:"on_hit",buff:{id:"poison",stacks:1,chance:30}}
+data modify storage test: asset.action.materials append value {id:"aoe_core",trigger:"right_click",recipe:"core_cone",multiplier_min:50,multiplier_max:150,growth:{multiplier:10}}
+data modify storage test: asset.action.materials append value {id:"poison_fang",trigger:"on_hit",buff:{id:"poison",stacks:1,chance:30},growth:{chance:10}}

@@ -5,6 +5,8 @@
 
 function #oh_my_dat:please
 function test:attack/prepare
+# 2つ目以降の技(test:action/weapon/use_all)なら、その技に差し替える
+execute if data storage test: weapon_use.entry run function test:action/weapon/use_entry
 
 scoreboard players set #weapon_has_status test.temporary 0
 execute if data storage test: attack.player.test.weapon_action.status run scoreboard players set #weapon_has_status test.temporary 1

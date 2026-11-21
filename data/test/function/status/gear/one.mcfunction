@@ -14,7 +14,7 @@
 function #oh_my_dat:please
 
 # 部品を一つずつ読む。読めなかった部品は 0 のまま(前の呼び出しの値が残らない)
-data modify storage test: status_gear.p set value {b:[0,0,0,0,0],m:[0,0,0,0,0,0],f:[0,0,0,0]}
+data modify storage test: status_gear.p set value {b:[0,0,0,0,0,0,0,0,0],m:[0,0,0,0,0,0,0,0,0,0],f:[0,0,0,0]}
 
 # 基礎(乗率がかかる側): スコアの基礎値 + メイン/オフの base_status_add と status_bonus_add
 $execute store result storage test: status_gear.p.b[0] int 1 run scoreboard players get @s test.status.base.$(status)
@@ -22,6 +22,11 @@ $execute store result storage test: status_gear.p.b[1] int 1 run data get storag
 $execute store result storage test: status_gear.p.b[2] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.base_status{type:$(status)_add}.value 100
 $execute store result storage test: status_gear.p.b[3] int 1 run data get storage test: status_gear.weapon.status_bonus{type:$(status)_add}.value 100
 $execute store result storage test: status_gear.p.b[4] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.status_bonus{type:$(status)_add}.value 100
+# 鍛冶台の合成で増えた、種類の違う基礎ステ・ボーナス(base_extra / bonus_extra)
+$execute store result storage test: status_gear.p.b[5] int 1 run data get storage test: status_gear.weapon.base_extra[{type:"$(status)_add"}].value 100
+$execute store result storage test: status_gear.p.b[6] int 1 run data get storage test: status_gear.weapon.bonus_extra[{type:"$(status)_add"}].value 100
+$execute store result storage test: status_gear.p.b[7] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.base_extra[{type:"$(status)_add"}].value 100
+$execute store result storage test: status_gear.p.b[8] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.bonus_extra[{type:"$(status)_add"}].value 100
 
 # 乗率(×100): メインハンド / オフハンド / 防具・アクセサリー・セット効果(test:equip/recalcの集計値)
 $execute store result storage test: status_gear.p.m[0] int 1 run data get storage test: status_gear.weapon.status_bonus{type:$(status)_m}.value 100
@@ -30,6 +35,10 @@ $execute store result storage test: status_gear.p.m[2] int 1 run data get storag
 $execute store result storage test: status_gear.p.m[3] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.status_bonus{type:$(status)_m}.value 100
 $execute store result storage test: status_gear.p.m[4] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.substatus[{type:$(status)_m}].value 100
 $execute store result storage test: status_gear.p.m[5] int 1 run scoreboard players get @s test.equip.$(status)_m
+$execute store result storage test: status_gear.p.m[6] int 1 run data get storage test: status_gear.weapon.base_extra[{type:"$(status)_m"}].value 100
+$execute store result storage test: status_gear.p.m[7] int 1 run data get storage test: status_gear.weapon.bonus_extra[{type:"$(status)_m"}].value 100
+$execute store result storage test: status_gear.p.m[8] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.base_extra[{type:"$(status)_m"}].value 100
+$execute store result storage test: status_gear.p.m[9] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.bonus_extra[{type:"$(status)_m"}].value 100
 
 # 乗率のあとに足す固定値: メインの substatus_add / オフの mainstatus_add と substatus_add / 防具の集計値
 $execute store result storage test: status_gear.p.f[0] int 1 run data get storage test: status_gear.weapon.substatus[{type:$(status)_add}].value 100

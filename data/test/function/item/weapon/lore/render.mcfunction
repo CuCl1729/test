@@ -13,6 +13,9 @@ data modify storage test: lore_work.data set from storage test: loot.item.compon
 # メインの2行(基礎ステータスと、+で足されるステータスボーナス)
 execute if data storage test: lore_work.data.base_status run function test:item/weapon/lore/stat_entry_main {key:"base_status",sign:""}
 execute if data storage test: lore_work.data.status_bonus run function test:item/weapon/lore/stat_entry_main {key:"status_bonus",sign:"+"}
+# 合成で増えた、種類の違う基礎ステ・ボーナス
+execute if data storage test: lore_work.data.base_extra[0] run function test:item/weapon/lore/extra_main {list:"base_extra",sign:""}
+execute if data storage test: lore_work.data.bonus_extra[0] run function test:item/weapon/lore/extra_main {list:"bonus_extra",sign:"+"}
 
 # 性能(射程・ダメージ式・魔法ダメージ)。どれも無い武器では見出しごと出さない
 scoreboard players set #lore_has_perf test.temporary 0
