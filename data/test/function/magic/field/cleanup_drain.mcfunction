@@ -14,6 +14,8 @@ $execute unless data storage test: field_cleanup[{e:$(e)}].pending[0] run return
 
 $data modify storage test: field_work.fid set from storage test: field_cleanup[{e:$(e)}].pending[0].fid
 $data modify storage test: field_work.leave.buff set from storage test: field_cleanup[{e:$(e)}].pending[0].buff
+data remove storage test: field_work.leave.ench
+$data modify storage test: field_work.leave.ench set from storage test: field_cleanup[{e:$(e)}].pending[0].ench
 function test:magic/field/leave_remove
 
 $data remove storage test: field_cleanup[{e:$(e)}].pending[0]

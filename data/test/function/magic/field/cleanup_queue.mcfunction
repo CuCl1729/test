@@ -11,5 +11,6 @@ $execute unless data storage test: field_cleanup[{e:$(e)}] run data modify stora
 data modify storage test: field_work.cleanup_add set value {}
 data modify storage test: field_work.cleanup_add.fid set from storage test: field_work.fid
 data modify storage test: field_work.cleanup_add.buff set from storage test: field_work.leave.buff
+data modify storage test: field_work.cleanup_add.ench set from storage test: field_work.leave.ench
 
 $data modify storage test: field_cleanup[{e:$(e)}].pending append from storage test: field_work.cleanup_add

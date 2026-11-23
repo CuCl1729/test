@@ -4,6 +4,7 @@
 # @within
 #   function test:magic/field/apply_loop
 #   function test:magic/field/enter_check
+#   function test:magic/field/stay_check
 execute unless data storage test: field_work.apply_queue[0] run return 0
 
 data modify storage test: field_work.pending_one set from storage test: field_work.apply_queue[0]

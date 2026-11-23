@@ -8,3 +8,7 @@
 data modify storage test: field_work.rm set value []
 data modify storage test: field_work.rm set from storage test: field_work.leave.buff
 function test:magic/field/leave_remove_loop
+# エンチャントの命中時の効果で付いたぶん(鍵 ef<場の番号>)
+data modify storage test: field_work.rm set value []
+data modify storage test: field_work.rm set from storage test: field_work.leave.ench
+function test:magic/field/leave_remove_ench_loop

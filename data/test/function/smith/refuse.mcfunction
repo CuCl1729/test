@@ -11,4 +11,4 @@
 #   function test:smith/modify
 #   function test:smith/modify_by
 #   function test:smith/special_up
-$tellraw @p[distance=..6] {text:"$(msg)",color:"red"}
+$tellraw @a[tag=station_user,limit=1] {text:"$(msg)",color:"red"}

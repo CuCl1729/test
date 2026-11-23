@@ -4,5 +4,5 @@
 #   macro {msg}
 #       断る理由
 # @within function test:enchant/craft
-$tellraw @p[distance=..6] {text:"$(msg)",color:"red"}
+$tellraw @a[tag=station_user,limit=1] {text:"$(msg)",color:"red"}
 data remove storage test: ench_work

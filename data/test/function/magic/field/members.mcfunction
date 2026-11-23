@@ -10,7 +10,7 @@
 # @input
 #   macro {radius}
 #       半径(ほかのキーも渡ってくるが使わない)
-# @within function test:magic/field/tick
+# @within function test:magic/field/tick_at
 
 # この場を指す名前(付与元のキー)。場ごとに違う通し番号を使う
 execute store result storage test: field_work.fid int 1 run scoreboard players get @s test.magic.eid

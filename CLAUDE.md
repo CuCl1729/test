@@ -769,6 +769,8 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     (`station/enter_mode` clears UI items, copies the mode's function, sets the title `name [label]`, puts the
     mode button in slot 20 and, for `craft` modes, the lime button in slot 26, then runs `enter`), then
     run the mode: a `craft` mode is called when the slot-26 button is taken; a `main` mode runs every tick.
+    `station/run_craft` tags whoever holds the taken button (cursor, inventory or off hand) `station_user` for the
+    call, and a craft pays XP from and messages that player, never `@p`.
   - Taking the slot-20 button cycles modes (`station/next_mode`), refused while the barrel holds anything
     but UI items. UI items must carry one of the markers `station_ui` / `button` / `crafter_ui` / `job_ui`:
     those are what `enter_mode` clears, what `next_mode` doesn't count, and what `no_barrel` deletes from
@@ -829,7 +831,9 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 
     Field and beam pulses also set `buff_from.ench_src` (`enchant/src_key`: `ef`/`ea` + the source's
     `test.magic.eid`, `eb` + the player's id). Their on-hit buffs then go through `buff/apply_source` with that key, so
-    repeated pulses never add stacks and only keep the time (`enchant/hit_buff_src_*`).
+    repeated pulses never add stacks and only keep the time (`enchant/hit_buff_src_*`). A field also records whoever
+    its pulse gave such a buff as a member with `ench:[…]` (`magic/field/ench_member`). Leaving, the field's end and
+    the offline cleanup then remove the `ef<fid>` units too.
   - **Turn-based battle**: only weapons and equipment-proc magic carry enchants. Battle magic is built from the
     selection UI or job recipes, not from items.
     - `attack_resolve` puts the turn weapon's `test.ench` in `storage test: battle_ench`. `attack_hit` →

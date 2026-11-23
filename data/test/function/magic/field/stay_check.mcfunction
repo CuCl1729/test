@@ -12,3 +12,10 @@ data modify storage test: field_work.keep append from storage test: field_work.s
 data modify storage test: field_work.renew set value []
 data modify storage test: field_work.renew set from storage test: field_work.stay.buff
 function test:magic/field/renew_loop
+# エンチャントの効果だけで覚えている相手(場のバフはまだ無い)には、入ったときと同じく場のバフを試す
+execute if data storage test: field_work.stay.buff[0] run return 0
+execute unless data storage test: field_work.pending[0] run return 0
+data modify storage test: field_work.granted set value []
+data modify storage test: field_work.apply_queue set from storage test: field_work.pending
+function test:magic/field/apply_loop
+data modify storage test: field_work.keep[-1].buff set from storage test: field_work.granted

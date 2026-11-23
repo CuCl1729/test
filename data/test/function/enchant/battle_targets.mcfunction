@@ -10,4 +10,10 @@
 #   function test:battle/action/skill_cast/apply_projectile
 $scoreboard players set #ent_n test.temporary $(targets)
 $scoreboard players set #ent_rate test.temporary $(rate)
+# 起点は同じ戦闘の狙った相手(別の戦闘で選ばれている敵は使わない)
+tag @e remove ench_origin
+execute as @e[tag=battle_target,tag=!ench_extra] if score @s test.battle.id = #target_battle test.battle.id run tag @s add ench_origin_c
+tag @e[tag=ench_origin_c,limit=1] add ench_origin
+tag @e remove ench_origin_c
 function test:enchant/battle_targets_loop
+tag @e remove ench_origin

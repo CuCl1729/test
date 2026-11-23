@@ -25,7 +25,12 @@ scoreboard players set #beam_apply test.temporary 1
 # 場の範囲は test:magic/field/draw が出し続けるので、パルスごとの爆発・点の演出は出さない
 scoreboard players set #aoe_quiet test.temporary 1
 function test:magic/aoe/scan
+tag @e remove ench_src_hit
 function test:magic/aoe/apply
+tag @s add field_self
+execute as @e[tag=ench_src_hit] run function test:magic/field/ench_member
+tag @s remove field_self
+tag @e remove ench_src_hit
 scoreboard players set #aoe_quiet test.temporary 0
 function test:buff/from/end
 
