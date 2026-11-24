@@ -692,6 +692,20 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - Tools: `item/gather_tool/build {id}` (common base item + `item_model`, `max_stack_size` 1, lore
     `採取 ランク<N>`), given by `item/gather_tool/give`.
   - Debug menu 採取: all tools, nearby points (`debug/gather_status`, seconds to respawn), respawn nearby now.
+- **Enemy spawn points** (`spawn/`), in both `test:action` and `test:turn` at the same coordinates, like gathering
+  points.
+  - Placing: a spawn egg per enemy (`spawn/egg/give {id}`, `custom_data.test.egg:"spawn:<id>"`, the debug menu's 敵
+    page) → `trigger/place` → `spawn/egg/place`. It records `storage test: spawn_world = {point.s<n> = {n, enemy, x, y,
+    z}, ids, at."x_y_z"}`, which init never wipes. A block can hold one point. `debug/remove_spawn` removes the point
+    within 3 blocks, with its state and its enemies (no rewards).
+  - Every second, `spawn/tick_second` checks each point in each map where it is loaded
+    (`spawn_state.<action|turn>.s<n>.ready_at`):
+    - If an enemy from that point is still alive, it waits. That enemy carries `test.spawn.point` and `spawn_<dim>`,
+      and still counts while a battle has taken it to `test:arena`.
+    - The first check after it is gone starts the sheet's 復活時間 (seconds, default 30).
+    - When the time is up and no player is within 16, it spawns one at the block centre.
+
+    Integer `positioned` coordinates are already centred on x/z, so `spawn/` never adds 0.5.
 - **Fishing** (`fish/`). **The vanilla fishing loot table `gameplay/fishing.json` is overridden by the script**:
   no rolls, one `alternatives` entry whose children are the 釣り場 rows top to bottom (`location_check` on the
   bobber position, `weather_check`, `time_check` with `clock: minecraft:overworld`, `period: 24000`), then an

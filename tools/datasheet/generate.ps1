@@ -206,7 +206,7 @@ $RequiredHeaders = @{
   items            = @('id','種類','名前','見た目','部位','能力','every','効果','params')
   tools            = @('id','種類','名前','見た目','ランク','採掘速度')
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
-  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ')
+  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ','復活時間')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
@@ -746,6 +746,9 @@ foreach ($r in $data.enemies) {
   $field = Cell $r 'フィールドAI'
   if ($field -ne '' -and $field -ne '1') { Add-Err $tab $n "「フィールドAI」($field) は 1 か空にしてください" }
   $e.field = ($field -eq '1')
+  # 復活時間: 湧き場所(test:spawn/)で倒されてから次が出るまでの秒。空なら30
+  $e.respawn = Cell $r '復活時間'; if ($e.respawn -eq '') { $e.respawn = '30' }
+  if (-not (Check-Int $tab $n '復活時間' $e.respawn 1)) { $e.respawn = '30' }
   # アクションAI(test:action で追って、予兆のあとに攻撃する。test:action_ai/)。1 なら下の6列がいる
   $act = Cell $r 'アクションAI'
   if ($act -ne '' -and $act -ne '1') { Add-Err $tab $n "「アクションAI」($act) は 1 か空にしてください" }
@@ -841,6 +844,7 @@ foreach ($id in $enemies.Keys) {
   }
   if ($e.entity -ne '') { $parts.Add("entity:`"$($e.entity)`"") }
   $parts.Add("stats:{$($e.stats)}")
+  $parts.Add("respawn:$($e.respawn)")
   $parts.Add("resist:{$($e.resist)}")
   $dp = New-Object System.Collections.Generic.List[string]
   $dp.Add("attack_element:`"$($e.element)`"")

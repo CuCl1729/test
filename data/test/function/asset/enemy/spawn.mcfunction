@@ -7,6 +7,7 @@
 #   function test:debug/spawn_enemy
 #   function test:debug/spawn_enemy_id
 #   function test:debug/spawn_goblin
+#   function test:spawn/summon
 
 $execute unless data storage test: asset.enemy.$(id) run return run function test:debug/log {msg:"敵「$(id)」の定義がありません"}
 

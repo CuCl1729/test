@@ -8,5 +8,6 @@ execute as @n[tag=summoned,tag=machine] at @s run function test:machine/place
 # 鉱脈・採取ポイントのエッグ(test:mine/egg/give / test:gather/egg/give)。@s(置いた人)のまま、出たアマスタの位置で置く
 execute at @n[type=armor_stand,tag=summoned,tag=vein_egg] run function test:mine/egg/place with entity @n[type=armor_stand,tag=summoned,tag=vein_egg] data
 execute at @n[type=armor_stand,tag=summoned,tag=gather_egg] run function test:gather/egg/place with entity @n[type=armor_stand,tag=summoned,tag=gather_egg] data
+execute at @n[type=armor_stand,tag=summoned,tag=spawn_egg] run function test:spawn/egg/place with entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data
 
 advancement revoke @s only test:trigger/place

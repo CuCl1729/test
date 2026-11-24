@@ -92,6 +92,7 @@ execute if score #clock test.time matches 0 run function test:buff/tick_second_a
 execute if score #clock test.time matches 0 run function test:mine/tick_second
 # 採取ポイント(5秒ごとに置き直し、毎秒復活を見る)
 execute if score #clock test.time matches 0 run function test:gather/tick_second
+execute if score #clock test.time matches 0 run function test:spawn/tick_second
 # 機械(原石を加工するマルチブロック)。読み込まれているものだけ。ターン制のアリーナでは動かさない
 execute if score #clock test.time matches 0 as @e[type=armor_stand,tag=machine,tag=!summoned,tag=!kill] at @s unless dimension test:arena run function test:machine/tick_second
 # 魔法作物(工場の区画にあるものだけ。下の耕地を確かめ、時間が来たら育てる)
