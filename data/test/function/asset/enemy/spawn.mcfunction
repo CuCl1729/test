@@ -11,4 +11,4 @@
 $execute unless data storage test: asset.enemy.$(id) run return run function test:debug/log {msg:"敵「$(id)」の定義がありません"}
 
 $function test:asset/enemy/load {id:"$(id)"}
-function test:asset/enemy/summon {id:"armor_stand"}
+function test:asset/enemy/summon with storage test: enemy

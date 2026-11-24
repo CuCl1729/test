@@ -8,7 +8,9 @@
 
 data remove storage test: enemy
 $data modify storage test: enemy.Tags set value ["$(id)"]
-data modify storage test: enemy.id set value armor_stand
+# 出すエンティティ(シートの「見た目」。無ければアーマースタンド)
+data modify storage test: enemy.id set value "minecraft:armor_stand"
+$execute if data storage test: asset.enemy.$(id).entity run data modify storage test: enemy.id set from storage test: asset.enemy.$(id).entity
 $execute if data storage test: asset.enemy.$(id).name run data modify storage test: enemy.name set from storage test: asset.enemy.$(id).name
 $data modify storage test: enemy.data set from storage test: asset.enemy.$(id).data
 

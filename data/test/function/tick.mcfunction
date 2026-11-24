@@ -136,3 +136,5 @@ execute as @e[tag=kill,tag=magic_root_member] run function test:magic/root/relea
 
 scoreboard players reset @e[tag=kill]
 kill @e[tag=kill]
+# バニラのモブは倒れる演出のあいだ(約1秒)残るので、タグを全部外して、どの処理にも拾われないようにする
+execute as @e[tag=kill] run data modify entity @s Tags set value []

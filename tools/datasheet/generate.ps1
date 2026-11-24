@@ -206,7 +206,7 @@ $RequiredHeaders = @{
   items            = @('id','種類','名前','見た目','部位','能力','every','効果','params')
   tools            = @('id','種類','名前','見た目','ランク','採掘速度')
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
-  enemies          = @('id','名前','色','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ')
+  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
@@ -712,7 +712,11 @@ foreach ($r in $data.enemies) {
   $id = Cell $r 'id'
   if (-not (Check-Id $tab $n 'id' $id)) { continue }
   if ($enemies.Contains($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
-  $e = @{ name = (Cell $r '名前'); color = (Cell $r '色'); gimmicks = (New-Object System.Collections.Generic.List[string]); drops = (New-Object System.Collections.Generic.List[object]) }
+  # 見た目: エンティティのid(空ならアーマースタンド)。test:asset/enemy/summon が NoAI・消えない・ドロップなしで出す
+  $ent = Cell $r '見た目'
+  if ($ent -ne '' -and $ent -notmatch '^([a-z0-9_.-]+:)?[a-z0-9_./-]+$') { Add-Err $tab $n "「見た目」($ent) はエンティティのid(例: zombie)にしてください"; $ent = '' }
+  if ($ent -ne '' -and $ent -notmatch ':') { $ent = "minecraft:$ent" }
+  $e = @{ entity = $ent; name = (Cell $r '名前'); color = (Cell $r '色'); gimmicks = (New-Object System.Collections.Generic.List[string]); drops = (New-Object System.Collections.Generic.List[object]) }
 
   $stats = New-Object System.Collections.Generic.List[string]
   foreach ($col in $EnemyStatCols.Keys) {
@@ -817,6 +821,7 @@ foreach ($id in $enemies.Keys) {
     if ($e.color -ne '') { $nm += ",color:`"$($e.color)`"" }
     $parts.Add("$nm}")
   }
+  if ($e.entity -ne '') { $parts.Add("entity:`"$($e.entity)`"") }
   $parts.Add("stats:{$($e.stats)}")
   $parts.Add("resist:{$($e.resist)}")
   $dp = New-Object System.Collections.Generic.List[string]

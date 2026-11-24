@@ -130,6 +130,11 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `test:asset/enemy/spawn {id}` → `asset/enemy/load` builds the `enemy.*` storage root and the `#enemy`
   scores from it (HP/MP start full; damage bonuses 100, pene/debuff 0 are fixed in `load`), then
   `asset/enemy/summon.mcfunction` copies `enemy.data` onto the summoned entity's `data` tag verbatim.
+  The entity type is the sheet's 見た目 (`asset.enemy.<id>.entity`, armor stand when empty). Every enemy is summoned
+  `NoAI`, `PersistenceRequired`, `Invulnerable` and with `DeathLootTable:"test:empty"`, so vanilla mobs never move,
+  despawn or drop anything; a vex is lifted 1 block into the hit band. `#minecraft:burn_in_daylight` is emptied, so
+  nothing burns in the sun. A killed vanilla mob plays its death animation for about a second, so `tick` strips all
+  its tags right after `kill @e[tag=kill]`, and nothing picks the body up again.
   `data` carries `buff_on_hit`, `material_drops` (`[{id, min, max}]` from the 敵 rows of ドロップ; one roll per
   entry, see rewards under "Battle/combat pipeline"), `attack_element` (the
   normal attack's element, from the sheet's 攻撃属性; `battle/action/attack_damage_enemy`), `equip_drops`,

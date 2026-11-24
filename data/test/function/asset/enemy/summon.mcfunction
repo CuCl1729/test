@@ -1,8 +1,11 @@
 #> test:asset/enemy/summon
 # @input
 #   macro {id}
+# バニラのモブは動かさず(動きはAIの関数が tp で受け持つ)、消えず、ドロップしない。アーマースタンドは知らない項目を無視する
 # @within function test:asset/enemy/spawn
-$summon $(id) ~ ~ ~ {Tags:[summoned],Invulnerable:1b}
+$summon $(id) ~ ~ ~ {Tags:[summoned],Invulnerable:1b,NoAI:1b,PersistenceRequired:1b,DeathLootTable:"test:empty"}
+# 浮く敵(ヴェックス)は、攻撃の当たり判定(目の高さ)に入るよう1ブロック上に出す
+execute as @n[tag=summoned,type=minecraft:vex] at @s run teleport @s ~ ~1 ~
 
 
 data modify entity @n[tag=summoned] Tags append from storage test: enemy.Tags[]
