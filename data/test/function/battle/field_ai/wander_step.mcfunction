@@ -8,7 +8,6 @@ scoreboard players set #wander_timer test.buff.work 0
 execute store result score #wander_timer test.buff.work run data get entity @s data.ai_field.wander_timer
 
 execute if score #wander_timer test.buff.work matches ..0 run function test:battle/field_ai/wander_turn
-execute if score #wander_timer test.buff.work matches 1.. run scoreboard players remove #wander_timer test.buff.work 1
-execute if score #wander_timer test.buff.work matches 1.. store result entity @s data.ai_field.wander_timer int 1 run scoreboard players get #wander_timer test.buff.work
+execute if score #wander_timer test.buff.work matches 1.. store result entity @s data.ai_field.wander_timer int 1 run scoreboard players remove #wander_timer test.buff.work 1
 
 function test:battle/field_ai/step_forward {dist:0.1}

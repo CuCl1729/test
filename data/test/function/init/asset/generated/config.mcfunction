@@ -10,4 +10,4 @@
 #   enchant_count_1〜3: エンチャントが1〜3個付く重み / fuse_xp_levels: 鍛冶台の合成1回に使うバニラの経験値レベル
 # @within function test:init/**
 
-data modify storage test: asset.config set value {turn_time:30,turn_warn:10,enemy_delay:20,accessory_limit:2,machine_fuel_max:64,factory_plot_size:48,factory_plot_spacing:512,factory_floor_y:63,factory_top_y:127,factory_return_x:0,factory_return_y:0,factory_return_z:0,magic_fan_angle:120,magic_root_limit:256,magic_root_max_alive:3,enchant_material:"mana_shard",enchant_material_count:1,enchant_xp_levels:5,enchant_count_1:60,enchant_count_2:30,enchant_count_3:10,fuse_xp_levels:10}
+data modify storage test: asset.config set value {turn_time:30,turn_warn:10,enemy_delay:20,accessory_limit:2,machine_fuel_max:64,factory_plot_size:48,factory_plot_spacing:512,factory_floor_y:63,factory_top_y:127,factory_return_x:0,factory_return_y:0,factory_return_z:0,magic_fan_angle:120,magic_root_limit:256,magic_root_max_alive:3,enchant_material:"mana_shard",enchant_material_count:1,enchant_xp_levels:5,enchant_count_1:60,enchant_count_2:30,enchant_count_3:10,fuse_xp_levels:10,revive_radius:2,revive_seconds:5,revive_percent:30}

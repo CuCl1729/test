@@ -2,7 +2,9 @@
 # 攻撃力をそのまま、その敵の攻撃属性(data.attack_element。シートの「攻撃属性」、無ければ物理)の
 # ダメージとして #damage に載せる
 # @context 攻撃する敵
-# @within function test:battle/action/attack_resolve
+# @within
+#   function test:action_ai/strike
+#   function test:battle/action/attack_resolve
 
 scoreboard players set #damage test.physics_damage 0
 scoreboard players set #damage test.fire_damage 0

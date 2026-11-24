@@ -142,6 +142,18 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `battle/enemy_ai/decide.mcfunction`). `dummy` is intentionally kept static (a balance-testing
   mannequin, no `ai`/`ai_field_enabled`); new behaviors go on new enemies like `goblin`, not on `dummy`.
   Spawn any enemy with `test:debug/spawn_enemy_id {id}` (also in the debug menu).
+- **Action AI** (`action_ai/`, `test:action` only): enemies with the sheet's アクションAI get `data.ai_action = {chase,
+  range, interval, windup, radius, speed, wander}` (interval in ticks, wander = speed ÷ 2). One `tick` line runs
+  `action_ai/tick` on each:
+  - With no living, not-`downed` player within `chase`, it wanders (`field_ai/wander_turn`).
+  - Otherwise it faces the nearest one. Inside `range` and off cooldown (`test.ai.cd`), it stops and telegraphs for
+    `windup` ticks (`test.ai.windup`; a crit mark in front, or a ring of `radius` for area attacks).
+  - When the telegraph ends, `strike` hits whoever is still inside: the nearest one in `range`, or everyone within
+    `radius`. It uses the turn-based enemy attack (`attack_damage_enemy` → `damage/` → `attack_hit_buff`), so
+    moving away during the telegraph dodges it.
+  - Movement is `tp` on the ground (`step_to`): it looks 0.3 ahead for walls, steps up or down one block, and never
+    enters liquids (`#test:ai_passable` / `#test:ai_liquid`). A vex moves 1 block above the ground. Gimmicks are
+    turn-based only.
 - **AI gimmicks**: a per-enemy `data.ai.gimmicks` entry (`{id, weight, hp_below?, cooldown?, params}`, from
   the sheet's 敵のギミック tab) is matched to `battle/enemy_ai/gimmick/<id>.mcfunction`, which `act_gimmick`
   calls `with` the entry's `params` (the generator requires every `$(…)` of that file). Existing ones:
@@ -1071,6 +1083,14 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `revive`, magic effect `revive` (aoe only: battle `apply_aoe`, real-time `magic/aoe/revive`), job skill
   kind `revive` (both handlers). In battle a fallen player is just HP ≤ 0 (skipped by `turn_start`); in
   test:action it is `downed`, which no longer recovers through passive regen, and can't cast or use skills.
+- Downed in test:action (`status/downed_*`): there is no timeout.
+  - A not-downed player sneaking within `revive_radius` for `revive_seconds` revives at `revive_percent` %
+    (定数 tab). The count is `test.status.downed_timer` and resets when nobody is in range. Both players see the
+    seconds left on the action bar.
+  - The chat button [あきらめる] (`/trigger test.give_up`) sends the player, at full HP, to the nearest `safe_area`
+    (`downed_end_return`).
+  - When nobody in that dimension is up, every downed player there goes back the same way. `tick` tags them all
+    `downed_wipe` before anyone returns, so a player who just returned is never counted as a rescuer.
 
 ## JSON schemas in this game version (26.3)
 

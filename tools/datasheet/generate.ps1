@@ -206,7 +206,7 @@ $RequiredHeaders = @{
   items            = @('id','種類','名前','見た目','部位','能力','every','効果','params')
   tools            = @('id','種類','名前','見た目','ランク','採掘速度')
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
-  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ')
+  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
@@ -746,6 +746,24 @@ foreach ($r in $data.enemies) {
   $field = Cell $r 'フィールドAI'
   if ($field -ne '' -and $field -ne '1') { Add-Err $tab $n "「フィールドAI」($field) は 1 か空にしてください" }
   $e.field = ($field -eq '1')
+  # アクションAI(test:action で追って、予兆のあとに攻撃する。test:action_ai/)。1 なら下の6列がいる
+  $act = Cell $r 'アクションAI'
+  if ($act -ne '' -and $act -ne '1') { Add-Err $tab $n "「アクションAI」($act) は 1 か空にしてください" }
+  $e.action = ''
+  if ($act -eq '1') {
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $num = @{}
+    foreach ($c in @('追う距離','射程','攻撃の間隔','移動の速さ')) {
+      $v = Cell $r $c
+      if ($v -notmatch '^\d+(\.\d+)?$' -or [double]::Parse($v, $inv) -le 0) { Add-Err $tab $n "「$c」($v) は0より大きい数にしてください"; $v = '1' }
+      $num[$c] = [double]::Parse($v, $inv)
+    }
+    $wu = Cell $r '予兆'; if (-not (Check-Int $tab $n '予兆' $wu 1)) { $wu = '1' }
+    $rad = Cell $r '範囲'; if ($rad -eq '') { $rad = '0' }; if (-not (Check-Int $tab $n '範囲' $rad 0)) { $rad = '0' }
+    # 攻撃の間隔は秒で書き、tick に直す。歩き回る速さは移動の速さの半分
+    $ticks = [int][Math]::Round($num['攻撃の間隔'] * 20)
+    $e.action = "chase:$($num['追う距離'].ToString($inv)),range:$($num['射程'].ToString($inv)),interval:$ticks,windup:$wu,radius:$rad,speed:$($num['移動の速さ'].ToString($inv)),wander:$(($num['移動の速さ'] / 2).ToString($inv))"
+  }
   $e.defend = Cell $r '防御の重み'
   if ($e.defend -ne '') { [void](Check-Int $tab $n '防御の重み' $e.defend 0) }
 
@@ -834,6 +852,7 @@ foreach ($id in $enemies.Keys) {
   if ($mdrops.Count -gt 0) { $dp.Add("material_drops:[$($mdrops -join ',')]") }
   if ($e.edrops -ne '') { $dp.Add("equip_drops:[$($e.edrops)]") }
   if ($e.field) { $dp.Add('ai_field_enabled:1b') }
+  if ($e.action -ne '') { $dp.Add("ai_action:{$($e.action)}") }
   $ai = New-Object System.Collections.Generic.List[string]
   if ($e.gimmicks.Count -gt 0) { $ai.Add("gimmicks:[$($e.gimmicks -join ',')]") }
   if ($e.defend -ne '') { $ai.Add("defend_weight:$($e.defend)") }
@@ -1708,7 +1727,7 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
   enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
-  fuse_xp_levels = 0 }   # キー => 最小値
+  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }
 $constCfg = [ordered]@{}

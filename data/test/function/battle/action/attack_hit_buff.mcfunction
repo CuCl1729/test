@@ -6,6 +6,7 @@
 # 確率判定はtest:buff/apply_queue_entryが行うので、ここは一覧を渡すだけでよい
 # @context ダメージを受けた対象
 # @within
+#   function test:action_ai/hit
 #   function test:battle/action/attack_hit
 #   function test:battle/action/job_skill/hit_one
 #   function test:battle/action/skill_cast/magic_hit

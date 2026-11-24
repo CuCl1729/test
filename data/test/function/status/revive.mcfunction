@@ -12,6 +12,7 @@
 #   function test:consumable/effect/revive
 #   function test:job/skill/handler/revive
 #   function test:magic/aoe/revive
+#   function test:status/downed_tick
 
 execute if score @s test.status.hp matches 1.. run return 0
 

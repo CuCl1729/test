@@ -36,6 +36,8 @@ execute as @e[tag=target_minecart] at @s run function test:battle/ui/target_cart
 execute as @e[tag=item_minecart] at @s run function test:battle/ui/item_cart_tick
 execute as @e[tag=enemy] at @s run function test:status/hp_display_tick
 execute in test:turn as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.hp=1..}] at @s if data entity @s data.ai_field_enabled run function test:battle/field_ai/tick
+# test:action の敵(シートの「アクションAI」)は追ってきて、予兆のあとに攻撃する
+execute in test:action as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.hp=1..}] if data entity @s data.ai_action at @s run function test:action_ai/tick
 
 # 防具の自動発動の魔法(イベントの最中には唱えず、test:equip/proc/queueがタグで予約したものをここで唱える)
 execute as @a[scores={test.equip.has_watch=1}] at @s run function test:equip/proc/watch_check
@@ -51,7 +53,9 @@ execute as @e[tag=damage_pop] run scoreboard players remove @s test.damage_pop.l
 execute as @e[tag=damage_pop,scores={test.damage_pop.life=..0}] run tag @s add kill
 
 function test:debug/tick
-execute as @a[tag=downed] at @s run function test:status/downed_tick
+# 全滅(同じディメンションに起きている人がいない)は、誰かを戻す前に全員ぶん決めておく(戻った人を味方に数えないため)
+execute as @a[tag=downed] at @s unless entity @a[tag=!downed,gamemode=!spectator,distance=0..] run tag @s add downed_wipe
+execute as @a[tag=downed] at @s run function test:status/downed_tick with storage test: asset.config
 
 # 工場(test:factory): 区画ができるのを待っている人を移す(forceload した直後はチャンクがまだ読み込まれていないため)
 execute as @a[tag=factory_going] run function test:factory/go_try

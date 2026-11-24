@@ -1,0 +1,23 @@
+{
+  "values": [
+    "#minecraft:air",
+    "#minecraft:small_flowers",
+    "#minecraft:rails",
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:dead_bush",
+    "minecraft:bush",
+    "minecraft:short_dry_grass",
+    "minecraft:tall_dry_grass",
+    "minecraft:snow",
+    "minecraft:vine",
+    "minecraft:glow_lichen",
+    "minecraft:light",
+    "minecraft:tall_grass",
+    "minecraft:large_fern",
+    "minecraft:structure_void",
+    "minecraft:leaf_litter",
+    "minecraft:torch",
+    "minecraft:wall_torch"
+  ]
+}

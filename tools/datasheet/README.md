@@ -497,6 +497,9 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 | `enchant_xp_levels` | エンチャント1回に使うバニラの経験値レベル |
 | `enchant_count_1` / `enchant_count_2` / `enchant_count_3` | エンチャントが1個・2個・3個付く重み(合計1以上) |
 | `fuse_xp_levels` | 鍛冶台の合成1回に使うバニラの経験値レベル |
+| `revive_radius` | 倒れた人を起こすとき、しゃがむ距離(ブロック) |
+| `revive_seconds` | 起こすのにしゃがみ続ける時間(秒) |
+| `revive_percent` | 起こされたときのHP(%) |
 
 ### 鉱山(列: `id` / `名前` / `範囲` / `入口` / `リセット間隔`)
 
