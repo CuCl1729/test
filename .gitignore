@@ -1,2 +1,4 @@
 # スプレッドシートのIDとタブのgid(人ごとの設定。ひな形は tools/datasheet/config.example.json)
 tools/datasheet/config.json
+# IMP-Doc の拡張機能を作ったもの(node tools/vscode-impdoc/build.cjs で作り直せる)
+tools/vscode-impdoc/*.vsix

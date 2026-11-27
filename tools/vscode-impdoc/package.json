@@ -1,0 +1,25 @@
+{
+  "name": "impdoc-hover",
+  "displayName": "IMP-Doc Hover",
+  "description": "mcfunction の IMP-Doc と #declare を、ホバー・定義へ移動・候補・参照・@within の警告・名前の変更で使えるようにする",
+  "version": "0.4.0",
+  "publisher": "CuCl26390",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:mcfunction", "workspaceContains:**/pack.mcmeta", "workspaceContains:**/*.mcfunction"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [{ "id": "mcfunction", "aliases": ["mcfunction"], "extensions": [".mcfunction"] }],
+    "configuration": {
+      "title": "IMP-Doc",
+      "properties": {
+        "impdoc.generatedMarker": {
+          "type": "string",
+          "default": "# 自動生成",
+          "description": "1行目か2行目がこの文字で始まるファイルを自動生成とみなし、名前の変更で書き換えない(空なら見分けない)"
+        }
+      }
+    }
+  }
+}
