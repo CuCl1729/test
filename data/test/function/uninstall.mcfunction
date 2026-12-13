@@ -14,6 +14,8 @@ scoreboard objectives remove test.constant
 function test:init/set_constant
 
 scoreboard objectives remove test.temporary
+scoreboard objectives remove test.big.hi
+scoreboard objectives remove test.big.lo
 
 scoreboard objectives remove test.multi_shot
 

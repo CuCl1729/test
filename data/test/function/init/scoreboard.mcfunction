@@ -64,6 +64,9 @@ scoreboard objectives add test.constant dummy
 function test:init/set_constant
 
 scoreboard objectives add test.temporary dummy
+# 大きな数の計算用(test:big/)。値 = hi×10000 + lo
+scoreboard objectives add test.big.hi dummy
+scoreboard objectives add test.big.lo dummy
 
 # 武器弾の着弾グループ(test:action/weapon/group)の再入深度。同期的な一時状態なので
 # リロードをまたいで残らないよう、必ず0に戻す(タグも同様に掃除する)
