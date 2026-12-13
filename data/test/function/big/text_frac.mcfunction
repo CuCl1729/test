@@ -1,6 +1,7 @@
 #> test:big/text_frac
 # 内部。text で、小数部 #big_f(0〜99)を big.fmt.f に入れる。0 なら何も出さず、末尾の0は省く
-# @within function test:big/text
+# @within function test:big/text_body
+execute if score #big_frac_on test.temporary matches 0 run return 0
 execute if score #big_f test.temporary matches 0 run return 0
 data modify storage test: big.piece.k set value "f"
 data modify storage test: big.piece.pre set value "."

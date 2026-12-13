@@ -4,7 +4,7 @@
 # @input
 #   macro {k}
 #       入れる先(g3〜g0)
-# @within function test:big/text
+# @within function test:big/text_body
 execute if score #big_lead test.temporary matches 0 if score #big_n test.temporary matches 0 run return 0
 execute store result storage test: big.piece.n int 1 run scoreboard players get #big_n test.temporary
 data modify storage test: big.piece.pre set value ""
