@@ -46,7 +46,7 @@ execute as @a[tag=equip_proc_queued] at @s unless score @s test.battle.id matche
 
 # 召喚と同じtick内でtextを設定するとクライアントに反映されないことがあるため、次のtickで確定させる
 # (毎ticktpして浮き上がらせる案は、tpのたびにtextの描画が崩れることが判明したため不採用。静止表示のみ)
-execute as @e[tag=damage_pop_text_pending] run data modify entity @s text set value {text:"",extra:[{score:{name:"@s",objective:"test.damage_pop.value"},color:"red"}]}
+execute as @e[tag=damage_pop_text_pending] run function test:damage/pop_text
 tag @e[tag=damage_pop_text_pending] remove damage_pop_text_pending
 
 execute as @e[tag=damage_pop] run scoreboard players remove @s test.damage_pop.life 1

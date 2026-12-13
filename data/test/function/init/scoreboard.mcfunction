@@ -94,12 +94,27 @@ scoreboard objectives add test.calc.add dummy
 
 scoreboard objectives add test.scale dummy
 
-scoreboard objectives add test.fire_damage dummy
-scoreboard objectives add test.water_damage dummy
-scoreboard objectives add test.wood_damage dummy
-scoreboard objectives add test.metal_damage dummy
-scoreboard objectives add test.earth_damage dummy
-scoreboard objectives add test.physics_damage dummy
+# 属性ごとのダメージ。大きな数(test:big/)で、値 = hi×10000 + lo
+# 大きな数にする前の古い名前を消す(ないときは何もしない)
+scoreboard objectives remove test.fire_damage
+scoreboard objectives remove test.water_damage
+scoreboard objectives remove test.wood_damage
+scoreboard objectives remove test.metal_damage
+scoreboard objectives remove test.earth_damage
+scoreboard objectives remove test.physics_damage
+scoreboard objectives remove test.damage_pop.value
+scoreboard objectives add test.fire_damage.hi dummy
+scoreboard objectives add test.fire_damage.lo dummy
+scoreboard objectives add test.water_damage.hi dummy
+scoreboard objectives add test.water_damage.lo dummy
+scoreboard objectives add test.wood_damage.hi dummy
+scoreboard objectives add test.wood_damage.lo dummy
+scoreboard objectives add test.metal_damage.hi dummy
+scoreboard objectives add test.metal_damage.lo dummy
+scoreboard objectives add test.earth_damage.hi dummy
+scoreboard objectives add test.earth_damage.lo dummy
+scoreboard objectives add test.physics_damage.hi dummy
+scoreboard objectives add test.physics_damage.lo dummy
 
 scoreboard objectives add test.fire_damage.bonus dummy
 scoreboard objectives add test.water_damage.bonus dummy
@@ -227,7 +242,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.hp_display.max dummy
 
  scoreboard objectives add test.settings.damage_display dummy
- scoreboard objectives add test.damage_pop.value dummy
+ scoreboard objectives add test.damage_pop.hi dummy
+ scoreboard objectives add test.damage_pop.lo dummy
  scoreboard objectives add test.damage_pop.life dummy
  
 # 基礎ステータス用

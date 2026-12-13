@@ -12,13 +12,9 @@ $execute unless data storage test: magic.player{types:["$(type)"]} run return 0
 $scoreboard players set #equip_pct test.temporary $(percent)
 scoreboard players add #equip_pct test.temporary 100
 
-scoreboard players operation @s test.fire_damage *= #equip_pct test.temporary
-scoreboard players operation @s test.fire_damage /= #100 test.constant
-scoreboard players operation @s test.water_damage *= #equip_pct test.temporary
-scoreboard players operation @s test.water_damage /= #100 test.constant
-scoreboard players operation @s test.wood_damage *= #equip_pct test.temporary
-scoreboard players operation @s test.wood_damage /= #100 test.constant
-scoreboard players operation @s test.metal_damage *= #equip_pct test.temporary
-scoreboard players operation @s test.metal_damage /= #100 test.constant
-scoreboard players operation @s test.earth_damage *= #equip_pct test.temporary
-scoreboard players operation @s test.earth_damage /= #100 test.constant
+scoreboard players operation #big_p test.temporary = #equip_pct test.temporary
+function test:damage/el_pct {who:"@s",el:"fire"}
+function test:damage/el_pct {who:"@s",el:"water"}
+function test:damage/el_pct {who:"@s",el:"wood"}
+function test:damage/el_pct {who:"@s",el:"metal"}
+function test:damage/el_pct {who:"@s",el:"earth"}

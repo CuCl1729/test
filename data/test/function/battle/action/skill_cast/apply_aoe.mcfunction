@@ -32,12 +32,18 @@ function test:magic/buff/prepare
 # ダメージを与える魔法かどうかを見て表示を出し分ける。回復だけを選んだ場合に
 # 「〇〇に0ダメージ！」を敵の数だけ出さないようにするため
 scoreboard players set #has_damage test.temporary 0
-execute unless score #damage test.fire_damage matches 0 run scoreboard players set #has_damage test.temporary 1
-execute unless score #damage test.water_damage matches 0 run scoreboard players set #has_damage test.temporary 1
-execute unless score #damage test.wood_damage matches 0 run scoreboard players set #has_damage test.temporary 1
-execute unless score #damage test.metal_damage matches 0 run scoreboard players set #has_damage test.temporary 1
-execute unless score #damage test.earth_damage matches 0 run scoreboard players set #has_damage test.temporary 1
-execute unless score #damage test.physics_damage matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.fire_damage.hi matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.fire_damage.lo matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.water_damage.hi matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.water_damage.lo matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.wood_damage.hi matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.wood_damage.lo matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.metal_damage.hi matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.metal_damage.lo matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.earth_damage.hi matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.earth_damage.lo matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.physics_damage.hi matches 0 run scoreboard players set #has_damage test.temporary 1
+execute unless score #damage test.physics_damage.lo matches 0 run scoreboard players set #has_damage test.temporary 1
 
 # 表示の出し分けはダメージの有無だけでなくデバフの有無も見る(毒だけを選んだ場合も攻撃扱いにする)。
 # ダメージ計算のループ自体は#has_damageで絞ったままにしないと「0ダメージ！」が出てしまう

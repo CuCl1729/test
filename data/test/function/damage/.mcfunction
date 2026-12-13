@@ -7,12 +7,18 @@
 #   function test:battle/action/skill_cast/magic_hit
 #   function test:battle/enemy_ai/part/magic_hit
 #   function test:magic/hit
-scoreboard players operation #victim test.fire_damage = #damage test.fire_damage
-scoreboard players operation #victim test.water_damage = #damage test.water_damage
-scoreboard players operation #victim test.wood_damage = #damage test.wood_damage
-scoreboard players operation #victim test.metal_damage = #damage test.metal_damage
-scoreboard players operation #victim test.earth_damage = #damage test.earth_damage
-scoreboard players operation #victim test.physics_damage = #damage test.physics_damage
+scoreboard players operation #victim test.fire_damage.hi = #damage test.fire_damage.hi
+scoreboard players operation #victim test.fire_damage.lo = #damage test.fire_damage.lo
+scoreboard players operation #victim test.water_damage.hi = #damage test.water_damage.hi
+scoreboard players operation #victim test.water_damage.lo = #damage test.water_damage.lo
+scoreboard players operation #victim test.wood_damage.hi = #damage test.wood_damage.hi
+scoreboard players operation #victim test.wood_damage.lo = #damage test.wood_damage.lo
+scoreboard players operation #victim test.metal_damage.hi = #damage test.metal_damage.hi
+scoreboard players operation #victim test.metal_damage.lo = #damage test.metal_damage.lo
+scoreboard players operation #victim test.earth_damage.hi = #damage test.earth_damage.hi
+scoreboard players operation #victim test.earth_damage.lo = #damage test.earth_damage.lo
+scoreboard players operation #victim test.physics_damage.hi = #damage test.physics_damage.hi
+scoreboard players operation #victim test.physics_damage.lo = #damage test.physics_damage.lo
 
 # クリティカル判定。crit_rateは1万分率なので、1..10000の抽選値が会心率以下なら発生
 # (抽選はtest:rng/roll経由。デバッグメニューから固定・シードでの再現ができる)。

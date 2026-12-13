@@ -9,12 +9,18 @@ data remove storage test: action_hit
 
 execute unless function test:magic/root/commit run return 0
 
-scoreboard players operation #damage test.fire_damage = @s test.fire_damage
-scoreboard players operation #damage test.water_damage = @s test.water_damage
-scoreboard players operation #damage test.wood_damage = @s test.wood_damage
-scoreboard players operation #damage test.metal_damage = @s test.metal_damage
-scoreboard players operation #damage test.earth_damage = @s test.earth_damage
-scoreboard players set #damage test.physics_damage 0
+scoreboard players operation #damage test.fire_damage.hi = @s test.fire_damage.hi
+scoreboard players operation #damage test.fire_damage.lo = @s test.fire_damage.lo
+scoreboard players operation #damage test.water_damage.hi = @s test.water_damage.hi
+scoreboard players operation #damage test.water_damage.lo = @s test.water_damage.lo
+scoreboard players operation #damage test.wood_damage.hi = @s test.wood_damage.hi
+scoreboard players operation #damage test.wood_damage.lo = @s test.wood_damage.lo
+scoreboard players operation #damage test.metal_damage.hi = @s test.metal_damage.hi
+scoreboard players operation #damage test.metal_damage.lo = @s test.metal_damage.lo
+scoreboard players operation #damage test.earth_damage.hi = @s test.earth_damage.hi
+scoreboard players operation #damage test.earth_damage.lo = @s test.earth_damage.lo
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
 
 scoreboard players operation #damage test.status.crit_rate = @s test.status.crit_rate
 scoreboard players operation #damage test.status.crit_damage = @s test.status.crit_damage
@@ -28,7 +34,8 @@ scoreboard players operation #damage test.earth_resist.pene = @s test.earth_resi
 
 # 武器弾のAoEなら、凍結済みの武器actionをaction_hitへ積んで会心/貫通/武器データを復元する
 # (6チャンネルのうち物理だけは詠唱者側で既に確定しているその場の値を使う。他の5属性には触れない)
-execute if data storage test: magic.player.data.action{kind:"weapon"} run scoreboard players operation #damage test.physics_damage = @s test.physics_damage
+execute if data storage test: magic.player.data.action{kind:"weapon"} run scoreboard players operation #damage test.physics_damage.hi = @s test.physics_damage.hi
+execute if data storage test: magic.player.data.action{kind:"weapon"} run scoreboard players operation #damage test.physics_damage.lo = @s test.physics_damage.lo
 execute if data storage test: magic.player.data.action{kind:"weapon"} run data modify storage test: action_hit set from storage test: magic.player.data.action
 execute if data storage test: magic.player.data.action{kind:"weapon"} run function test:action/weapon/load_hit
 

@@ -1177,5 +1177,14 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 - Several stats are stored as fixed-point integers scaled per-stat (e.g. crit rate as parts-per-10000);
   the scale is a per-stat convention established by each stat's own code, not a single pack-wide rule —
   check how a stat is already read/written elsewhere before assuming its scale.
+- **Big numbers** (`big/`): values that may pass 32 bits are two objectives, `<name>.hi` and `<name>.lo`, with value =
+  hi × 10000 + lo, lo always 0..9999 and the sign only in hi (−1 is hi −1, lo 9999). The range is about ±2147億 in display
+  units; results past it clamp. The library works on the registers `#a` / `#b` (`test.big.hi` / `.lo`) with arguments on
+  `test.temporary`: `add`, `sub`, `mul_pct` (`#big_p` %, up to ±200000), `div_int` (`#big_p` 1..214748, remainder
+  `#big_r`), `cmp` (returns −1/0/1), `from_int` (`#big_x`), `to_int` (saturating), `text` / `text_int` (`storage test:
+  big.text`, commas, value ÷ 100). The per-element damage `test.<el>_damage.hi/.lo` uses it; HP, MP and stats are being
+  moved next. A failed `compute` stores 0, so every overflowing `compute` needs `execute store success` and a fallback.
+  An objective that doesn't exist only fails that one line at run time, so after renaming one run
+  `node tools/bignum/check-old-names.cjs` (its `REMOVED` table lists the old names; 0 lines expected).
 - `test.<domain>.work` / `test.temporary` / `test.buff.work` objectives are scratch space reused across
   many functions for intermediate values (loop counters, per-call temporaries) — not persistent state.

@@ -6,12 +6,18 @@ execute if entity @s[tag=kill] run return 0
 execute if entity @s[tag=periodic] unless function test:magic/owner/find run return run function test:projectile/kill
 tag @a remove magic_owner
 
-scoreboard players operation #damage test.fire_damage = @s test.fire_damage
-scoreboard players operation #damage test.water_damage = @s test.water_damage
-scoreboard players operation #damage test.wood_damage = @s test.wood_damage
-scoreboard players operation #damage test.metal_damage = @s test.metal_damage
-scoreboard players operation #damage test.earth_damage = @s test.earth_damage
-scoreboard players operation #damage test.physics_damage = @s test.physics_damage
+scoreboard players operation #damage test.fire_damage.hi = @s test.fire_damage.hi
+scoreboard players operation #damage test.fire_damage.lo = @s test.fire_damage.lo
+scoreboard players operation #damage test.water_damage.hi = @s test.water_damage.hi
+scoreboard players operation #damage test.water_damage.lo = @s test.water_damage.lo
+scoreboard players operation #damage test.wood_damage.hi = @s test.wood_damage.hi
+scoreboard players operation #damage test.wood_damage.lo = @s test.wood_damage.lo
+scoreboard players operation #damage test.metal_damage.hi = @s test.metal_damage.hi
+scoreboard players operation #damage test.metal_damage.lo = @s test.metal_damage.lo
+scoreboard players operation #damage test.earth_damage.hi = @s test.earth_damage.hi
+scoreboard players operation #damage test.earth_damage.lo = @s test.earth_damage.lo
+scoreboard players operation #damage test.physics_damage.hi = @s test.physics_damage.hi
+scoreboard players operation #damage test.physics_damage.lo = @s test.physics_damage.lo
 
 scoreboard players operation #damage test.fire_resist.pene = @s test.fire_resist.pene
 scoreboard players operation #damage test.water_resist.pene = @s test.water_resist.pene

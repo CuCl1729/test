@@ -47,12 +47,18 @@ execute if data storage test: status.data.uid store result score @n[tag=summoned
 # (magic/.mcfunctionが詠唱の度に#oh_my_dat:pleaseを呼ぶため、この時点で必ず割り当て済み)
 scoreboard players operation @n[tag=summoned] test.owner = @s OhMyDatID
 
-scoreboard players operation @n[tag=summoned] test.fire_damage = @s test.fire_damage
-scoreboard players operation @n[tag=summoned] test.water_damage = @s test.water_damage
-scoreboard players operation @n[tag=summoned] test.wood_damage = @s test.wood_damage
-scoreboard players operation @n[tag=summoned] test.metal_damage = @s test.metal_damage
-scoreboard players operation @n[tag=summoned] test.earth_damage = @s test.earth_damage
-scoreboard players operation @n[tag=summoned] test.physics_damage = @s test.physics_damage
+scoreboard players operation @n[tag=summoned] test.fire_damage.hi = @s test.fire_damage.hi
+scoreboard players operation @n[tag=summoned] test.fire_damage.lo = @s test.fire_damage.lo
+scoreboard players operation @n[tag=summoned] test.water_damage.hi = @s test.water_damage.hi
+scoreboard players operation @n[tag=summoned] test.water_damage.lo = @s test.water_damage.lo
+scoreboard players operation @n[tag=summoned] test.wood_damage.hi = @s test.wood_damage.hi
+scoreboard players operation @n[tag=summoned] test.wood_damage.lo = @s test.wood_damage.lo
+scoreboard players operation @n[tag=summoned] test.metal_damage.hi = @s test.metal_damage.hi
+scoreboard players operation @n[tag=summoned] test.metal_damage.lo = @s test.metal_damage.lo
+scoreboard players operation @n[tag=summoned] test.earth_damage.hi = @s test.earth_damage.hi
+scoreboard players operation @n[tag=summoned] test.earth_damage.lo = @s test.earth_damage.lo
+scoreboard players operation @n[tag=summoned] test.physics_damage.hi = @s test.physics_damage.hi
+scoreboard players operation @n[tag=summoned] test.physics_damage.lo = @s test.physics_damage.lo
 
 scoreboard players operation @n[tag=summoned] test.fire_resist.pene = @s test.fire_resist.pene
 scoreboard players operation @n[tag=summoned] test.water_resist.pene = @s test.water_resist.pene

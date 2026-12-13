@@ -5,8 +5,15 @@
 #   macro {type, amount}
 #       属性 / amount: ダメージ(内部の値)
 # @within function test:enchant/extra_loop
-$scoreboard players set #victim test.$(type)_damage $(amount)
+$scoreboard players set #big_x test.temporary $(amount)
+function test:big/from_int
+$scoreboard players operation #victim test.$(type)_damage.hi = #a test.big.hi
+$scoreboard players operation #victim test.$(type)_damage.lo = #a test.big.lo
 function test:damage/def_rate
 $function test:damage/type_scale {type:"$(type)"}
-$scoreboard players operation @s test.status.hp -= #victim test.$(type)_damage
+# HPはまだ32bitなので、ダメージを32bitにして引く
+$scoreboard players operation #a test.big.hi = #victim test.$(type)_damage.hi
+$scoreboard players operation #a test.big.lo = #victim test.$(type)_damage.lo
+execute store result score #dmg_i test.temporary run function test:big/to_int
+scoreboard players operation @s test.status.hp -= #dmg_i test.temporary
 execute if score @s test.status.hp matches ..0 run function test:damage/kill

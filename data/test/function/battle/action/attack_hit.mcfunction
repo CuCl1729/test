@@ -6,16 +6,9 @@
 
 function test:damage/
 
-scoreboard players set #total_damage test.temporary 0
-scoreboard players operation #total_damage test.temporary += #victim test.fire_damage
-scoreboard players operation #total_damage test.temporary += #victim test.water_damage
-scoreboard players operation #total_damage test.temporary += #victim test.wood_damage
-scoreboard players operation #total_damage test.temporary += #victim test.metal_damage
-scoreboard players operation #total_damage test.temporary += #victim test.earth_damage
-scoreboard players operation #total_damage test.temporary += #victim test.physics_damage
-scoreboard players operation #total_damage test.temporary /= #100 test.constant
+function test:damage/total
 
-tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_attacker,limit=1]"},{text:" の攻撃！ ",color:gray},{selector:"@s"},{text:" に",color:gray},{score:{name:"#total_damage",objective:"test.temporary"},color:red},{text:"ダメージ！",color:gray}]
+tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_attacker,limit=1]"},{text:" の攻撃！ ",color:gray},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",color:red},{text:"ダメージ！",color:gray}]
 
 execute if entity @s[tag=enemy,scores={test.status.hp=..0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
 

@@ -6,12 +6,18 @@
 #   function test:action_ai/strike
 #   function test:battle/action/attack_resolve
 
-scoreboard players set #damage test.physics_damage 0
-scoreboard players set #damage test.fire_damage 0
-scoreboard players set #damage test.water_damage 0
-scoreboard players set #damage test.wood_damage 0
-scoreboard players set #damage test.metal_damage 0
-scoreboard players set #damage test.earth_damage 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
 scoreboard players set #damage test.physics_resist.pene 0
 scoreboard players set #damage test.fire_resist.pene 0
 scoreboard players set #damage test.water_resist.pene 0

@@ -8,11 +8,17 @@
 
 execute unless data storage test: magic.player.data.action{kind:"weapon"} run return 0
 
-execute store result score @s test.fire_damage run data get storage test: magic.player.data.action.damage.fire
-execute store result score @s test.water_damage run data get storage test: magic.player.data.action.damage.water
-execute store result score @s test.wood_damage run data get storage test: magic.player.data.action.damage.wood
-execute store result score @s test.metal_damage run data get storage test: magic.player.data.action.damage.metal
-execute store result score @s test.earth_damage run data get storage test: magic.player.data.action.damage.earth
-execute store result score @s test.physics_damage run data get storage test: magic.player.data.action.damage.physics
+execute store result score @s test.fire_damage.hi run data get storage test: magic.player.data.action.damage.fire.hi
+execute store result score @s test.fire_damage.lo run data get storage test: magic.player.data.action.damage.fire.lo
+execute store result score @s test.water_damage.hi run data get storage test: magic.player.data.action.damage.water.hi
+execute store result score @s test.water_damage.lo run data get storage test: magic.player.data.action.damage.water.lo
+execute store result score @s test.wood_damage.hi run data get storage test: magic.player.data.action.damage.wood.hi
+execute store result score @s test.wood_damage.lo run data get storage test: magic.player.data.action.damage.wood.lo
+execute store result score @s test.metal_damage.hi run data get storage test: magic.player.data.action.damage.metal.hi
+execute store result score @s test.metal_damage.lo run data get storage test: magic.player.data.action.damage.metal.lo
+execute store result score @s test.earth_damage.hi run data get storage test: magic.player.data.action.damage.earth.hi
+execute store result score @s test.earth_damage.lo run data get storage test: magic.player.data.action.damage.earth.lo
+execute store result score @s test.physics_damage.hi run data get storage test: magic.player.data.action.damage.physics.hi
+execute store result score @s test.physics_damage.lo run data get storage test: magic.player.data.action.damage.physics.lo
 
 return 1

@@ -20,10 +20,12 @@ execute if score #bm_v test.buff.work matches ..0 run scoreboard players set #bm
 scoreboard players set #bm_bonus test.buff.work 100
 $execute if data storage test: buff_resource.mu.eff.refs.$(type)_damage_bonus store result score #bm_bonus test.buff.work run data get storage test: buff_resource.mu.eff.refs.$(type)_damage_bonus
 execute if score #bm_bonus test.buff.work matches ..-1 run scoreboard players set #bm_bonus test.buff.work 0
-scoreboard players operation #mp_x test.temporary = #bm_v test.buff.work
-scoreboard players operation #mp_p test.temporary = #bm_bonus test.buff.work
-function test:damage/mul_pct
-$scoreboard players operation #victim test.$(type)_damage = #mp_x test.temporary
+scoreboard players operation #big_x test.temporary = #bm_v test.buff.work
+function test:big/from_int
+scoreboard players operation #big_p test.temporary = #bm_bonus test.buff.work
+function test:big/mul_pct
+$scoreboard players operation #victim test.$(type)_damage.hi = #a test.big.hi
+$scoreboard players operation #victim test.$(type)_damage.lo = #a test.big.lo
 
 scoreboard players set #damage test.def.pene 0
 execute if data storage test: buff_resource.mu.eff.refs.def_pene store result score #damage test.def.pene run data get storage test: buff_resource.mu.eff.refs.def_pene
@@ -32,7 +34,10 @@ $execute if data storage test: buff_resource.mu.eff.refs.$(type)_resist_pene sto
 
 function test:damage/def_rate
 $function test:damage/type_scale {type:"$(type)"}
-$execute store result storage test: buff_resource.mu.eff.effects[$(i)].value int 1 run scoreboard players get #victim test.$(type)_damage
+# バフのダメージはHP(32bit)に引くので、32bitにして戻す(収まらなければ 2147483647 で止まる)
+$scoreboard players operation #a test.big.hi = #victim test.$(type)_damage.hi
+$scoreboard players operation #a test.big.lo = #victim test.$(type)_damage.lo
+$execute store result storage test: buff_resource.mu.eff.effects[$(i)].value int 1 run function test:big/to_int
 
 data modify storage test: buff_event.units append from storage test: buff_resource.mu
 $execute if data storage test: buff_resource.mq[0] run function test:buff/resource/mitigate_unit {type:"$(type)",i:$(i)}

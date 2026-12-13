@@ -40,12 +40,18 @@ execute store result score @n[type=armor_stand,tag=beam_new] test.device.life ru
 scoreboard players set @n[type=armor_stand,tag=beam_new] test.device.timer 0
 
 # ダメージは出たときの持ち主の値で固定する(弾と同じ。持ち主が居なくなっても最後まで同じ威力で出る)
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.fire_damage = @s test.fire_damage
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.water_damage = @s test.water_damage
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.wood_damage = @s test.wood_damage
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.metal_damage = @s test.metal_damage
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.earth_damage = @s test.earth_damage
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.physics_damage = @s test.physics_damage
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.fire_damage.hi = @s test.fire_damage.hi
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.fire_damage.lo = @s test.fire_damage.lo
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.water_damage.hi = @s test.water_damage.hi
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.water_damage.lo = @s test.water_damage.lo
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.wood_damage.hi = @s test.wood_damage.hi
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.wood_damage.lo = @s test.wood_damage.lo
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.metal_damage.hi = @s test.metal_damage.hi
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.metal_damage.lo = @s test.metal_damage.lo
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.earth_damage.hi = @s test.earth_damage.hi
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.earth_damage.lo = @s test.earth_damage.lo
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.physics_damage.hi = @s test.physics_damage.hi
+scoreboard players operation @n[type=armor_stand,tag=beam_new] test.physics_damage.lo = @s test.physics_damage.lo
 scoreboard players operation @n[type=armor_stand,tag=beam_new] test.status.crit_rate = @s test.status.crit_rate
 scoreboard players operation @n[type=armor_stand,tag=beam_new] test.status.crit_damage = @s test.status.crit_damage
 scoreboard players operation @n[type=armor_stand,tag=beam_new] test.def.pene = @s test.def.pene

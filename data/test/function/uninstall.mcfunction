@@ -34,12 +34,18 @@ scoreboard objectives remove test.substatus
 
 scoreboard objectives remove test.multiplier
 
-scoreboard objectives remove test.fire_damage
-scoreboard objectives remove test.water_damage
-scoreboard objectives remove test.wood_damage
-scoreboard objectives remove test.metal_damage
-scoreboard objectives remove test.earth_damage
-scoreboard objectives remove test.physics_damage
+scoreboard objectives remove test.fire_damage.hi
+scoreboard objectives remove test.fire_damage.lo
+scoreboard objectives remove test.water_damage.hi
+scoreboard objectives remove test.water_damage.lo
+scoreboard objectives remove test.wood_damage.hi
+scoreboard objectives remove test.wood_damage.lo
+scoreboard objectives remove test.metal_damage.hi
+scoreboard objectives remove test.metal_damage.lo
+scoreboard objectives remove test.earth_damage.hi
+scoreboard objectives remove test.earth_damage.lo
+scoreboard objectives remove test.physics_damage.hi
+scoreboard objectives remove test.physics_damage.lo
 
 scoreboard objectives remove test.fire_damage.bonus
 scoreboard objectives remove test.water_damage.bonus

@@ -25,24 +25,9 @@ scoreboard players operation #spell_multiplier test.temporary += @s test.magic.w
 function test:damage/pre_magic
 function test:status/refresh {status:"effect_damage"}
 
-# effect_damageは1万分率(10000で×1)。属性ダメージに掛けてから10000で割ると、攻撃力が高いとき(剣を持ったまま
-# 自動発動した魔法など)に2^31を超えて負になり、damage/apply_typeでカンストしていたので、先に100で割ってから掛ける
-scoreboard players operation @s test.fire_damage /= #100 test.constant
-scoreboard players operation @s test.fire_damage *= @s test.status.effect_damage
-scoreboard players operation @s test.fire_damage /= #100 test.constant
-
-scoreboard players operation @s test.water_damage /= #100 test.constant
-scoreboard players operation @s test.water_damage *= @s test.status.effect_damage
-scoreboard players operation @s test.water_damage /= #100 test.constant
-
-scoreboard players operation @s test.wood_damage /= #100 test.constant
-scoreboard players operation @s test.wood_damage *= @s test.status.effect_damage
-scoreboard players operation @s test.wood_damage /= #100 test.constant
-
-scoreboard players operation @s test.metal_damage /= #100 test.constant
-scoreboard players operation @s test.metal_damage *= @s test.status.effect_damage
-scoreboard players operation @s test.metal_damage /= #100 test.constant
-
-scoreboard players operation @s test.earth_damage /= #100 test.constant
-scoreboard players operation @s test.earth_damage *= @s test.status.effect_damage
-scoreboard players operation @s test.earth_damage /= #100 test.constant
+# effect_damageは1万分率(10000で×1)。前は32bitを超えないよう先に100で割ってから掛けていた。結果を変えないため、その順(÷100 → ×effect_damage%)のまま大きな数で計算する
+function test:magic/effect_scale {el:"fire"}
+function test:magic/effect_scale {el:"water"}
+function test:magic/effect_scale {el:"wood"}
+function test:magic/effect_scale {el:"metal"}
+function test:magic/effect_scale {el:"earth"}

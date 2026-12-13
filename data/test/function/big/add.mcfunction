@@ -1,7 +1,11 @@
 #> test:big/add
 # #a に #b を足す。範囲を超えたら上限か下限で止める。
 # 大きな数は test.big.hi / test.big.lo の組で、値 = hi×10000 + lo(lo はいつも 0〜9999、符号は hi だけが持つ)。
-# @public
+# @within
+#   function test:damage/pre_magic_atk_add
+#   function test:damage/stat_term
+#   function test:damage/total
+#   function test:magic/cont/scale_one
 scoreboard players operation #a test.big.lo += #b test.big.lo
 scoreboard players operation #big_c test.temporary = #a test.big.lo
 scoreboard players operation #big_c test.temporary /= #10000 test.constant

@@ -19,16 +19,19 @@ execute if score @s test.status.mp < #mp_cost test.job.work run return 0
 
 scoreboard players operation @s test.status.mp -= #mp_cost test.job.work
 
-scoreboard players set #damage test.fire_damage 0
-scoreboard players set #damage test.water_damage 0
-scoreboard players set #damage test.wood_damage 0
-scoreboard players set #damage test.metal_damage 0
-scoreboard players set #damage test.earth_damage 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
 
-scoreboard players operation #damage test.physics_damage = @s test.status.atk
-$scoreboard players set #multiplier test.job.work $(multiplier)
-scoreboard players operation #damage test.physics_damage *= #multiplier test.job.work
-scoreboard players operation #damage test.physics_damage /= #100 test.constant
+$scoreboard players set #big_p test.temporary $(multiplier)
+function test:damage/atk_pct {el:"physics"}
 
 scoreboard players set #damage test.def.pene 0
 scoreboard players operation #damage test.def.pene = @s test.def.pene

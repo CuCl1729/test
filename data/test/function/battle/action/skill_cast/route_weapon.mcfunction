@@ -3,7 +3,8 @@
 # 会心と貫通は技を準備したときの控え(magic.player.data.action.combat)にする(@s の今の値ではない)
 # @within function test:battle/action/skill_cast/prepare_damage
 scoreboard players set #battle_route test.temporary 1
-scoreboard players operation #damage test.physics_damage = @s test.physics_damage
+scoreboard players operation #damage test.physics_damage.hi = @s test.physics_damage.hi
+scoreboard players operation #damage test.physics_damage.lo = @s test.physics_damage.lo
 execute store result score #damage test.status.crit_rate run data get storage test: magic.player.data.action.combat.crit_rate
 execute store result score #damage test.status.crit_damage run data get storage test: magic.player.data.action.combat.crit_damage
 execute store result score #damage test.def.pene run data get storage test: magic.player.data.action.combat.def_pene

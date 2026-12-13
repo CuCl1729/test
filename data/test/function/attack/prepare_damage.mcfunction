@@ -27,11 +27,17 @@ scoreboard players operation #damage test.metal_resist.pene = @s test.metal_resi
 scoreboard players operation #damage test.earth_resist.pene = @s test.earth_resist.pene
 scoreboard players operation #damage test.physics_resist.pene = @s test.physics_resist.pene
 
-scoreboard players operation #damage test.fire_damage = @s test.fire_damage
-scoreboard players operation #damage test.water_damage = @s test.water_damage
-scoreboard players operation #damage test.wood_damage = @s test.wood_damage
-scoreboard players operation #damage test.metal_damage = @s test.metal_damage
-scoreboard players operation #damage test.earth_damage = @s test.earth_damage
-scoreboard players operation #damage test.physics_damage = @s test.physics_damage
+scoreboard players operation #damage test.fire_damage.hi = @s test.fire_damage.hi
+scoreboard players operation #damage test.fire_damage.lo = @s test.fire_damage.lo
+scoreboard players operation #damage test.water_damage.hi = @s test.water_damage.hi
+scoreboard players operation #damage test.water_damage.lo = @s test.water_damage.lo
+scoreboard players operation #damage test.wood_damage.hi = @s test.wood_damage.hi
+scoreboard players operation #damage test.wood_damage.lo = @s test.wood_damage.lo
+scoreboard players operation #damage test.metal_damage.hi = @s test.metal_damage.hi
+scoreboard players operation #damage test.metal_damage.lo = @s test.metal_damage.lo
+scoreboard players operation #damage test.earth_damage.hi = @s test.earth_damage.hi
+scoreboard players operation #damage test.earth_damage.lo = @s test.earth_damage.lo
+scoreboard players operation #damage test.physics_damage.hi = @s test.physics_damage.hi
+scoreboard players operation #damage test.physics_damage.lo = @s test.physics_damage.lo
 # 武器のエンチャントの威力+(武器の技も、ここで掛けた値を固定して使う)
 execute if data storage test: attack.player.test.ench.dmg unless data storage test: attack.player.test.ench{dmg:0} run function test:enchant/weapon_damage
