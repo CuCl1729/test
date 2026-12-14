@@ -8,6 +8,6 @@
 #   function test:battle/action/skill_cast/magic_hit
 #   function test:enchant/battle_hit_fx
 #   function test:magic/hit
-execute if score @s test.status.hp matches 1.. run function test:enchant/hit_alive
+execute if score @s test.status.alive matches 1 run function test:enchant/hit_alive
 # 撃破時の回復: このヒットで倒れたら、付与者を1回だけ回復する(同じ tick に別のヒットが重なっても1回)
-execute if score @s test.status.hp matches ..0 unless entity @s[tag=ench_healed] if data storage test: buff_from.ench.heal unless data storage test: buff_from.ench{heal:0} run function test:enchant/kill_heal
+execute if score @s test.status.alive matches 0 unless entity @s[tag=ench_healed] if data storage test: buff_from.ench.heal unless data storage test: buff_from.ench{heal:0} run function test:enchant/kill_heal

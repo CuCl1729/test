@@ -5,4 +5,4 @@
 #       test:battle/enemy_ai/part/<fn> を、同じ戦闘(#target_battle)で生きている一番近いプレイヤー1人として実行する
 # @public
 
-$execute as @a[tag=battle_member,distance=..64,scores={test.status.hp=1..},sort=nearest] if score @s test.battle.id = #target_battle test.battle.id run return run function test:battle/enemy_ai/part/$(fn)
+$execute as @a[tag=battle_member,distance=..64,scores={test.status.alive=1},sort=nearest] if score @s test.battle.id = #target_battle test.battle.id run return run function test:battle/enemy_ai/part/$(fn)

@@ -38,7 +38,7 @@ data modify storage test: field_work.keep set value []
 function test:buff/from/push
 scoreboard players operation #field_owner test.temporary = @s test.owner
 execute as @a if score @s OhMyDatID = #field_owner test.temporary run function test:buff/from/set
-$execute as @e[tag=!projectile,tag=!magic_beam,scores={test.status.hp=1..},distance=..$(radius)] run function test:magic/field/inside_one
+$execute as @e[tag=!projectile,tag=!magic_beam,scores={test.status.alive=1},distance=..$(radius)] run function test:magic/field/inside_one
 function test:buff/from/end
 
 # もう中に居ない相手から外す(残る相手は keep に移してある)

@@ -217,6 +217,7 @@ scoreboard objectives add test.vanilla_exp dummy
  
  scoreboard objectives add test.status.hp_max dummy
  scoreboard objectives add test.status.hp dummy
+ scoreboard objectives add test.status.alive dummy
  
  scoreboard objectives add test.status.crit_rate dummy
  scoreboard objectives add test.status.crit_damage dummy

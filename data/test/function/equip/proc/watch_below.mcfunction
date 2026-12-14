@@ -17,6 +17,6 @@ $execute if score #watch_now test.temporary >= #watch_line test.temporary run re
 $execute if entity @s[tag=equip_below.$(id)] run return 0
 
 $tag @s add equip_below.$(id)
-execute unless score @s test.status.hp matches 1.. run return 0
+execute unless score @s test.status.alive matches 1 run return 0
 $function test:debug/log {msg:"防具の自動発動: しきい値を下回った($(id))"}
 $function test:equip/proc/queue {event:"$(id)"}

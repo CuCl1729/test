@@ -15,7 +15,7 @@ function test:damage/total
 
 tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_caster,limit=1]"},{text:" の魔法！ ",color:light_purple},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:light_purple},{text:"ダメージ！",color:gray}]
 
-execute if entity @s[tag=enemy,scores={test.status.hp=..0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
+execute if entity @s[tag=enemy,scores={test.status.alive=0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
 
 # 武器の技は、武器の命中時のバフと防具の attack_hit も通常攻撃と同じく出す(攻撃した人は battle_attacker)
 execute if score #battle_route test.temporary matches 1 run function test:battle/action/attack_hit_buff

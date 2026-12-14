@@ -16,4 +16,5 @@ $scoreboard players operation #a test.big.hi = #victim test.$(type)_damage.hi
 $scoreboard players operation #a test.big.lo = #victim test.$(type)_damage.lo
 execute store result score #dmg_i test.temporary run function test:big/to_int
 scoreboard players operation @s test.status.hp -= #dmg_i test.temporary
-execute if score @s test.status.hp matches ..0 run function test:damage/kill
+function test:status/hp/sync
+execute if score @s test.status.alive matches 0 run function test:damage/kill

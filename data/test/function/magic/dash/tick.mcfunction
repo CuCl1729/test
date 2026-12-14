@@ -10,7 +10,7 @@
 #   function test:tick
 tag @a remove magic_dash_owner
 scoreboard players operation #dash_owner test.temporary = @s test.owner
-execute as @a[distance=0..,tag=!downed,scores={test.status.hp=1..}] if score @s OhMyDatID = #dash_owner test.temporary run tag @s add magic_dash_owner
+execute as @a[distance=0..,tag=!downed,scores={test.status.alive=1}] if score @s OhMyDatID = #dash_owner test.temporary run tag @s add magic_dash_owner
 execute if entity @a[tag=magic_dash_owner,scores={test.battle.id=1..}] run tag @a remove magic_dash_owner
 
 execute unless entity @a[tag=magic_dash_owner] run return run function test:magic/dash/discard

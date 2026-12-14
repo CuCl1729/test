@@ -11,7 +11,7 @@ scoreboard players operation #battle_turn test.battle.current_turn = @s test.bat
 # ここで見つからずactingだけ立って詰まってしまうため、次の手番へ進めて探し直す。
 # test.battle.turn_start_retryはmember_countを超えたら打ち切る安全装置(無限再帰防止)。
 scoreboard players set #turn_actor_found test.temporary 0
-execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_turn test.battle.id if score @s test.battle.turn_order = #battle_turn test.battle.current_turn unless score @s test.status.hp matches ..0 run scoreboard players set #turn_actor_found test.temporary 1
+execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_turn test.battle.id if score @s test.battle.turn_order = #battle_turn test.battle.current_turn unless score @s test.status.alive matches 0 run scoreboard players set #turn_actor_found test.temporary 1
 
 execute if score #turn_actor_found test.temporary matches 0 run scoreboard players add @s test.battle.turn_start_retry 1
 

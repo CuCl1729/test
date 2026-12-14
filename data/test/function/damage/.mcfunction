@@ -39,10 +39,11 @@ function test:damage/apply_type {type:"wood"}
 function test:damage/apply_type {type:"metal"}
 function test:damage/apply_type {type:"earth"}
 function test:damage/apply_type {type:"physics"}
+function test:status/hp/sync
 
 execute if score #log_damage test.debug.enabled matches 1 run function test:debug/trace/damage/result
 
 # ダメージを受けたプレイヤーの防具のセット効果(damaged)。倒れた場合は動かさない
-execute if entity @s[type=player,scores={test.status.hp=1..}] run function test:equip/event {event:"damaged"}
+execute if entity @s[type=player,scores={test.status.alive=1}] run function test:equip/event {event:"damaged"}
 
-execute if score @s test.status.hp matches ..0 run function test:damage/kill
+execute if score @s test.status.alive matches 0 run function test:damage/kill

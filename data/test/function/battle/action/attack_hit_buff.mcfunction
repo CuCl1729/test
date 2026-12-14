@@ -12,7 +12,7 @@
 #   function test:battle/action/skill_cast/magic_hit
 
 # 倒した相手に付けても意味がないので、生きている場合だけ
-execute unless entity @s[scores={test.status.hp=1..}] run return 0
+execute unless entity @s[scores={test.status.alive=1}] run return 0
 
 data modify storage test: buff_work.pending set value []
 

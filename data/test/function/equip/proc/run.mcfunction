@@ -7,6 +7,6 @@
 #   function test:battle/proc_all
 #   function test:tick
 
-execute unless entity @s[tag=downed] if score @s test.status.hp matches 1.. run function test:equip/proc/run_all
+execute unless entity @s[tag=downed] if score @s test.status.alive matches 1 run function test:equip/proc/run_all
 
 function test:equip/proc/clear_queue

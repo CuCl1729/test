@@ -13,8 +13,8 @@ execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #bat
 execute as @e[tag=battle_member,tag=battle_reward_pending,distance=..64] if score @s test.battle.id = #battle_end test.battle.id at @s run function test:battle/reward_flush
 
 # 生存者を元の座標へ戻す
-execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id unless score @s test.status.hp matches ..0 run function test:battle/return_member
-execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id if score @s test.status.hp matches ..0 run function test:battle/return_member_defeated
+execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id unless score @s test.status.alive matches 0 run function test:battle/return_member
+execute as @e[tag=battle_member,distance=..64] if score @s test.battle.id = #battle_end test.battle.id if score @s test.status.alive matches 0 run function test:battle/return_member_defeated
 
 # エリアを解放
 execute if score #battle_end test.battle.arena matches 1 run scoreboard players set #arena_1 test.arena.occupied 0

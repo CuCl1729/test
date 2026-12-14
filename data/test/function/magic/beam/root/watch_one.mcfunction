@@ -7,7 +7,7 @@
 #       beam_root_work.watch_entry に乗っている1件が、まだ有効か確かめる
 # @within function test:magic/beam/root/watch_loop
 scoreboard players set #beam_root_valid test.temporary 0
-$execute if data storage test: magic_roots[{id:$(root),held:1b}] in $(dimension) as @a[distance=0..,scores={OhMyDatID=$(owner),test.magic.beam=1,test.magic.beam_root=$(root),test.status.hp=1..},tag=!downed] unless score @s test.battle.id matches 1.. run scoreboard players set #beam_root_valid test.temporary 1
+$execute if data storage test: magic_roots[{id:$(root),held:1b}] in $(dimension) as @a[distance=0..,scores={OhMyDatID=$(owner),test.magic.beam=1,test.magic.beam_root=$(root),test.status.alive=1},tag=!downed] unless score @s test.battle.id matches 1.. run scoreboard players set #beam_root_valid test.temporary 1
 
 execute if score #beam_root_valid test.temporary matches 1 run data modify storage test: beam_root_work.keep append from storage test: beam_root_work.watch_entry
 execute if score #beam_root_valid test.temporary matches 1 run return 1

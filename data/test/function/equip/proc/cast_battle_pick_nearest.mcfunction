@@ -3,4 +3,4 @@
 # @context 唱えるプレイヤー(at @s)
 # @within function test:equip/proc/cast_battle_projectile
 
-execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..},sort=nearest] if score @s test.battle.id = #proc_cast_battle test.battle.id run return run tag @s add battle_target
+execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1},sort=nearest] if score @s test.battle.id = #proc_cast_battle test.battle.id run return run tag @s add battle_target

@@ -23,3 +23,4 @@ scoreboard players operation #heal_amount test.temporary += #heal_flat test.temp
 
 $scoreboard players operation @s test.status.$(stat) += #heal_amount test.temporary
 $execute if score @s test.status.$(stat) > @s test.status.$(stat)_max run scoreboard players operation @s test.status.$(stat) = @s test.status.$(stat)_max
+function test:status/hp/sync

@@ -8,13 +8,13 @@
 function #oh_my_dat:please
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.type{aoe:1b} run return run function test:battle/action/skill_cast/aoe
 
-execute unless entity @s[type=player] as @a[tag=battle_member,distance=..64,scores={test.status.hp=1..},sort=nearest,limit=1] run tag @s add battle_target
+execute unless entity @s[type=player] as @a[tag=battle_member,distance=..64,scores={test.status.alive=1},sort=nearest,limit=1] run tag @s add battle_target
 execute unless entity @s[type=player] run function test:battle/action/skill_cast/projectile_resolve
 
 execute if entity @s[type=player] run scoreboard players set #enemy_count test.temporary 0
-execute if entity @s[type=player] as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run scoreboard players add #enemy_count test.temporary 1
+execute if entity @s[type=player] as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run scoreboard players add #enemy_count test.temporary 1
 
-execute if entity @s[type=player] if score #enemy_count test.temporary matches 1 as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..},sort=nearest,limit=1] run tag @s add battle_target
+execute if entity @s[type=player] if score #enemy_count test.temporary matches 1 as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1},sort=nearest,limit=1] run tag @s add battle_target
 execute if entity @s[type=player] if score #enemy_count test.temporary matches 1 run function test:battle/action/skill_cast/projectile_resolve
 
 execute if entity @s[type=player] if score #enemy_count test.temporary matches 2.. run scoreboard players set @s test.battle.target_max 1

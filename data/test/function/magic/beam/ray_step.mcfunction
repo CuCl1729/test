@@ -9,7 +9,7 @@ execute unless block ~ ~ ~ #minecraft:air run return run function test:magic/bea
 particle minecraft:electric_spark ~ ~ ~ 0 0 0 0 1 force
 
 # 触れた敵に当てる(貫通)。beam_hit を付けた相手は、この線のこのパルスではもう当てない
-execute if score #beam_apply test.temporary matches 1 as @e[type=!player,tag=!projectile,tag=!beam_hit,scores={test.status.hp=1..},dx=-0.5,dy=-0.5,dz=-0.5] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.5,dy=0.5,dz=0.5] run function test:magic/beam/ray_hit
+execute if score #beam_apply test.temporary matches 1 as @e[type=!player,tag=!projectile,tag=!beam_hit,scores={test.status.alive=1},dx=-0.5,dy=-0.5,dz=-0.5] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.5,dy=0.5,dz=0.5] run function test:magic/beam/ray_hit
 
 # 武器弾由来のビームなら、旧剣AoEと同じく乱入用マーカーにも貫通中に印を付ける。
 # マーカーはダメージ対象ではなく線を止めないので、hitを呼ばずタグだけ付ける

@@ -7,8 +7,8 @@
 # @within function test:action_ai/windup
 tag @a remove action_ai_target
 $scoreboard players set #ai_r test.temporary $(radius)
-$execute if score #ai_r test.temporary matches 0 as @a[distance=..$(range),gamemode=!spectator,tag=!downed,scores={test.status.hp=1..},sort=nearest,limit=1] run tag @s add action_ai_target
-$execute if score #ai_r test.temporary matches 1.. as @a[distance=..$(radius),gamemode=!spectator,tag=!downed,scores={test.status.hp=1..}] run tag @s add action_ai_target
+$execute if score #ai_r test.temporary matches 0 as @a[distance=..$(range),gamemode=!spectator,tag=!downed,scores={test.status.alive=1},sort=nearest,limit=1] run tag @s add action_ai_target
+$execute if score #ai_r test.temporary matches 1.. as @a[distance=..$(radius),gamemode=!spectator,tag=!downed,scores={test.status.alive=1}] run tag @s add action_ai_target
 playsound minecraft:entity.player.attack.sweep hostile @a[distance=..24] ~ ~ ~ 0.8 0.8
 execute unless entity @a[tag=action_ai_target] run return 0
 function test:battle/action/attack_damage_enemy

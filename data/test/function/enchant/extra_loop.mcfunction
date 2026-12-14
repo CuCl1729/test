@@ -5,7 +5,7 @@
 #   function test:enchant/extra_loop
 #   function test:enchant/hit_alive
 execute unless data storage test: ench_hit.q[0] run return 0
-execute unless score @s test.status.hp matches 1.. run return 0
+execute unless score @s test.status.alive matches 1 run return 0
 function test:enchant/extra_one with storage test: ench_hit.q[0]
 data remove storage test: ench_hit.q[0]
 function test:enchant/extra_loop

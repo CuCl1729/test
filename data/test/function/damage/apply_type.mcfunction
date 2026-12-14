@@ -7,8 +7,8 @@
 #       fire | water | wood | metal | earth | physics
 # @within function test:damage/
 
-# 0 は何を掛けても 0 なので計算を省く(HPが負なら0にするのは下と同じ)
-$execute if score #victim test.$(type)_damage.hi matches 0 if score #victim test.$(type)_damage.lo matches 0 run return run execute if score @s test.status.hp matches ..0 run scoreboard players set @s test.status.hp 0
+# 0 は何を掛けても 0 なので計算を省く(負のHPは呼び元の test:status/hp/sync が0にする)
+$execute if score #victim test.$(type)_damage.hi matches 0 if score #victim test.$(type)_damage.lo matches 0 run return 0
 $function test:damage/type_scale {type:"$(type)"}
 
 # HPはまだ32bitなので、ダメージを32bitにして引く(収まらなければ 2147483647 で止まる)。

@@ -12,6 +12,6 @@ execute if score #homing_want test.temporary matches ..0 run return 0
 # distance=0.. は「実行位置と同じ次元」の意味。別の次元へ行った相手は見失ったものとして扱い、
 # 呼び出し元(test:magic/homing/tick)が改めて選び直す。
 # HPが1以上で、ターン制の戦闘に入っていない敵だけを「まだ追える相手」とみなす
-execute as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.hp=1..}] if score @s test.magic.eid = #homing_want test.temporary run tag @s add homing_target
+execute as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] if score @s test.magic.eid = #homing_want test.temporary run tag @s add homing_target
 execute if entity @e[tag=homing_target] run return 1
 return 0

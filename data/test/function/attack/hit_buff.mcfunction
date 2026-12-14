@@ -11,7 +11,7 @@
 #   function test:attack/hit_apply
 #   function test:magic/hit
 
-execute unless entity @s[scores={test.status.hp=1..}] run return 0
+execute unless entity @s[scores={test.status.alive=1}] run return 0
 
 data modify storage test: buff_work.pending set value []
 execute if data storage test: attack.player.test.buff_on_hit[0] run data modify storage test: buff_work.pending set from storage test: attack.player.test.buff_on_hit

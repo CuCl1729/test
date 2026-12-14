@@ -14,11 +14,12 @@
 #   function test:magic/aoe/revive
 #   function test:status/downed_tick
 
-execute if score @s test.status.hp matches 1.. run return 0
+execute if score @s test.status.alive matches 1 run return 0
 
 scoreboard players set @s test.status.hp 0
 $function test:consumable/heal {stat:"hp",percent:$(percent),flat:0}
-execute unless score @s test.status.hp matches 1.. run scoreboard players set @s test.status.hp 100
+execute unless score @s test.status.alive matches 1 run scoreboard players set @s test.status.hp 100
+function test:status/hp/sync
 
 execute if entity @s[tag=downed] run function test:status/downed_end_revived
 execute at @s run tellraw @a[distance=..64] ["",{selector:"@s"},{text:" が復活した！",color:green}]

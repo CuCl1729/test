@@ -96,6 +96,7 @@ scoreboard objectives remove test.def.coefficient
  
  scoreboard objectives remove test.status.hp_max
  scoreboard objectives remove test.status.hp
+ scoreboard objectives remove test.status.alive
  
  scoreboard objectives remove test.status.crit_rate
  scoreboard objectives remove test.status.crit_damage

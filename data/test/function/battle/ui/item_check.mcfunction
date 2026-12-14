@@ -11,7 +11,7 @@
 
 execute unless function test:battle/ui/current_actor run return 0
 scoreboard players set #enemy_count test.temporary 0
-execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run scoreboard players add #enemy_count test.temporary 1
+execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run scoreboard players add #enemy_count test.temporary 1
 
 scoreboard players set #attack_ready test.temporary 0
 execute if score #enemy_count test.temporary matches ..1 run scoreboard players set #attack_ready test.temporary 1

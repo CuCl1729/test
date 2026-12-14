@@ -19,4 +19,5 @@ function test:status/update {status:"mp_regene"}
 function test:status/update {status:"hp_regene"}
 
 execute if score @s test.status.hp > @s test.status.hp_max run scoreboard players operation @s test.status.hp = @s test.status.hp_max
+function test:status/hp/sync
 execute if score @s test.status.mp > @s test.status.mp_max run scoreboard players operation @s test.status.mp = @s test.status.mp_max

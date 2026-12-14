@@ -1186,5 +1186,8 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   moved next. A failed `compute` stores 0, so every overflowing `compute` needs `execute store success` and a fallback.
   An objective that doesn't exist only fails that one line at run time, so after renaming one run
   `node tools/bignum/check-old-names.cjs` (its `REMOVED` table lists the old names; 0 lines expected).
+- **Alive** is `test.status.alive` (1 while HP ≥ 1, else 0), never an HP range. Every HP write is followed by
+  `test:status/hp/sync` (as that entity), which also clamps HP below 0 to 0; the first line of `tick` syncs anything
+  written directly (`/scoreboard`) or missing `alive`.
 - `test.<domain>.work` / `test.temporary` / `test.buff.work` objectives are scratch space reused across
   many functions for intermediate values (loop counters, per-call temporaries) — not persistent state.

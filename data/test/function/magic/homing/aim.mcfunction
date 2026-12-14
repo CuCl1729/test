@@ -11,5 +11,5 @@
 #   function test:magic/combo/behavior/beam_auto
 tag @e remove homing_target
 scoreboard players set #homing_found test.temporary 0
-$execute as @e[tag=enemy,tag=!battle_member,scores={test.status.hp=1..},distance=..$(radius),sort=nearest,limit=1] run function test:magic/homing/aim_mark
+$execute as @e[tag=enemy,tag=!battle_member,scores={test.status.alive=1},distance=..$(radius),sort=nearest,limit=1] run function test:magic/homing/aim_mark
 return run scoreboard players get #homing_found test.temporary

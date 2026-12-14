@@ -12,7 +12,7 @@ scoreboard players operation #rally_battle test.battle.id = @s test.battle.id
 # 付与者は鼓舞した敵(test:buff/apply は受け手自身が付与者になるので、相手に掛ける apply_list を使う)
 $data modify storage test: buff_work.pending set value [{id:"$(buff)",stacks:$(stacks)}]
 function test:buff/from/live
-execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] if score @s test.battle.id = #rally_battle test.battle.id run function test:buff/apply_list
+execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] if score @s test.battle.id = #rally_battle test.battle.id run function test:buff/apply_list
 function test:buff/from/end
 
 function test:battle/turn_end

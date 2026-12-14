@@ -152,7 +152,7 @@ execute if score #proj_touch test.temporary matches 1 run return run function te
 # HPを持つ対象のヒットボックスに触れたか(hit_entity)。詠唱者を含むプレイヤーには反応しない
 # (プレイヤーを除外しないと、撃った直後に自分へ反応して暴発する)
 scoreboard players set #hit_entity test.temporary 0
-execute as @e[type=!player,tag=!projectile,scores={test.status.hp=1..},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run scoreboard players set #hit_entity test.temporary 1
+execute as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run scoreboard players set #hit_entity test.temporary 1
 
 # 武器弾なら、HP対象と同じ二重AABBで乱入用マーカーにも接触させる。マーカーはダメージ対象ではないので
 # magic/hitは呼ばない(下のHP判定がhp=0のマーカーを自然に除外する)が、接触自体は旧剣AoEと同じく
@@ -166,7 +166,7 @@ execute if score #hit_entity test.temporary matches 1 run function test:projecti
 # バフの振り分けは@sがまだ投射体のうちに済ませておく(magic/hitの中では@sが対象に変わっているため)
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 run function test:projectile/prepare_buff
 # 当てるのは命中判定と同じ「HPを持つプレイヤー以外」だけ(自分や味方、HP表示の文字やアイテムには当てない)
-execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 as @e[type=!player,tag=!projectile,scores={test.status.hp=1..},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
+execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 2 run return run function test:projectile/kill
 
 tag @a remove damage_attacker

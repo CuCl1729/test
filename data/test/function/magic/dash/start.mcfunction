@@ -8,7 +8,7 @@
 # @within function test:magic/self/cast
 execute unless entity @s[type=player] run return 0
 execute if entity @s[tag=downed] run return 0
-execute unless score @s test.status.hp matches 1.. run return 0
+execute unless score @s test.status.alive matches 1 run return 0
 execute if score @s test.battle.id matches 1.. run return 0
 
 function #oh_my_dat:please

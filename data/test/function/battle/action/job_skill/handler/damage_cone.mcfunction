@@ -47,7 +47,7 @@ tellraw @a[distance=..64] ["",{selector:"@s"},{text:" のスキル！",color:gol
 # damage_attacker はダメージ表示用、battle_attacker は命中時の効果(test:battle/action/attack_hit_buff)用
 tag @s add damage_attacker
 tag @s add battle_attacker
-execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run function test:battle/action/job_skill/hit_one
+execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run function test:battle/action/job_skill/hit_one
 tag @s remove damage_attacker
 tag @s remove battle_attacker
 

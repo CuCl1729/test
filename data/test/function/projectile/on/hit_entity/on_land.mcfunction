@@ -4,6 +4,6 @@
 # @context 次の段が「着弾で」の投射体
 # @within function test:projectile/event_type
 execute unless entity @s[tag=aoe] run function test:projectile/prepare_buff
-execute unless entity @s[tag=aoe] as @e[type=!player,tag=!projectile,scores={test.status.hp=1..},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
+execute unless entity @s[tag=aoe] as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
 execute at @s run function test:magic/chain/next
 scoreboard players set #event_result test.temporary 2

@@ -8,7 +8,7 @@
 # @within function test:battle/ui/skill_hover_tick
 
 execute unless entity @e[tag=skill_minecart,distance=..3] run scoreboard players set #enemy_count test.temporary 0
-execute unless entity @e[tag=skill_minecart,distance=..3] as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run scoreboard players add #enemy_count test.temporary 1
+execute unless entity @e[tag=skill_minecart,distance=..3] as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run scoreboard players add #enemy_count test.temporary 1
 
 execute unless entity @e[tag=skill_minecart,distance=..3] if score #enemy_count test.temporary matches 2.. run scoreboard players set @s test.battle.target_max 1
 execute unless entity @e[tag=skill_minecart,distance=..3] if score #enemy_count test.temporary matches 2.. run scoreboard players set @s test.battle.pending_target_action 1

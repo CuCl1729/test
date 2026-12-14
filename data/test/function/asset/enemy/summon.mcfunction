@@ -24,6 +24,7 @@ scoreboard players operation @n[tag=summoned] test.status.divergence = #enemy te
 scoreboard players operation @n[tag=summoned] test.status.effect_damage = #enemy test.status.effect_damage
 scoreboard players operation @n[tag=summoned] test.status.hp_max = #enemy test.status.hp_max
 scoreboard players operation @n[tag=summoned] test.status.hp = #enemy test.status.hp
+execute as @n[tag=summoned] run function test:status/hp/sync
 scoreboard players operation @n[tag=summoned] test.status.magic_efficiency = #enemy test.status.magic_efficiency
 scoreboard players operation @n[tag=summoned] test.status.mp_max = #enemy test.status.mp_max
 scoreboard players operation @n[tag=summoned] test.status.mp = #enemy test.status.mp

@@ -3,8 +3,8 @@
 # @within
 #   function test:action/weapon/group
 #   function test:attack/damage
-execute if dimension test:turn if entity @e[tag=hit,tag=enemy,scores={test.status.hp=..0}] unless score @s test.battle.id matches 1.. run function test:battle/preemptive_kill
-execute unless entity @e[tag=hit,tag=enemy,scores={test.status.hp=..0}] if dimension test:turn if entity @e[tag=hit,tag=enemy] unless score @s test.battle.id matches 1.. run function test:battle/start
+execute if dimension test:turn if entity @e[tag=hit,tag=enemy,scores={test.status.alive=0}] unless score @s test.battle.id matches 1.. run function test:battle/preemptive_kill
+execute unless entity @e[tag=hit,tag=enemy,scores={test.status.alive=0}] if dimension test:turn if entity @e[tag=hit,tag=enemy] unless score @s test.battle.id matches 1.. run function test:battle/start
 
 # 戦闘中の入り口(フィールドに残る battle_entrance)を叩くと、その戦闘に途中参加する
 execute at @e[tag=hit,tag=battle_entrance,limit=1] run function test:battle/join

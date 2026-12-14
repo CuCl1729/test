@@ -23,4 +23,4 @@ data remove storage test: chain_work.action
 execute if data storage test: beam_event_work.action run data modify storage test: chain_work.action set from storage test: beam_event_work.action
 
 # distance=0.. は常に真だが、位置を持つ条件を付けることで @a を execute in の次元に絞り込むのに使う
-$execute in $(dimension) as @a[scores={OhMyDatID=$(owner),test.status.hp=1..},tag=!downed,distance=0..] unless score @s test.battle.id matches 1.. positioned 0.0 0.0 0.0 positioned ~$(x) ~$(y) ~$(z) rotated $(yaw) $(pitch) run function test:magic/chain/start
+$execute in $(dimension) as @a[scores={OhMyDatID=$(owner),test.status.alive=1},tag=!downed,distance=0..] unless score @s test.battle.id matches 1.. positioned 0.0 0.0 0.0 positioned ~$(x) ~$(y) ~$(z) rotated $(yaw) $(pitch) run function test:magic/chain/start

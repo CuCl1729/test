@@ -18,7 +18,7 @@ tag @a remove magic_owner
 scoreboard players operation #magic_owner test.temporary = @s test.owner
 
 # distance=0.. は「実行位置と同じ次元」の意味(別の次元のプレイヤーは選ばれない)
-execute as @a[distance=0..,tag=!downed,scores={test.status.hp=1..}] if score @s OhMyDatID = #magic_owner test.temporary run tag @s add magic_owner
+execute as @a[distance=0..,tag=!downed,scores={test.status.alive=1}] if score @s OhMyDatID = #magic_owner test.temporary run tag @s add magic_owner
 execute if entity @a[tag=magic_owner,scores={test.battle.id=1..}] run tag @a remove magic_owner
 
 execute if entity @a[tag=magic_owner] run return 1

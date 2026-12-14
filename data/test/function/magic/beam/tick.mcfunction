@@ -27,7 +27,7 @@ execute if score #beam_gap test.temporary matches 3.. run return run function te
 # ターン制の戦闘に入った・倒れた・HPが尽きた(どれも魔法を唱えられない状態)
 execute if score @s test.battle.id matches 1.. run return run function test:magic/beam/stop
 execute if entity @s[tag=downed] run return run function test:magic/beam/stop
-execute if score @s test.status.hp matches ..0 run return run function test:magic/beam/stop
+execute if score @s test.status.alive matches 0 run return run function test:magic/beam/stop
 
 # 唱えたときの内容を個別ストレージから読み直す(storage test: magic.player はほかの魔法で上書きされている)
 data modify storage test: magic.player set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam

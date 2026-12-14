@@ -5,7 +5,7 @@
 # @input
 #   macro {revive_radius, revive_seconds, revive_percent}
 # @within function test:tick
-execute unless score @s test.status.hp matches ..0 run return run function test:status/downed_end_revived
+execute unless score @s test.status.alive matches 0 run return run function test:status/downed_end_revived
 execute if score @s test.give_up matches 1.. run return run function test:status/downed_end_return
 execute if entity @s[tag=downed_wipe] run return run function test:status/downed_end_return
 $execute unless entity @a[tag=!downed,gamemode=!spectator,distance=..$(revive_radius),predicate=test:sneaking] run return run scoreboard players set @s test.status.downed_timer 0

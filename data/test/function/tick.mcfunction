@@ -1,5 +1,7 @@
 #> test:tick
+# HPの得点が /scoreboard などで直に書かれた・aliveの得点がまだ無い相手の test.status.alive を、どの処理が読むより先にそろえる
 # @within tag/function minecraft:tick
+execute as @e[scores={test.status.hp=..2147483647}] unless entity @s[scores={test.status.hp=1..,test.status.alive=1}] unless entity @s[scores={test.status.hp=0,test.status.alive=0}] run function test:status/hp/sync
 
 
 
@@ -35,9 +37,9 @@ execute as @e[tag=skill_effect_minecart] at @s run function test:battle/ui/skill
 execute as @e[tag=target_minecart] at @s run function test:battle/ui/target_cart_tick
 execute as @e[tag=item_minecart] at @s run function test:battle/ui/item_cart_tick
 execute as @e[tag=enemy] at @s run function test:status/hp_display_tick
-execute in test:turn as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.hp=1..}] at @s if data entity @s data.ai_field_enabled run function test:battle/field_ai/tick
+execute in test:turn as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] at @s if data entity @s data.ai_field_enabled run function test:battle/field_ai/tick
 # test:action の敵(シートの「アクションAI」)は追ってきて、予兆のあとに攻撃する
-execute in test:action as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.hp=1..}] if data entity @s data.ai_action at @s run function test:action_ai/tick
+execute in test:action as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] if data entity @s data.ai_action at @s run function test:action_ai/tick
 
 # 防具の自動発動の魔法(イベントの最中には唱えず、test:equip/proc/queueがタグで予約したものをここで唱える)
 execute as @a[scores={test.equip.has_watch=1}] at @s run function test:equip/proc/watch_check

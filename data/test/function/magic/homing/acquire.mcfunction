@@ -12,6 +12,6 @@
 #   function test:magic/homing/tick
 #   function test:projectile/summon
 scoreboard players set #homing_found test.temporary 0
-$execute as @e[tag=enemy,tag=!battle_member,scores={test.status.hp=1..},distance=..$(radius),sort=nearest,limit=1] run function test:magic/homing/mark
+$execute as @e[tag=enemy,tag=!battle_member,scores={test.status.alive=1},distance=..$(radius),sort=nearest,limit=1] run function test:magic/homing/mark
 execute if score #homing_found test.temporary matches 1 run scoreboard players operation @s test.homing.target = #homing_eid test.temporary
 return run scoreboard players get #homing_found test.temporary

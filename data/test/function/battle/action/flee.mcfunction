@@ -13,7 +13,7 @@ tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は逃げ出した",color:
 scoreboard players operation #flee_battle test.battle.id = @s test.battle.id
 tag @s add battle_fleeing
 scoreboard players set #flee_others test.temporary 0
-execute as @a[tag=battle_member,tag=!battle_fleeing,distance=..64,scores={test.status.hp=1..}] if score @s test.battle.id = #flee_battle test.battle.id run scoreboard players add #flee_others test.temporary 1
+execute as @a[tag=battle_member,tag=!battle_fleeing,distance=..64,scores={test.status.alive=1}] if score @s test.battle.id = #flee_battle test.battle.id run scoreboard players add #flee_others test.temporary 1
 tag @s remove battle_fleeing
 
 execute if score #flee_others test.temporary matches 0 as @e[tag=battle_marker,distance=..64] if score @s test.battle.id = #flee_battle test.battle.id at @s run return run function test:battle/end

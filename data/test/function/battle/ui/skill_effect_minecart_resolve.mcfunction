@@ -13,7 +13,7 @@ scoreboard players set #needs_target test.temporary 0
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select{delivery:"projectile"} unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.type{aoe:1b} run scoreboard players set #needs_target test.temporary 1
 
 scoreboard players set #enemy_count test.temporary 0
-execute if score #needs_target test.temporary matches 1 as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..}] run scoreboard players add #enemy_count test.temporary 1
+execute if score #needs_target test.temporary matches 1 as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run scoreboard players add #enemy_count test.temporary 1
 
 # 敵が2体以上いる場合だけ、トロッコを召喚し直さず対象選択用に変換して継続する
 execute if score #enemy_count test.temporary matches 2.. run scoreboard players set @s test.battle.target_max 1
@@ -22,7 +22,7 @@ execute if score #enemy_count test.temporary matches 2.. run function test:battl
 execute if score #enemy_count test.temporary matches 2.. run return 0
 
 # 敵が1体以下、または対象選択が不要な場合はここでカートを片付けて即詠唱する
-execute if score #enemy_count test.temporary matches 1 as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.hp=1..},sort=nearest,limit=1] run tag @s add battle_target
+execute if score #enemy_count test.temporary matches 1 as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1},sort=nearest,limit=1] run tag @s add battle_target
 
 execute as @e[tag=skill_effect_minecart,distance=..3] run data remove entity @s Items
 kill @e[tag=skill_effect_minecart,distance=..3]
