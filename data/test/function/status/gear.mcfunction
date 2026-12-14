@@ -20,7 +20,8 @@ scoreboard players set #gear_err test.buff.work 0
 scoreboard players set #gear_ui test.buff.work 0
 execute if function test:status/ui_in_hand run scoreboard players set #gear_ui test.buff.work 1
 
-$execute if score #gear_ui test.buff.work matches 1 if score @s test.status.gear.$(status) matches -2147483648.. run return 1
+$execute if score #gear_ui test.buff.work matches 1 unless data storage test: asset.big_stat.$(status) if score @s test.status.gear.$(status) matches -2147483648.. run return 1
+$execute if score #gear_ui test.buff.work matches 1 if data storage test: asset.big_stat.$(status) if score @s test.status.gear.$(status).hi matches -2147483648.. run return 1
 
 execute store result storage test: status_gear.arg.battle int 1 run scoreboard players get @s test.battle.id
 scoreboard players set #gear_ok test.buff.work 1

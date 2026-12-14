@@ -13,6 +13,9 @@ const REMOVED = [
   { stage: 3, name: 'test\\.\\$\\((?:type|element|ch)\\)_damage' },
   // ダメージのポップアップ(合計を hi/lo で持つようにした)
   { stage: 3, name: 'test\\.damage_pop\\.value' },
+  // 攻撃力と、その合計に入る取り分(乗率 test.buff.m.atk と test.equip.atk_m は32bitのまま)
+  { stage: 4, name: 'test\\.(?:status(?:\\.base|\\.gear)?|buff(?:\\.flat)?|job_bonus|level_bonus)\\.atk' },
+  { stage: 4, name: 'test\\.equip\\.atk_add' },
 ];
 const RE = new RegExp(`(?:${REMOVED.map(r => r.name).join('|')})(?![._A-Za-z0-9])`, 'g');
 
@@ -33,7 +36,7 @@ for (const f of targets) {
   if (!fs.existsSync(f)) continue;
   fs.readFileSync(f, 'utf8').split(/\r?\n/).forEach((line, i) => {
     // 古い名前を消す行(init/scoreboard の後片付け)は残してよい
-    if (/^scoreboard objectives remove /.test(line)) return;
+    if (/^\s*scoreboard objectives remove /.test(line)) return;
     const m = line.match(RE);
     if (!m) return;
     hits++;

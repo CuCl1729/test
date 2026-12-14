@@ -9,6 +9,7 @@
 
 scoreboard players set #amount test.job.work 0
 execute store result score #amount test.job.work run data get storage test: job_work.growth_entry.amount
+$execute if data storage test: asset.big_stat.$(stat) run return run function test:job/recalc_bonus_growth_big {stat:"$(stat)"}
 scoreboard players operation #amount test.job.work *= #level test.job.work
 
 $scoreboard players operation @s test.job_bonus.$(stat) += #amount test.job.work

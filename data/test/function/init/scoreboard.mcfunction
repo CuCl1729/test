@@ -211,7 +211,8 @@ team modify test.dash nametagVisibility never
 scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.skill_point dummy
 
- scoreboard objectives add test.status.atk dummy
+ scoreboard objectives add test.status.atk.hi dummy
+ scoreboard objectives add test.status.atk.lo dummy
  
  scoreboard objectives add test.status.def dummy
  
@@ -248,7 +249,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.damage_pop.life dummy
  
 # 基礎ステータス用
- scoreboard objectives add test.status.base.atk dummy
+ scoreboard objectives add test.status.base.atk.hi dummy
+ scoreboard objectives add test.status.base.atk.lo dummy
  
  scoreboard objectives add test.status.base.def dummy
  
@@ -270,7 +272,8 @@ scoreboard objectives add test.vanilla_exp dummy
 # test.buff.<ステータス名> は「バフ由来の増減の蓄積値」。test.status.<名前>を直接書くと
 # status/updateが装備から組み立て直すときに消えてしまうため、必ずこちらを経由する
 # (実効値への反映は test:status/compose。台帳が合計を書く)。レジストリは test:init/asset/buff/buffs
- scoreboard objectives add test.buff.atk dummy
+ scoreboard objectives add test.buff.atk.hi dummy
+ scoreboard objectives add test.buff.atk.lo dummy
  scoreboard objectives add test.buff.def dummy
  scoreboard objectives add test.buff.hp_max dummy
  scoreboard objectives add test.buff.mp_max dummy
@@ -296,7 +299,8 @@ scoreboard objectives add test.vanilla_exp dummy
 # 職業(job)用。職業ごとのレベル/EXP/スキルポイント/解放済みスキルはoh_my_datの個別ストレージ
 # (_[-4]×8.test.job.unlocked.<job_id> / .test.job.data.<job_id> / .test.job.skill_order)に保持する
 # (「習得済み魔法」と同じ理由。職業を増やしてもobjectiveを足さずに済む。レジストリはtest:init/asset/job/)
- scoreboard objectives add test.job_bonus.atk dummy
+ scoreboard objectives add test.job_bonus.atk.hi dummy
+ scoreboard objectives add test.job_bonus.atk.lo dummy
  scoreboard objectives add test.job_bonus.def dummy
  scoreboard objectives add test.job_bonus.hp_max dummy
  scoreboard objectives add test.job_bonus.mp_max dummy
@@ -308,7 +312,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.job_bonus.hp_regene dummy
  scoreboard objectives add test.job_bonus.mp_regene dummy
 # プレイヤーレベルによる共通の成長(test:status/level_bonus。.level は組み直したときのレベル)
- scoreboard objectives add test.level_bonus.atk dummy
+ scoreboard objectives add test.level_bonus.atk.hi dummy
+ scoreboard objectives add test.level_bonus.atk.lo dummy
  scoreboard objectives add test.level_bonus.def dummy
  scoreboard objectives add test.level_bonus.hp_max dummy
  scoreboard objectives add test.level_bonus.mp_max dummy
@@ -327,7 +332,8 @@ scoreboard objectives add test.vanilla_exp dummy
 
 # 防具・アクセサリー(test:equip/recalc)が集計した装備の合計。値は×100(status/updateの内部の倍率と同じ)。
 # status/updateが $(status)_add / $(status)_m を読むので、ステータスごとに両方を必ず用意しておくこと
- scoreboard objectives add test.equip.atk_add dummy
+ scoreboard objectives add test.equip.atk_add.hi dummy
+ scoreboard objectives add test.equip.atk_add.lo dummy
  scoreboard objectives add test.equip.atk_m dummy
  scoreboard objectives add test.equip.def_add dummy
  scoreboard objectives add test.equip.def_m dummy

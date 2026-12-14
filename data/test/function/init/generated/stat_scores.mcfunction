@@ -4,11 +4,15 @@
 #   test.buff.m.<名前>     バフの乗率の合計(×10000。0なら加算だけの昔どおりの挙動)
 #   test.buff.flat.<名前>  純粋な固定値の行だけの合計(参照値 R。式の add も m の寄与も入らない)
 #   test.status.gear.<名前> 装備だけから作る取り分のキャッシュ(職業・レベルのボーナスは入れない。test:status/gear)
+# 大きな数のステータス(init/scoreboard で test.status.base.<名前>.hi / .lo のもの)は flat と gear も .hi / .lo の組。
+# asset.big_stat.<名前> と asset.big_add.<名前>_add がその印(装備の集計 test.equip.<名前>_add も組になる)
 # @within function test:init/**
 
 scoreboard objectives add test.buff.m.atk dummy
-scoreboard objectives add test.buff.flat.atk dummy
-scoreboard objectives add test.status.gear.atk dummy
+scoreboard objectives add test.buff.flat.atk.hi dummy
+scoreboard objectives add test.buff.flat.atk.lo dummy
+scoreboard objectives add test.status.gear.atk.hi dummy
+scoreboard objectives add test.status.gear.atk.lo dummy
 scoreboard objectives add test.buff.m.def dummy
 scoreboard objectives add test.buff.flat.def dummy
 scoreboard objectives add test.status.gear.def dummy
@@ -39,5 +43,8 @@ scoreboard objectives add test.status.gear.mp_regene dummy
 scoreboard objectives add test.buff.m.hp_regene dummy
 scoreboard objectives add test.buff.flat.hp_regene dummy
 scoreboard objectives add test.status.gear.hp_regene dummy
+
+data modify storage test: asset.big_stat set value {atk:1b}
+data modify storage test: asset.big_add set value {atk_add:1b}
 
 data modify storage test: asset.buff.stats set value ["atk","def","hp_max","crit_rate","crit_damage","effect_damage","magic_efficiency","mp_max","divergence","mp_regene","hp_regene"]

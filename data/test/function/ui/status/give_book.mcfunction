@@ -10,7 +10,10 @@ execute store result storage test: loot.stat.hp int 1 run scoreboard players get
 execute store result storage test: loot.stat.hp_max int 1 run scoreboard players get @s test.status.hp_max
 execute store result storage test: loot.stat.mp int 1 run scoreboard players get @s test.status.mp
 execute store result storage test: loot.stat.mp_max int 1 run scoreboard players get @s test.status.mp_max
-execute store result storage test: loot.stat.atk int 1 run scoreboard players get @s test.status.atk
+execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi
+execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo
+function test:big/text
+data modify storage test: loot.stat.atk set from storage test: big.text
 execute store result storage test: loot.stat.def int 1 run scoreboard players get @s test.status.def
 execute store result storage test: loot.stat.crit_rate int 1 run scoreboard players get @s test.status.crit_rate
 execute store result storage test: loot.stat.crit_damage int 1 run scoreboard players get @s test.status.crit_damage

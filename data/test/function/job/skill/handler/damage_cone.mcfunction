@@ -1,5 +1,5 @@
 #> test:job/skill/handler/damage_cone
-# このスキルのparamsがそのままmacro展開されている。test.status.atkを基準に物理ダメージを組み立て、
+# このスキルのparamsがそのままmacro展開されている。攻撃力を基準に物理ダメージを組み立て、
 # 扇状範囲へ当てる(test:attack/aoeと同じ流れ)。武器固有の属性ダメージ式(damage/pre_attack)は
 # 装備武器のdamageコンポーネントに依存するため使わず、通常攻撃(battle/action/attack_resolve)と
 # 同じ「atk×倍率」の単純な式を職業レベル由来の火力として使う

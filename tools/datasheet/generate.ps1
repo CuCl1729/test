@@ -316,7 +316,17 @@ if (Test-Path $consumableEffectDir) {
 $HealKinds = @('heal_hp','heal_mp')
 
 # ステータスの名前(test.status.base.<名前>)。「プレイヤー初期値」タブと「バフ効果」タブの両方で使う
-$BaseStats = @([regex]::Matches((Read-Fn 'init\scoreboard.mcfunction'), 'test\.status\.base\.([a-z_]+) dummy') | ForEach-Object { $_.Groups[1].Value })
+$BaseStats = @([regex]::Matches((Read-Fn 'init\scoreboard.mcfunction'), 'test\.status\.base\.([a-z_]+)(?:\.hi)? dummy') | ForEach-Object { $_.Groups[1].Value })
+# 大きな数(hi/lo の組)で持つステータス。init/scoreboard が test.status.base.<名前>.hi / .lo で用意しているもの。
+# 実行時は asset.big_stat.<名前>(stat_scores が書く)で見分ける
+$BigStats = @([regex]::Matches((Read-Fn 'init\scoreboard.mcfunction'), 'test\.status\.base\.([a-z_]+)\.hi dummy') | ForEach-Object { $_.Groups[1].Value })
+# 内部の値(long の文字列)を大きな数 hi×10000+lo に分ける(lo は 0〜9999、符号は hi だけ)
+function Split-Big($tab, $row, $col, [string]$value) {
+  $v = [long]$value
+  $hi = [long][Math]::Floor([decimal]$v / 10000)
+  if ($hi -gt 2147483647 -or $hi -lt -2147483647) { Add-Err $tab $row "「$col」($value) が大きすぎます"; $hi = 0 }
+  return @{ hi = $hi; lo = $v - $hi * 10000 }
+}
 
 $Events = @('magic_cast','attack_hit','damaged')
 $Parts = @('head','chest','legs','feet','accessory')
@@ -724,7 +734,9 @@ foreach ($r in $data.enemies) {
     if ($v -eq '') { if ($col -eq 'HP') { Add-Err $tab $n '「HP」が空です'; continue }; $v = '0' }
     # 負の係数では damage/def_rate の通過倍率が正しく出ない
     if ($col -eq '防御係数' -and $v -match '^\s*-') { Add-Err $tab $n "「防御係数」($v) は0以上にしてください"; continue }
-    $stats.Add("$($EnemyStatCols[$col]):$(To-Internal $tab $n $col $v)")
+    $key = $EnemyStatCols[$col]; $iv = To-Internal $tab $n $col $v
+    if ($BigStats -contains $key) { $b = Split-Big $tab $n $col $iv; $stats.Add("$($key):{hi:$($b.hi),lo:$($b.lo)}") }
+    else { $stats.Add("$($key):$iv") }
   }
   $exp = Cell $r '経験値'; if ($exp -eq '') { $exp = '0' }
   if (Check-Int $tab $n '経験値' $exp 0) { $stats.Add("exp:$exp") }
@@ -870,7 +882,7 @@ foreach ($id in $enemies.Keys) {
 
 # ---------------------------------------------------------------- 職業(前提・経験値・成長)と職業スキル
 
-$JobStats = @([regex]::Matches((Read-Fn 'init\scoreboard.mcfunction'), 'test\.job_bonus\.([a-z_]+) dummy') | ForEach-Object { $_.Groups[1].Value })
+$JobStats = @([regex]::Matches((Read-Fn 'init\scoreboard.mcfunction'), 'test\.job_bonus\.([a-z_]+)(?:\.hi)? dummy') | ForEach-Object { $_.Groups[1].Value })
 $SkillParams = @{}
 foreach ($f in Get-ChildItem (Join-Path $fnRoot 'job\skill\handler') -Filter *.mcfunction) { $SkillParams[$f.BaseName] = Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)) }
 
@@ -1717,7 +1729,12 @@ foreach ($r in $data.player_base) {
   if ($BaseStats -notcontains $s) { Add-Err $tab $n "ステータス「$s」はありません(使えるもの: $($BaseStats -join ' / '))"; continue }
   if ($baseSeen.ContainsKey($s)) { Add-Err $tab $n "ステータス「$s」が重複しています"; continue }
   $baseSeen[$s] = $true
-  $baseLines.Add("scoreboard players set @s test.status.base.$s $(To-Internal $tab $n '値' $v)")
+  $iv = To-Internal $tab $n '値' $v
+  if ($BigStats -contains $s) {
+    $b = Split-Big $tab $n '値' $iv
+    $baseLines.Add("scoreboard players set @s test.status.base.$s.hi $($b.hi)")
+    $baseLines.Add("scoreboard players set @s test.status.base.$s.lo $($b.lo)")
+  } else { $baseLines.Add("scoreboard players set @s test.status.base.$s $iv") }
   # レベル成長: 1レベルごとの加算量(表示の単位、空欄は0)。test:status/level_bonus が ×(レベル−1) する
   $g = Cell $r 'レベル成長'
   if ($g -eq '') { $g = '0' }
@@ -3191,12 +3208,24 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '# ステータスごとのスコア(init/scoreboard の test.status.base.<名前> の一覧から作る)。test:init/scoreboard が呼ぶ',
   '#   test.buff.m.<名前>     バフの乗率の合計(×10000。0なら加算だけの昔どおりの挙動)',
   '#   test.buff.flat.<名前>  純粋な固定値の行だけの合計(参照値 R。式の add も m の寄与も入らない)',
-  '#   test.status.gear.<名前> 装備だけから作る取り分のキャッシュ(職業・レベルのボーナスは入れない。test:status/gear)', '')
+  '#   test.status.gear.<名前> 装備だけから作る取り分のキャッシュ(職業・レベルのボーナスは入れない。test:status/gear)',
+  '# 大きな数のステータス(init/scoreboard で test.status.base.<名前>.hi / .lo のもの)は flat と gear も .hi / .lo の組。',
+  '# asset.big_stat.<名前> と asset.big_add.<名前>_add がその印(装備の集計 test.equip.<名前>_add も組になる)', '')
 foreach ($s in $BaseStats) {
   $lines += "scoreboard objectives add test.buff.m.$s dummy"
-  $lines += "scoreboard objectives add test.buff.flat.$s dummy"
-  $lines += "scoreboard objectives add test.status.gear.$s dummy"
+  if ($BigStats -contains $s) {
+    $lines += "scoreboard objectives add test.buff.flat.$s.hi dummy"
+    $lines += "scoreboard objectives add test.buff.flat.$s.lo dummy"
+    $lines += "scoreboard objectives add test.status.gear.$s.hi dummy"
+    $lines += "scoreboard objectives add test.status.gear.$s.lo dummy"
+  } else {
+    $lines += "scoreboard objectives add test.buff.flat.$s dummy"
+    $lines += "scoreboard objectives add test.status.gear.$s dummy"
+  }
 }
+$lines += ''
+$lines += "data modify storage test: asset.big_stat set value {$(($BigStats | ForEach-Object { "$($_):1b" }) -join ',')}"
+$lines += "data modify storage test: asset.big_add set value {$(($BigStats | ForEach-Object { "$($_)_add:1b" }) -join ',')}"
 # 効果の式と層カーネルが回すステータスの一覧。test:buff/actor/ がこれを1件ずつ回して
 # 受け身の取り分(passives)と参照値(refs)を作る
 $lines += ''

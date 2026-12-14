@@ -7,6 +7,7 @@
 #   macro {stat}
 #       ステータス名
 # @within function test:buff/runtime/commit_loop
+$execute if data storage test: asset.big_stat.$(stat) run return run function test:buff/runtime/commit_big {stat:"$(stat)"}
 $execute store result score @s test.buff.$(stat) run data get storage test: buff_layers.result.add.$(stat)
 $execute store result score @s test.buff.m.$(stat) run data get storage test: buff_layers.result.m.$(stat)
 $execute store result score @s test.buff.flat.$(stat) run data get storage test: buff_layers.result.flat.$(stat)

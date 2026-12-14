@@ -10,4 +10,5 @@
 #   function test:equip/entry_loop
 
 execute store result score #equip_v test.temporary run data get storage test: equip_work.entry.value 100
+$execute if data storage test: asset.big_add.$(type) run return run function test:equip/add_entry_big {type:"$(type)"}
 $scoreboard players operation @s test.equip.$(type) += #equip_v test.temporary

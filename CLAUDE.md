@@ -209,11 +209,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `attack_hit_buff`, the `curse` / `rally` gimmicks and `equip/effect/apply_buff`. A projectile can hit after its owner
     has left, so `magic/projectile/cast` stores a snapshot with `last_refs` (`buff/from/snap`) as `data.buff_from`.
     User functions run from a buff event never inherit it.
-  - The ledger (oh_my_dat `.test.buff_state = {version:2, next_seq, ledger}`) keeps every stack apart: its source key,
+  - The ledger (oh_my_dat `.test.buff_state = {version:3, next_seq, ledger}`) keeps every stack apart: its source key,
     caster, order, values frozen at grant (`buff/prepare`, caster stats from `buff/actor/reference`) and its own time.
     Past `max_stacks` the oldest stacks are pushed out (their `expire` runs before the new `apply`). `.test.buff` is only
     a display copy. Saves from before the ledger are converted once by `buff/migrate`. It writes straight to the
-    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers.
+    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers. A version 2 ledger
+    (from before big stats) is converted once by `buff/migrate_big`, called from `buff/migrate`. It turns each frozen
+    big-stat add value and `refs` into `{hi, lo}`.
   - Stats: `status/compose` = (passive + Σadd) × (1 + Σm), passive = gear cache + job + level bonus (`status/passive`).
     `buff/runtime/commit_one` writes `test.buff.<stat>`, `test.buff.m.<stat>` and the effective `test.status.<stat>`.
   - Events are queued and drained FIFO outside operations (`buff/events/`), one call per event and row with the
@@ -1181,9 +1183,17 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   hi × 10000 + lo, lo always 0..9999 and the sign only in hi (−1 is hi −1, lo 9999). The range is about ±2147億 in display
   units; results past it clamp. The library works on the registers `#a` / `#b` (`test.big.hi` / `.lo`) with arguments on
   `test.temporary`: `add`, `sub`, `mul_pct` (`#big_p` %, up to ±200000), `div_int` (`#big_p` 1..214748, remainder
-  `#big_r`), `cmp` (returns −1/0/1), `from_int` (`#big_x`), `to_int` (saturating), `text` / `text_int` (`storage test:
-  big.text`, commas, value ÷ 100). The per-element damage `test.<el>_damage.hi/.lo` uses it; HP, MP and stats are being
-  moved next. A failed `compute` stores 0, so every overflowing `compute` needs `execute store success` and a fallback.
+  `#big_r`), `cmp` (returns −1/0/1), `from_int` (`#big_x`), `to_int` (saturating), `mul_int` (`#big_x` × `#big_y`, exact),
+  `text` / `text_int` (`storage test: big.text`, commas, value ÷ 100). The per-element damage `test.<el>_damage.hi/.lo`
+  uses it, and so does `atk`. HP, MP, def and regene are being moved next.
+  A stat is big when `init/scoreboard` declares `test.status.base.<stat>.hi`. The generator then lists it in
+  `asset.big_stat`, and its equipment `<stat>_add` in `asset.big_add`. For a big stat, these are `.hi`/`.lo` pairs:
+  `test.status`, `.base`, `.gear`, `test.buff`, `.buff.flat`, `test.job_bonus`, `test.level_bonus` and
+  `test.equip.<stat>_add`. `test.buff.m` and per-item values stay int. In storage it is `{hi, lo}`: the ledger's frozen
+  add values and `refs`, passives, layer results, and enemy `stats`. Every generic `$(status)` function dispatches
+  on `asset.big_stat.$(status)` to its `_big` twin. Only the published total clamps (`status/compose`, the layers'
+  `stats`); an intermediate that overflows refuses. A failed `compute` stores 0, so every overflowing `compute` needs
+  `execute store success` and a fallback.
   An objective that doesn't exist only fails that one line at run time, so after renaming one run
   `node tools/bignum/check-old-names.cjs` (its `REMOVED` table lists the old names; 0 lines expected).
 - **Alive** is `test.status.alive` (1 while HP ≥ 1, else 0), never an HP range. Every HP write is followed by

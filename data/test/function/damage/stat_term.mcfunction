@@ -6,9 +6,12 @@
 #       atk | hp_max | def
 # @within function test:damage/pre_el
 execute if score #big_p test.temporary matches 0 run return 0
-# ステータスはまだ32bitなので、大きな数にする(ステータスが大きな数になったら、ここを hi / lo の写しにする)
-$scoreboard players operation #big_x test.temporary = @s test.status.$(stat)
-function test:big/from_int
+# 大きな数のステータス(asset.big_stat)は hi / lo をそのまま写し、32bitのものは大きな数にする
+$execute store success score #st_big test.temporary if data storage test: asset.big_stat.$(stat)
+$execute if score #st_big test.temporary matches 1 store result score #a test.big.hi run scoreboard players get @s test.status.$(stat).hi
+$execute if score #st_big test.temporary matches 1 store result score #a test.big.lo run scoreboard players get @s test.status.$(stat).lo
+$execute if score #st_big test.temporary matches 0 store result score #big_x test.temporary run scoreboard players get @s test.status.$(stat)
+execute if score #st_big test.temporary matches 0 run function test:big/from_int
 function test:big/mul_pct
 scoreboard players operation #b test.big.hi = #dmg_acc test.big.hi
 scoreboard players operation #b test.big.lo = #dmg_acc test.big.lo

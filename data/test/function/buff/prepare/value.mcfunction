@@ -11,8 +11,13 @@ execute if data storage test: buff_prepare.work.row.flat run data modify storage
 execute if data storage test: buff_prepare.work.row.sign run data modify storage test: buff_eval.arg.sign set from storage test: buff_prepare.work.row.sign
 execute if data storage test: buff_prepare.work.row.max run data modify storage test: buff_eval.arg.max set from storage test: buff_prepare.work.row.max
 
+# 大きな数のステータス(asset.big_stat)の加算行は、値を {hi,lo} で受け取って固定する
+execute if data storage test: buff_prepare.work.row{kind:"stat",mode:"add"} run function test:buff/prepare/width with storage test: buff_prepare.work.row
+
 function test:buff/eval/evaluate
 
 execute if data storage test: buff_eval.result{ok:1b} run data modify storage test: buff_prepare.work.row.value set from storage test: buff_eval.result.value
+execute if data storage test: buff_eval.result{ok:1b} if data storage test: buff_eval.result.hi run data modify storage test: buff_prepare.work.row.value set from storage test: buff_eval.result
+execute if data storage test: buff_eval.result{ok:1b} if data storage test: buff_eval.result.hi run data remove storage test: buff_prepare.work.row.value.ok
 execute if data storage test: buff_eval.result{ok:0b} run data modify storage test: buff_prepare.result set value {ok:0b}
 execute if data storage test: buff_eval.result{ok:0b} run data modify storage test: buff_prepare.result.error set from storage test: buff_eval.result.error

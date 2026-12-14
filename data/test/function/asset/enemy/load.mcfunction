@@ -18,7 +18,8 @@ $execute store result score #enemy test.status.hp_max run data get storage test:
 scoreboard players operation #enemy test.status.hp = #enemy test.status.hp_max
 $execute store result score #enemy test.status.mp_max run data get storage test: asset.enemy.$(id).stats.mp
 scoreboard players operation #enemy test.status.mp = #enemy test.status.mp_max
-$execute store result score #enemy test.status.atk run data get storage test: asset.enemy.$(id).stats.atk
+$execute store result score #enemy test.status.atk.hi run data get storage test: asset.enemy.$(id).stats.atk.hi
+$execute store result score #enemy test.status.atk.lo run data get storage test: asset.enemy.$(id).stats.atk.lo
 $execute store result score #enemy test.status.def run data get storage test: asset.enemy.$(id).stats.def
 $execute store result score #enemy test.def.coefficient run data get storage test: asset.enemy.$(id).stats.coef
 $execute store result score #enemy test.status.crit_rate run data get storage test: asset.enemy.$(id).stats.crit_rate

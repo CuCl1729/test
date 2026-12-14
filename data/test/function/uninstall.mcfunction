@@ -90,7 +90,8 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.level
  scoreboard objectives remove test.status.exp
  
- scoreboard objectives remove test.status.atk
+ scoreboard objectives remove test.status.atk.hi
+ scoreboard objectives remove test.status.atk.lo
  
  scoreboard objectives remove test.status.def
  
@@ -115,7 +116,8 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.hp_regene
  
 # バフ/デバフ用
- scoreboard objectives remove test.buff.atk
+ scoreboard objectives remove test.buff.atk.hi
+ scoreboard objectives remove test.buff.atk.lo
  scoreboard objectives remove test.buff.def
  scoreboard objectives remove test.buff.hp_max
  scoreboard objectives remove test.buff.mp_max
@@ -130,7 +132,8 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.buff.work
 
 # 基礎ステータス用
- scoreboard objectives remove test.status.base.atk
+ scoreboard objectives remove test.status.base.atk.hi
+ scoreboard objectives remove test.status.base.atk.lo
  
  scoreboard objectives remove test.status.base.def
  

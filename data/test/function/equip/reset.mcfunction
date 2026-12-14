@@ -3,7 +3,8 @@
 # @context プレイヤー
 # @within function test:equip/recalc
 
-scoreboard players set @s test.equip.atk_add 0
+scoreboard players set @s test.equip.atk_add.hi 0
+scoreboard players set @s test.equip.atk_add.lo 0
 scoreboard players set @s test.equip.atk_m 0
 scoreboard players set @s test.equip.def_add 0
 scoreboard players set @s test.equip.def_m 0

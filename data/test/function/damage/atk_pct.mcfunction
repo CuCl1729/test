@@ -9,9 +9,8 @@
 #   function test:battle/enemy_ai/gimmick/magic
 #   function test:job/skill/handler/damage_cone
 
-# ステータスはまだ32bitなので、大きな数にする(ステータスが大きな数になったら、ここを hi / lo の写しにする)
-scoreboard players operation #big_x test.temporary = @s test.status.atk
-function test:big/from_int
+execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi
+execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo
 function test:big/mul_pct
 $scoreboard players operation #damage test.$(el)_damage.hi = #a test.big.hi
 $scoreboard players operation #damage test.$(el)_damage.lo = #a test.big.lo

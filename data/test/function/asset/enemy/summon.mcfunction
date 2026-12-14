@@ -16,7 +16,8 @@ data modify entity @n[tag=summoned] data set from storage test: enemy.data
 execute if data storage test: enemy.name run data modify entity @n[tag=summoned] CustomName set from storage test: enemy.name
 execute if data storage test: enemy.name run data modify entity @n[tag=summoned] CustomNameVisible set value 1b
 
-scoreboard players operation @n[tag=summoned] test.status.atk = #enemy test.status.atk
+scoreboard players operation @n[tag=summoned] test.status.atk.hi = #enemy test.status.atk.hi
+scoreboard players operation @n[tag=summoned] test.status.atk.lo = #enemy test.status.atk.lo
 scoreboard players operation @n[tag=summoned] test.status.crit_damage = #enemy test.status.crit_damage
 scoreboard players operation @n[tag=summoned] test.status.crit_rate = #enemy test.status.crit_rate
 scoreboard players operation @n[tag=summoned] test.status.def = #enemy test.status.def
@@ -36,7 +37,8 @@ scoreboard players operation @n[tag=summoned] test.def.pene = #enemy test.def.pe
 
 # 敵は装備からステータスを組み立て直す status/update を通らないため、
 # バフ/デバフを乗せ降ろしする土台として基礎値をそのまま控えておく(test:status/compose が使う)
-scoreboard players operation @n[tag=summoned] test.status.base.atk = #enemy test.status.atk
+scoreboard players operation @n[tag=summoned] test.status.base.atk.hi = #enemy test.status.atk.hi
+scoreboard players operation @n[tag=summoned] test.status.base.atk.lo = #enemy test.status.atk.lo
 scoreboard players operation @n[tag=summoned] test.status.base.def = #enemy test.status.def
 scoreboard players operation @n[tag=summoned] test.status.base.hp_max = #enemy test.status.hp_max
 scoreboard players operation @n[tag=summoned] test.status.base.mp_max = #enemy test.status.mp_max

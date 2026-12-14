@@ -9,7 +9,8 @@
 #   function test:job/refresh_bonus
 #   function test:job/unlock
 
-scoreboard players set @s test.job_bonus.atk 0
+scoreboard players set @s test.job_bonus.atk.hi 0
+scoreboard players set @s test.job_bonus.atk.lo 0
 scoreboard players set @s test.job_bonus.def 0
 scoreboard players set @s test.job_bonus.hp_max 0
 scoreboard players set @s test.job_bonus.mp_max 0

@@ -5,7 +5,8 @@
 # @context プレイヤー
 # @within function test:init/**
 
-scoreboard players set @s test.status.base.atk 500
+scoreboard players set @s test.status.base.atk.hi 0
+scoreboard players set @s test.status.base.atk.lo 500
 scoreboard players set @s test.status.base.def 250
 scoreboard players set @s test.status.base.hp_max 5000
 scoreboard players set @s test.status.base.mp_max 2000

@@ -3,6 +3,7 @@
 # @input
 #   macro {stat, value}
 # @within function test:buff/layers/emit_loop
+$execute if data storage test: asset.big_stat.$(stat) run return run function test:buff/layers/emit_big {stat:"$(stat)",value:$(value)}
 $execute unless data storage test: buff_layers.work.acc.$(stat) run data modify storage test: buff_layers.work.out.stats.$(stat) set value $(value)
 $execute unless data storage test: buff_layers.work.acc.$(stat) run data modify storage test: buff_layers.work.out.refs.$(stat) set value $(value)
 $execute unless data storage test: buff_layers.work.acc.$(stat) run data modify storage test: buff_layers.work.out.add.$(stat) set value 0

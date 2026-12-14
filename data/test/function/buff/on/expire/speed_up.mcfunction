@@ -4,7 +4,7 @@
 # @within function test:buff/**
 
 # 新形式の正本があるときは、残った段ぶんを残して入れ直す(全部外してしまわないため)
-execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:2} run return run function test:buff/native/reconcile
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:3} run return run function test:buff/native/reconcile
 
 data modify storage test: buff_work.attr_arg set value {attribute:"minecraft:movement_speed",modifier:"test:speed_up"}
 function test:buff/attribute/remove with storage test: buff_work.attr_arg

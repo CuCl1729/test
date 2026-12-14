@@ -21,7 +21,8 @@ function #oh_my_dat:please
 data modify storage test: status_gear.p set value {b:[0,0,0,0,0,0,0,0,0],m:[0,0,0,0,0,0,0,0,0,0],f:[0,0,0,0]}
 
 # 基礎(乗率がかかる側): スコアの基礎値 + メイン/オフの base_status_add と status_bonus_add
-$execute store result storage test: status_gear.p.b[0] int 1 run scoreboard players get @s test.status.base.$(status)
+# 大きな数のステータス(asset.big_stat)の基礎値と防具の集計は {hi,lo} なので、ここでは 0 のまま残し、test:status/gear/big_parts が参照として足す
+$execute unless data storage test: asset.big_stat.$(status) store result storage test: status_gear.p.b[0] int 1 run scoreboard players get @s test.status.base.$(status)
 $execute store result storage test: status_gear.p.b[1] int 1 run data get storage test: status_gear.weapon.base_status{type:$(status)_add}.value 100
 $execute store result storage test: status_gear.p.b[2] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.base_status{type:$(status)_add}.value 100
 $execute store result storage test: status_gear.p.b[3] int 1 run data get storage test: status_gear.weapon.status_bonus{type:$(status)_add}.value 100
@@ -48,7 +49,7 @@ $execute store result storage test: status_gear.p.m[9] int 1 run data get storag
 $execute store result storage test: status_gear.p.f[0] int 1 run data get storage test: status_gear.weapon.substatus[{type:$(status)_add}].value 100
 $execute store result storage test: status_gear.p.f[1] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.mainstatus{type:$(status)_add}.value 100
 $execute store result storage test: status_gear.p.f[2] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.substatus[{type:$(status)_add}].value 100
-$execute store result storage test: status_gear.p.f[3] int 1 run scoreboard players get @s test.equip.$(status)_add
+$execute unless data storage test: asset.big_stat.$(status) store result storage test: status_gear.p.f[3] int 1 run scoreboard players get @s test.equip.$(status)_add
 
 # 小計を native の検査つき加算で作る(#gear_fit が 0 なら、どれかの小計が32bitに収まらなかった)
 scoreboard players set #gear_fit test.buff.work 1
@@ -71,10 +72,13 @@ execute if score #gear_fit test.buff.work matches 1 store result storage test: b
 execute if score #gear_fit test.buff.work matches 1 store result storage test: buff_eval.arg.terms[1].percent int 1 run scoreboard players get #gear_m test.buff.work
 execute if score #gear_fit test.buff.work matches 1 store result storage test: buff_eval.arg.flat int 1 run scoreboard players get #gear_f test.buff.work
 execute if score #gear_fit test.buff.work matches 0 run function test:status/gear/wide
+$execute if data storage test: asset.big_stat.$(status) run function test:status/gear/big_parts {status:"$(status)"}
 
 # 最後に一度だけfloorと範囲検査。収まらなければキャッシュは書かない
 function test:buff/eval/signed
 execute if data storage test: buff_eval.result{ok:0b} run return 0
 
-$execute store result score @s test.status.gear.$(status) run data get storage test: buff_eval.result.value
+$execute unless data storage test: asset.big_stat.$(status) store result score @s test.status.gear.$(status) run data get storage test: buff_eval.result.value
+$execute if data storage test: asset.big_stat.$(status) store result score @s test.status.gear.$(status).hi run data get storage test: buff_eval.result.hi
+$execute if data storage test: asset.big_stat.$(status) store result score @s test.status.gear.$(status).lo run data get storage test: buff_eval.result.lo
 return 1
