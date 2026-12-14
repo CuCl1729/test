@@ -8,7 +8,7 @@ function test:damage/
 
 function test:damage/total
 
-tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_attacker,limit=1]"},{text:" の攻撃！ ",color:gray},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",color:red},{text:"ダメージ！",color:gray}]
+tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_attacker,limit=1]"},{text:" の攻撃！ ",color:gray},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:red},{text:"ダメージ！",color:gray}]
 
 execute if entity @s[tag=enemy,scores={test.status.hp=..0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
 

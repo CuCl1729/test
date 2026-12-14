@@ -9,4 +9,4 @@ function test:damage/
 
 function test:damage/total
 
-tellraw @a[distance=..64] ["",{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",color:light_purple},{text:"ダメージ！",color:gray}]
+tellraw @a[distance=..64] ["",{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:light_purple},{text:"ダメージ！",color:gray}]

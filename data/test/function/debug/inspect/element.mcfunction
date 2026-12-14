@@ -9,4 +9,4 @@
 $scoreboard players operation #a test.big.hi = @s test.$(type)_damage.hi
 $scoreboard players operation #a test.big.lo = @s test.$(type)_damage.lo
 function test:big/text
-$tellraw @a[tag=debug_viewer] [{text:"  $(label): ",color:gray},{storage:"test:",nbt:"big.text",color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_resist"},color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_resist.pene"},color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_resist.debuff"},color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_damage_inc.bonus"},color:white}]
+$tellraw @a[tag=debug_viewer] [{text:"  $(label): ",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_resist"},color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_resist.pene"},color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_resist.debuff"},color:white},{text:" / ",color:gray},{score:{name:"@s",objective:"test.$(type)_damage_inc.bonus"},color:white}]
