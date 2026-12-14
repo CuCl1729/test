@@ -209,13 +209,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `attack_hit_buff`, the `curse` / `rally` gimmicks and `equip/effect/apply_buff`. A projectile can hit after its owner
     has left, so `magic/projectile/cast` stores a snapshot with `last_refs` (`buff/from/snap`) as `data.buff_from`.
     User functions run from a buff event never inherit it.
-  - The ledger (oh_my_dat `.test.buff_state = {version:4, next_seq, ledger}`) keeps every stack apart: its source key,
+  - The ledger (oh_my_dat `.test.buff_state = {version:5, next_seq, ledger}`) keeps every stack apart: its source key,
     caster, order, values frozen at grant (`buff/prepare`, caster stats from `buff/actor/reference`) and its own time.
     Past `max_stacks` the oldest stacks are pushed out (their `expire` runs before the new `apply`). `.test.buff` is only
     a display copy. Saves from before the ledger are converted once by `buff/migrate`. It writes straight to the
-    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers. A version 2 or 3 ledger
+    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers. A version 2–4 ledger
     (from before the current big stats) is converted once by `buff/migrate_big`, called from `buff/migrate`. It turns each
-    frozen big-stat add value and `refs` into `{hi, lo}`. Making another stat big bumps the version.
+    frozen big-stat add value, each heal/damage row value and `refs` (big stats and the current hp/mp) into `{hi, lo}`. Making another stat big bumps the version.
   - Stats: `status/compose` = (passive + Σadd) × (1 + Σm), passive = gear cache + job + level bonus (`status/passive`).
     `buff/runtime/commit_one` writes `test.buff.<stat>`, `test.buff.m.<stat>` and the effective `test.status.<stat>`.
   - Events are queued and drained FIFO outside operations (`buff/events/`), one call per event and row with the
@@ -1185,7 +1185,8 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `test.temporary`: `add`, `sub`, `mul_pct` (`#big_p` %, up to ±200000), `div_int` (`#big_p` 1..214748, remainder
   `#big_r`), `cmp` (returns −1/0/1), `from_int` (`#big_x`), `to_int` (saturating), `mul_int` (`#big_x` × `#big_y`, exact),
   `text` / `text_int` (`storage test: big.text`, commas, value ÷ 100). The per-element damage `test.<el>_damage.hi/.lo`
-  uses it, and so do `atk` and `def`. HP, MP and regene are being moved next. `damage/def_rate` reads def as hi/lo in one
+  uses it, and so do `atk`, `def`, `hp_max`, `mp_max`, `hp_regene` and `mp_regene`, and the current
+  `test.status.hp` / `.mp` (also `.hi`/`.lo`, but not in `asset.big_stat`: they aren't composed stats). `damage/def_rate` reads def as hi/lo in one
   `compute` (def ÷ 100 = hi × 100 + lo ÷ 100); a negative def, or one with no `.hi` yet, counts as 0.
   A stat is big when `init/scoreboard` declares `test.status.base.<stat>.hi`. The generator then lists it in
   `asset.big_stat`, and its equipment `<stat>_add` in `asset.big_add`. For a big stat, these are `.hi`/`.lo` pairs:
@@ -1200,5 +1201,14 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 - **Alive** is `test.status.alive` (1 while HP ≥ 1, else 0), never an HP range. Every HP write is followed by
   `test:status/hp/sync` (as that entity), which also clamps HP below 0 to 0; the first line of `tick` syncs anything
   written directly (`/scoreboard`) or missing `alive`.
+- **HP and MP writes** go through the primitives, with the amount in `#b` (`test.big.hi`/`.lo`): `status/hp/lose`
+  (damage), `status/hp/heal` and `status/mp/heal` (add, clamp at the max when the entity has one; `#b` = 0 only
+  clamps; MP never goes below 0). `status/mp/spend` pays a 32-bit cost in `#big_x` exactly (returns 1, or 0 and changes
+  nothing). Ratios go through `status/hp_ratio` (`#hp_digits` 1 or 2 → `#hp_ratio`): exact while the max is below
+  1億 internally, an approximation from the `hi` parts above it (HP bar and the AI's `hp_below` only; never for a
+  rule a player can check exactly, like `watch_below`). Players see HP/MP as `big/text` (÷ 100, commas):
+  `big/text_score {obj, to}` writes it to storage, for `tellraw` with `interpret:true`. The HP bar re-renders only
+  when HP, max or visibility changed (its cache is the display's own `test.hp_display.*`; `buff/refresh_icons` clears
+  `.vis`). Buff heal/damage row values and the resource totals in `buff/resource/` are `{hi, lo}` too.
 - `test.<domain>.work` / `test.temporary` / `test.buff.work` objectives are scratch space reused across
   many functions for intermediate values (loop counters, per-call temporaries) — not persistent state.

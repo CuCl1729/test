@@ -2,7 +2,9 @@
 # test:action で HP が 0 になった人を、蘇生を待つ状態にする(時間切れはない。test:status/downed_tick)。
 # 動けず攻撃できないが、周りは見える。チャットの [あきらめる] でセーフエリアへ戻れる
 # @context 倒れた人
-# @within function test:damage/kill
+# @within
+#   function test:consumable/heal
+#   function test:damage/kill
 tag @s add downed
 scoreboard players set @s test.status.downed_timer 0
 function test:buff/clear {reason:"death"}

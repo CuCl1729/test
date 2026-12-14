@@ -12,15 +12,18 @@
 #   function test:enchant/kill_heal
 #   function test:status/revive
 
-$scoreboard players operation #heal_amount test.temporary = @s test.status.$(stat)_max
-$scoreboard players set #heal_rate test.temporary $(percent)
-scoreboard players operation #heal_amount test.temporary *= #heal_rate test.temporary
-scoreboard players operation #heal_amount test.temporary /= #100 test.constant
-
-$scoreboard players set #heal_flat test.temporary $(flat)
-scoreboard players operation #heal_flat test.temporary *= #100 test.constant
-scoreboard players operation #heal_amount test.temporary += #heal_flat test.temporary
-
-$scoreboard players operation @s test.status.$(stat) += #heal_amount test.temporary
-$execute if score @s test.status.$(stat) > @s test.status.$(stat)_max run scoreboard players operation @s test.status.$(stat) = @s test.status.$(stat)_max
-function test:status/hp/sync
+# HP・MPとその最大値は大きな数。flat×100 を先に作って #b に置き、最大値×percent÷100 を足す
+$scoreboard players set #big_x test.temporary $(flat)
+function test:big/from_int
+scoreboard players set #big_p test.temporary 10000
+function test:big/mul_pct
+scoreboard players operation #b test.big.hi = #a test.big.hi
+scoreboard players operation #b test.big.lo = #a test.big.lo
+$execute store result score #a test.big.hi run scoreboard players get @s test.status.$(stat)_max.hi
+$execute store result score #a test.big.lo run scoreboard players get @s test.status.$(stat)_max.lo
+$scoreboard players set #big_p test.temporary $(percent)
+function test:big/mul_pct
+function test:big/add
+scoreboard players operation #b test.big.hi = #a test.big.hi
+scoreboard players operation #b test.big.lo = #a test.big.lo
+$function test:status/$(stat)/heal

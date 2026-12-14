@@ -1,5 +1,5 @@
 #> test:buff/native/reconcile
-# いまの正本(buff_state version 4)の台帳から合計を出し直し、自分の2つの修飾子だけを入れ直す。
+# いまの正本(buff_state version 5)の台帳から合計を出し直し、自分の2つの修飾子だけを入れ直す。
 # 正本が無い旧形式では何もしない(旧来の個別コールバックに任せる)ので 0 を返す。
 #
 #   入れたことを .test.buff_native.{speed,jump} に覚えておく。覚えの無い同名の修飾子は、
@@ -17,7 +17,7 @@
 #   function test:buff/on/expire/speed_up
 
 function #oh_my_dat:please
-execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:4} run return 0
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5} run return 0
 
 data modify storage test: buff_native.arg set value {ledger:[]}
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[0] run data modify storage test: buff_native.arg.ledger set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger

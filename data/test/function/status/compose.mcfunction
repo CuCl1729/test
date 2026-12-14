@@ -12,7 +12,9 @@
 # @input
 #   macro {status}
 #       ステータス名
-# @within function test:status/update
+# @within
+#   function test:consumable/heal
+#   function test:status/update
 
 $execute if data storage test: asset.big_stat.$(status) run return run function test:status/compose_big {status:"$(status)"}
 

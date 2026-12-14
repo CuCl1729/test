@@ -9,9 +9,11 @@ scoreboard players set @s test.equip.atk_m 0
 scoreboard players set @s test.equip.def_add.hi 0
 scoreboard players set @s test.equip.def_add.lo 0
 scoreboard players set @s test.equip.def_m 0
-scoreboard players set @s test.equip.hp_max_add 0
+scoreboard players set @s test.equip.hp_max_add.hi 0
+scoreboard players set @s test.equip.hp_max_add.lo 0
 scoreboard players set @s test.equip.hp_max_m 0
-scoreboard players set @s test.equip.mp_max_add 0
+scoreboard players set @s test.equip.mp_max_add.hi 0
+scoreboard players set @s test.equip.mp_max_add.lo 0
 scoreboard players set @s test.equip.mp_max_m 0
 scoreboard players set @s test.equip.crit_rate_add 0
 scoreboard players set @s test.equip.crit_rate_m 0
@@ -23,9 +25,11 @@ scoreboard players set @s test.equip.magic_efficiency_add 0
 scoreboard players set @s test.equip.magic_efficiency_m 0
 scoreboard players set @s test.equip.divergence_add 0
 scoreboard players set @s test.equip.divergence_m 0
-scoreboard players set @s test.equip.hp_regene_add 0
+scoreboard players set @s test.equip.hp_regene_add.hi 0
+scoreboard players set @s test.equip.hp_regene_add.lo 0
 scoreboard players set @s test.equip.hp_regene_m 0
-scoreboard players set @s test.equip.mp_regene_add 0
+scoreboard players set @s test.equip.mp_regene_add.hi 0
+scoreboard players set @s test.equip.mp_regene_add.lo 0
 scoreboard players set @s test.equip.mp_regene_m 0
 scoreboard players set @s test.equip.fire_resist_add 0
 scoreboard players set @s test.equip.water_resist_add 0

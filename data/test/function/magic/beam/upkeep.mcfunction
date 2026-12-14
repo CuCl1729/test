@@ -23,7 +23,7 @@ execute if score #beam_rate test.temporary matches ..0 run return 1
 
 # ここから先は維持MPが正。MPが尽きていたら、この tick の請求が切り捨てで0になる場合でも止める
 # (MPが無いのにダメージを出し続けられないようにするため)
-execute if score @s test.status.mp matches ..0 run return 0
+execute unless score @s test.status.mp.hi matches 1.. unless score @s test.status.mp.lo matches 1.. run return 0
 
 # 押していた tick の回数ぶんまとめて
 scoreboard players operation #beam_rate test.temporary *= #beam_owed test.temporary
@@ -34,9 +34,8 @@ scoreboard players operation #beam_acc test.temporary += #beam_rate test.tempora
 scoreboard players operation #beam_pay test.temporary = #beam_acc test.temporary
 scoreboard players operation #beam_pay test.temporary /= #20 test.constant
 
-execute if score @s test.status.mp < #beam_pay test.temporary run return 0
-
-scoreboard players operation @s test.status.mp -= #beam_pay test.temporary
+scoreboard players operation #big_x test.temporary = #beam_pay test.temporary
+execute unless function test:status/mp/spend run return 0
 scoreboard players operation @s test.magic.mp_frac = #beam_acc test.temporary
 scoreboard players operation @s test.magic.mp_frac %= #20 test.constant
 return 1

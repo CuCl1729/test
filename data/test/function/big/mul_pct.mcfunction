@@ -5,7 +5,9 @@
 # shortcut: p がそれより大きいと、答えが範囲内でも止める側に回る。そこまで大きい倍率が要るようになったら、s をもう1段分ける
 # @within
 #   function test:buff/**
+#   function test:consumable/**
 #   function test:damage/**
+#   function test:equip/**
 #   function test:magic/**
 execute store success score #big_ok test.temporary store result score #big_s test.temporary run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#a"},"score":"test.big.hi"},"right":100},{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#big_p"},"score":"test.temporary"},100]},{"type":"minecraft:floor_div","left":{"type":"minecraft:mul","inputs":[{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#a"},"score":"test.big.lo"},{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#big_p"},"score":"test.temporary"}]},"right":100}]}
 execute if score #big_ok test.temporary matches 0 run return run function test:big/mul_over

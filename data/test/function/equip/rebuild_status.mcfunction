@@ -18,6 +18,10 @@ function test:status/update {status:"divergence"}
 function test:status/update {status:"mp_regene"}
 function test:status/update {status:"hp_regene"}
 
-execute if score @s test.status.hp > @s test.status.hp_max run scoreboard players operation @s test.status.hp = @s test.status.hp_max
-function test:status/hp/sync
-execute if score @s test.status.mp > @s test.status.mp_max run scoreboard players operation @s test.status.mp = @s test.status.mp_max
+# 0を足すと最大値で切るだけになる
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:status/hp/heal
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:status/mp/heal

@@ -47,9 +47,10 @@ execute unless function test:magic/battle_allowed run return run function test:b
 
 # MP
 execute store result score #ws_cost test.temporary run data get storage test: magic.player.cost
-execute if score @s test.status.mp < #ws_cost test.temporary run tellraw @s [{text:"MPが足りません",color:gray}]
-execute if score @s test.status.mp < #ws_cost test.temporary run return run function test:battle/action/mp_short
-scoreboard players operation @s test.status.mp -= #ws_cost test.temporary
+scoreboard players operation #big_x test.temporary = #ws_cost test.temporary
+execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
+execute if score #skill_sufficient test.temporary matches 0 run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run return run function test:battle/action/mp_short
 data modify storage test: magic.player.prepaid set value 1b
 
 # 撃つ(攻撃した人は battle_attacker。命中時の武器のバフと防具の attack_hit が通常攻撃と同じく出る)

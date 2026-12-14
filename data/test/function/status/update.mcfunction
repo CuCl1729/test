@@ -8,6 +8,7 @@
 #   macro {status}
 #       ステータス名
 # @within
+#   function test:consumable/heal
 #   function test:equip/rebuild_status
 #   function test:init/player
 #   function test:job/skill/handler/damage_cone

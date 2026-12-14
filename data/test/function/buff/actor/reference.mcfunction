@@ -15,8 +15,12 @@ scoreboard players set #ba_mode test.buff.work 1
 data modify storage test: buff_actor.refs set value {}
 function test:buff/actor/stat_loop
 
-execute store result storage test: buff_actor.refs.hp int 1 run scoreboard players get @s test.status.hp
-execute store result storage test: buff_actor.refs.mp int 1 run scoreboard players get @s test.status.mp
+data modify storage test: buff_actor.refs.hp set value {hi:0,lo:0}
+execute store result storage test: buff_actor.refs.hp.hi int 1 run scoreboard players get @s test.status.hp.hi
+execute store result storage test: buff_actor.refs.hp.lo int 1 run scoreboard players get @s test.status.hp.lo
+data modify storage test: buff_actor.refs.mp set value {hi:0,lo:0}
+execute store result storage test: buff_actor.refs.mp.hi int 1 run scoreboard players get @s test.status.mp.hi
+execute store result storage test: buff_actor.refs.mp.lo int 1 run scoreboard players get @s test.status.mp.lo
 # 属性付きダメージの攻撃側の補正(付与した時点で固定する)。得点が無い者は書かない(与ダメ補正は100、貫通は0として扱う)
 function test:buff/actor/combat {type:"fire"}
 function test:buff/actor/combat {type:"water"}

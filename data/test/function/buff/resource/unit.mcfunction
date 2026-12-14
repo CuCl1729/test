@@ -1,6 +1,6 @@
 #> test:buff/resource/unit
-# 内部。マクロ {i:<宣言された行の添字>}。rest を削りながら、選ばれた単位を1件ぶん足し込む。
-# 「入る分だけ取る」飽和した引き算なので、生の合計が int32 を超えても桁あふれしない
+# 内部。マクロ {i:<宣言された行の添字>}。rest を削りながら、選ばれた単位の値(負は0)を #br_sum(大きな数)へ足す。
+# 足し算は上限で止まるので桁あふれしない(容量で切るのは test:buff/resource/apply)
 # @input
 #   macro {i}
 # @within
@@ -10,11 +10,11 @@
 data modify storage test: buff_resource.unit set from storage test: buff_resource.rest[0]
 data remove storage test: buff_resource.rest[0]
 
-scoreboard players set #br_v test.buff.work 0
-$execute store result score #br_v test.buff.work run data get storage test: buff_resource.unit.eff.effects[$(i)].value
-execute if score #br_v test.buff.work matches ..-1 run scoreboard players set #br_v test.buff.work 0
-execute if score #br_v test.buff.work > #br_budget test.buff.work run scoreboard players operation #br_v test.buff.work = #br_budget test.buff.work
-scoreboard players operation #br_budget test.buff.work -= #br_v test.buff.work
-scoreboard players operation #br_applied test.buff.work += #br_v test.buff.work
+$function test:buff/resource/value {p:"buff_resource.unit.eff.effects[$(i)].value"}
+scoreboard players operation #a test.big.hi = #br_sum test.big.hi
+scoreboard players operation #a test.big.lo = #br_sum test.big.lo
+function test:big/add
+scoreboard players operation #br_sum test.big.hi = #a test.big.hi
+scoreboard players operation #br_sum test.big.lo = #a test.big.lo
 
 execute if data storage test: buff_resource.rest[0] run function test:buff/resource/unit with storage test: buff_resource.arg

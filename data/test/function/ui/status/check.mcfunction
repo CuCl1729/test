@@ -4,8 +4,12 @@
 
 tellraw @s [{text:"==== ステータス ====",color:gold}]
 tellraw @s ["",{text:"Lv.",color:gray},{score:{name:"@s",objective:"test.status.level"},color:aqua},{text:"  EXP:",color:gray},{score:{name:"@s",objective:"test.status.exp"},color:aqua},{text:"  SP:",color:gray},{score:{name:"@s",objective:"test.status.skill_point"},color:aqua}]
-tellraw @s ["",{text:"HP: ",color:red},{score:{name:"@s",objective:"test.status.hp"},color:white},{text:"/",color:gray},{score:{name:"@s",objective:"test.status.hp_max"},color:white}]
-tellraw @s ["",{text:"MP: ",color:aqua},{score:{name:"@s",objective:"test.status.mp"},color:white},{text:"/",color:gray},{score:{name:"@s",objective:"test.status.mp_max"},color:white}]
+function test:big/text_score {obj:"test.status.hp",to:"ui_status.hp"}
+function test:big/text_score {obj:"test.status.hp_max",to:"ui_status.hp_max"}
+tellraw @s ["",{text:"HP: ",color:red},{storage:"test:",nbt:"ui_status.hp",interpret:true,color:white},{text:"/",color:gray},{storage:"test:",nbt:"ui_status.hp_max",interpret:true,color:white}]
+function test:big/text_score {obj:"test.status.mp",to:"ui_status.mp"}
+function test:big/text_score {obj:"test.status.mp_max",to:"ui_status.mp_max"}
+tellraw @s ["",{text:"MP: ",color:aqua},{storage:"test:",nbt:"ui_status.mp",interpret:true,color:white},{text:"/",color:gray},{storage:"test:",nbt:"ui_status.mp_max",interpret:true,color:white}]
 execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi
 execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo
 function test:big/text

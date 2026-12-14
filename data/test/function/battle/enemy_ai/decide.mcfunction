@@ -5,14 +5,11 @@
 # @context 手番の敵
 # @within function test:battle/enemy_delay_resolve
 
-scoreboard players set #hp_percent test.buff.work 100
-scoreboard players set #hp_cur test.buff.work 0
-scoreboard players set #hp_max test.buff.work 1
-scoreboard players operation #hp_cur test.buff.work = @s test.status.hp
-scoreboard players operation #hp_max test.buff.work = @s test.status.hp_max
-execute if score #hp_max test.buff.work matches 1.. run scoreboard players operation #hp_percent test.buff.work = #hp_cur test.buff.work
-execute if score #hp_max test.buff.work matches 1.. run scoreboard players operation #hp_percent test.buff.work *= #100 test.constant
-execute if score #hp_max test.buff.work matches 1.. run scoreboard players operation #hp_percent test.buff.work /= #hp_max test.buff.work
+# HPの割合(%)。最大HPが内部で1億以上なら近似(test:status/hp_ratio)。最大HPが0以下なら100
+scoreboard players set #hp_ratio test.temporary 100
+scoreboard players set #hp_digits test.temporary 2
+function test:status/hp_ratio
+scoreboard players operation #hp_percent test.buff.work = #hp_ratio test.temporary
 
 # 攻撃の重みは固定。防御はHPが減っても増えない固定値(戦闘が長引くのを防ぐため、敵は基本的に
 # 防御を選ばない。宣言が無ければ既定値0=一切防御しない。特定の敵にだけ防御行動を持たせたい場合は

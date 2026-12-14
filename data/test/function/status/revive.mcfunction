@@ -10,15 +10,17 @@
 #   function test:battle/action/job_skill/handler/revive
 #   function test:battle/action/skill_cast/apply_aoe
 #   function test:consumable/effect/revive
+#   function test:consumable/heal
 #   function test:job/skill/handler/revive
 #   function test:magic/aoe/revive
 #   function test:status/downed_tick
 
 execute if score @s test.status.alive matches 1 run return 0
 
-scoreboard players set @s test.status.hp 0
+scoreboard players set @s test.status.hp.hi 0
+scoreboard players set @s test.status.hp.lo 0
 $function test:consumable/heal {stat:"hp",percent:$(percent),flat:0}
-execute unless score @s test.status.alive matches 1 run scoreboard players set @s test.status.hp 100
+execute unless score @s test.status.alive matches 1 run scoreboard players set @s test.status.hp.lo 100
 function test:status/hp/sync
 
 execute if entity @s[tag=downed] run function test:status/downed_end_revived

@@ -24,12 +24,16 @@ scoreboard players operation @n[tag=summoned] test.status.def.hi = #enemy test.s
 scoreboard players operation @n[tag=summoned] test.status.def.lo = #enemy test.status.def.lo
 scoreboard players operation @n[tag=summoned] test.status.divergence = #enemy test.status.divergence
 scoreboard players operation @n[tag=summoned] test.status.effect_damage = #enemy test.status.effect_damage
-scoreboard players operation @n[tag=summoned] test.status.hp_max = #enemy test.status.hp_max
-scoreboard players operation @n[tag=summoned] test.status.hp = #enemy test.status.hp
+scoreboard players operation @n[tag=summoned] test.status.hp_max.hi = #enemy test.status.hp_max.hi
+scoreboard players operation @n[tag=summoned] test.status.hp_max.lo = #enemy test.status.hp_max.lo
+scoreboard players operation @n[tag=summoned] test.status.hp.hi = #enemy test.status.hp.hi
+scoreboard players operation @n[tag=summoned] test.status.hp.lo = #enemy test.status.hp.lo
 execute as @n[tag=summoned] run function test:status/hp/sync
 scoreboard players operation @n[tag=summoned] test.status.magic_efficiency = #enemy test.status.magic_efficiency
-scoreboard players operation @n[tag=summoned] test.status.mp_max = #enemy test.status.mp_max
-scoreboard players operation @n[tag=summoned] test.status.mp = #enemy test.status.mp
+scoreboard players operation @n[tag=summoned] test.status.mp_max.hi = #enemy test.status.mp_max.hi
+scoreboard players operation @n[tag=summoned] test.status.mp_max.lo = #enemy test.status.mp_max.lo
+scoreboard players operation @n[tag=summoned] test.status.mp.hi = #enemy test.status.mp.hi
+scoreboard players operation @n[tag=summoned] test.status.mp.lo = #enemy test.status.mp.lo
 scoreboard players operation @n[tag=summoned] test.status.exp = #enemy test.status.exp
 scoreboard players operation @n[tag=summoned] test.vanilla_exp = #enemy test.vanilla_exp
 scoreboard players operation @n[tag=summoned] test.def.debuff = #enemy test.def.debuff
@@ -42,8 +46,10 @@ scoreboard players operation @n[tag=summoned] test.status.base.atk.hi = #enemy t
 scoreboard players operation @n[tag=summoned] test.status.base.atk.lo = #enemy test.status.atk.lo
 scoreboard players operation @n[tag=summoned] test.status.base.def.hi = #enemy test.status.def.hi
 scoreboard players operation @n[tag=summoned] test.status.base.def.lo = #enemy test.status.def.lo
-scoreboard players operation @n[tag=summoned] test.status.base.hp_max = #enemy test.status.hp_max
-scoreboard players operation @n[tag=summoned] test.status.base.mp_max = #enemy test.status.mp_max
+scoreboard players operation @n[tag=summoned] test.status.base.hp_max.hi = #enemy test.status.hp_max.hi
+scoreboard players operation @n[tag=summoned] test.status.base.hp_max.lo = #enemy test.status.hp_max.lo
+scoreboard players operation @n[tag=summoned] test.status.base.mp_max.hi = #enemy test.status.mp_max.hi
+scoreboard players operation @n[tag=summoned] test.status.base.mp_max.lo = #enemy test.status.mp_max.lo
 scoreboard players operation @n[tag=summoned] test.status.base.crit_rate = #enemy test.status.crit_rate
 scoreboard players operation @n[tag=summoned] test.status.base.crit_damage = #enemy test.status.crit_damage
 scoreboard players operation @n[tag=summoned] test.status.base.effect_damage = #enemy test.status.effect_damage

@@ -6,10 +6,10 @@ data remove storage test: loot.stat
 execute store result storage test: loot.stat.level int 1 run scoreboard players get @s test.status.level
 execute store result storage test: loot.stat.exp int 1 run scoreboard players get @s test.status.exp
 execute store result storage test: loot.stat.skill_point int 1 run scoreboard players get @s test.status.skill_point
-execute store result storage test: loot.stat.hp int 1 run scoreboard players get @s test.status.hp
-execute store result storage test: loot.stat.hp_max int 1 run scoreboard players get @s test.status.hp_max
-execute store result storage test: loot.stat.mp int 1 run scoreboard players get @s test.status.mp
-execute store result storage test: loot.stat.mp_max int 1 run scoreboard players get @s test.status.mp_max
+function test:big/text_score {obj:"test.status.hp",to:"loot.stat.hp"}
+function test:big/text_score {obj:"test.status.hp_max",to:"loot.stat.hp_max"}
+function test:big/text_score {obj:"test.status.mp",to:"loot.stat.mp"}
+function test:big/text_score {obj:"test.status.mp_max",to:"loot.stat.mp_max"}
 execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi
 execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo
 function test:big/text

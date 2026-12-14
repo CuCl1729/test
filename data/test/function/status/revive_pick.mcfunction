@@ -11,6 +11,7 @@
 #   function test:battle/action/job_skill/handler/revive
 #   function test:consumable/can_use
 #   function test:consumable/effect/revive
+#   function test:consumable/heal
 #   function test:job/skill/handler/revive
 
 tag @a remove revive_target

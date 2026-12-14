@@ -19,6 +19,10 @@ const REMOVED = [
   // 防御力と、その合計に入る取り分(test.def.coefficient / pene / debuff と乗率は32bitのまま)
   { stage: 4, name: 'test\\.(?:status(?:\\.base|\\.gear)?|buff(?:\\.flat)?|job_bonus|level_bonus)\\.def' },
   { stage: 4, name: 'test\\.equip\\.def_add' },
+  // HP・MP とその最大値・毎秒の回復量と、その合計に入る取り分(乗率 test.buff.m.<名前> と test.equip.<名前>_m は32bitのまま)
+  { stage: 4, name: 'test\\.status\\.(?:hp|mp)' },
+  { stage: 4, name: 'test\\.(?:status(?:\\.base|\\.gear)?|buff(?:\\.flat)?|job_bonus|level_bonus)\\.(?:hp_max|mp_max|hp_regene|mp_regene)' },
+  { stage: 4, name: 'test\\.equip\\.(?:hp_max|mp_max|hp_regene|mp_regene)_add' },
 ];
 const RE = new RegExp(`(?:${REMOVED.map(r => r.name).join('|')})(?![._A-Za-z0-9])`, 'g');
 
@@ -42,7 +46,8 @@ for (const f of targets) {
   fs.readFileSync(f, 'utf8').split(/\r?\n/).forEach((line, i) => {
     // 古い名前を消す行(init/scoreboard の後片付け)は残してよい
     if (/^\s*scoreboard objectives remove /.test(line)) return;
-    const m = line.match(RE);
+    // test:big/text_score {obj:"<名前>"} の名前は .hi / .lo を付けて読む元の名前なので数えない
+    const m = line.replace(/text_score \{obj:"[^"]*"/g, "").match(RE);
     if (!m) return;
     hits++;
     const shown = f.startsWith(path.resolve(V)) ? 'V/' + path.relative(V, f) : path.relative(ROOT, f);

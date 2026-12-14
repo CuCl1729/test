@@ -5,7 +5,9 @@
 # @input
 #   macro {stat}
 #       ステータス名
-# @within function test:status/level_bonus
+# @within
+#   function test:consumable/heal
+#   function test:status/level_bonus
 $execute store result score #big_x test.temporary run data get storage test: asset.level_growth.$(stat)
 scoreboard players operation #big_y test.temporary = #lv test.temporary
 function test:big/mul_int

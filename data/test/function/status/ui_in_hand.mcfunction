@@ -4,6 +4,7 @@
 # (組み直すと武器の補正が消える。手番の始めの test:battle/turn_start_player で組み直した値を使う)
 # @context プレイヤー
 # @within
+#   function test:consumable/heal
 #   function test:equip/recalc
 #   function test:job/refresh_bonus
 #   function test:magic/wand_bonus

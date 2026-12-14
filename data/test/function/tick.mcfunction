@@ -1,7 +1,7 @@
 #> test:tick
 # HPの得点が /scoreboard などで直に書かれた・aliveの得点がまだ無い相手の test.status.alive を、どの処理が読むより先にそろえる
 # @within tag/function minecraft:tick
-execute as @e[scores={test.status.hp=..2147483647}] unless entity @s[scores={test.status.hp=1..,test.status.alive=1}] unless entity @s[scores={test.status.hp=0,test.status.alive=0}] run function test:status/hp/sync
+execute as @e[scores={test.status.hp.hi=..2147483647}] unless entity @s[scores={test.status.hp.hi=1..,test.status.alive=1}] unless entity @s[scores={test.status.hp.hi=0,test.status.hp.lo=1..,test.status.alive=1}] unless entity @s[scores={test.status.hp.hi=0,test.status.hp.lo=0,test.status.alive=0}] run function test:status/hp/sync
 
 
 

@@ -21,9 +21,11 @@ function test:status/update {status:"divergence"}
 function test:status/update {status:"mp_regene"}
 function test:status/update {status:"hp_regene"}
 
-scoreboard players operation @s test.status.hp = @s test.status.hp_max
+scoreboard players operation @s test.status.hp.hi = @s test.status.hp_max.hi
+scoreboard players operation @s test.status.hp.lo = @s test.status.hp_max.lo
 function test:status/hp/sync
-scoreboard players operation @s test.status.mp = @s test.status.mp_max
+scoreboard players operation @s test.status.mp.hi = @s test.status.mp_max.hi
+scoreboard players operation @s test.status.mp.lo = @s test.status.mp_max.lo
 
 # 1=チャット表示 2=頭上ポップアップ 3=両方
 scoreboard players set @s test.settings.damage_display 3

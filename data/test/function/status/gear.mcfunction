@@ -14,6 +14,7 @@
 #       ステータス名
 # @within
 #   function test:buff/actor/stat_one
+#   function test:consumable/heal
 #   function test:status/update
 
 scoreboard players set #gear_err test.buff.work 0

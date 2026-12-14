@@ -217,8 +217,10 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.def.hi dummy
  scoreboard objectives add test.status.def.lo dummy
  
- scoreboard objectives add test.status.hp_max dummy
- scoreboard objectives add test.status.hp dummy
+ scoreboard objectives add test.status.hp_max.hi dummy
+ scoreboard objectives add test.status.hp_max.lo dummy
+ scoreboard objectives add test.status.hp.hi dummy
+ scoreboard objectives add test.status.hp.lo dummy
  scoreboard objectives add test.status.alive dummy
  
  scoreboard objectives add test.status.crit_rate dummy
@@ -227,8 +229,10 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.effect_damage dummy
  scoreboard objectives add test.status.magic_efficiency dummy
  
- scoreboard objectives add test.status.mp_max dummy
- scoreboard objectives add test.status.mp dummy
+ scoreboard objectives add test.status.mp_max.hi dummy
+ scoreboard objectives add test.status.mp_max.lo dummy
+ scoreboard objectives add test.status.mp.hi dummy
+ scoreboard objectives add test.status.mp.lo dummy
  
  scoreboard objectives add test.status.burnout dummy
  scoreboard objectives add test.ui.bar_shown dummy
@@ -236,13 +240,18 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.magic.wand_bonus dummy
  scoreboard objectives add test.status.divergence dummy
  
- scoreboard objectives add test.status.mp_regene dummy
- scoreboard objectives add test.status.hp_regene dummy
+ scoreboard objectives add test.status.mp_regene.hi dummy
+ scoreboard objectives add test.status.mp_regene.lo dummy
+ scoreboard objectives add test.status.hp_regene.hi dummy
+ scoreboard objectives add test.status.hp_regene.lo dummy
  
  scoreboard objectives add test.status.downed_timer dummy
 
- scoreboard objectives add test.hp_display.cur dummy
- scoreboard objectives add test.hp_display.max dummy
+ scoreboard objectives add test.hp_display.cur.hi dummy
+ scoreboard objectives add test.hp_display.cur.lo dummy
+ scoreboard objectives add test.hp_display.max.hi dummy
+ scoreboard objectives add test.hp_display.max.lo dummy
+ scoreboard objectives add test.hp_display.vis dummy
 
  scoreboard objectives add test.settings.damage_display dummy
  scoreboard objectives add test.damage_pop.hi dummy
@@ -256,7 +265,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.base.def.hi dummy
  scoreboard objectives add test.status.base.def.lo dummy
  
- scoreboard objectives add test.status.base.hp_max dummy
+ scoreboard objectives add test.status.base.hp_max.hi dummy
+ scoreboard objectives add test.status.base.hp_max.lo dummy
  
  scoreboard objectives add test.status.base.crit_rate dummy
  scoreboard objectives add test.status.base.crit_damage dummy
@@ -264,12 +274,15 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.base.effect_damage dummy
  scoreboard objectives add test.status.base.magic_efficiency dummy
  
- scoreboard objectives add test.status.base.mp_max dummy
+ scoreboard objectives add test.status.base.mp_max.hi dummy
+ scoreboard objectives add test.status.base.mp_max.lo dummy
  
  scoreboard objectives add test.status.base.divergence dummy
  
- scoreboard objectives add test.status.base.mp_regene dummy
- scoreboard objectives add test.status.base.hp_regene dummy
+ scoreboard objectives add test.status.base.mp_regene.hi dummy
+ scoreboard objectives add test.status.base.mp_regene.lo dummy
+ scoreboard objectives add test.status.base.hp_regene.hi dummy
+ scoreboard objectives add test.status.base.hp_regene.lo dummy
 # バフ/デバフ用
 # test.buff.<ステータス名> は「バフ由来の増減の蓄積値」。test.status.<名前>を直接書くと
 # status/updateが装備から組み立て直すときに消えてしまうため、必ずこちらを経由する
@@ -278,15 +291,19 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.buff.atk.lo dummy
  scoreboard objectives add test.buff.def.hi dummy
  scoreboard objectives add test.buff.def.lo dummy
- scoreboard objectives add test.buff.hp_max dummy
- scoreboard objectives add test.buff.mp_max dummy
+ scoreboard objectives add test.buff.hp_max.hi dummy
+ scoreboard objectives add test.buff.hp_max.lo dummy
+ scoreboard objectives add test.buff.mp_max.hi dummy
+ scoreboard objectives add test.buff.mp_max.lo dummy
  scoreboard objectives add test.buff.crit_rate dummy
  scoreboard objectives add test.buff.crit_damage dummy
  scoreboard objectives add test.buff.effect_damage dummy
  scoreboard objectives add test.buff.magic_efficiency dummy
  scoreboard objectives add test.buff.divergence dummy
- scoreboard objectives add test.buff.hp_regene dummy
- scoreboard objectives add test.buff.mp_regene dummy
+ scoreboard objectives add test.buff.hp_regene.hi dummy
+ scoreboard objectives add test.buff.hp_regene.lo dummy
+ scoreboard objectives add test.buff.mp_regene.hi dummy
+ scoreboard objectives add test.buff.mp_regene.lo dummy
 # ステータスの数に比例するぶん(乗率 test.buff.m.<名前>・参照用の固定値 test.buff.flat.<名前>・
 # 装備ぶんのキャッシュ test.status.gear.<名前>)は、上の一覧から自動生成したものを呼んで作る
  function test:init/generated/stat_scores
@@ -306,29 +323,37 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.job_bonus.atk.lo dummy
  scoreboard objectives add test.job_bonus.def.hi dummy
  scoreboard objectives add test.job_bonus.def.lo dummy
- scoreboard objectives add test.job_bonus.hp_max dummy
- scoreboard objectives add test.job_bonus.mp_max dummy
+ scoreboard objectives add test.job_bonus.hp_max.hi dummy
+ scoreboard objectives add test.job_bonus.hp_max.lo dummy
+ scoreboard objectives add test.job_bonus.mp_max.hi dummy
+ scoreboard objectives add test.job_bonus.mp_max.lo dummy
  scoreboard objectives add test.job_bonus.crit_rate dummy
  scoreboard objectives add test.job_bonus.crit_damage dummy
  scoreboard objectives add test.job_bonus.effect_damage dummy
  scoreboard objectives add test.job_bonus.magic_efficiency dummy
  scoreboard objectives add test.job_bonus.divergence dummy
- scoreboard objectives add test.job_bonus.hp_regene dummy
- scoreboard objectives add test.job_bonus.mp_regene dummy
+ scoreboard objectives add test.job_bonus.hp_regene.hi dummy
+ scoreboard objectives add test.job_bonus.hp_regene.lo dummy
+ scoreboard objectives add test.job_bonus.mp_regene.hi dummy
+ scoreboard objectives add test.job_bonus.mp_regene.lo dummy
 # プレイヤーレベルによる共通の成長(test:status/level_bonus。.level は組み直したときのレベル)
  scoreboard objectives add test.level_bonus.atk.hi dummy
  scoreboard objectives add test.level_bonus.atk.lo dummy
  scoreboard objectives add test.level_bonus.def.hi dummy
  scoreboard objectives add test.level_bonus.def.lo dummy
- scoreboard objectives add test.level_bonus.hp_max dummy
- scoreboard objectives add test.level_bonus.mp_max dummy
+ scoreboard objectives add test.level_bonus.hp_max.hi dummy
+ scoreboard objectives add test.level_bonus.hp_max.lo dummy
+ scoreboard objectives add test.level_bonus.mp_max.hi dummy
+ scoreboard objectives add test.level_bonus.mp_max.lo dummy
  scoreboard objectives add test.level_bonus.crit_rate dummy
  scoreboard objectives add test.level_bonus.crit_damage dummy
  scoreboard objectives add test.level_bonus.effect_damage dummy
  scoreboard objectives add test.level_bonus.magic_efficiency dummy
  scoreboard objectives add test.level_bonus.divergence dummy
- scoreboard objectives add test.level_bonus.hp_regene dummy
- scoreboard objectives add test.level_bonus.mp_regene dummy
+ scoreboard objectives add test.level_bonus.hp_regene.hi dummy
+ scoreboard objectives add test.level_bonus.hp_regene.lo dummy
+ scoreboard objectives add test.level_bonus.mp_regene.hi dummy
+ scoreboard objectives add test.level_bonus.mp_regene.lo dummy
  scoreboard objectives add test.level_bonus.level dummy
 
 # 職業関連のループ処理・一時判定用(test.buff.workと同じ理由で専用のobjectiveに分ける。
@@ -343,9 +368,11 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.equip.def_add.hi dummy
  scoreboard objectives add test.equip.def_add.lo dummy
  scoreboard objectives add test.equip.def_m dummy
- scoreboard objectives add test.equip.hp_max_add dummy
+ scoreboard objectives add test.equip.hp_max_add.hi dummy
+ scoreboard objectives add test.equip.hp_max_add.lo dummy
  scoreboard objectives add test.equip.hp_max_m dummy
- scoreboard objectives add test.equip.mp_max_add dummy
+ scoreboard objectives add test.equip.mp_max_add.hi dummy
+ scoreboard objectives add test.equip.mp_max_add.lo dummy
  scoreboard objectives add test.equip.mp_max_m dummy
  scoreboard objectives add test.equip.crit_rate_add dummy
  scoreboard objectives add test.equip.crit_rate_m dummy
@@ -357,9 +384,11 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.equip.magic_efficiency_m dummy
  scoreboard objectives add test.equip.divergence_add dummy
  scoreboard objectives add test.equip.divergence_m dummy
- scoreboard objectives add test.equip.hp_regene_add dummy
+ scoreboard objectives add test.equip.hp_regene_add.hi dummy
+ scoreboard objectives add test.equip.hp_regene_add.lo dummy
  scoreboard objectives add test.equip.hp_regene_m dummy
- scoreboard objectives add test.equip.mp_regene_add dummy
+ scoreboard objectives add test.equip.mp_regene_add.hi dummy
+ scoreboard objectives add test.equip.mp_regene_add.lo dummy
  scoreboard objectives add test.equip.mp_regene_m dummy
 # 属性耐性(%)。test:equip/recalcが ÷100 して test.<属性>_resist に入れる
  scoreboard objectives add test.equip.fire_resist_add dummy

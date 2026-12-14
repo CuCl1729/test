@@ -10,6 +10,7 @@
 #   macro {status}
 #       ステータス名
 # @within
+#   function test:consumable/heal
 #   function test:status/compose_big
 #   function test:status/passive
 

@@ -4,7 +4,9 @@
 # @context 倒れた人(実行位置はその人)
 # @input
 #   macro {revive_radius, revive_seconds, revive_percent}
-# @within function test:tick
+# @within
+#   function test:consumable/heal
+#   function test:tick
 execute unless score @s test.status.alive matches 0 run return run function test:status/downed_end_revived
 execute if score @s test.give_up matches 1.. run return run function test:status/downed_end_return
 execute if entity @s[tag=downed_wipe] run return run function test:status/downed_end_return

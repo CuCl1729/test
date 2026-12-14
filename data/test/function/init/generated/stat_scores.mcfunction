@@ -19,8 +19,10 @@ scoreboard objectives add test.buff.flat.def.lo dummy
 scoreboard objectives add test.status.gear.def.hi dummy
 scoreboard objectives add test.status.gear.def.lo dummy
 scoreboard objectives add test.buff.m.hp_max dummy
-scoreboard objectives add test.buff.flat.hp_max dummy
-scoreboard objectives add test.status.gear.hp_max dummy
+scoreboard objectives add test.buff.flat.hp_max.hi dummy
+scoreboard objectives add test.buff.flat.hp_max.lo dummy
+scoreboard objectives add test.status.gear.hp_max.hi dummy
+scoreboard objectives add test.status.gear.hp_max.lo dummy
 scoreboard objectives add test.buff.m.crit_rate dummy
 scoreboard objectives add test.buff.flat.crit_rate dummy
 scoreboard objectives add test.status.gear.crit_rate dummy
@@ -34,19 +36,25 @@ scoreboard objectives add test.buff.m.magic_efficiency dummy
 scoreboard objectives add test.buff.flat.magic_efficiency dummy
 scoreboard objectives add test.status.gear.magic_efficiency dummy
 scoreboard objectives add test.buff.m.mp_max dummy
-scoreboard objectives add test.buff.flat.mp_max dummy
-scoreboard objectives add test.status.gear.mp_max dummy
+scoreboard objectives add test.buff.flat.mp_max.hi dummy
+scoreboard objectives add test.buff.flat.mp_max.lo dummy
+scoreboard objectives add test.status.gear.mp_max.hi dummy
+scoreboard objectives add test.status.gear.mp_max.lo dummy
 scoreboard objectives add test.buff.m.divergence dummy
 scoreboard objectives add test.buff.flat.divergence dummy
 scoreboard objectives add test.status.gear.divergence dummy
 scoreboard objectives add test.buff.m.mp_regene dummy
-scoreboard objectives add test.buff.flat.mp_regene dummy
-scoreboard objectives add test.status.gear.mp_regene dummy
+scoreboard objectives add test.buff.flat.mp_regene.hi dummy
+scoreboard objectives add test.buff.flat.mp_regene.lo dummy
+scoreboard objectives add test.status.gear.mp_regene.hi dummy
+scoreboard objectives add test.status.gear.mp_regene.lo dummy
 scoreboard objectives add test.buff.m.hp_regene dummy
-scoreboard objectives add test.buff.flat.hp_regene dummy
-scoreboard objectives add test.status.gear.hp_regene dummy
+scoreboard objectives add test.buff.flat.hp_regene.hi dummy
+scoreboard objectives add test.buff.flat.hp_regene.lo dummy
+scoreboard objectives add test.status.gear.hp_regene.hi dummy
+scoreboard objectives add test.status.gear.hp_regene.lo dummy
 
-data modify storage test: asset.big_stat set value {atk:1b,def:1b}
-data modify storage test: asset.big_add set value {atk_add:1b,def_add:1b}
+data modify storage test: asset.big_stat set value {atk:1b,def:1b,hp_max:1b,mp_max:1b,mp_regene:1b,hp_regene:1b}
+data modify storage test: asset.big_add set value {atk_add:1b,def_add:1b,hp_max_add:1b,mp_max_add:1b,mp_regene_add:1b,hp_regene_add:1b}
 
 data modify storage test: asset.buff.stats set value ["atk","def","hp_max","crit_rate","crit_damage","effect_damage","magic_efficiency","mp_max","divergence","mp_regene","hp_regene"]

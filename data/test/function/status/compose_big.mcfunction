@@ -7,7 +7,9 @@
 # @input
 #   macro {status}
 #       ステータス名
-# @within function test:status/compose
+# @within
+#   function test:consumable/heal
+#   function test:status/compose
 
 $execute store result score #compose_p_ok test.buff.work run function test:status/passive_big {status:"$(status)"}
 execute if score #compose_p_ok test.buff.work matches 0 run return 0

@@ -2,6 +2,7 @@
 # 内部。storage test: status_gear.ex.refs の値を一つずつ取り出し、ex.pct の係数ぶんの項を作る
 # (項は buff_eval.arg へ。参照名は r1 から通し番号)。0 の部品は項を作らない(無駄な項を増やさない)
 # @within
+#   function test:consumable/heal
 #   function test:status/gear/big_parts
 #   function test:status/gear/ex_ref
 #   function test:status/gear/wide

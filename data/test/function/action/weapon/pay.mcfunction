@@ -7,8 +7,7 @@
 scoreboard players set #weapon_mp_cost test.temporary 0
 execute store result score #weapon_mp_cost test.temporary run data get storage test: magic.player.cost
 
-execute if score @s test.status.mp < #weapon_mp_cost test.temporary run tellraw @s [{text:"MPが足りません",color:gray}]
-execute if score @s test.status.mp < #weapon_mp_cost test.temporary run return 0
-
-scoreboard players operation @s test.status.mp -= #weapon_mp_cost test.temporary
-return 1
+scoreboard players operation #big_x test.temporary = #weapon_mp_cost test.temporary
+execute if function test:status/mp/spend run return 1
+tellraw @s [{text:"MPが足りません",color:gray}]
+return 0

@@ -8,7 +8,8 @@
 function test:buff/clear {reason:"battle_end"}
 execute if entity @s[type=player] run function test:equip/proc/clear_queue
 
-scoreboard players operation @s test.status.hp = @s test.status.hp_max
+scoreboard players operation @s test.status.hp.hi = @s test.status.hp_max.hi
+scoreboard players operation @s test.status.hp.lo = @s test.status.hp_max.lo
 function test:status/hp/sync
 scoreboard players set @s test.battle.id 0
 # 手番の順番も消す(残っていると、右クリックで戦闘の行動判定が動いてしまう)

@@ -2,6 +2,7 @@
 # 倒れた状態を終える(蘇生の魔法・アイテム、味方に起こされた、セーフエリアへ戻った)
 # @context 倒れていた人
 # @within
+#   function test:consumable/heal
 #   function test:status/downed_end_return
 #   function test:status/downed_tick
 #   function test:status/revive

@@ -13,7 +13,9 @@
 # @input
 #   macro {status}
 #       ステータス名
-# @within function test:status/gear
+# @within
+#   function test:consumable/heal
+#   function test:status/gear
 
 function #oh_my_dat:please
 

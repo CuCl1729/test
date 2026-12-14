@@ -1,7 +1,13 @@
 #> test:big/sub
 # #a から #b を引く。範囲を超えたら上限か下限で止める。
 # 大きな数は test.big.hi / test.big.lo の組で、値 = hi×10000 + lo(lo はいつも 0〜9999、符号は hi だけが持つ)。
-# @public
+# @within
+#   function test:battle/action/skill_cast/heal_target
+#   function test:battle/enemy_ai/gimmick/heal
+#   function test:buff/resource/apply
+#   function test:buff/resource/room
+#   function test:status/hp/lose
+#   function test:status/mp/spend
 scoreboard players operation #a test.big.lo -= #b test.big.lo
 scoreboard players operation #big_c test.temporary = #a test.big.lo
 scoreboard players operation #big_c test.temporary /= #10000 test.constant

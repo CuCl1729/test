@@ -13,15 +13,19 @@ scoreboard players set @s test.job_bonus.atk.hi 0
 scoreboard players set @s test.job_bonus.atk.lo 0
 scoreboard players set @s test.job_bonus.def.hi 0
 scoreboard players set @s test.job_bonus.def.lo 0
-scoreboard players set @s test.job_bonus.hp_max 0
-scoreboard players set @s test.job_bonus.mp_max 0
+scoreboard players set @s test.job_bonus.hp_max.hi 0
+scoreboard players set @s test.job_bonus.hp_max.lo 0
+scoreboard players set @s test.job_bonus.mp_max.hi 0
+scoreboard players set @s test.job_bonus.mp_max.lo 0
 scoreboard players set @s test.job_bonus.crit_rate 0
 scoreboard players set @s test.job_bonus.crit_damage 0
 scoreboard players set @s test.job_bonus.effect_damage 0
 scoreboard players set @s test.job_bonus.magic_efficiency 0
 scoreboard players set @s test.job_bonus.divergence 0
-scoreboard players set @s test.job_bonus.hp_regene 0
-scoreboard players set @s test.job_bonus.mp_regene 0
+scoreboard players set @s test.job_bonus.hp_regene.hi 0
+scoreboard players set @s test.job_bonus.hp_regene.lo 0
+scoreboard players set @s test.job_bonus.mp_regene.hi 0
+scoreboard players set @s test.job_bonus.mp_regene.lo 0
 
 data modify storage test: job_work.recalc_queue set from storage test: asset.job.jobs
 

@@ -14,10 +14,14 @@ $execute if data storage test: asset.enemy.$(id).entity run data modify storage 
 $execute if data storage test: asset.enemy.$(id).name run data modify storage test: enemy.name set from storage test: asset.enemy.$(id).name
 $data modify storage test: enemy.data set from storage test: asset.enemy.$(id).data
 
-$execute store result score #enemy test.status.hp_max run data get storage test: asset.enemy.$(id).stats.hp
-scoreboard players operation #enemy test.status.hp = #enemy test.status.hp_max
-$execute store result score #enemy test.status.mp_max run data get storage test: asset.enemy.$(id).stats.mp
-scoreboard players operation #enemy test.status.mp = #enemy test.status.mp_max
+$execute store result score #enemy test.status.hp_max.hi run data get storage test: asset.enemy.$(id).stats.hp.hi
+$execute store result score #enemy test.status.hp_max.lo run data get storage test: asset.enemy.$(id).stats.hp.lo
+scoreboard players operation #enemy test.status.hp.hi = #enemy test.status.hp_max.hi
+scoreboard players operation #enemy test.status.hp.lo = #enemy test.status.hp_max.lo
+$execute store result score #enemy test.status.mp_max.hi run data get storage test: asset.enemy.$(id).stats.mp.hi
+$execute store result score #enemy test.status.mp_max.lo run data get storage test: asset.enemy.$(id).stats.mp.lo
+scoreboard players operation #enemy test.status.mp.hi = #enemy test.status.mp_max.hi
+scoreboard players operation #enemy test.status.mp.lo = #enemy test.status.mp_max.lo
 $execute store result score #enemy test.status.atk.hi run data get storage test: asset.enemy.$(id).stats.atk.hi
 $execute store result score #enemy test.status.atk.lo run data get storage test: asset.enemy.$(id).stats.atk.lo
 $execute store result score #enemy test.status.def.hi run data get storage test: asset.enemy.$(id).stats.def.hi

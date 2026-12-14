@@ -96,9 +96,16 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.def.hi
  scoreboard objectives remove test.status.def.lo
  
- scoreboard objectives remove test.status.hp_max
- scoreboard objectives remove test.status.hp
+ scoreboard objectives remove test.status.hp_max.hi
+ scoreboard objectives remove test.status.hp_max.lo
+ scoreboard objectives remove test.status.hp.hi
+ scoreboard objectives remove test.status.hp.lo
  scoreboard objectives remove test.status.alive
+ scoreboard objectives remove test.hp_display.cur.hi
+ scoreboard objectives remove test.hp_display.cur.lo
+ scoreboard objectives remove test.hp_display.max.hi
+ scoreboard objectives remove test.hp_display.max.lo
+ scoreboard objectives remove test.hp_display.vis
  
  scoreboard objectives remove test.status.crit_rate
  scoreboard objectives remove test.status.crit_damage
@@ -106,30 +113,38 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.effect_damage
  scoreboard objectives remove test.status.magic_efficiency
  
- scoreboard objectives remove test.status.mp_max
- scoreboard objectives remove test.status.mp
+ scoreboard objectives remove test.status.mp_max.hi
+ scoreboard objectives remove test.status.mp_max.lo
+ scoreboard objectives remove test.status.mp.hi
+ scoreboard objectives remove test.status.mp.lo
  
  scoreboard objectives remove test.status.burnout
  scoreboard objectives remove test.magic.wand_bonus
  scoreboard objectives remove test.status.divergence
  
- scoreboard objectives remove test.status.mp_regene
- scoreboard objectives remove test.status.hp_regene
+ scoreboard objectives remove test.status.mp_regene.hi
+ scoreboard objectives remove test.status.mp_regene.lo
+ scoreboard objectives remove test.status.hp_regene.hi
+ scoreboard objectives remove test.status.hp_regene.lo
  
 # バフ/デバフ用
  scoreboard objectives remove test.buff.atk.hi
  scoreboard objectives remove test.buff.atk.lo
  scoreboard objectives remove test.buff.def.hi
  scoreboard objectives remove test.buff.def.lo
- scoreboard objectives remove test.buff.hp_max
- scoreboard objectives remove test.buff.mp_max
+ scoreboard objectives remove test.buff.hp_max.hi
+ scoreboard objectives remove test.buff.hp_max.lo
+ scoreboard objectives remove test.buff.mp_max.hi
+ scoreboard objectives remove test.buff.mp_max.lo
  scoreboard objectives remove test.buff.crit_rate
  scoreboard objectives remove test.buff.crit_damage
  scoreboard objectives remove test.buff.effect_damage
  scoreboard objectives remove test.buff.magic_efficiency
  scoreboard objectives remove test.buff.divergence
- scoreboard objectives remove test.buff.hp_regene
- scoreboard objectives remove test.buff.mp_regene
+ scoreboard objectives remove test.buff.hp_regene.hi
+ scoreboard objectives remove test.buff.hp_regene.lo
+ scoreboard objectives remove test.buff.mp_regene.hi
+ scoreboard objectives remove test.buff.mp_regene.lo
 
  scoreboard objectives remove test.buff.work
 
@@ -140,7 +155,8 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.base.def.hi
  scoreboard objectives remove test.status.base.def.lo
  
- scoreboard objectives remove test.status.base.hp_max
+ scoreboard objectives remove test.status.base.hp_max.hi
+ scoreboard objectives remove test.status.base.hp_max.lo
  
  scoreboard objectives remove test.status.base.crit_rate
  scoreboard objectives remove test.status.base.crit_damage
@@ -148,9 +164,12 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.base.effect_damage
  scoreboard objectives remove test.status.base.magic_efficiency
  
- scoreboard objectives remove test.status.base.mp_max
+ scoreboard objectives remove test.status.base.mp_max.hi
+ scoreboard objectives remove test.status.base.mp_max.lo
  
  scoreboard objectives remove test.status.base.divergence
  
- scoreboard objectives remove test.status.base.mp_regene
- scoreboard objectives remove test.status.base.hp_regene
+ scoreboard objectives remove test.status.base.mp_regene.hi
+ scoreboard objectives remove test.status.base.mp_regene.lo
+ scoreboard objectives remove test.status.base.hp_regene.hi
+ scoreboard objectives remove test.status.base.hp_regene.lo

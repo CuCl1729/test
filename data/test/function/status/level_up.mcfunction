@@ -2,6 +2,7 @@
 # 必要経験値(レベル^2 * 50)を超えていればレベルアップを繰り返す
 # @context 経験値チェック対象のプレイヤー
 # @within
+#   function test:consumable/heal
 #   function test:status/level_up
 #   function test:status/regene/
 

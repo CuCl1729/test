@@ -11,13 +11,10 @@
 
 $scoreboard players set #mp_cost test.job.work $(mp_cost)
 
-scoreboard players set #skill_sufficient test.temporary 0
-execute if score @s test.status.mp >= #mp_cost test.job.work run scoreboard players set #skill_sufficient test.temporary 1
-
+scoreboard players operation #big_x test.temporary = #mp_cost test.job.work
+execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
 execute if score #skill_sufficient test.temporary matches 0 run tellraw @s [{text:"MPが足りません",color:gray}]
 execute if score #skill_sufficient test.temporary matches 0 run return run function test:battle/action/mp_short
-
-scoreboard players operation @s test.status.mp -= #mp_cost test.job.work
 
 scoreboard players set #damage test.fire_damage.hi 0
 scoreboard players set #damage test.fire_damage.lo 0

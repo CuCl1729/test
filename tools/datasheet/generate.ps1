@@ -735,7 +735,8 @@ foreach ($r in $data.enemies) {
     # 負の係数では damage/def_rate の通過倍率が正しく出ない
     if ($col -eq '防御係数' -and $v -match '^\s*-') { Add-Err $tab $n "「防御係数」($v) は0以上にしてください"; continue }
     $key = $EnemyStatCols[$col]; $iv = To-Internal $tab $n $col $v
-    if ($BigStats -contains $key) { $b = Split-Big $tab $n $col $iv; $stats.Add("$($key):{hi:$($b.hi),lo:$($b.lo)}") }
+    # HP・MP の列は最大値(hp_max・mp_max)なので、最大値が大きな数ならこれも組にする
+    if ($BigStats -contains $key -or $BigStats -contains "$($key)_max") { $b = Split-Big $tab $n $col $iv; $stats.Add("$($key):{hi:$($b.hi),lo:$($b.lo)}") }
     else { $stats.Add("$($key):$iv") }
   }
   $exp = Cell $r '経験値'; if ($exp -eq '') { $exp = '0' }

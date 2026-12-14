@@ -13,6 +13,7 @@
 #       ステータス名
 # @within
 #   function test:buff/actor/stat_one
+#   function test:consumable/heal
 #   function test:status/compose
 
 $execute if data storage test: asset.big_stat.$(status) run return run function test:status/passive_big {status:"$(status)"}

@@ -14,6 +14,9 @@ function test:buff/migrate_big/row
 
 data modify storage test: buff_work.mb.stats set from storage test: asset.buff.stats
 execute if data storage test: buff_work.mb.u.eff.refs run function test:buff/migrate_big/ref
+# 今のHP・MPの参照値(asset.buff.stats には無い)
+execute if data storage test: buff_work.mb.u.eff.refs.hp run function test:buff/migrate_big/value {p:"buff_work.mb.u.eff.refs.hp"}
+execute if data storage test: buff_work.mb.u.eff.refs.mp run function test:buff/migrate_big/value {p:"buff_work.mb.u.eff.refs.mp"}
 
 data modify storage test: buff_work.mb.g.units append from storage test: buff_work.mb.u
 function test:buff/migrate_big/unit

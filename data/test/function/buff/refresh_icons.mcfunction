@@ -16,3 +16,5 @@ function test:buff/refresh_icons_loop
 
 execute on passengers if entity @s[tag=hp_display] run data modify entity @s data.buff_icons set value []
 execute on passengers if entity @s[tag=hp_display] if data storage test: buff_work.icons[0] run data modify entity @s data.buff_icons set from storage test: buff_work.icons
+# HPバーは値が変わったときだけ書き直すので、控えを消して次の tick に書き直させる
+execute on passengers if entity @s[tag=hp_display] run scoreboard players reset @s test.hp_display.vis

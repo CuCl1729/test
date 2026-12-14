@@ -9,6 +9,7 @@
 #       ステータス名
 # @within
 #   function test:attack/prepare_damage
+#   function test:consumable/heal
 #   function test:damage/pre_attack
 #   function test:damage/pre_magic
 #   function test:magic/pay

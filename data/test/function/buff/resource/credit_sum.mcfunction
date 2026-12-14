@@ -1,6 +1,6 @@
 #> test:buff/resource/credit_sum
 # 内部。マクロ {i:<宣言された行の添字>}。sum を削りながら、候補と身元の鍵が同じ単位の
-# 「生の」値を 10億を底にした3桁(hi,mid,lo)へ繰り上がり付きで足す。
+# 「生の」値(大きな数)を 10億を底にした3桁(hi,mid,lo)へ繰り上がり付きで足す。
 # 容量で切った値ではなく生の値で足す(切ると別人どうしが偽の同点になる)
 # @input
 #   macro {i}
@@ -19,14 +19,17 @@ execute if data storage test: buff_resource.su.eff.caster_uuid run data modify s
 execute if data storage test: buff_resource.su.eff.caster_uuid run data modify storage test: buff_resource.cmp.uuid set from storage test: buff_resource.su.eff.caster_uuid
 execute store success score #br_ne test.buff.work run data modify storage test: buff_resource.cmp set from storage test: buff_resource.ckey
 
-scoreboard players set #br_v test.buff.work 0
-$execute if score #br_ne test.buff.work matches 0 store result score #br_v test.buff.work run data get storage test: buff_resource.su.eff.effects[$(i)].value
-execute if score #br_v test.buff.work matches ..-1 run scoreboard players set #br_v test.buff.work 0
-
-scoreboard players operation #br_vl test.buff.work = #br_v test.buff.work
-scoreboard players operation #br_vl test.buff.work %= #br_e9 test.buff.work
-scoreboard players operation #br_vh test.buff.work = #br_v test.buff.work
-scoreboard players operation #br_vh test.buff.work /= #br_e9 test.buff.work
+# 値は大きな数 hi×10000 + lo(負は0)。10億を底にした下の桁は (hi mod 100000)×10000 + lo、上の桁は hi ÷ 100000
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+$execute if score #br_ne test.buff.work matches 0 run function test:buff/resource/value {p:"buff_resource.su.eff.effects[$(i)].value"}
+scoreboard players set #br_e5 test.buff.work 100000
+scoreboard players operation #br_vl test.buff.work = #b test.big.hi
+scoreboard players operation #br_vl test.buff.work %= #br_e5 test.buff.work
+scoreboard players operation #br_vl test.buff.work *= #10000 test.constant
+scoreboard players operation #br_vl test.buff.work += #b test.big.lo
+scoreboard players operation #br_vh test.buff.work = #b test.big.hi
+scoreboard players operation #br_vh test.buff.work /= #br_e5 test.buff.work
 
 # 下の桁は足しても最大 1,999,999,998 なので、繰り上げる前でも int32 に収まる
 scoreboard players operation #br_lo test.buff.work += #br_vl test.buff.work

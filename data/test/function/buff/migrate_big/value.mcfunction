@@ -6,7 +6,9 @@
 #       storage test: の中の場所
 # @within
 #   function test:buff/migrate_big/ref_one
+#   function test:buff/migrate_big/row
 #   function test:buff/migrate_big/row_one
+#   function test:buff/migrate_big/unit
 $execute if data storage test: $(p).hi run return 0
 $execute store result score #big_x test.temporary run data get storage test: $(p)
 function test:big/from_int

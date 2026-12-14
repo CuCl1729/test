@@ -8,14 +8,14 @@
 #   function test:battle/action/skill_cast/apply_projectile
 #   function test:battle/action/skill_cast/apply_self
 
-execute store result score #cost test.status.mp run data get storage test: magic.player.cost
+execute store result score #pay_cost test.temporary run data get storage test: magic.player.cost
 function test:status/refresh {status:"magic_efficiency"}
 scoreboard players operation #cost test.status.magic_efficiency = @s test.status.magic_efficiency
 
-scoreboard players operation #cost test.status.mp += @s test.status.burnout
-execute if score @s test.status.mp < #cost test.status.mp run return fail
-scoreboard players operation @s test.status.mp -= #cost test.status.mp
-scoreboard players operation #cost test.status.mp *= #10 test.constant
-scoreboard players operation #cost test.status.mp /= #cost test.status.magic_efficiency
-scoreboard players operation @s test.status.burnout += #cost test.status.mp
+scoreboard players operation #pay_cost test.temporary += @s test.status.burnout
+scoreboard players operation #big_x test.temporary = #pay_cost test.temporary
+execute unless function test:status/mp/spend run return fail
+scoreboard players operation #pay_cost test.temporary *= #10 test.constant
+scoreboard players operation #pay_cost test.temporary /= #cost test.status.magic_efficiency
+scoreboard players operation @s test.status.burnout += #pay_cost test.temporary
 return 1

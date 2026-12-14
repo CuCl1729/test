@@ -8,7 +8,9 @@
 # @context ターン制の戦闘中のプレイヤー
 # @input
 #   macro {battle}
-# @within function test:status/gear
+# @within
+#   function test:consumable/heal
+#   function test:status/gear
 
 data remove storage test: status_gear.saved
 $execute as @e[tag=battle_marker,scores={test.battle.id=$(battle)},limit=1] run data modify storage test: status_gear.saved set from entity @s data.turn.actor_weapon

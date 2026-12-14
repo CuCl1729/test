@@ -5,7 +5,9 @@
 # @input
 #   macro {status}
 #       ステータス名
-# @within function test:status/gear/one
+# @within
+#   function test:consumable/heal
+#   function test:status/gear/one
 data modify storage test: status_gear.ex.refs set value [{hi:0,lo:0}]
 $execute store result storage test: status_gear.ex.refs[0].hi int 1 run scoreboard players get @s test.status.base.$(status).hi
 $execute store result storage test: status_gear.ex.refs[0].lo int 1 run scoreboard players get @s test.status.base.$(status).lo

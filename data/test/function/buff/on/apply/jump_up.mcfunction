@@ -8,7 +8,7 @@
 
 # 新形式の正本があるときは、この1件の件数ではなく正本の合計で入れ直す
 # (#buff_stacks はこの呼び出しで選ばれた段の数で、いまの総量ではない)
-execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:4} run return run function test:buff/native/reconcile
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5} run return run function test:buff/native/reconcile
 
 scoreboard players operation #jump_up test.buff.work = #buff_stacks test.buff.work
 $scoreboard players set #jump_up_per test.buff.work $(per_stack)

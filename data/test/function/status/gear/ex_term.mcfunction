@@ -4,6 +4,8 @@
 # @input
 #   macro {i, v, c}
 #       参照の通し番号 / v: 参照値(元の部品そのまま) / c: 係数
-# @within function test:status/gear/ex_pct
+# @within
+#   function test:consumable/heal
+#   function test:status/gear/ex_pct
 $data modify storage test: buff_eval.arg.refs.r$(i) set value $(v)
 $data modify storage test: buff_eval.arg.terms append value {stat:"r$(i)",percent:$(c)}
