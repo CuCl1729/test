@@ -209,13 +209,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `attack_hit_buff`, the `curse` / `rally` gimmicks and `equip/effect/apply_buff`. A projectile can hit after its owner
     has left, so `magic/projectile/cast` stores a snapshot with `last_refs` (`buff/from/snap`) as `data.buff_from`.
     User functions run from a buff event never inherit it.
-  - The ledger (oh_my_dat `.test.buff_state = {version:3, next_seq, ledger}`) keeps every stack apart: its source key,
+  - The ledger (oh_my_dat `.test.buff_state = {version:4, next_seq, ledger}`) keeps every stack apart: its source key,
     caster, order, values frozen at grant (`buff/prepare`, caster stats from `buff/actor/reference`) and its own time.
     Past `max_stacks` the oldest stacks are pushed out (their `expire` runs before the new `apply`). `.test.buff` is only
     a display copy. Saves from before the ledger are converted once by `buff/migrate`. It writes straight to the
-    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers. A version 2 ledger
-    (from before big stats) is converted once by `buff/migrate_big`, called from `buff/migrate`. It turns each frozen
-    big-stat add value and `refs` into `{hi, lo}`.
+    ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers. A version 2 or 3 ledger
+    (from before the current big stats) is converted once by `buff/migrate_big`, called from `buff/migrate`. It turns each
+    frozen big-stat add value and `refs` into `{hi, lo}`. Making another stat big bumps the version.
   - Stats: `status/compose` = (passive + Σadd) × (1 + Σm), passive = gear cache + job + level bonus (`status/passive`).
     `buff/runtime/commit_one` writes `test.buff.<stat>`, `test.buff.m.<stat>` and the effective `test.status.<stat>`.
   - Events are queued and drained FIFO outside operations (`buff/events/`), one call per event and row with the
@@ -1185,7 +1185,8 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `test.temporary`: `add`, `sub`, `mul_pct` (`#big_p` %, up to ±200000), `div_int` (`#big_p` 1..214748, remainder
   `#big_r`), `cmp` (returns −1/0/1), `from_int` (`#big_x`), `to_int` (saturating), `mul_int` (`#big_x` × `#big_y`, exact),
   `text` / `text_int` (`storage test: big.text`, commas, value ÷ 100). The per-element damage `test.<el>_damage.hi/.lo`
-  uses it, and so does `atk`. HP, MP, def and regene are being moved next.
+  uses it, and so do `atk` and `def`. HP, MP and regene are being moved next. `damage/def_rate` reads def as hi/lo in one
+  `compute` (def ÷ 100 = hi × 100 + lo ÷ 100); a negative def, or one with no `.hi` yet, counts as 0.
   A stat is big when `init/scoreboard` declares `test.status.base.<stat>.hi`. The generator then lists it in
   `asset.big_stat`, and its equipment `<stat>_add` in `asset.big_add`. For a big stat, these are `.hi`/`.lo` pairs:
   `test.status`, `.base`, `.gear`, `test.buff`, `.buff.flat`, `test.job_bonus`, `test.level_bonus` and

@@ -14,7 +14,10 @@ execute store result score #a test.big.hi run scoreboard players get @s test.sta
 execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo
 function test:big/text
 data modify storage test: loot.stat.atk set from storage test: big.text
-execute store result storage test: loot.stat.def int 1 run scoreboard players get @s test.status.def
+execute store result score #a test.big.hi run scoreboard players get @s test.status.def.hi
+execute store result score #a test.big.lo run scoreboard players get @s test.status.def.lo
+function test:big/text
+data modify storage test: loot.stat.def set from storage test: big.text
 execute store result storage test: loot.stat.crit_rate int 1 run scoreboard players get @s test.status.crit_rate
 execute store result storage test: loot.stat.crit_damage int 1 run scoreboard players get @s test.status.crit_damage
 

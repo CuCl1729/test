@@ -214,7 +214,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.atk.hi dummy
  scoreboard objectives add test.status.atk.lo dummy
  
- scoreboard objectives add test.status.def dummy
+ scoreboard objectives add test.status.def.hi dummy
+ scoreboard objectives add test.status.def.lo dummy
  
  scoreboard objectives add test.status.hp_max dummy
  scoreboard objectives add test.status.hp dummy
@@ -252,7 +253,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.base.atk.hi dummy
  scoreboard objectives add test.status.base.atk.lo dummy
  
- scoreboard objectives add test.status.base.def dummy
+ scoreboard objectives add test.status.base.def.hi dummy
+ scoreboard objectives add test.status.base.def.lo dummy
  
  scoreboard objectives add test.status.base.hp_max dummy
  
@@ -274,7 +276,8 @@ scoreboard objectives add test.vanilla_exp dummy
 # (実効値への反映は test:status/compose。台帳が合計を書く)。レジストリは test:init/asset/buff/buffs
  scoreboard objectives add test.buff.atk.hi dummy
  scoreboard objectives add test.buff.atk.lo dummy
- scoreboard objectives add test.buff.def dummy
+ scoreboard objectives add test.buff.def.hi dummy
+ scoreboard objectives add test.buff.def.lo dummy
  scoreboard objectives add test.buff.hp_max dummy
  scoreboard objectives add test.buff.mp_max dummy
  scoreboard objectives add test.buff.crit_rate dummy
@@ -301,7 +304,8 @@ scoreboard objectives add test.vanilla_exp dummy
 # (「習得済み魔法」と同じ理由。職業を増やしてもobjectiveを足さずに済む。レジストリはtest:init/asset/job/)
  scoreboard objectives add test.job_bonus.atk.hi dummy
  scoreboard objectives add test.job_bonus.atk.lo dummy
- scoreboard objectives add test.job_bonus.def dummy
+ scoreboard objectives add test.job_bonus.def.hi dummy
+ scoreboard objectives add test.job_bonus.def.lo dummy
  scoreboard objectives add test.job_bonus.hp_max dummy
  scoreboard objectives add test.job_bonus.mp_max dummy
  scoreboard objectives add test.job_bonus.crit_rate dummy
@@ -314,7 +318,8 @@ scoreboard objectives add test.vanilla_exp dummy
 # プレイヤーレベルによる共通の成長(test:status/level_bonus。.level は組み直したときのレベル)
  scoreboard objectives add test.level_bonus.atk.hi dummy
  scoreboard objectives add test.level_bonus.atk.lo dummy
- scoreboard objectives add test.level_bonus.def dummy
+ scoreboard objectives add test.level_bonus.def.hi dummy
+ scoreboard objectives add test.level_bonus.def.lo dummy
  scoreboard objectives add test.level_bonus.hp_max dummy
  scoreboard objectives add test.level_bonus.mp_max dummy
  scoreboard objectives add test.level_bonus.crit_rate dummy
@@ -335,7 +340,8 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.equip.atk_add.hi dummy
  scoreboard objectives add test.equip.atk_add.lo dummy
  scoreboard objectives add test.equip.atk_m dummy
- scoreboard objectives add test.equip.def_add dummy
+ scoreboard objectives add test.equip.def_add.hi dummy
+ scoreboard objectives add test.equip.def_add.lo dummy
  scoreboard objectives add test.equip.def_m dummy
  scoreboard objectives add test.equip.hp_max_add dummy
  scoreboard objectives add test.equip.hp_max_m dummy

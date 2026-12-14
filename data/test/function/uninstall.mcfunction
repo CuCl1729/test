@@ -93,7 +93,8 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.atk.hi
  scoreboard objectives remove test.status.atk.lo
  
- scoreboard objectives remove test.status.def
+ scoreboard objectives remove test.status.def.hi
+ scoreboard objectives remove test.status.def.lo
  
  scoreboard objectives remove test.status.hp_max
  scoreboard objectives remove test.status.hp
@@ -118,7 +119,8 @@ scoreboard objectives remove test.def.coefficient
 # バフ/デバフ用
  scoreboard objectives remove test.buff.atk.hi
  scoreboard objectives remove test.buff.atk.lo
- scoreboard objectives remove test.buff.def
+ scoreboard objectives remove test.buff.def.hi
+ scoreboard objectives remove test.buff.def.lo
  scoreboard objectives remove test.buff.hp_max
  scoreboard objectives remove test.buff.mp_max
  scoreboard objectives remove test.buff.crit_rate
@@ -135,7 +137,8 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.base.atk.hi
  scoreboard objectives remove test.status.base.atk.lo
  
- scoreboard objectives remove test.status.base.def
+ scoreboard objectives remove test.status.base.def.hi
+ scoreboard objectives remove test.status.base.def.lo
  
  scoreboard objectives remove test.status.base.hp_max
  

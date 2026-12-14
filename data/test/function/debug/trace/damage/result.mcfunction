@@ -6,7 +6,11 @@
 
 execute if score #crit_hit test.temporary matches 1 run tellraw @a [{text:"[ダメージ] ",color:gold},{selector:"@s"},{text:"  会心 ",color:gray},{score:{name:"#crit_roll",objective:"test.temporary"},color:white},{text:" ≦ ",color:gray},{score:{name:"#damage",objective:"test.status.crit_rate"},color:white},{text:" → 発生",color:yellow}]
 execute if score #crit_hit test.temporary matches 0 run tellraw @a [{text:"[ダメージ] ",color:gold},{selector:"@s"},{text:"  会心 ",color:gray},{score:{name:"#crit_roll",objective:"test.temporary"},color:white},{text:" > ",color:gray},{score:{name:"#damage",objective:"test.status.crit_rate"},color:white},{text:" → なし",color:gray}]
-tellraw @a [{text:"  防御: ",color:gray},{text:"DEF "},{score:{name:"@s",objective:"test.status.def"},color:white},{text:" / 貫通合計 "},{score:{name:"#pene_total",objective:"test.temporary"},color:white},{text:" / 有効貫通 "},{score:{name:"#effective_pene",objective:"test.temporary"},color:white},{text:"% / 通過倍率 "},{score:{name:"#def_pass",objective:"test.temporary"},color:white},{text:"%"}]
+# 防御力は大きな数なので、見せる文字(100で割った値)にしてから出す
+execute store result score #a test.big.hi run scoreboard players get @s test.status.def.hi
+execute store result score #a test.big.lo run scoreboard players get @s test.status.def.lo
+function test:big/text
+tellraw @a [{text:"  防御: ",color:gray},{text:"DEF "},{storage:"test:",nbt:"big.text",interpret:true,color:white},{text:" / 貫通合計 "},{score:{name:"#pene_total",objective:"test.temporary"},color:white},{text:" / 有効貫通 "},{score:{name:"#effective_pene",objective:"test.temporary"},color:white},{text:"% / 通過倍率 "},{score:{name:"#def_pass",objective:"test.temporary"},color:white},{text:"%"}]
 # 属性ごとのダメージは大きな数なので、見せる文字(100で割った値)にしてから出す
 function test:debug/trace/damage/element {type:"physics"}
 function test:debug/trace/damage/element {type:"fire"}

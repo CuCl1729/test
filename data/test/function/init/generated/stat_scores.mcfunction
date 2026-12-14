@@ -14,8 +14,10 @@ scoreboard objectives add test.buff.flat.atk.lo dummy
 scoreboard objectives add test.status.gear.atk.hi dummy
 scoreboard objectives add test.status.gear.atk.lo dummy
 scoreboard objectives add test.buff.m.def dummy
-scoreboard objectives add test.buff.flat.def dummy
-scoreboard objectives add test.status.gear.def dummy
+scoreboard objectives add test.buff.flat.def.hi dummy
+scoreboard objectives add test.buff.flat.def.lo dummy
+scoreboard objectives add test.status.gear.def.hi dummy
+scoreboard objectives add test.status.gear.def.lo dummy
 scoreboard objectives add test.buff.m.hp_max dummy
 scoreboard objectives add test.buff.flat.hp_max dummy
 scoreboard objectives add test.status.gear.hp_max dummy
@@ -44,7 +46,7 @@ scoreboard objectives add test.buff.m.hp_regene dummy
 scoreboard objectives add test.buff.flat.hp_regene dummy
 scoreboard objectives add test.status.gear.hp_regene dummy
 
-data modify storage test: asset.big_stat set value {atk:1b}
-data modify storage test: asset.big_add set value {atk_add:1b}
+data modify storage test: asset.big_stat set value {atk:1b,def:1b}
+data modify storage test: asset.big_add set value {atk_add:1b,def_add:1b}
 
 data modify storage test: asset.buff.stats set value ["atk","def","hp_max","crit_rate","crit_damage","effect_damage","magic_efficiency","mp_max","divergence","mp_regene","hp_regene"]

@@ -11,7 +11,8 @@
 
 scoreboard players set @s test.job_bonus.atk.hi 0
 scoreboard players set @s test.job_bonus.atk.lo 0
-scoreboard players set @s test.job_bonus.def 0
+scoreboard players set @s test.job_bonus.def.hi 0
+scoreboard players set @s test.job_bonus.def.lo 0
 scoreboard players set @s test.job_bonus.hp_max 0
 scoreboard players set @s test.job_bonus.mp_max 0
 scoreboard players set @s test.job_bonus.crit_rate 0

@@ -6,7 +6,8 @@
 scoreboard players set @s test.equip.atk_add.hi 0
 scoreboard players set @s test.equip.atk_add.lo 0
 scoreboard players set @s test.equip.atk_m 0
-scoreboard players set @s test.equip.def_add 0
+scoreboard players set @s test.equip.def_add.hi 0
+scoreboard players set @s test.equip.def_add.lo 0
 scoreboard players set @s test.equip.def_m 0
 scoreboard players set @s test.equip.hp_max_add 0
 scoreboard players set @s test.equip.hp_max_m 0

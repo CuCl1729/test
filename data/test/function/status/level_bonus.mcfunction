@@ -12,7 +12,7 @@ scoreboard players remove #lv test.temporary 1
 execute if score #lv test.temporary matches ..-1 run scoreboard players set #lv test.temporary 0
 
 function test:status/level_bonus_big {stat:"atk"}
-execute store result score @s test.level_bonus.def run data get storage test: asset.level_growth.def
+function test:status/level_bonus_big {stat:"def"}
 execute store result score @s test.level_bonus.hp_max run data get storage test: asset.level_growth.hp_max
 execute store result score @s test.level_bonus.mp_max run data get storage test: asset.level_growth.mp_max
 execute store result score @s test.level_bonus.crit_rate run data get storage test: asset.level_growth.crit_rate
@@ -23,7 +23,6 @@ execute store result score @s test.level_bonus.divergence run data get storage t
 execute store result score @s test.level_bonus.hp_regene run data get storage test: asset.level_growth.hp_regene
 execute store result score @s test.level_bonus.mp_regene run data get storage test: asset.level_growth.mp_regene
 
-scoreboard players operation @s test.level_bonus.def *= #lv test.temporary
 scoreboard players operation @s test.level_bonus.hp_max *= #lv test.temporary
 scoreboard players operation @s test.level_bonus.mp_max *= #lv test.temporary
 scoreboard players operation @s test.level_bonus.crit_rate *= #lv test.temporary

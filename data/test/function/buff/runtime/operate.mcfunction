@@ -2,11 +2,11 @@
 # storage test: buff_runtime.arg =
 #   {op:"grant"|"maintain"|"advance"|"remove"|"remove_source"|"clear",
 #    id?,count?,src?,caster?,last_refs?,duration?,step?,initial?}
-#   新形式(buff_state version 3)だけを相手にする、1回ぶんの完結した取引。
+#   新形式(buff_state version 4)だけを相手にする、1回ぶんの完結した取引。
 #   成功: storage test: buff_runtime.result = {ok:1b,events:[受け手を添えた台帳イベントの写し]} で 1
 #   失敗: {ok:0b,error:"<理由>",events:[]} で 0。途中まで成功した地図は作らない
 #
-#   正本は OhMyDat の .test.buff_state = {version:3,next_seq:1,ledger:[段のまとまり,…]}。
+#   正本は OhMyDat の .test.buff_state = {version:4,next_seq:1,ledger:[段のまとまり,…]}。
 #   .test.buff は表示用の写しで、buff_state があるときは正本ではない。
 #   この単位では利用者の関数・通知・リソース・属性修飾子には一切触らない(ディスパッチは後の単位)
 #
@@ -36,12 +36,12 @@ execute if score #rt_op test.buff.work matches 0 run return run function test:bu
 
 # 読めない版・まだ変換していない旧形式は、何も壊さずに断る(変換器は後の単位)
 data modify storage test: buff_runtime.work.err set value "unsupported_version"
-execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:3} run return run function test:buff/runtime/refuse
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:4} run return run function test:buff/runtime/refuse
 data modify storage test: buff_runtime.work.err set value "migration_required"
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[0] run return run function test:buff/runtime/refuse
 
 # 正本は値の写しで読む(途中で断っても元の正本はそのまま)
-data modify storage test: buff_runtime.work.state set value {version:3,next_seq:1,ledger:[]}
+data modify storage test: buff_runtime.work.state set value {version:4,next_seq:1,ledger:[]}
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state run data modify storage test: buff_runtime.work.state set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
 execute unless data storage test: buff_runtime.work.state.ledger run data modify storage test: buff_runtime.work.state.ledger set value []
 execute unless data storage test: buff_runtime.work.state.next_seq run data modify storage test: buff_runtime.work.state.next_seq set value 1
@@ -119,7 +119,7 @@ function test:buff/runtime/view_loop
 # 他人の参照値を取る間にカーソルが動いているので、受け手へ戻してから保存する。
 # 空になっても version と next_seq は残す(消しても時系列が巻き戻らないようにするため)
 # 正本は途中で欠けた姿を見せないよう、作業側で丸ごと組んでから一度に写す
-data modify storage test: buff_runtime.work.state set value {version:3}
+data modify storage test: buff_runtime.work.state set value {version:4}
 execute store result storage test: buff_runtime.work.state.next_seq int 1 run scoreboard players get #rt_newseq test.buff.work
 data modify storage test: buff_runtime.work.state.ledger set from storage test: buff_ledger.ledger
 function #oh_my_dat:please

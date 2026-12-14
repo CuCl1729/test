@@ -5,6 +5,7 @@
 #   function test:debug/inspect/element
 #   function test:debug/inspect/show
 #   function test:debug/trace/damage/element
+#   function test:debug/trace/damage/result
 #   function test:ui/status/check
 #   function test:ui/status/give_book
 scoreboard players set #big_frac_on test.temporary 1

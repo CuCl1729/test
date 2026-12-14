@@ -7,11 +7,15 @@
 
 tellraw @a[tag=debug_viewer] [{text:"===== ",color:gold},{selector:"@s"},{text:" =====",color:gold}]
 tellraw @a[tag=debug_viewer] [{text:"HP ",color:gray},{score:{name:"@s",objective:"test.status.hp"},color:white},{text:"/",color:gray},{score:{name:"@s",objective:"test.status.hp_max"},color:white},{text:"  MP ",color:gray},{score:{name:"@s",objective:"test.status.mp"},color:white},{text:"/",color:gray},{score:{name:"@s",objective:"test.status.mp_max"},color:white}]
-# 攻撃力は大きな数なので、見せる文字(100で割った値)にしてから出す
+# 攻撃力と防御力は大きな数なので、見せる文字(100で割った値)にしてから出す
 execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi
 execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo
 function test:big/text
-tellraw @a[tag=debug_viewer] [{text:"ATK ",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:white},{text:"  DEF ",color:gray},{score:{name:"@s",objective:"test.status.def"},color:white},{text:"  会心率 ",color:gray},{score:{name:"@s",objective:"test.status.crit_rate"},color:white},{text:"/10000  会心ダメージ ",color:gray},{score:{name:"@s",objective:"test.status.crit_damage"},color:white}]
+data modify storage test: debug_inspect.atk set from storage test: big.text
+execute store result score #a test.big.hi run scoreboard players get @s test.status.def.hi
+execute store result score #a test.big.lo run scoreboard players get @s test.status.def.lo
+function test:big/text
+tellraw @a[tag=debug_viewer] [{text:"ATK ",color:gray},{storage:"test:",nbt:"debug_inspect.atk",interpret:true,color:white},{text:"  DEF ",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:white},{text:"  会心率 ",color:gray},{score:{name:"@s",objective:"test.status.crit_rate"},color:white},{text:"/10000  会心ダメージ ",color:gray},{score:{name:"@s",objective:"test.status.crit_damage"},color:white}]
 tellraw @a[tag=debug_viewer] [{text:"def.pene ",color:gray},{score:{name:"@s",objective:"test.def.pene"},color:white},{text:"  def.debuff ",color:gray},{score:{name:"@s",objective:"test.def.debuff"},color:white},{text:"  def.coefficient ",color:gray},{score:{name:"@s",objective:"test.def.coefficient"},color:white}]
 
 tellraw @a[tag=debug_viewer] {text:"属性(ダメージ / 耐性 / 貫通 / デバフ / 増加率)",color:gray}
@@ -26,7 +30,11 @@ function test:debug/inspect/element {type:"earth",label:"土"}
 execute unless entity @s[type=player] store result score #a test.big.hi run scoreboard players get @s test.status.base.atk.hi
 execute unless entity @s[type=player] store result score #a test.big.lo run scoreboard players get @s test.status.base.atk.lo
 execute unless entity @s[type=player] run function test:big/text
-execute unless entity @s[type=player] run tellraw @a[tag=debug_viewer] [{text:"基礎値: ATK ",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:white},{text:"  DEF ",color:gray},{score:{name:"@s",objective:"test.status.base.def"},color:white},{text:"  HP最大 ",color:gray},{score:{name:"@s",objective:"test.status.base.hp_max"},color:white},{text:"  会心率 ",color:gray},{score:{name:"@s",objective:"test.status.base.crit_rate"},color:white},{text:"  会心ダメージ ",color:gray},{score:{name:"@s",objective:"test.status.base.crit_damage"},color:white}]
+execute unless entity @s[type=player] run data modify storage test: debug_inspect.atk set from storage test: big.text
+execute unless entity @s[type=player] store result score #a test.big.hi run scoreboard players get @s test.status.base.def.hi
+execute unless entity @s[type=player] store result score #a test.big.lo run scoreboard players get @s test.status.base.def.lo
+execute unless entity @s[type=player] run function test:big/text
+execute unless entity @s[type=player] run tellraw @a[tag=debug_viewer] [{text:"基礎値: ATK ",color:gray},{storage:"test:",nbt:"debug_inspect.atk",interpret:true,color:white},{text:"  DEF ",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:white},{text:"  HP最大 ",color:gray},{score:{name:"@s",objective:"test.status.base.hp_max"},color:white},{text:"  会心率 ",color:gray},{score:{name:"@s",objective:"test.status.base.crit_rate"},color:white},{text:"  会心ダメージ ",color:gray},{score:{name:"@s",objective:"test.status.base.crit_damage"},color:white}]
 execute unless entity @s[type=player] run tellraw @a[tag=debug_viewer] [{text:"data: ",color:gray},{nbt:"data",entity:"@s",color:white}]
 
 # バフはOhMyDatの個別ストレージ(test.buff)にある

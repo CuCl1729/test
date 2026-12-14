@@ -16,9 +16,14 @@ const REMOVED = [
   // 攻撃力と、その合計に入る取り分(乗率 test.buff.m.atk と test.equip.atk_m は32bitのまま)
   { stage: 4, name: 'test\\.(?:status(?:\\.base|\\.gear)?|buff(?:\\.flat)?|job_bonus|level_bonus)\\.atk' },
   { stage: 4, name: 'test\\.equip\\.atk_add' },
+  // 防御力と、その合計に入る取り分(test.def.coefficient / pene / debuff と乗率は32bitのまま)
+  { stage: 4, name: 'test\\.(?:status(?:\\.base|\\.gear)?|buff(?:\\.flat)?|job_bonus|level_bonus)\\.def' },
+  { stage: 4, name: 'test\\.equip\\.def_add' },
 ];
 const RE = new RegExp(`(?:${REMOVED.map(r => r.name).join('|')})(?![._A-Za-z0-9])`, 'g');
 
+// 自分のスナップショット(古いコードの写し)でだけ走る試しのケースは、古い名前を使ってよい
+const FROZEN = ['bignum-spike4a-cases.txt'];
 const ROOT = path.resolve(__dirname, '..', '..');
 const DEFAULT_V = 'C:/Users/cifat/.codex/visualizations/2026/11/05/01a1a974-656c-78d1-a0aa-9e0630c3c37f/magic-expansion/verification';
 const V = process.argv[2] || DEFAULT_V;
@@ -27,7 +32,7 @@ const walk = (d, out = []) => { if (!fs.existsSync(d)) return out; for (const e 
 const targets = [
   ...walk(path.join(ROOT, 'data')).filter(f => /\.(mcfunction|json)$/.test(f)),
   path.join(ROOT, 'tools', 'datasheet', 'generate.ps1'),
-  ...(fs.existsSync(V) ? fs.readdirSync(V).filter(f => /-cases\.txt$/.test(f)).map(f => path.join(V, f)) : []),
+  ...(fs.existsSync(V) ? fs.readdirSync(V).filter(f => /-cases\.txt$/.test(f) && !FROZEN.includes(f)).map(f => path.join(V, f)) : []),
 ];
 if (!fs.existsSync(V)) console.warn(`(Codex のケースは見ていない: ${V} が無い)`);
 

@@ -20,7 +20,8 @@ scoreboard players operation @n[tag=summoned] test.status.atk.hi = #enemy test.s
 scoreboard players operation @n[tag=summoned] test.status.atk.lo = #enemy test.status.atk.lo
 scoreboard players operation @n[tag=summoned] test.status.crit_damage = #enemy test.status.crit_damage
 scoreboard players operation @n[tag=summoned] test.status.crit_rate = #enemy test.status.crit_rate
-scoreboard players operation @n[tag=summoned] test.status.def = #enemy test.status.def
+scoreboard players operation @n[tag=summoned] test.status.def.hi = #enemy test.status.def.hi
+scoreboard players operation @n[tag=summoned] test.status.def.lo = #enemy test.status.def.lo
 scoreboard players operation @n[tag=summoned] test.status.divergence = #enemy test.status.divergence
 scoreboard players operation @n[tag=summoned] test.status.effect_damage = #enemy test.status.effect_damage
 scoreboard players operation @n[tag=summoned] test.status.hp_max = #enemy test.status.hp_max
@@ -39,7 +40,8 @@ scoreboard players operation @n[tag=summoned] test.def.pene = #enemy test.def.pe
 # バフ/デバフを乗せ降ろしする土台として基礎値をそのまま控えておく(test:status/compose が使う)
 scoreboard players operation @n[tag=summoned] test.status.base.atk.hi = #enemy test.status.atk.hi
 scoreboard players operation @n[tag=summoned] test.status.base.atk.lo = #enemy test.status.atk.lo
-scoreboard players operation @n[tag=summoned] test.status.base.def = #enemy test.status.def
+scoreboard players operation @n[tag=summoned] test.status.base.def.hi = #enemy test.status.def.hi
+scoreboard players operation @n[tag=summoned] test.status.base.def.lo = #enemy test.status.def.lo
 scoreboard players operation @n[tag=summoned] test.status.base.hp_max = #enemy test.status.hp_max
 scoreboard players operation @n[tag=summoned] test.status.base.mp_max = #enemy test.status.mp_max
 scoreboard players operation @n[tag=summoned] test.status.base.crit_rate = #enemy test.status.crit_rate
