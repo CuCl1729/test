@@ -19,7 +19,7 @@
 #                  (=貫通・デバフは重ねるほど1%あたりの効果が大きくなる、他のバフと逆の性質)。
 #                  coefficientは貫通値が0なら②が0になるため通過倍率に影響しない=
 #                  「相手の貫通・デバフにどれだけ強いか」だけを表す
-# ③は 生DEF を100で割った商と余りに分けて掛ける(途中が32bitを超えないように)。#pene_total と #effective_pene はダメージログが読む
+# 生DEFが負なら0として計算する(通過倍率は100を超えない)。③は 生DEF を100で割った商と余りに分けて掛ける(途中が32bitを超えないように)。#pene_total と #effective_pene はダメージログが読む
 scoreboard players operation #pene_total test.temporary = #damage test.def.pene
 scoreboard players operation #pene_total test.temporary += @s test.def.debuff
 scoreboard players operation #victim test.def.coefficient = @s test.def.coefficient
@@ -27,9 +27,9 @@ execute store success score #big_ok test.temporary store result score #effective
 # 合計貫通値 ×100 が32bitを超えたとき(失敗すると0が入る): 正なら上限の100、負なら十分に大きな負(通過倍率はほぼ0になる)
 execute if score #big_ok test.temporary matches 0 if score #pene_total test.temporary matches 1.. run scoreboard players set #effective_pene test.temporary 100
 execute if score #big_ok test.temporary matches 0 if score #pene_total test.temporary matches ..0 run scoreboard players set #effective_pene test.temporary -21474836
-execute store success score #big_ok test.temporary store result score #def_pass test.temporary run compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:mul","inputs":[{"type":"minecraft:score","target":"this","score":"test.def.coefficient"},100]},"right":{"type":"minecraft:add","inputs":[{"type":"minecraft:score","target":"this","score":"test.def.coefficient"},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_div","left":{"type":"minecraft:score","target":"this","score":"test.status.def"},"right":100},{"type":"minecraft:sub","left":100,"right":{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#effective_pene"},"score":"test.temporary"}}]},{"type":"minecraft:floor_div","left":{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:score","target":"this","score":"test.status.def"},"right":100},{"type":"minecraft:sub","left":100,"right":{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#effective_pene"},"score":"test.temporary"}}]},"right":100}]}}
+execute store success score #big_ok test.temporary store result score #def_pass test.temporary run compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:mul","inputs":[{"type":"minecraft:score","target":"this","score":"test.def.coefficient"},100]},"right":{"type":"minecraft:add","inputs":[{"type":"minecraft:score","target":"this","score":"test.def.coefficient"},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_div","left":{"type":"minecraft:max","inputs":[0,{"type":"minecraft:score","target":"this","score":"test.status.def"}]},"right":100},{"type":"minecraft:sub","left":100,"right":{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#effective_pene"},"score":"test.temporary"}}]},{"type":"minecraft:floor_div","left":{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:max","inputs":[0,{"type":"minecraft:score","target":"this","score":"test.status.def"}]},"right":100},{"type":"minecraft:sub","left":100,"right":{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#effective_pene"},"score":"test.temporary"}}]},"right":100}]}}
 # 失敗したとき: 割る側(残存防御 + coefficient)が32bitを超えたなら、割られる側(coefficient×100)の方が小さいので答えは0。
-# 割る側が0のとき(防御が負など)も0にする
+# 割る側が0のとき(防御も係数も0)も0にする
 # shortcut: coefficient が 21474836 を超えると coefficient×100 が収まらず、100 にする。そこまで大きい係数を使うようになったら割合で計算し直す
 execute if score #big_ok test.temporary matches 0 run scoreboard players set #def_pass test.temporary 0
 execute if score #big_ok test.temporary matches 0 if score @s test.def.coefficient matches 21474837.. run scoreboard players set #def_pass test.temporary 100

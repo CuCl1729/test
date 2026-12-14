@@ -722,6 +722,8 @@ foreach ($r in $data.enemies) {
   foreach ($col in $EnemyStatCols.Keys) {
     $v = Cell $r $col
     if ($v -eq '') { if ($col -eq 'HP') { Add-Err $tab $n '「HP」が空です'; continue }; $v = '0' }
+    # 負の係数では damage/def_rate の通過倍率が正しく出ない
+    if ($col -eq '防御係数' -and $v -match '^\s*-') { Add-Err $tab $n "「防御係数」($v) は0以上にしてください"; continue }
     $stats.Add("$($EnemyStatCols[$col]):$(To-Internal $tab $n $col $v)")
   }
   $exp = Cell $r '経験値'; if ($exp -eq '') { $exp = '0' }
