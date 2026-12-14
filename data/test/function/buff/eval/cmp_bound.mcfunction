@@ -1,7 +1,10 @@
 #> test:buff/eval/cmp_bound
-# a2..a12(大きさ)とc0..c4(境界の桁)を非破壊で比較する。差を取って繰り上げ処理に通し、
-# 最上位桁が負なら「以下」、0以上かつどれかの桁が非0なら「真に超える」
-# @within function test:buff/eval/finish
+# 自動生成: tools/bignum/gen-eval.cjs。直接編集しない(生成元を直して再生成する)
+# a2..a12(大きさ)とc0..c6(境界の桁)を非破壊で比較する。差を取って繰り上げ処理に通し、
+# 最上位桁が負なら「以下」、0以上かつどれかの桁が非0なら「真に超える」(#be_gt=1)
+# @within
+#   function test:buff/eval/cap
+#   function test:buff/eval/finish
 
 scoreboard players operation #be_b2 test.buff.work = #be_a2 test.buff.work
 scoreboard players operation #be_b3 test.buff.work = #be_a3 test.buff.work
@@ -20,6 +23,8 @@ scoreboard players operation #be_a3 test.buff.work -= #be_c1 test.buff.work
 scoreboard players operation #be_a4 test.buff.work -= #be_c2 test.buff.work
 scoreboard players operation #be_a5 test.buff.work -= #be_c3 test.buff.work
 scoreboard players operation #be_a6 test.buff.work -= #be_c4 test.buff.work
+scoreboard players operation #be_a7 test.buff.work -= #be_c5 test.buff.work
+scoreboard players operation #be_a8 test.buff.work -= #be_c6 test.buff.work
 
 function test:buff/eval/propagate
 

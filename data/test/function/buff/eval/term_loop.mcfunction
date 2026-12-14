@@ -1,4 +1,5 @@
 #> test:buff/eval/term_loop
+# 自動生成: tools/bignum/gen-eval.cjs。直接編集しない(生成元を直して再生成する)
 # work.termsを先頭から1件ずつ消費する(ledger/fold_loopと同じ消費ループの型)
 # @within
 #   function test:buff/eval/run
