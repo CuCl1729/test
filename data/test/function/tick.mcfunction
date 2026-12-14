@@ -1,6 +1,8 @@
 #> test:tick
 # HPの得点が /scoreboard などで直に書かれた・aliveの得点がまだ無い相手の test.status.alive を、どの処理が読むより先にそろえる
+# 大きな数にする前の得点を持つ相手(ログインし直した人・読み込まれた敵)を、どの処理が読むより先に移す
 # @within tag/function minecraft:tick
+function test:big/migrate/tick
 execute as @e[scores={test.status.hp.hi=..2147483647}] unless entity @s[scores={test.status.hp.hi=1..,test.status.alive=1}] unless entity @s[scores={test.status.hp.hi=0,test.status.hp.lo=1..,test.status.alive=1}] unless entity @s[scores={test.status.hp.hi=0,test.status.hp.lo=0,test.status.alive=0}] run function test:status/hp/sync
 
 

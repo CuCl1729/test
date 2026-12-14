@@ -4,7 +4,9 @@
 # HP・MPの回復・消耗の行(kind:"heal" / "damage")の value、eff.refs の参照値(大きな数のステータスと今のHP・MP)。
 # もう {hi,lo} のものはそのまま(何度呼んでも同じ)。version 5 なら何もしない(ステータスを大きな数にするたびに version を上げる)
 # @context 受け手(OhMyDat は受け手を指していること)
-# @within function test:buff/migrate
+# @within
+#   function test:big/migrate/
+#   function test:buff/migrate
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:2} unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:3} unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:4} run return 0
 
 data modify storage test: buff_work.mb set value {groups:[],out:[]}

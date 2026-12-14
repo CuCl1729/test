@@ -1198,6 +1198,10 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `execute store success` and a fallback.
   An objective that doesn't exist only fails that one line at run time, so after renaming one run
   `node tools/bignum/check-old-names.cjs` (its `REMOVED` table lists the old names; 0 lines expected).
+- **Saves from before the big numbers** are converted once by `big/migrate/`, run from `load` and from the top of
+  `tick` for every entity that still holds the old `test.status.hp`. Each old score becomes `.hi`/`.lo` unless `.hi`
+  is already set, then it is reset. Players are rebuilt (`job/refresh_bonus`) and ledgers go to version 5. Only that
+  folder may name the old objectives. They stay in the world for offline players, and `uninstall` removes them.
 - **Alive** is `test.status.alive` (1 while HP ≥ 1, else 0), never an HP range. Every HP write is followed by
   `test:status/hp/sync` (as that entity), which also clamps HP below 0 to 0; the first line of `tick` syncs anything
   written directly (`/scoreboard`) or missing `alive`.

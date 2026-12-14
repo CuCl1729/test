@@ -4,6 +4,7 @@
 # 持っているときは組み直さない(手番の始めの test:battle/turn_start_player で組み直される)
 # @context プレイヤー
 # @within
+#   function test:big/migrate/
 #   function test:job/reset/run
 #   function test:job/skill/unlock
 #   function test:load

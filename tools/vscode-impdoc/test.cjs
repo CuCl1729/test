@@ -126,8 +126,8 @@ const applyPlan = (plan, newId) => {
   const made = new Set(), seen = [];
   for (const f of all) if (f.path.endsWith('.mcfunction')) for (const l of f.text.split(/\r?\n/)) {
     const m = l.match(/scoreboard objectives add (\S+)/); if (m) made.add(m[1]);
-    // 古い名前を消す後片付けの行は、作られていない名前を指してよい
-    if (/^scoreboard objectives remove /.test(l)) continue;
+    // 古い名前を消す後片付けの行と、古いワールドの得点を大きな数へ移す test:big/migrate/ は、作られていない名前を指してよい
+    if (/^scoreboard objectives remove /.test(l) || /[\\/]function[\\/]big[\\/]migrate[\\/]/.test(f.path)) continue;
     for (const s of core.slots(l)) if (s.type === 'objective' && s.name) seen.push(s.name);
   }
   assert.ok(seen.length > 1000);

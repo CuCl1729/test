@@ -1,6 +1,7 @@
 #> test:big/from_int
 # 32bitの整数 #big_x test.temporary を大きな数にして #a に入れる
 # @within
+#   function test:big/migrate/split
 #   function test:buff/migrate_big/value
 #   function test:buff/resource/value_int
 #   function test:consumable/heal

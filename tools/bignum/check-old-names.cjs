@@ -23,18 +23,22 @@ const REMOVED = [
   { stage: 4, name: 'test\\.status\\.(?:hp|mp)' },
   { stage: 4, name: 'test\\.(?:status(?:\\.base|\\.gear)?|buff(?:\\.flat)?|job_bonus|level_bonus)\\.(?:hp_max|mp_max|hp_regene|mp_regene)' },
   { stage: 4, name: 'test\\.equip\\.(?:hp_max|mp_max|hp_regene|mp_regene)_add' },
+  // HPバーの控え(.hi / .lo にした)
+  { stage: 4, name: 'test\\.hp_display\\.(?:cur|max)' },
 ];
 const RE = new RegExp(`(?:${REMOVED.map(r => r.name).join('|')})(?![._A-Za-z0-9])`, 'g');
 
-// 自分のスナップショット(古いコードの写し)でだけ走る試しのケースは、古い名前を使ってよい
-const FROZEN = ['bignum-spike4a-cases.txt'];
+// 古い名前を使ってよいケース: 自分のスナップショット(古いコードの写し)でだけ走る試しと、古い得点を作って移す試し
+const FROZEN = ['bignum-spike4a-cases.txt', 'bignum-upgrade-cases.txt'];
 const ROOT = path.resolve(__dirname, '..', '..');
+// 古いワールドの得点を移す所(test:big/migrate/)だけは古い名前を書く
+const MIGRATION_DIR = path.join(ROOT, 'data', 'test', 'function', 'big', 'migrate') + path.sep;
 const DEFAULT_V = 'C:/Users/cifat/.codex/visualizations/2026/11/05/01a1a974-656c-78d1-a0aa-9e0630c3c37f/magic-expansion/verification';
 const V = process.argv[2] || DEFAULT_V;
 
 const walk = (d, out = []) => { if (!fs.existsSync(d)) return out; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
 const targets = [
-  ...walk(path.join(ROOT, 'data')).filter(f => /\.(mcfunction|json)$/.test(f)),
+  ...walk(path.join(ROOT, 'data')).filter(f => /\.(mcfunction|json)$/.test(f) && !f.startsWith(MIGRATION_DIR)),
   path.join(ROOT, 'tools', 'datasheet', 'generate.ps1'),
   ...(fs.existsSync(V) ? fs.readdirSync(V).filter(f => /-cases\.txt$/.test(f) && !FROZEN.includes(f)).map(f => path.join(V, f)) : []),
 ];
