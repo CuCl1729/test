@@ -9,6 +9,7 @@
 #       原石の種類(asset.ore.<id>)・レア度(1〜5)・段階(0 なら原石、1以上なら前処理の機械で加工途中の原石)
 # @within
 #   function test:item/ore/give_chunk
+#   function test:item/refresh/k/ore
 #   function test:machine/pre/product
 
 $execute unless data storage test: asset.ore.$(id) run return 0
@@ -26,6 +27,7 @@ execute if data storage test: ore_work{rare:3} run data modify storage test: loo
 execute if data storage test: ore_work{rare:4} run data modify storage test: loot.item.components."minecraft:custom_name".color set value "dark_purple"
 execute if data storage test: ore_work{rare:5} run data modify storage test: loot.item.components."minecraft:custom_name".color set value "gold"
 
+function test:item/ver/stamp
 $scoreboard players set #ore_build_stage test.temporary $(stage)
 execute if score #ore_build_stage test.temporary matches ..0 run return 1
 $execute unless data storage test: asset.ore_stage.s$(stage) run return run function test:debug/log {msg:"原石: 段階 $(stage) を作る前処理の機械がありません"}

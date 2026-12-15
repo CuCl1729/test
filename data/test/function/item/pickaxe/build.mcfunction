@@ -31,4 +31,5 @@ data modify storage test: loot.item.components."minecraft:unbreakable" set value
 data modify storage test: loot.item.components."minecraft:tooltip_display" set value {hidden_components:["minecraft:can_break","minecraft:tool","minecraft:unbreakable","minecraft:attribute_modifiers"]}
 
 $function test:item/pickaxe/lore with storage test: asset.pickaxe.$(id)
+function test:item/ver/stamp
 return 1

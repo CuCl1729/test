@@ -1,5 +1,5 @@
 #> test:consumable/lore/self_buff
-# 「▲ <バフの名前> x<段数>」の1行を描く(使った人に付く)
+# 「(バフのアイコン) <バフの名前> x<段数>」の1行を描く(使った人に付く)
 # (バフの名前は init/asset/buff/buffs のレジストリから引く)
 # @input
 #   macro {id, stacks}
@@ -7,7 +7,7 @@
 # @within function test:item/weapon/lore/consumable_effect
 
 function test:item/weapon/lore/line_begin
-data modify storage test: lore_work.line append value {text:"▲ ",color:"gold"}
+data modify storage test: lore_work.line append value {text:"\uE078 ",color:"gold"}
 data modify storage test: lore_work.line append value {text:"",color:"gold"}
 $data modify storage test: lore_work.line[-1].text set from storage test: asset.buff.types[{id:"$(id)"}].label
 data modify storage test: lore_work.line append value {text:" x",color:"gray"}

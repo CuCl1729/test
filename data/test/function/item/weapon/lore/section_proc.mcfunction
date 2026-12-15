@@ -7,7 +7,7 @@
 
 data modify storage test: loot.item.components."minecraft:lore" append value [{text:""}]
 function test:item/weapon/lore/line_begin
-data modify storage test: lore_work.line append value {text:"✦ ",color:"light_purple"}
+data modify storage test: lore_work.line append value {text:"\uE074 ",color:"light_purple"}
 data modify storage test: lore_work.line append value {text:"自動発動",color:"gray"}
 function test:item/weapon/lore/commit
 

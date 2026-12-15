@@ -348,6 +348,8 @@ function Mp-Text($v) { ([decimal]$v / 100).ToString('#,0.##', [Globalization.Cul
 . (Join-Path $toolDir 'buff-effects.ps1')
 
 function Esc([string]$s) { return $s.Replace('\', '\\').Replace('"', '\"').Replace("`r", '\r').Replace("`n", '\n').Replace("`t", '\t') }
+# アイコンの列: セルの \uE000(リソースパックの文字)は SNBT の書き方のまま残す(Esc だと \\uE000 になって壊れる)
+function Esc-Icon([string]$s) { return (Esc $s) -replace '\\\\u([0-9A-Fa-f]{4})', '\u$1' }
 function Json-Str([string]$s) { return (ConvertTo-Json -InputObject $s -Compress) }
 # 任意の「説明」列を、宣言の末尾に足す ,desc:"…"(空なら何も足さない)。Dialog のボタンのポインタの説明になる
 function Desc-Field([string]$d) { if ($d -eq '') { return '' } return ",desc:`"$(Esc $d)`"" }
@@ -425,7 +427,7 @@ foreach ($r in $data.stats) {
   $statSeen[$t] = $true
   $icon = Cell $r 'アイコン'; $label = Cell $r '名前'; $color = Cell $r '色'; $unit = Cell $r '単位'
   if ($icon -eq '' -or $label -eq '' -or $color -eq '') { Add-Err $tab $n '「アイコン」「名前」「色」は空にできません' }
-  $statDisplay.Add("{type:`"$t`",icon:`"$(Esc $icon)`",label:`"$(Esc $label)`",color:`"$color`",unit:`"$(Esc $unit)`"}")
+  $statDisplay.Add("{type:`"$t`",icon:`"$(Esc-Icon $icon)`",label:`"$(Esc $label)`",color:`"$color`",unit:`"$(Esc $unit)`"}")
   $StatLabel[$t] = @{ label = $label; color = $color; unit = $unit }
 
   $roll = Cell $r '抽選値'; $weapon = Cell $r '武器'; $grow = Cell $r '成長'
@@ -1044,7 +1046,7 @@ foreach ($r in $data.magic_values) {
     if (-not $dOk -or $dParsed -le 0) { Add-Err $tab $n "要素「dash」の params の distance ($dDist) は0より大きい数値にしてください" }
   }
   $ps = @($params.Keys | ForEach-Object { "$($_):$(Snbt-Value $params[$_])" }) -join ','
-  $magicDecls.Add("data modify storage test: asset.magic.$($magicReg[$id].list)[{id:`"$id`"}] merge value {cost:$cost,params:{$ps}}")
+  $magicDecls.Add("data modify storage test: asset.magic.$($magicReg[$id].list)[{id:`"$id`"}] merge value {cost:$cost,params:{$ps}$(Desc-Field (Cell $r '説明'))}")
   $magicValueParams[$id] = $params
 }
 foreach ($id in $magicReg.Keys) { if (-not $magicSeen.ContainsKey($id)) { Add-Err $Tabs.magic_values 0 "要素「$id」の行がありません(すべての要素に コスト と params が要ります)" } }
@@ -1894,6 +1896,15 @@ foreach ($t in @('machine_cores','machine_inputs','machine_outputs')) {
 # 全部同じ種類のときだけ機械が完成する。種類で処理速度(%)・副産物の確率に足す値(%)・1回の燃料の量(%、100で1回分)が変わる。
 # アイテムは asset.machine_item.casing_<id>(kind "place")として出し、ブロックのルートテーブルで同じものを落とす
 $blockLoot = [ordered]@{}   # data/minecraft 配下の相対パス => JSON(筐体と鉱脈の鉱石ブロック)
+# アイテムの版(init/asset/item/version)。工場で壊した機械の部品は、item/machine/build で作るもの(test:item/ver/stamp で版が付く)と
+# 重なるよう同じ ver を持つ(JSON の数は byte になるので、custom_data は SNBT の文字列で書いて int にする)。手書きの dropper / dispenser のルートテーブルも同じ版でなければエラーにする
+$ItemVerMatch = [regex]::Match((Read-Fn 'init\asset\item\version.mcfunction'), '(?m)^scoreboard players set #item_ver test\.constant (\d+)')
+if (-not $ItemVerMatch.Success) { Add-Err 'init/asset/item/version' 0 '#item_ver test.constant を設定する行がありません' }
+$ItemVer = if ($ItemVerMatch.Success) { [int]$ItemVerMatch.Groups[1].Value } else { 0 }
+foreach ($hb in @('dropper', 'dispenser')) {
+  $hp = Join-Path $repoRoot "data\minecraft\loot_table\blocks\$hb.json"
+  if (-not ([IO.File]::ReadAllText($hp, [Text.Encoding]::UTF8) -match "ver:$ItemVer\b")) { Add-Err "data/minecraft/loot_table/blocks/$hb.json" 0 "custom_data に ver:$ItemVer がありません(アイテムの版を上げたら、手書きのこのルートテーブルも同じ版にする)" }
+}
 $casings = [ordered]@{}
 $casingDecls = New-Object System.Collections.Generic.List[string]
 $casingBlocks = @{}
@@ -1952,7 +1963,7 @@ foreach ($cid in $casings.Keys) {
                 {
                   "type": "minecraft:set_components",
                   "components": {
-                    "minecraft:custom_data": {"test": {"machine_item": "casing_$cid"}},
+                    "minecraft:custom_data": "{test:{machine_item:\"casing_$cid\",ver:$ItemVer}}",
                     "minecraft:custom_name": {"text": $(Json-Str $c.name), "italic": false}
                   }
                 }

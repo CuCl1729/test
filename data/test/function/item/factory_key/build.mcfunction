@@ -7,3 +7,4 @@
 
 data remove storage test: loot.item
 data modify storage test: loot.item set value {id:"minecraft:clock",components:{"minecraft:custom_data":{test:{right_click:true,factory_key:1b}},"minecraft:custom_name":{text:"工場の鍵",italic:false},"minecraft:item_model":"minecraft:trial_key","minecraft:consumable":{consume_seconds:100000,animation:"none"}}}
+function test:item/ver/stamp

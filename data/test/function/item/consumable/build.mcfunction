@@ -17,5 +17,6 @@ $data modify storage test: loot.item.components."minecraft:custom_data" set valu
 data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"",italic:false,color:"green"}
 $data modify storage test: loot.item.components."minecraft:custom_name".text set from storage test: asset.consumable.$(id).name
 
+function test:item/ver/stamp
 function test:item/weapon/lore/render
 return 1

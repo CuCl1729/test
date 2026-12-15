@@ -5,6 +5,7 @@
 #   function test:craft/custom/out/machine_egg
 #   function test:craft/custom/out/rune
 #   function test:craft/custom/out/station_egg
+#   function test:item/refresh/k/egg
 
 data modify storage test: loot.item.components."minecraft:tooltip_display".hidden_components append value "attribute_modifiers"
 data modify storage test: loot.item.components."minecraft:tooltip_display".hidden_components append value "weapon"

@@ -8,3 +8,4 @@
 
 data remove storage test: loot.item
 data modify storage test: loot.item set value {id:"minecraft:recovery_compass",components:{"minecraft:custom_data":{test:{right_click:true,scanner:1b}},"minecraft:custom_name":{text:"観測鏡",italic:false},"minecraft:item_model":"minecraft:spyglass","minecraft:max_stack_size":1,"minecraft:consumable":{consume_seconds:100000,animation:"spyglass"},"minecraft:attribute_modifiers":[{type:"minecraft:entity_interaction_range",id:"test:scanner",amount:-64.0d,operation:"add_value",slot:"mainhand",display:{type:"hidden"}}]}}
+function test:item/ver/stamp

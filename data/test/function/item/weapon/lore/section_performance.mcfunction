@@ -6,7 +6,7 @@ function test:item/weapon/lore/header {title:"性能"}
 
 # 射程
 execute if data storage test: lore_work.data.weapon[{type:"reach"}] run function test:item/weapon/lore/line_begin
-execute if data storage test: lore_work.data.weapon[{type:"reach"}] run data modify storage test: lore_work.line append value {text:"➹ ",color:"white"}
+execute if data storage test: lore_work.data.weapon[{type:"reach"}] run data modify storage test: lore_work.line append value {text:"\uE070 ",color:"white"}
 execute if data storage test: lore_work.data.weapon[{type:"reach"}] run data modify storage test: lore_work.line append value {text:"射程 ",color:"gray"}
 execute if data storage test: lore_work.data.weapon[{type:"reach"}] run data modify storage test: lore_work.n set from storage test: lore_work.data.weapon[{type:"reach"}].value
 execute if data storage test: lore_work.data.weapon[{type:"reach"}] run function test:item/weapon/lore/num
@@ -23,7 +23,7 @@ function test:item/weapon/lore/damage_line with storage test: loot.table.element
 
 # 杖の魔法ダメージ増加
 execute if data storage test: lore_work.data.magic_damage_bonus run function test:item/weapon/lore/line_begin
-execute if data storage test: lore_work.data.magic_damage_bonus run data modify storage test: lore_work.line append value {text:"✧ ",color:"light_purple"}
+execute if data storage test: lore_work.data.magic_damage_bonus run data modify storage test: lore_work.line append value {text:"\uE071 ",color:"light_purple"}
 execute if data storage test: lore_work.data.magic_damage_bonus run data modify storage test: lore_work.line append value {text:"魔法ダメージ ",color:"gray"}
 execute if data storage test: lore_work.data.magic_damage_bonus run data modify storage test: lore_work.line append value {text:"+",color:"aqua"}
 execute if data storage test: lore_work.data.magic_damage_bonus run data modify storage test: lore_work.n set from storage test: lore_work.data.magic_damage_bonus

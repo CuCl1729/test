@@ -386,6 +386,26 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `storage test: loot.substatus_max` and `test:loot/roll_substatus_type`.
   - Item lore is never edited line by line: `test:item/weapon/lore/render` rebuilds the whole lore from
     `custom_data` on creation and on every level-up. Add lore by extending that renderer.
+- **Item versions** (`item/ver/`, `item/refresh/`): players' existing items follow updates of the distributed map.
+  - Every item the pack builds carries `custom_data.test.ver` = `#item_ver test.constant`, set by `item/ver/stamp` in each
+    builder (before the lore render where there is one). The version lives in `init/asset/item/version`.
+  - `item/refresh/run {ender}` puts every item with an older `ver` back into the same slot, count kept. It covers the
+    inventory, armor, off hand and cursor, plus the ender chest when `ender` is 1, and prints `<n>個の持ち物をアップデートしました`.
+    It runs from `cache/update` (ender 0), on login (`tick`, before `battle/rejoin`) and at the end of `test:load` (ender 1).
+  - What it does depends on the kind (`item/refresh/kind`):
+    - Kinds that can be built from an id (material, ore, coin, rune, consumable, tools, seeds, machine parts, eggs,
+      the factory key, the scanner) are rebuilt whole through `craft/custom/out/<kind>` or their builder.
+    - Weapons, armor, accessories and magic keep their data and name. `item/ver/upgrade` runs `item/ver/migrate/v<k>`
+      for each later version, then the lore is rebuilt.
+    - Tokens and UI items are left alone.
+  - To later rebuild them, new weapons keep `test.weapon_id`, armor and accessories `equip.id`, and magic `test.build` (the
+    table's element order).
+  - **When a change alters the data or look of items players already hold, bump `#item_ver`.** Add
+    `item/ver/migrate/v<n>` for it (an empty file when the rebuild alone is enough), and update the `ver` in the
+    hand-written `dropper` / `dispenser` loot tables. The generator writes it into the casing tables and errors when
+    those two differ. Loot-table custom_data with a number is written as an SNBT string (`"{test:{…,ver:1}}"`), because a
+    JSON number becomes a byte and wouldn't stack with the int `ver`.
+  - Debug menu アイテム: 今すぐ作り直す (`debug/item_refresh`, every item regardless of version) and 手に持ったアイテムの版.
 - **Game data is generated from a Google Sheet** by `tools/datasheet/generate.ps1`
   (PowerShell 5.1; run `generate.cmd`, or `generate.cmd -Offline` to use `tools/datasheet/data/*.csv`).
   **Balance numbers belong in the sheet, not in function literals** — when adding a feature with tunable
@@ -815,8 +835,16 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - The build is per player: oh_my_dat `test.magic_table.build` (element ids, up to 27). `magic/table/calc` builds from
     `storage test: magic_table.build`; `load` copies the player's list there and sets `#mt_ok`.
   - The screen shows the last action's result, a preview item (`magic/table/preview`, hover for the lore), the build
-    (`、`-separated, element colors) and whether it can be made. Buttons: 作成する (only when it can), 外す (a screen of
-    `× <要素>` buttons) and 全て消去 (only with a build), then every known element in registry order (adds it at the end).
+    on one line (icon + name in the element's color; a link gets ` → ` on both sides) and whether it can be made.
+  - Buttons, 4 columns of width 110:
+    - row 1: 作成する, 外す (a screen of `× <icon> <要素>` buttons) and 全て消去, always shown and dark gray when they can't
+      do anything; then the filter すべて
+    - row 2: one filter per kind (`magic/table/filter {k}`, oh_my_dat `test.magic_table.filter`; the chosen one is yellow)
+    - then every known element, kind by kind in `asset.magic.kinds` order (only the chosen kind when filtered). A press
+      adds it at the end; the tooltip is the element's `desc` (the 魔法の数値 tab's 説明) and its kind.
+  - Kinds (`asset.magic.kinds` in `init/asset/magic/types`: 形 / 修飾 / つなぎ / 効果) come from each element's `kind`, not
+    its `role` (範囲 is a modifier by role but also works alone, so it is listed as 形). Each kind has its own icon frame.
+  - Icons are resource-pack glyphs (`icon:""` in the registries). See "Resource pack" below.
   - Every button first checks for a table within 6 (`magic/table/near`). 作成する drops the item at the player's feet
     (`loot.context` "give") and empties the build.
   - There is no naming slot: players rename the made magic on an anvil.
@@ -1197,10 +1225,15 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 ## UI conventions specific to this game version
 
 - **Keep all player-facing text as short as possible** — item lore, chat messages, button/item names,
-  GUI titles. Prefer a compact label + value over a sentence (e.g. `自動使用: 3回ごと`, `✚ HP回復 20%+10`,
+  GUI titles. Prefer a compact label + value over a sentence (e.g. `自動使用: 3回ごと`, `<回復のアイコン> HP回復 20%+10`,
   `命中時50%: 毒 x1`, event names like `被ダメージ時`), and don't explain in lore what the item name or
   the station already makes obvious (e.g. how/where to socket a rune). When adding new text, match the
   length of the existing lore lines rather than writing full explanations.
+- **Resource pack** (`resourcepack/`, outside `data/`, so the data pack ignores it): font glyphs in the private-use
+  area (U+E000…), white pixel art colored by the text's `color`. Write them in SNBT as `""`. The art lives in
+  `tools/icons/icons.cjs`. `node tools/icons/build.cjs` regenerates the PNG, the fonts and `pack.mcmeta`; `--install`
+  copies the pack to `versions/1.20.5/resourcepacks/resources`. Never edit the generated files. `tools/icons/ICON-MAP.md`
+  lists every code point and where it is used. Without the pack, the icons show as boxes.
 
 - **Every action-bar message is written as `execute store success score @s test.ui.bar_shown run title @s
   actionbar …`.** `tick` → `ui/status/` writes the MP display to the action bar every tick. A plain `title … actionbar`

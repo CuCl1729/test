@@ -1,5 +1,5 @@
 #> test:consumable/lore/heal
-# 「✚ HP回復 20%+10」の1行を描く(0の方は出さない)
+# 「(回復のアイコン) HP回復 20%+10」の1行を描く(0の方は出さない)
 # @input
 #   macro {label, percent, flat}
 #       "HP" / "MP"、percent/flat: 回復量
@@ -12,7 +12,7 @@ $scoreboard players set #lore_heal_pct test.temporary $(percent)
 $scoreboard players set #lore_heal_flat test.temporary $(flat)
 
 function test:item/weapon/lore/line_begin
-data modify storage test: lore_work.line append value {text:"✚ ",color:"green"}
+data modify storage test: lore_work.line append value {text:"\uE077 ",color:"green"}
 $data modify storage test: lore_work.line append value {text:"$(label)回復 ",color:"gray"}
 
 $execute if score #lore_heal_pct test.temporary matches 1.. run data modify storage test: lore_work.n set value $(percent)

@@ -9,9 +9,10 @@ execute unless function test:magic/table/near run return fail
 function #oh_my_dat:please
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build[0] run return run function test:magic/table/open
 function test:ui/dialog/begin {title:"外す要素"}
-data modify storage test: ui_work.dlg.columns set value 3
+data modify storage test: ui_work.dlg.columns set value 4
 data modify storage test: magic_table.q set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build
 data modify storage test: magic_table.d set value {i:0}
 function test:magic/table/drop_loop
+data modify storage test: ui_work.dlg.actions[].width set value 110
 data modify storage test: ui_work.dlg.back set value {label:"戻る",cmd:"function test:magic/table/open"}
 return run function test:ui/dialog/show

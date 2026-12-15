@@ -19,13 +19,13 @@
 
 data remove storage test: asset.buff.types
 
-data modify storage test: asset.buff.types append value {id:"atk_up",label:"攻撃力上昇",color:"gold",icon:{text:" ▲",color:"gold"},kind:"buff"}
-data modify storage test: asset.buff.types append value {id:"poison",label:"毒",color:"dark_green",icon:{text:" ☠",color:"dark_green"},kind:"debuff"}
+data modify storage test: asset.buff.types append value {id:"atk_up",label:"攻撃力上昇",color:"gold",icon:{text:" \uE030",color:"gold"},kind:"buff"}
+data modify storage test: asset.buff.types append value {id:"poison",label:"毒",color:"dark_green",icon:{text:" \uE050",color:"dark_green"},kind:"debuff"}
 
 # 移動速度・ジャンプ強度を上げるバフ。ステータスではなく自分の名前付き属性修飾子(test:speed_up/test:jump_up)を
 # 使う(test:buff/native/reconcile が段の合計に合わせて入れ直し、他の移動速度・ジャンプ効果には触れない)
-data modify storage test: asset.buff.types append value {id:"speed_up",label:"加速",color:"aqua",icon:{text:" ►",color:"aqua"},kind:"buff"}
-data modify storage test: asset.buff.types append value {id:"jump_up",label:"跳躍",color:"green",icon:{text:" ↑",color:"green"},kind:"buff"}
+data modify storage test: asset.buff.types append value {id:"speed_up",label:"加速",color:"aqua",icon:{text:" \uE031",color:"aqua"},kind:"buff"}
+data modify storage test: asset.buff.types append value {id:"jump_up",label:"跳躍",color:"green",icon:{text:" \uE032",color:"green"},kind:"buff"}
 
 # 「防御」行動を選んだときに自分へ付与する
-data modify storage test: asset.buff.types append value {id:"guard",label:"防御",color:"aqua",icon:{text:" 防",color:"aqua"},kind:"buff"}
+data modify storage test: asset.buff.types append value {id:"guard",label:"防御",color:"aqua",icon:{text:" \uE033",color:"aqua"},kind:"buff"}

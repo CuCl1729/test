@@ -25,6 +25,8 @@ execute if data storage test: {loot:{rare:3}} run data modify storage test: loot
 execute if data storage test: {loot:{rare:4}} run data modify storage test: loot.item.components."minecraft:custom_name"[0].color set value dark_purple
 execute if data storage test: {loot:{rare:5}} run data modify storage test: loot.item.components."minecraft:custom_name"[0].color set value gold
 # レア度は名前の色のほかに数でも持つ(鍛冶台の合成で高い方を取るため)
+# 元の宣言の id(今後の版の移し替えで作り直すときに使う)
+$data modify storage test: loot.item.components."minecraft:custom_data".test.weapon_id set value "$(material)"
 execute if data storage test: loot.rare run data modify storage test: loot.item.components."minecraft:custom_data".rare set from storage test: loot.rare
 
 scoreboard players set #level test.status.level 0

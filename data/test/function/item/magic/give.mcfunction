@@ -16,6 +16,10 @@ data modify storage test: loot.item.components.minecraft:custom_data.test merge 
 
 execute store result storage test: loot.item.components.minecraft:custom_data.test.cost int 1 run scoreboard players get #cost test.temporary
 
+# 魔法台で並べた順(今後の版の移し替えで作り直すときに使う)
+data modify storage test: loot.item.components.minecraft:custom_data.test.build set from storage test: magic_table.build
+function test:item/ver/stamp
+
 function test:item/magic/set_lore
 
 function test:loot/give

@@ -3,6 +3,9 @@
 # @within function test:init/
 function test:init/asset/generated/config
 
+# アイテムの版(古いアイテムを今の形にする仕組み。test:item/refresh/run)
+function test:init/asset/item/version
+
 # 武器の宣言はスプレッドシートから生成している(tools/datasheet/generate.ps1)
 function test:init/asset/generated/weapons
 

@@ -4,7 +4,7 @@
 #   function test:item/weapon/lore/special_actions_loop
 execute unless data storage test: lore_work.act_q[0] run return 0
 function test:item/weapon/lore/line_begin
-data modify storage test: lore_work.line append value {text:"✹ ",color:"gold"}
+data modify storage test: lore_work.line append value {text:"\uE072 ",color:"gold"}
 data modify storage test: lore_work.line append value {text:"範囲攻撃(右クリック) ",color:"gray"}
 data modify storage test: lore_work.n set from storage test: lore_work.act_q[0].angle
 function test:item/weapon/lore/num

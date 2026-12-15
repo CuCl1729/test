@@ -21,4 +21,5 @@ $data modify storage test: loot.item.components."minecraft:item_model" set from 
 $data modify storage test: loot.item.components."minecraft:custom_data".test set from storage test: asset.material.$(id).data
 data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"",italic:false}
 $data modify storage test: loot.item.components."minecraft:custom_name".text set from storage test: asset.material.$(id).name
+function test:item/ver/stamp
 return 1

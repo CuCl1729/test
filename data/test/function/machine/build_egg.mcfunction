@@ -14,3 +14,4 @@ $data modify storage test: loot.item.components.entity_data set value {id:"armor
 data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"",italic:false}
 $data modify storage test: loot.item.components."minecraft:custom_name".text set from storage test: asset.machine.$(id).name
 $data modify storage test: loot.item.components."minecraft:custom_data" set value {test:{egg:"machine:$(id)"}}
+function test:item/ver/stamp

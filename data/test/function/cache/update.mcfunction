@@ -9,6 +9,8 @@ execute if data entity @s Inventory[].components."minecraft:custom_data".test.or
 execute if data entity @s Inventory[].components."minecraft:custom_data".test.fish_token run function test:fish/token/convert
 # 育ちきった作物の目印をバニラの作物に変える(同じ理由でここで行う)
 execute if data entity @s Inventory[].components."minecraft:custom_data".test.crop_token run function test:crop/token/convert
+# 古い版の持ち物を今の版にする(同じ理由でここで行う。エンダーチェストはログインと /reload のときだけ)
+function test:item/refresh/run {ender:0}
 
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data set from entity @s
 

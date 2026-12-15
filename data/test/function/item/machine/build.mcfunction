@@ -19,4 +19,5 @@ data modify storage test: loot.item.components."minecraft:custom_name" set value
 $data modify storage test: loot.item.components."minecraft:custom_name".text set from storage test: asset.machine_item.$(id).name
 
 $execute if data storage test: asset.machine_item.$(id){kind:"wrench"} run function test:item/machine/build_wrench
+function test:item/ver/stamp
 return 1

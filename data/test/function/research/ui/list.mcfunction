@@ -15,6 +15,7 @@ function test:ui/dialog/begin {title:"研究"}
 function test:research/knowledge_lore
 data modify storage test: ui_work.dlg.body set value [{type:"minecraft:plain_message",contents:{text:"",extra:[]}},{type:"minecraft:plain_message",contents:""}]
 data modify storage test: ui_work.dlg.body[0].contents.extra set from storage test: research_work.klore
+data modify storage test: ui_work.dlg.body[0].contents.extra prepend value {text:" ",color:"aqua"}
 data modify storage test: ui_work.dlg.body[1].contents set from storage test: research_work.ksp
 execute if data storage test: ui_work.notice run data modify storage test: ui_work.dlg.body prepend value {type:"minecraft:plain_message",contents:""}
 execute if data storage test: ui_work.notice run data modify storage test: ui_work.dlg.body[0].contents set from storage test: ui_work.notice

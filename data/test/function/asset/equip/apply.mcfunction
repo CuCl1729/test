@@ -14,6 +14,10 @@ data remove storage test: loot.item
 $data modify storage test: loot.item.id set from storage test: asset.equip.items.$(id).item
 $data modify storage test: loot.item.components set from storage test: asset.equip.items.$(id).components
 data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+# 元の宣言の id(今後の版の移し替えで作り直すときに使う)
+$data modify storage test: loot.item.components."minecraft:custom_data".equip.id set value "$(id)"
+# アクセサリーは数で効果の数が決まるので重ねない
+execute if data storage test: loot.item.components."minecraft:custom_data".equip{slot:"accessory"} run data modify storage test: loot.item.components."minecraft:max_stack_size" set value 1
 
 data modify storage test: loot.substatus_max set from storage test: loot.table.substatus_armor_max
 
@@ -39,5 +43,6 @@ execute if data storage test: {loot:{rare:4}} run scoreboard players set #proc_l
 execute if data storage test: {loot:{rare:5}} run scoreboard players set #proc_left test.temporary 3
 function test:asset/equip/proc_roll_loop
 
+function test:item/ver/stamp
 function test:item/weapon/lore/render
 function test:loot/give

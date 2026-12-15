@@ -7,7 +7,7 @@
 execute unless data storage test: lore_work.desc_queue[0] run return 0
 
 function test:item/weapon/lore/line_begin
-data modify storage test: lore_work.line append value {text:"✹ ",color:"gold"}
+data modify storage test: lore_work.line append value {text:"\uE073 ",color:"gold"}
 data modify storage test: lore_work.line append value {text:"",color:"gray"}
 data modify storage test: lore_work.line[-1].text set from storage test: lore_work.desc_queue[0].desc
 function test:item/weapon/lore/commit

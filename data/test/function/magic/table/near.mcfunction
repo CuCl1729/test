@@ -7,6 +7,7 @@
 #   function test:magic/table/craft
 #   function test:magic/table/drop
 #   function test:magic/table/drop_list
+#   function test:magic/table/filter
 #   function test:magic/table/open
 
 execute if entity @e[type=interaction,tag=magic_table_i,distance=..6] run return 1

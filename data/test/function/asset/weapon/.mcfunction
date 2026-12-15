@@ -12,6 +12,7 @@ data modify storage test: loot.item.components.minecraft:attack_range set value 
 function test:action/material/apply
 execute if score #material_invalid test.temporary matches 1 run return 0
 
+function test:item/ver/stamp
 # 性能・特殊効果まで書き終えたcustom_dataから説明文を作る
 function test:item/weapon/lore/render
 

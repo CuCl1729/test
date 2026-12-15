@@ -3,6 +3,7 @@
 # @within
 #   function test:enchant/apply_magic
 #   function test:item/magic/give
+#   function test:item/refresh/k/magic
 #   function test:magic/table/preview
 
 data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"消費MP:"}]

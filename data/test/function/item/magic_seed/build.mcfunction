@@ -18,4 +18,5 @@ $data modify storage test: loot.item.components."minecraft:item_model" set from 
 $data modify storage test: loot.item.components."minecraft:custom_data" set value {test:{magic_seed:"$(id)",right_click:true}}
 data modify storage test: loot.item.components."minecraft:consumable" set value {consume_seconds:100000,animation:"none"}
 $function test:item/magic_seed/name with storage test: asset.magic_crop.$(id)
+function test:item/ver/stamp
 return 1

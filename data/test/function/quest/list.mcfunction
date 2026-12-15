@@ -13,4 +13,4 @@ function test:quest/list_loop
 execute if score #ql_shown test.temporary matches 0 run tellraw @s {text:" 受けているクエストは無い",color:"gray"}
 execute store result score #ql_coin test.temporary run function test:money/coins
 scoreboard players add @s test.money 0
-tellraw @s [{text:" 口座 ",color:"gray"},{score:{name:"@s",objective:"test.money"},color:"yellow"},{text:"G / コイン ",color:"gray"},{score:{name:"#ql_coin",objective:"test.temporary"},color:"yellow"},{text:"G",color:"gray"}]
+tellraw @s [{text:" \uE080 ",color:"gold"},{text:"口座 ",color:"gray"},{score:{name:"@s",objective:"test.money"},color:"yellow"},{text:"G / \uE080 ",color:"gold"},{text:"コイン ",color:"gray"},{score:{name:"#ql_coin",objective:"test.temporary"},color:"yellow"},{text:"G",color:"gray"}]

@@ -19,4 +19,5 @@ data modify storage test: loot.item.components."minecraft:custom_name" set value
 $data modify storage test: loot.item.components."minecraft:custom_name".text set from storage test: asset.gather_tool.$(id).name
 data modify storage test: loot.item.components."minecraft:max_stack_size" set value 1
 $function test:item/gather_tool/lore with storage test: asset.gather_tool.$(id)
+function test:item/ver/stamp
 return 1

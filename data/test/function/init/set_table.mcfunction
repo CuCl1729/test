@@ -8,6 +8,6 @@ function test:init/asset/generated/stats
 
 # 武器の説明文で属性ごとのダメージ式を描くときの表示定義(elemはcustom_data.damageのキー)
 data modify storage test: loot.table.element_display set value \
-[{elem:"physics",icon:"⚔",label:"物理",color:"white"},{elem:"fire",icon:"♨",label:"火",color:"red"},\
-{elem:"water",icon:"≈",label:"水",color:"blue"},{elem:"wood",icon:"♣",label:"木",color:"green"},\
-{elem:"metal",icon:"⚙",label:"金",color:"gray"},{elem:"earth",icon:"▲",label:"土",color:"gold"}]
+[{elem:"physics",icon:"\uE020",label:"物理",color:"white"},{elem:"fire",icon:"\uE021",label:"火",color:"red"},\
+{elem:"water",icon:"\uE022",label:"水",color:"blue"},{elem:"wood",icon:"\uE023",label:"木",color:"green"},\
+{elem:"metal",icon:"\uE024",label:"金",color:"gray"},{elem:"earth",icon:"\uE025",label:"土",color:"gold"}]
