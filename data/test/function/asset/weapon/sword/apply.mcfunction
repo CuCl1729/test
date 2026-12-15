@@ -13,6 +13,8 @@ data modify storage test: loot.substatus_max set from storage test: loot.table.s
 
 $data modify storage test: loot.item.id set from storage test: asset.$(material).item
 $data modify storage test: loot.item.components set from storage test: asset.$(material).components
+# 武器は1個ずつ(木の棒のように重なるアイテムが元でも)
+data modify storage test: loot.item.components."minecraft:max_stack_size" set value 1
 
 execute unless data storage test: loot.item.components."minecraft:custom_data".substatus run data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
 

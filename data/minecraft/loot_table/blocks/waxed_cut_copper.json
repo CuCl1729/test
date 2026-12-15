@@ -18,7 +18,7 @@
                 {
                   "type": "minecraft:set_components",
                   "components": {
-                    "minecraft:custom_data": "{test:{machine_item:\"casing_copper\",ver:1}}",
+                    "minecraft:custom_data": "{test:{machine_item:\"casing_copper\",ver:2}}",
                     "minecraft:custom_name": {"text": "銅の筐体", "italic": false}
                   }
                 }

@@ -18,7 +18,7 @@
                 {
                   "type": "minecraft:set_components",
                   "components": {
-                    "minecraft:custom_data": "{test:{machine_item:\"port_in\",ver:1}}",
+                    "minecraft:custom_data": "{test:{machine_item:\"port_in\",ver:2}}",
                     "minecraft:custom_name": {"text": "搬入口", "italic": false}
                   }
                 }

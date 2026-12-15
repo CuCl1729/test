@@ -5,4 +5,4 @@
 # 番号は tools/datasheet/generate.ps1 も読み、機械の部品のルートテーブルに書く(上げたら生成し直す)
 # @within function test:init/asset/
 
-scoreboard players set #item_ver test.constant 1
+scoreboard players set #item_ver test.constant 2
