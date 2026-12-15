@@ -9,7 +9,7 @@
 #       そのノードが属する職業id
 # @within
 #   function test:job/skill/unlock
-#   function test:job/station/populate_tree_slot
+#   function test:job/ui/tree_item
 
 scoreboard players set #job_skill_ok test.job.work 1
 

@@ -4,6 +4,8 @@
 # @context ステーションのマーカー(test:tickから、プレイヤーが近くにいる間だけ毎tick。実行位置は樽)
 # @within function test:tick
 
+# Jobステーションはメニューの Dialog(test:job/ui/)に移ったので、残っているものを樽ごと消す
+execute if data entity @s data.station{id:"job"} run return run function test:station/job_gone
 execute unless block ~ ~ ~ barrel run return run function test:station/no_barrel with entity @s data.station
 
 # 樽の真下のホッパー(とホッパー付きトロッコ)は、樽の中身(作った結果・ボタン・板ガラス)を吸い出すので取り除く(その場に落とす)
@@ -17,6 +19,7 @@ execute unless entity @s[tag=station_bright] run function test:station/brighten
 
 # 設置した直後・移行した直後は、まだモードに入っていない
 # (空きスロットを埋める印 keep が入る前に置いたもの・入ったものも、ここで入り直す)
+execute if data entity @s data.station{id:"magic"} unless data entity @s data.station{main:"magic/table/tick"} run function test:station/mode_gone
 execute unless data entity @s data.station.keep run function test:station/enter_mode
 
 # モード切り替え(スロット20のボタンを取ったら次のモードへ)。同じtickに前のモードの処理が動かないよう、ここで終える

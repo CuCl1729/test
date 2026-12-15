@@ -28,12 +28,7 @@ data modify storage test: asset.station.enhance set value {name:"強化台",colo
 ]}
 
 data modify storage test: asset.station.magic set value {name:"魔法台",color:"light_purple",icon:"enchanted_book",breakable:1b,modes:[\
-  {id:"craft",label:"作成",icon:"nether_star",main:"magic/crafter/main",enter:"magic/crafter/enter",keep:{s23:1b}},\
-  {id:"research",label:"研究",icon:"knowledge_book",main:"craft/magic/research/main",enter:"craft/magic/research/enter"}\
-]}
-
-data modify storage test: asset.station.job set value {name:"Jobステーション",color:"green",icon:"iron_helmet",modes:[\
-  {id:"skills",label:"職業",icon:"iron_helmet",main:"job/station/main",enter:"job/station/enter"}\
+  {id:"craft",label:"作成",icon:"nether_star",main:"magic/table/tick",enter:"magic/table/enter",keep:{}}\
 ]}
 
 # カスタムクラフター: 作業台のように 3×3 に材料を並べて作る(test:craft/custom/)。材料の枠と結果の枠を持つ専用の画面が要り、
@@ -57,4 +52,4 @@ data modify storage test: asset.station.smith set value {name:"鍛冶台",color:
 ]}
 
 # デバッグメニューの「ステーション」欄に並べる順
-data modify storage test: asset.station_ids set value ["smithy","enhance","magic","job","crafter","enchant","smith"]
+data modify storage test: asset.station_ids set value ["smithy","enhance","magic","crafter","enchant","smith"]

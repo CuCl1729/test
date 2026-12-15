@@ -12,8 +12,10 @@
 #   function test:debug/vein_fix_remove
 #   function test:debug/vein_put
 
-$execute in test:action unless loaded $(x) $(y) $(z) run tellraw @s [{text:"test:action が読み込まれていない ",color:red},{text:"[鉱山を読み込む]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/mine_load {mode:add}"}}]
-$execute in test:turn unless loaded $(x) $(y) $(z) run tellraw @s [{text:"test:turn が読み込まれていない ",color:red},{text:"[鉱山を読み込む]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/mine_load {mode:add}"}}]
+$execute in test:action unless loaded $(x) $(y) $(z) run function test:debug/menu/link {key:"l0",label:"[鉱山を読み込む]",cmd:"function test:debug/mine_load {mode:add}"}
+$execute in test:action unless loaded $(x) $(y) $(z) run tellraw @s [{text:"test:action が読み込まれていない ",color:red},{storage:"test:",nbt:"debug_work.link.l0",interpret:true}]
+$execute in test:turn unless loaded $(x) $(y) $(z) run function test:debug/menu/link {key:"l1",label:"[鉱山を読み込む]",cmd:"function test:debug/mine_load {mode:add}"}
+$execute in test:turn unless loaded $(x) $(y) $(z) run tellraw @s [{text:"test:turn が読み込まれていない ",color:red},{storage:"test:",nbt:"debug_work.link.l1",interpret:true}]
 $execute in test:action unless loaded $(x) $(y) $(z) run return 0
 $execute in test:turn unless loaded $(x) $(y) $(z) run return 0
 return 1

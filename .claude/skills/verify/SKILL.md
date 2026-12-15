@@ -72,10 +72,12 @@ How to drive it:
 - **Positioning.** Teleport, don't walk. `test:action` and `test:turn` are flat oceans with water from y=-59 to
   y=-1, and a player who stops flying sinks. Teleport to y=20 first, run `MC -Fly`, then teleport where you
   need to be. Flying survives later teleports. Look with `facing` and click the center.
-- **Chat buttons** (dialogue, debug menu, `test.talk` choices). Open the chat with `MC -Keys "t"`, take a shot,
-  find the button text, and run `MC -Click x,y`. The chat stays open after a click. The newest line is just
-  above the input bar, and lines are about 18 px apart. When a click has no visible effect, read the log
+- **Chat buttons** (dialogue, `test.talk` choices, a debug tool's [メニュー] link). Open the chat with `MC -Keys "t"`,
+  take a shot, find the button text, and run `MC -Click x,y`. The chat stays open after a click. The newest line is
+  just above the input bar, and lines are about 18 px apart. When a click has no visible effect, read the log
   instead of clicking again.
+- **Dialogs** (the debug menu). `MC -Cmd "/function test:debug/menu"` opens one. Take a shot, find the button, and
+  run `MC -Click x,y`. Most buttons close the dialog; 素材を選んで出す stays open. `{ESC}` works like the bottom button (a page goes back to the index).
 - **Container GUIs** (stations, shop and bank carts). A right click on the target opens the GUI. In a shot,
   slot n of a 27-slot container sits at `(285 + 36*(n%9), 156 + 36*floor(n/9))` in a 856x512 window. Take a
   shot to confirm, because the window size changes these numbers.
@@ -148,9 +150,9 @@ There are no processes to kill. Cleanup means undoing what the run changed in th
   (`chat_select 1`).
 - A magic item (nether star, `custom_data.test.magic`) can only be made at the 魔法台:
   1. `execute positioned <x> <y> <z> run function test:debug/spawn_station {id:"magic"}`.
-  2. Open the station.
-  3. Click slot 2 (投射), then slot 26 (作成).
-  4. The item drops on top of the barrel. Teleport onto it to pick it up.
+  2. Right click the barrel. A Dialog opens.
+  3. Click the 投射 button, an effect button such as 火炎, then 作成する.
+  4. The item drops at your feet and is picked up.
 
   Afterwards, remove the station with `kill @e[tag=station,distance=..1]` at its center, then `setblock … air`.
   Do both from inside that map, because the station's chunk must be loaded.

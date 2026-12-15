@@ -7,11 +7,15 @@
 #   macro {id}
 #       研究のid
 # @within
-#   function test:craft/magic/research/populate_top_slot
 #   function test:research/try
+#   function test:research/ui/detail
+#   function test:research/ui/list_item
 
 $data modify storage test: research_work.def set from storage test: asset.research.$(id)
 data modify storage test: research_work.lore set value []
+# 説明(シートの「研究」タブの「説明」)があれば、条件の行の上に出す
+execute if data storage test: research_work.def.desc run data modify storage test: research_work.lore append value {text:"",italic:false}
+execute if data storage test: research_work.def.desc run data modify storage test: research_work.lore[-1].text set from storage test: research_work.def.desc
 data modify storage test: research_work.missing set value ""
 scoreboard players set #rs_ok test.temporary 1
 scoreboard players set #rs_done test.temporary 0

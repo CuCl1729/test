@@ -36,7 +36,7 @@ data modify storage test: asset.magic.types append value {id:"projectile",label:
 data modify storage test: asset.magic.types append value {id:"aoe",label:"範囲",color:"light_purple",item:"tnt",role:"modifier",conflicts:["self"],effect_categories:["attack","support","modifier"],projectile_events:{hit_entity:1b,hit_block:1b,expire:1b},name:{italic:0b,color:"light_purple",text:"Nova"},folder:"type"}
 # 設置と「つなぎ」(role:"link")。battle:0b はターン制の戦闘のタイプ選択に出さない(戦闘の中では置けず、つなげない)。
 # つなぎはそれ自体は効果を持たず、前後の段の関係(after = 前の段の形態、何が起きたら次の段を始めるか)を決める。
-# 魔法台は組み立て列をつなぎで「段」に区切る(test:magic/crafter/rebuild)
+# 魔法台は組み立て列をつなぎで「段」に区切る(test:magic/table/calc → test:magic/recipe/compile)
 data modify storage test: asset.magic.types append value {id:"place",label:"設置",color:"yellow",item:"lodestone",role:"delivery",conflicts:[],effect_categories:[],battle:0b,name:{italic:0b,color:"yellow",text:"Trap"},folder:"type"}
 data modify storage test: asset.magic.types append value {id:"on_land",label:"着弾で",color:"gray",item:"arrow",role:"link",after:["projectile","beam"],conflicts:[],effect_categories:[],battle:0b,projectile_events:{hit_entity:1b,hit_block:1b,expire:1b},folder:"type"}
 data modify storage test: asset.magic.types append value {id:"on_recast",label:"再使用で",color:"gray",item:"lever",role:"link",after:["place","projectile"],conflicts:[],effect_categories:[],battle:0b,folder:"type"}

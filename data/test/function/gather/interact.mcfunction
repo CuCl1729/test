@@ -20,3 +20,8 @@ tag @e[type=interaction,tag=gather_target] remove gather_target
 execute as @e[type=interaction,tag=npc_i,distance=..8] if data entity @s interaction run function test:gather/match
 execute if entity @e[type=interaction,tag=gather_target,limit=1] run function test:npc/interact
 tag @e[type=interaction,tag=gather_target] remove gather_target
+
+# 魔法台(右クリックで作成の画面を開く)
+execute as @e[type=interaction,tag=magic_table_i,distance=..8] if data entity @s interaction run function test:gather/match
+execute if entity @e[type=interaction,tag=gather_target,limit=1] run function test:magic/table/open
+tag @e[type=interaction,tag=gather_target] remove gather_target

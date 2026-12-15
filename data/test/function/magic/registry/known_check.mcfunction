@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       習得済みか調べる要素id
-# @within function test:magic/crafter/populate_top_filter_loop
+# @within function test:magic/table/el_loop
 
 scoreboard players set #known test.temporary 0
 $execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{$(id):1b} run scoreboard players set #known test.temporary 1

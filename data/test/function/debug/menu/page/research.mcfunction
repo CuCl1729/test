@@ -1,9 +1,13 @@
 #> test:debug/menu/page/research
-# デバッグメニューの「研究」の欄(目次は test:debug/menu)
+# デバッグメニューの「研究」の Dialog(目次は test:debug/menu)
 # @context メニューを開いたプレイヤー
 # @within function test:debug/menu
 
-tellraw @s ""
-tellraw @s [{text:"― 研究 ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]
-tellraw @s [{text:"[観測鏡]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/give_scanner"}},{text:" "},{text:"[知識+10]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/research_knowledge"}},{text:" "},{text:"[調べ済みと知識]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/research_show"}}]
-tellraw @s [{text:"[全部研究する]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/research_all"}},{text:" "},{text:"[研究を全部消す]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/research_reset"}},{text:" (知識・調べ済みも)",color:dark_gray}]
+data modify storage test: debug_work.dlg set value {title:"研究",actions:[]}
+data modify storage test: debug_work.cmds set value []
+function test:debug/menu/btn {label:"観測鏡",cmd:"function test:debug/give_scanner"}
+function test:debug/menu/btn {label:"知識+10",cmd:"function test:debug/research_knowledge"}
+function test:debug/menu/btn {label:"調べ済みと知識",cmd:"function test:debug/research_show"}
+function test:debug/menu/btn {label:"全部研究する",cmd:"function test:debug/research_all"}
+function test:debug/menu/btn_tip {label:"研究を全部消す",cmd:"function test:debug/research_reset",tip:"知識・調べ済みも"}
+return run function test:debug/menu/show

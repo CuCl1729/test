@@ -5,4 +5,5 @@
 #       NPC の定義
 # @within function test:debug/npc_list_line
 
-$tellraw @s [{text:" $(name) ",color:"yellow"},{text:"$(id) $(role) $(x) $(y) $(z) ",color:"gray"},{text:"[移動]",color:"aqua",click_event:{action:"run_command",command:"/function test:debug/npc_goto {id:$(id)}"}}]
+$function test:debug/menu/link {key:"l0",label:"[移動]",cmd:"function test:debug/npc_goto {id:$(id)}"}
+$tellraw @s [{text:" $(name) ",color:"yellow"},{text:"$(id) $(role) $(x) $(y) $(z) ",color:"gray"},{storage:"test:",nbt:"debug_work.link.l0",interpret:true}]

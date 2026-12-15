@@ -1,9 +1,9 @@
-﻿職業,id,名前,必要レベル,前提スキル,コスト,種類,params
-warrior,cleave,回し斬り,3,,1,damage_cone,angle=60; multiplier=150; mp_cost=10; reach=5
-warrior,iron_wall,鉄壁の構え,6,cleave,2,self_buff,buff_id=guard; stacks=1
-paladin,smite,聖なる一撃,3,,1,damage_cone,angle=40; multiplier=180; mp_cost=15; reach=4
-paladin,blessing,祝福,5,smite,2,self_buff,buff_id=atk_up; stacks=1
-paladin,resurrection,蘇生の祈り,8,blessing,2,revive,mp_cost=30; percent=30; radius= 8
-warrior,might,剛力,2,,1,stat_bonus,atk=5; hp_max=20
-warrior,endurance,頑健,3,might,1,stat_bonus,def=0.5; crit_rate=1
-paladin,vigor,活力,2,,1,stat_bonus,hp_max=10
+﻿職業,id,名前,必要レベル,前提スキル,コスト,種類,params,説明
+warrior,cleave,回し斬り,3,,1,damage_cone,angle=60; multiplier=150; mp_cost=10; reach=5,前方の扇形の敵をまとめて斬る
+warrior,iron_wall,鉄壁の構え,6,cleave,2,self_buff,buff_id=guard; stacks=1,自分の守りを固める
+paladin,smite,聖なる一撃,3,,1,damage_cone,angle=40; multiplier=180; mp_cost=15; reach=4,前方の敵を聖なる力で打つ
+paladin,blessing,祝福,5,smite,2,self_buff,buff_id=atk_up; stacks=1,自分の攻撃力を上げる
+paladin,resurrection,蘇生の祈り,8,blessing,2,revive,mp_cost=30; percent=30; radius= 8,近くの倒れた味方を起こす
+warrior,might,剛力,2,,1,stat_bonus,atk=5; hp_max=20,
+warrior,endurance,頑健,3,might,1,stat_bonus,def=0.5; crit_rate=1,
+paladin,vigor,活力,2,,1,stat_bonus,hp_max=10,

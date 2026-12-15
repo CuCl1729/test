@@ -1,5 +1,5 @@
 #> test:station/no_barrel
-# 壊された樽からは中身がばらまかれるので、UIアイテム(目印 station_ui / button / crafter_ui / job_ui の付いた物)を
+# 壊された樽からは中身がばらまかれるので、UIアイテム(目印 station_ui / button / crafter_ui の付いた物)を
 # 拾われる前に消す(プレイヤーが置いた物はそのまま落ちる)。
 # breakable なら樽も消してスポーンエッグを返し、マーカーごと消える。それ以外は置き直す
 # @context 樽が無くなったステーションのマーカー
@@ -14,7 +14,9 @@ execute if data entity @s data.crafter.show run function test:craft/custom/drop_
 kill @e[type=item,distance=..2,nbt={Item:{components:{"minecraft:custom_data":{test:{station_ui:1b}}}}}]
 kill @e[type=item,distance=..2,nbt={Item:{components:{"minecraft:custom_data":{test:{button:1b}}}}}]
 kill @e[type=item,distance=..2,nbt={Item:{components:{"minecraft:custom_data":{test:{crafter_ui:1b}}}}}]
-kill @e[type=item,distance=..2,nbt={Item:{components:{"minecraft:custom_data":{test:{job_ui:1b}}}}}]
+
+# 魔法台の右クリックと左クリックを受ける interaction(test:magic/table/tick が置き直す)
+kill @e[type=interaction,tag=magic_table_i,distance=..1]
 
 $execute unless data storage test: asset.station.$(id){breakable:1b} run return run function test:station/place
 

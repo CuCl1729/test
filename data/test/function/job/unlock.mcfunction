@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       解放する職業id
-# @within function test:job/station/click_list_try_unlock
+# @within function test:job/ui/unlock
 
 function #oh_my_dat:please
 

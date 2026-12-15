@@ -15,5 +15,6 @@
 $data modify storage test: debug_work.mine_load_mode set value "$(mode)"
 data modify storage test: debug_work.mine_load_queue set from storage test: asset.mine_ids
 function test:debug/mine_load_loop
-execute if data storage test: debug_work{mine_load_mode:"add"} run tellraw @s [{text:"鉱山を読み込んだ(両マップ)。終わったら ",color:gray},{text:"[やめる]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/mine_load {mode:remove}"}}]
+execute if data storage test: debug_work{mine_load_mode:"add"} run function test:debug/menu/link {key:"l0",label:"[やめる]",cmd:"function test:debug/mine_load {mode:remove}"}
+execute if data storage test: debug_work{mine_load_mode:"add"} run tellraw @s [{text:"鉱山を読み込んだ(両マップ)。終わったら ",color:gray},{storage:"test:",nbt:"debug_work.link.l0",interpret:true}]
 execute if data storage test: debug_work{mine_load_mode:"remove"} run tellraw @s [{text:"鉱山の読み込みをやめた",color:gray}]

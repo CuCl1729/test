@@ -18,8 +18,6 @@ execute store result score #station_n test.temporary if data block ~ ~ ~ Items[{
 scoreboard players operation #station_ui test.temporary += #station_n test.temporary
 execute store result score #station_n test.temporary if data block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{crafter_ui:1b}}}}]
 scoreboard players operation #station_ui test.temporary += #station_n test.temporary
-execute store result score #station_n test.temporary if data block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{job_ui:1b}}}}]
-scoreboard players operation #station_ui test.temporary += #station_n test.temporary
 
 execute if score #station_all test.temporary > #station_ui test.temporary run tellraw @a[distance=..6] {text:"中の物を取り出してから、モードを切り替えてください",color:"red"}
 execute if score #station_all test.temporary > #station_ui test.temporary run return run function test:station/mode_button with storage test: station_work.arg

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {"text": "メニュー"},
+  "external_title": {"text": "メニュー"},
+  "pause": false,
+  "columns": 2,
+  "actions": [
+    {"label": {"text": "研究"}, "tooltip": {"text": "知識とスキルポイントで、魔法や機械を解放する"}, "action": {"type": "minecraft:run_command", "command": "/trigger test.ui.dialog set 1"}},
+    {"label": {"text": "ジョブ"}, "tooltip": {"text": "職業の解放と、スキルの取得・リセット"}, "action": {"type": "minecraft:run_command", "command": "/trigger test.ui.dialog set 2"}}
+  ],
+  "exit_action": {"label": {"text": "閉じる"}}
+}

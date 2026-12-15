@@ -5,4 +5,4 @@
 #       最初に足りなかったもの
 # @within function test:research/try
 
-$tellraw @s {text:"足りない: $(missing)",color:"red"}
+$data modify storage test: ui_work.notice set value {text:"足りない: $(missing)",color:"red"}

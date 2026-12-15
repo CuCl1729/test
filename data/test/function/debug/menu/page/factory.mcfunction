@@ -1,9 +1,16 @@
 #> test:debug/menu/page/factory
-# デバッグメニューの「工場」の欄(目次は test:debug/menu)
+# デバッグメニューの「工場」の Dialog(目次は test:debug/menu)
 # @context メニューを開いたプレイヤー
+# @input
+#   macro {n}
 # @within function test:debug/menu
 
-tellraw @s ""
-tellraw @s [{text:"― 工場 ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]
-tellraw @s [{text:"[工場の鍵]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/give_factory_key"}},{text:" "},{text:"[区画へ / 戻る]",color:aqua,click_event:{action:"run_command",command:"/function test:factory/use"}},{text:" (鍵と同じ動き)",color:dark_gray}]
-tellraw @s [{text:"[区画の情報]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/factory_info"}},{text:" "},{text:"[番号を指定して移る…]",color:aqua,click_event:{action:"suggest_command",command:"/function test:debug/factory_goto {n:1}"}},{text:" (クリエイティブ向け)",color:dark_gray}]
+data modify storage test: debug_work.dlg set value {title:"工場",actions:[],inputs:[{type:"minecraft:number_range",key:"n",label:"区画の番号",start:1,end:100,step:1,initial:1}]}
+data modify storage test: debug_work.cmds set value []
+function test:debug/menu/btn {label:"工場の鍵",cmd:"function test:debug/give_factory_key"}
+function test:debug/menu/btn_tip {label:"区画へ / 戻る",cmd:"function test:factory/use",tip:"鍵と同じ動き"}
+function test:debug/menu/btn {label:"区画の情報",cmd:"function test:debug/factory_info"}
+data modify storage test: debug_work.ib set value {label:"番号の区画へ移る",fn:"test:debug/factory_goto",input:"n",ph:"$(n)",args:{}}
+function test:debug/menu/btn_in
+data modify storage test: debug_work.dlg.actions[-1].tooltip set value "クリエイティブ向け"
+return run function test:debug/menu/show

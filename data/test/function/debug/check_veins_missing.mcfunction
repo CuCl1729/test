@@ -6,5 +6,7 @@
 # @within function test:debug/check_veins_pair
 
 scoreboard players add #vein_issues test.temporary 1
-$tellraw @a[tag=debug_vein_viewer] [{text:" $(x) $(y) $(z) ",color:gray},{text:"$(vein)",color:gold},{text:" $(other)に無い ",color:red},{text:"[置く]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/vein_fix_place {dim:$(other),x:$(x),y:$(y),z:$(z),id:$(vein)}"}},{text:" "},{text:"[消す]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/vein_fix_remove {dim:$(dim),x:$(x),y:$(y),z:$(z)}"}}]
+$function test:debug/menu/link {key:"l0",label:"[置く]",cmd:"function test:debug/vein_fix_place {dim:$(other),x:$(x),y:$(y),z:$(z),id:$(vein)}"}
+$function test:debug/menu/link {key:"l1",label:"[消す]",cmd:"function test:debug/vein_fix_remove {dim:$(dim),x:$(x),y:$(y),z:$(z)}"}
+$tellraw @a[tag=debug_vein_viewer] [{text:" $(x) $(y) $(z) ",color:gray},{text:"$(vein)",color:gold},{text:" $(other)に無い ",color:red},{storage:"test:",nbt:"debug_work.link.l0",interpret:true},{text:" "},{storage:"test:",nbt:"debug_work.link.l1",interpret:true}]
 return 1

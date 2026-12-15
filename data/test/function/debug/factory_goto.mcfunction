@@ -5,7 +5,7 @@
 # @input
 #   macro {n}
 #       区画の番号
-# @within function test:debug/menu/page/factory
+# @public
 
 $data modify storage test: factory_work.plot_arg set value {n:$(n)}
 function test:factory/plot_area with storage test: factory_work.plot_arg

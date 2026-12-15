@@ -1,10 +1,10 @@
 #> test:job/skill/unlock
 # 解放可否を再検証してから、スキルポイントを消費してそのノードを解放し、スキルバンドルを再同期する
-# @context 職業ステーションでポイントを割り振ろうとしているプレイヤー
+# @context ジョブの Dialog でスキルを取ろうとしているプレイヤー
 # @input
 #   macro {job, node}
 #       職業id・ノードid
-# @within function test:station/**
+# @within function test:job/ui/acquire
 
 function #oh_my_dat:please
 

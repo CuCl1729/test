@@ -1,9 +1,13 @@
 #> test:debug/menu/page/farm
-# デバッグメニューの「農耕」の欄(目次は test:debug/menu)
+# デバッグメニューの「農耕」の Dialog(目次は test:debug/menu)
 # @context メニューを開いたプレイヤー
 # @within function test:debug/menu
 
-tellraw @s ""
-tellraw @s [{text:"― 農耕 ― ",color:gold},{text:"[目次]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu"}}]
-tellraw @s [{text:"[魔法の種全種]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/give_magic_seeds"}},{text:" "},{text:"[普通の種]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/give_crop_seeds"}},{text:" "},{text:"[エッセンス全種]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/give_essences"}}]
-tellraw @s [{text:"[近くの魔法作物]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/farm_status"}},{text:" "},{text:"[近くを育ちきらせる]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/farm_mature"}}]
+data modify storage test: debug_work.dlg set value {title:"農耕",actions:[]}
+data modify storage test: debug_work.cmds set value []
+function test:debug/menu/btn {label:"魔法の種全種",cmd:"function test:debug/give_magic_seeds"}
+function test:debug/menu/btn {label:"普通の種",cmd:"function test:debug/give_crop_seeds"}
+function test:debug/menu/btn {label:"エッセンス全種",cmd:"function test:debug/give_essences"}
+function test:debug/menu/btn {label:"近くの魔法作物",cmd:"function test:debug/farm_status"}
+function test:debug/menu/btn {label:"近くを育ちきらせる",cmd:"function test:debug/farm_mature"}
+return run function test:debug/menu/show

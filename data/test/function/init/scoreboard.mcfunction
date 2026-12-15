@@ -430,8 +430,17 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.talk_seq dummy
 # クエストの一覧(/trigger test.quest。いつでも使える)
  scoreboard objectives add test.quest trigger
-# 職業スキルのリセットの確認ボタン(/trigger test.job_reset set <通し番号×10+1(実行)/2(キャンセル)>。確認待ちの間だけ使える)
- scoreboard objectives add test.job_reset trigger
+# デバッグメニューのボタン(/trigger test.ui.dialog.debug set <欄の値×10000+ボタンの番号>。番号はメニューを開いたときにその人へ控えたコマンドの順番)
+ scoreboard objectives add test.ui.dialog.debug trigger
+# プレイヤー用の Dialog のボタン(/trigger test.ui.dialog set <通し番号×1000+番号>。1〜999 はメニューの決まったボタン)と、その人が最後に開いた画面の通し番号
+ scoreboard objectives add test.ui.dialog trigger
+ scoreboard objectives add test.ui.dialog.seq dummy
+# 職業スキルのリセットの確認ボタン(Jobステーションのころのもの。今はジョブの Dialog で確かめる)を消す(ないときは何もしない)
+scoreboard objectives remove test.job_reset
+# Dialog のボタンの前の名前(test.ui.dialog / .seq / .debug に変えた)を消す(ないときは何もしない)
+scoreboard objectives remove test.ui
+scoreboard objectives remove test.ui_seq
+scoreboard objectives remove test.debug_ui
 # 店・銀行のトロッコ: 持ち主の番号(トロッコ)と、目線がNPCから外れて続いたtick数(プレイヤー)
  scoreboard objectives add test.npc.cart_owner dummy
  scoreboard objectives add test.npc.cart_lost dummy

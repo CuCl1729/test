@@ -41,11 +41,25 @@ There isn't any — verification is manual, in-game:
 - `/function test:debug/spawn_enemy` or `test:debug/spawn_goblin` (see `data/test/function/debug/`)
   to summon test enemies; `test:debug/goto_turn` / `goto_action` / `goto_arena_<n>` to jump between
   the pack's dimensions.
-- `/function test:debug/menu` opens a clickable chat menu for all debug tooling. It is an index of pages
-  (`debug/menu/page/<section>`, each with a [目次] link back), because the whole menu at once is longer than the
-  chat history, which hides the top buttons. The 乱数 page shows 8 rolls per page (`page/rng {p}`). A button's
-  confirmation (`debug/menu/done {msg, page}`) links back to its page. Add a new tool to its section's page, and
-  keep each page within one chat screen (about 20 lines). The menu covers:
+- `/function test:debug/menu` opens the debug menu, a vanilla Dialog (`multi_action`, `pause:false`). It is an index of
+  pages (`debug/menu/page/<section>`); a page's close button goes back to the index. A page fills
+  `storage test: debug_work.dlg` (`title`, `actions`, optional `inputs` / `body` / `columns` / `after_action`) with
+  `debug/menu/btn {label, cmd}` / `btn_tip {label, cmd, tip}` (`cmd` without the leading `/`) and ends with
+  `return run function test:debug/menu/show`; `back {label, cmd}` replaces the close button (default: the index).
+  - **Buttons never send the command itself.** The client asks for confirmation before any click that runs a command a
+    non-op couldn't run, even for an op. So a button sends `/trigger test.ui.dialog.debug set <n>`: `show` copies the page's
+    commands (`debug_work.cmds`) into the player's oh_my_dat `test.debug_ui`, and `tick` → `debug/menu/press` runs the
+    n-th one. Only players tagged `debug_user` (set when they open the menu) are handled.
+  - A button that reads a whole-number field uses `btn_in` (`debug_work.ib = {label, fn, args, input, ph}`): its
+    template sends `<field>×10000 + n`, and `press` calls `fn` with `args.<input>` = the field. Write `ph:"$(<input>)"`
+    on a non-macro line, or the macro consumes it. Text fields can't go through a trigger: 監視's 追加 still runs its
+    command (with the confirmation).
+  - Chat buttons of debug tools use `debug/menu/link {key, label, cmd}`, which records the command in
+    `storage test: debug.links` (the newest 500) and builds `debug_work.link.<key>`, shown with
+    `{storage:"test:",nbt:"debug_work.link.<key>",interpret:true}`; it sends `/trigger test.ui.dialog.debug set -<id>`.
+  The 乱数 page lists every roll; a roll's button opens its own dialog (`rng_key {key}`). 素材を選んで出す
+  (`page/material`) gives any material at a chosen count and stays open. A tool's chat confirmation
+  (`debug/menu/done {msg, page}`) links back to its page. Add a new tool to its section's page. The menu covers:
   - sidebar on/off (`test:debug/on`/`off`, `#debug test.debug.enabled`)
   - built-in logs that can be switched on: damage calculation (`#log_damage`) and battle flow
     (`#log_battle`), both on `test.debug.enabled`; the output lives in `debug/trace/`
@@ -239,12 +253,19 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   It runs inside `job/refresh_bonus` (reload, login, passives, job reset) and from `status/regene/` whenever
   `test.level_bonus.level` (the level it was built for) differs from the current level, so a multi-level jump is built
   once at the final level and players from before the feature get it too. It never heals HP/MP.
-- **Job skill reset** (`job/reset/`): the tree's slot 26 (ticketed, so only the clicker) records a per-player pending
-  reset `test.job.reset = {job, station, seq}` and shows `[実行]` / `[キャンセル]` chat buttons (`/trigger test.job_reset
-  set <seq×10+1|2>`). Only the current `seq` acts; pressing, relogging or moving more than 6 from the station clears
-  it. `run` re-checks battle, unlock and distance, empties that job's `skills`, sets `skill_point` to level − 1 (the
-  total ever earned, never derived from current costs), drops that job's `skill_order` entries, then `refresh_bonus`
-  and `bundle/rebuild`.
+- **Jobs dialog** (`job/ui/`, menu button ジョブ; see "Player dialogs"). There is no Job station any more; `station/tick`
+  removes a leftover one with its barrel (`station/job_gone`).
+  - `list` shows one button per job: `<名前> Lv.N` (job color; tooltip: skill points) opens `tree {job}`, a locked one is
+    `<名前>(未解放)` (yellow when `job/requires_check` passes, else gray; tooltip: the required jobs) and unlocks it
+    (`unlock` → `job/unlock`).
+  - `tree` shows skill points and one button per skill: `<名前> [済]` green, yellow when `job/skill/eligibility_check`
+    passes, else gray. The tooltip is the passive's `lore`, then for a skill not taken the level, the cost and each
+    prerequisite (green met, red not). A button runs `acquire` → `job/skill/unlock`.
+  - スキルをリセット opens a confirmation (`reset_ask`: the skills that go and the points after) whose リセットする runs
+    `reset_do` → `job/reset/run {job}`. `run` empties that job's `skills`, sets `skill_point` to level − 1 (the total
+    ever earned, never derived from current costs), drops that job's `skill_order` entries, then `refresh_bonus` and
+    `bundle/rebuild`.
+  - Unlocking, acquiring and resetting are refused in battle (`test.battle.id` ≥ 1), with 戦闘中はできない on top.
 - **Magic**: `init/asset/magic/{types,effects}.mcfunction` register the catalog; `asset/magic/type/<t>`
   and `asset/magic/{effect,status}/<e>` hold the per-id logic. Each element's `cost` and `params` (speed,
   radius, base damage, max stacks…) come from the sheet's 魔法の数値 tab (merged by
@@ -257,7 +278,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `on_touch` 接触で, `on_timer` 時間で) have no effect of their own. Each has `after`, the forms the stage before it
   may have. The form is the stage's `magic_type`, except that a stage with 継続 counts as `beam` (投射), `field` (範囲)
   or `self_sustain` (自己) (`crafter/stage_link`). A 一定間隔 link also needs a 組み合わせ link row, or the stage is invalid.
-  - **Crafting**: the crafter's ordered `build` is split at links into stages (`magic/crafter/rebuild` →
+  - **Crafting**: the 魔法台's ordered `build` is split at links into stages (`magic/table/calc` → `magic/recipe/compile` →
     `stage_loop` / `stage_close` / `stage_assemble`). Each stage is built and validated like a whole magic used to
     be. The item keeps stage 1 as today's status, plus `chain: [{link, link_params, stage}]` and a `uid`
     (`#magic_uid`). A magic without links is unchanged.
@@ -397,7 +418,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     hand**; the next run overwrites them. Change the sheet/CSV and regenerate instead.
   - Generated files: `init/asset/generated/{weapons,stats,config}`, `init/asset/equip/generated/{items,sets}`,
     `craft/weapon/forge/recipe/<material>`, `craft/equip/recipe/<material>`,
-    `init/asset/{rune,consumable,material,enemy,job,magic,buff,status,ore,mine,pickaxe,refine,machine,gather,fish,crop,research,recipe,npc,quest,shop,enchant}/generated/*`.
+    `init/asset/{rune,consumable,material,enemy,job,magic,buff,status,ore,mine,pickaxe,refine,machine,gather,fish,crop,research,recipe,npc,quest,shop,enchant,menu}/generated/*`, and `data/test/dialog/menu.json` (rewritten whole every run).
     Stale generated `.mcfunction` files in those folders are deleted. The only generated loot tables are the
     veins' ore blocks (a fixed single token, no rolls), the machine casings' blocks (the casing item inside
     the factory, vanilla elsewhere), `data/minecraft/loot_table/blocks/<block>.json`, the four vanilla crops' blocks (see "Farming"), and **vanilla fishing,
@@ -770,7 +791,38 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     (`trigger/crop_hit`, `player_hurt_entity` on an interaction → `farm/attacked`, matched by `attack.player`)
     uproots it and drops its seed.
   - Debug menu 農耕: all magic seeds, vanilla seeds, all essences, nearby status, mature nearby.
-- **Research** (`research/`, GUI in the 魔法台's 研究 mode `craft/magic/research/`). Players scan things to gain
+- **Player dialogs** (`ui/dialog/`; vanilla Dialogs for screens that don't hold items):
+  - The menu is `data/test/dialog/menu.json`, listed in `#minecraft:quick_actions` (the G key by default) and
+    `#minecraft:pause_screen_additions`. It is generated from the sheet's メニュー tab (名前 / 説明 / 関数), with
+    `asset.menu[n-1] = {fn}` (`init/asset/menu/generated/menu`). Button n sends `/trigger test.ui.dialog set n` (1..999), and
+    `ui/dialog/press` → `menu_pick` calls `test:<fn>` as the player. `tick` enables `test.ui.dialog` for everyone every second.
+  - **Hover descriptions come from the sheet.** The optional 説明 column of 研究 / 職業 / 職業スキル becomes `desc` in the asset and
+    the first line of the button's tooltip (and of the research detail); the メニュー tab's 説明 is the menu button's tooltip.
+    Put a new screen's descriptions in the tab that owns the thing, not in function literals.
+  - A built dialog starts with `ui/dialog/begin {title}` (fills `storage test: ui_work.dlg`, `pause:false`, and bumps the
+    player's `test.ui.dialog.seq`), adds buttons with `ui/dialog/btn {label, cmd}` (fix the label or tooltip on
+    `ui_work.dlg.actions[-1]` afterwards), and ends with `return run function test:ui/dialog/show` (`ui_work.dlg.back
+    {label, cmd}` turns the close button into one more command).
+  - **A button never sends the command itself**, because the client asks for confirmation before any command a non-op
+    couldn't run. It sends `/trigger test.ui.dialog set <seq×1000+n>`; `show` copies the commands to the player's oh_my_dat
+    `test.ui`, and `press` runs the n-th one as the player only while seq is still that player's `test.ui.dialog.seq`, so a
+    button of an older screen does nothing.
+  - `ui/dialog/lines` joins a list of text components with line breaks (for a tooltip or a body).
+- **Magic table** 魔法台 (`magic/table/`, a Dialog). The barrel stays, with an `interaction` (`tag=magic_table_i`, 1.02 wide and
+  high) over it that `magic/table/tick` re-places, so a right click never opens the barrel.
+  - Right click → `gather/interact` → `magic/table/open`. In `test:factory`, or by a creative player anywhere, a left click (`farm/attacked` → `magic/table/hit`)
+    removes the barrel; the next `station/tick` returns the egg through `no_barrel`, which also kills the interaction.
+  - The build is per player: oh_my_dat `test.magic_table.build` (element ids, up to 27). `magic/table/calc` builds from
+    `storage test: magic_table.build`; `load` copies the player's list there and sets `#mt_ok`.
+  - The screen shows the last action's result, a preview item (`magic/table/preview`, hover for the lore), the build
+    (`、`-separated, element colors) and whether it can be made. Buttons: 作成する (only when it can), 外す (a screen of
+    `× <要素>` buttons) and 全て消去 (only with a build), then every known element in registry order (adds it at the end).
+  - Every button first checks for a table within 6 (`magic/table/near`). 作成する drops the item at the player's feet
+    (`loot.context` "give") and empties the build.
+  - There is no naming slot: players rename the made magic on an anvil.
+  - A table from the barrel days is re-entered by `station/mode_gone` (its `main` is not `magic/table/tick`); `enter`
+    drops whatever was in slot 23 (the old naming book) on top of the barrel and removes the old `data.crafter_ui`.
+- **Research** (`research/`, a Dialog `research/ui/` opened from the player menu, see "Player dialogs"). Players scan things to gain
   knowledge, then research entries that unlock content. Everything is per player, in oh_my_dat:
   `test.research.knowledge.<element>` (the 6 elements physics/fire/water/wood/metal/earth; an amount that only
   grows, used as a threshold, never spent), `test.research.scanned.<scan id>`, `test.research.done.<research id>`,
@@ -789,22 +841,24 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     a new target restarts) finishes: first time → knowledge added, `調べた: <name> 火+2`; else `調べ済み`; not
     listed → `調べられない`. The item sets `entity_interaction_range` to 0 in the main hand, so right clicks on
     armor stands / interactions (enemies, gathering points, magic crops) reach the item instead of the entity.
-  - GUI: slots 1–7 list `asset.research_ids` (paging as before), named `<name> [済]` / bright (all conditions met)
-    / gray, with one lore line per condition (cost, prerequisites, scans, knowledge `火 3/10`), green if met and red
-    if not (`research/eval`). Slot 13 shows your knowledge and skill points. Clicking → `research/try`: pays the
-    cost and `research/grant` (else `足りない: <first missing>`).
+  - Dialog: `research/ui/list` shows your knowledge and skill points, then one button per `asset.research_ids`,
+    named `<name> [済]` / bright (all conditions met) / gray, with the conditions as its tooltip (cost, prerequisites,
+    scans, knowledge `火 3/10`; green if met, red if not; `research/eval`). A button opens `research/ui/detail {id}`
+    with the same lines and 研究する when everything is met → `research/ui/do` → `research/try` (pays the cost,
+    `research/grant`), back to the list with the result (`研究した: <name>` or `足りない: <first missing>`,
+    `storage test: ui_work.notice`) on top.
   - Unlocks, `path` per kind: `magic` → `test.magic.known.<id>` (the old 習得, so the magic crafter and battle
     lists are unchanged), `crop` → `test.unlock.crop.<id>` (checked by `farm/plant`), `machine` →
     `test.unlock.machine.<id>` (checked by `machine/place_locked`), `recipe` → `test.unlock.recipe.<id>`. **When
     the custom crafter is built, it must read `test.unlock.recipe` and only allow unlocked recipes.**
   - Migration: every magic element has a research row (cost 1, no conditions). `research/sync_known` runs once per
-    player (called when the GUI is drawn; skipped once `test.research.migrated` is set, which it sets at the end)
+    player (called when the list opens; skipped once `test.research.migrated` is set, which it sets at the end)
     and marks done every research that has at least one unlock and **all** of whose unlocks are already
     recorded, so elements learned before research existed show as [済]. A research that is only partly
     unlocked stays undone.
   - Debug menu 研究: scanner, knowledge +10, scanned list and knowledge, research everything, reset (clears
     `test.research`, including `migrated`, and `test.unlock`; `test.magic.known` stays, so the migration runs again
-    on the next GUI open).
+    on the next list open).
 - **Stations** (barrel GUIs with an armor_stand marker) share one driver, `station/`. Each is declared in
   `init/asset/station` as `asset.station.<id> = {name, color, icon, breakable?, modes:[{id, label, icon,
   craft? | main?, enter?}]}`; the per-feature folders only hold what a mode does:
@@ -812,8 +866,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   |---|---|
   | `smithy` 工房 | 武器 `craft/weapon/forge/craft` / 防具 `craft/equip/craft` |
   | `enhance` 強化台 | 強化 `craft/weapon/upgrade/craft` / 付与 `craft/equip_magic/craft` |
-  | `magic` 魔法台 (breakable) | 作成 `magic/crafter/{main,enter}` (up to 27 elements: the middle row pages 9 at a time, `crafter_ui.bpage` / `view`, arrows 19/21; slot 23 is the name slot, keep, where a 本と羽根ペン's first page replaces the auto name, `crafter/book_name`) / 研究 `craft/magic/research/{main,enter}` (see "Research") |
-  | `job` Jobステーション | one mode, `job/station/{main,enter}` (7 per page: slots 1–7, arrows 0/8, 戻る 18) |
+  | `magic` 魔法台 (breakable) | no barrel screen: a Dialog (see "Magic table"); its one mode only keeps the interaction (`magic/table/{tick,enter}`) |
   | `crafter` カスタムクラフター (breakable) | one mode, `craft/custom/{main,enter}` (see "Custom crafter") |
   | `enchant` エンチャント台 | one mode, `enchant/{craft,enter}` (see "Enchants") |
   | `smith` 鍛冶台 | 改造 `smith/modify` / 合成 `smith/fuse` (see "Smithing") |
@@ -826,7 +879,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `station/run_craft` tags whoever holds the taken button (cursor, inventory or off hand) `station_user` for the
     call, and a craft pays XP from and messages that player, never `@p`.
   - Taking the slot-20 button cycles modes (`station/next_mode`), refused while the barrel holds anything
-    but UI items. UI items must carry one of the markers `station_ui` / `button` / `crafter_ui` / `job_ui`:
+    but UI items. UI items must carry one of the markers `station_ui` / `button` / `crafter_ui`:
     those are what `enter_mode` clears, what `next_mode` doesn't count, and what `no_barrel` deletes from
     the drops of a broken barrel.
   - **Prefer adding a mode to an existing station over adding a new station.** When a new feature needs a
@@ -1129,7 +1182,7 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   - When nobody in that dimension is up, every downed player there goes back the same way. `tick` tags them all
     `downed_wipe` before anyone returns, so a player who just returned is never counted as a rescuer.
 
-## JSON schemas in this game version (26.3)
+## JSON schemas in this game version (26.3 and later)
 
 - Predicates/loot conditions use **`"type"`** as their dispatch key, not `"condition"` — for predicate
   files, enchantment `requirements`, `all_of`/`any_of` `terms`, and advancement conditions alike. The
@@ -1163,8 +1216,7 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   take `{text:"...",color:"..."}` (or a list of such compounds) directly — never a quoted
   `'{"text":"..."}'` string. Wrapping a text component in a string produces literal, unparsed text
   in-game; this bit both an item name and an entity `CustomName` in this pack already.
-- **Barrel-based GUIs** (the stations' `main` modes such as `magic/crafter/`, `craft/magic/research/`,
-  `job/station/`, and the minecart-based battle menus
+- **Barrel-based GUIs** (the stations' `main` modes such as `craft/custom/`, and the minecart-based battle menus
   under `battle/ui/`) detect clicks with `execute unless data block ~ ~ ~ Items[{Slot:Nb}] ...` — the
   `data` keyword is mandatory; omitting it parses as an unrelated block-predicate form and fails
   silently. Shift-click vs. normal-click is told apart with

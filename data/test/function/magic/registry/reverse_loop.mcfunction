@@ -3,8 +3,12 @@
 # レジストリの走査は末尾[-1]から削る方が軽いが、それだけだと表示順が逆になるため、
 # 先に一度反転しておくことで「末尾から削りつつレジストリの定義順どおりに処理する」を実現する
 # @within
-#   function test:job/**
-#   function test:magic/**
+#   function test:job/bundle/rebuild
+#   function test:magic/build_name
+#   function test:magic/recipe/compile
+#   function test:magic/registry/queue_effects
+#   function test:magic/registry/queue_types
+#   function test:magic/registry/reverse_loop
 
 execute unless data storage test: registry_work.reverse_src[-1] run return 0
 

@@ -7,4 +7,5 @@
 #       実行した内容
 # @within function test:debug/**
 
-$tellraw @s [{text:"[DEBUG] $(msg) ",color:gray},{text:"[メニュー]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/menu$(page)"}}]
+$function test:debug/menu/link {key:"menu",label:"[メニュー]",cmd:"function test:debug/menu$(page)"}
+$tellraw @s [{text:"[DEBUG] $(msg) ",color:gray},{storage:"test:",nbt:"debug_work.link.menu",interpret:true}]

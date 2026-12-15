@@ -1,7 +1,7 @@
 #> test:init/asset/research/generated/research
 # 自動生成: tools/datasheet/generate.ps1。直接編集しない(スプレッドシートを直して再生成する)
 # 研究(スプレッドシートの「観測」「研究」タブ)。asset.scan.<id> / asset.scan_ids / asset.scan_{entity,block,item}(調べるときの照合用)、
-# asset.research.<id> / asset.research_ids、asset.knowledge_types(知識の6属性)。調べるのは test:research/scan/、研究は craft/magic/research/
+# asset.research.<id> / asset.research_ids、asset.knowledge_types(知識の6属性)。調べるのは test:research/scan/、研究はメニューの Dialog(test:research/ui/)
 # @within function test:init/**
 
 data modify storage test: asset.knowledge_types set value [{id:"physics",label:"物理"},{id:"fire",label:"火"},{id:"water",label:"水"},{id:"wood",label:"木"},{id:"metal",label:"金"},{id:"earth",label:"土"}]
@@ -54,11 +54,11 @@ data modify storage test: asset.research.magic_jump_up set value {id:"magic_jump
 data modify storage test: asset.research_ids append value "magic_jump_up"
 data modify storage test: asset.research.magic_dash set value {id:"magic_dash",name:"ダッシュ",icon:"phantom_membrane",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"dash",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_dash"
-data modify storage test: asset.research.earth_crop set value {id:"earth_crop",name:"土の作物",icon:"melon_seeds",cost:1,pre:[],scans:["herb"],knowledge:[{el:"wood",label:"木",n:3}],unlock:[{kind:"crop",id:"earth_crop",path:"unlock.crop"}]}
+data modify storage test: asset.research.earth_crop set value {id:"earth_crop",name:"土の作物",icon:"melon_seeds",cost:1,pre:[],scans:["herb"],knowledge:[{el:"wood",label:"木",n:3}],unlock:[{kind:"crop",id:"earth_crop",path:"unlock.crop"}],desc:"土の作物の種を植えられるようになる"}
 data modify storage test: asset.research_ids append value "earth_crop"
 data modify storage test: asset.research.water_crop set value {id:"water_crop",name:"水の作物",icon:"pumpkin_seeds",cost:1,pre:["earth_crop"],scans:[],knowledge:[{el:"water",label:"水",n:1},{el:"wood",label:"木",n:3}],unlock:[{kind:"crop",id:"water_crop",path:"unlock.crop"}]}
 data modify storage test: asset.research_ids append value "water_crop"
-data modify storage test: asset.research.crusher set value {id:"crusher",name:"粉砕機",icon:"lodestone",cost:1,pre:[],scans:["goblin","iron_ore"],knowledge:[{el:"metal",label:"金",n:3}],unlock:[{kind:"machine",id:"crusher",path:"unlock.machine"},{kind:"recipe",id:"crusher_egg",path:"unlock.recipe"}]}
+data modify storage test: asset.research.crusher set value {id:"crusher",name:"粉砕機",icon:"lodestone",cost:1,pre:[],scans:["goblin","iron_ore"],knowledge:[{el:"metal",label:"金",n:3}],unlock:[{kind:"machine",id:"crusher",path:"unlock.machine"},{kind:"recipe",id:"crusher_egg",path:"unlock.recipe"}],desc:"粉砕機を置けるようになる"}
 data modify storage test: asset.research_ids append value "crusher"
 data modify storage test: asset.research.smelter set value {id:"smelter",name:"精錬炉",icon:"waxed_chiseled_copper",cost:2,pre:["crusher"],scans:["bone"],knowledge:[{el:"metal",label:"金",n:3},{el:"physics",label:"物理",n:3}],unlock:[{kind:"machine",id:"smelter",path:"unlock.machine"},{kind:"recipe",id:"smelter_egg",path:"unlock.recipe"},{kind:"recipe",id:"casing_iron",path:"unlock.recipe"}]}
 data modify storage test: asset.research_ids append value "smelter"

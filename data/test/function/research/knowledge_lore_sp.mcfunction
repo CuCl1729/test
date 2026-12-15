@@ -4,4 +4,4 @@
 #       スキルポイント
 # @within function test:research/knowledge_lore
 
-$data modify storage test: research_work.klore append value {text:"スキルポイント $(sp)",color:"yellow",italic:false}
+$data modify storage test: research_work.ksp set value {text:"スキルポイント $(sp)",color:"yellow"}

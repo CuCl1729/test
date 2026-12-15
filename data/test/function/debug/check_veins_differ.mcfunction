@@ -6,4 +6,6 @@
 # @within function test:debug/check_veins_pair
 
 scoreboard players add #vein_issues test.temporary 1
-$tellraw @a[tag=debug_vein_viewer] [{text:" $(x) $(y) $(z) ",color:gray},{text:"action:",color:gray},{text:"$(vein)",color:gold},{text:" turn:",color:gray},{text:"$(other_vein)",color:gold},{text:" 違う ",color:red},{text:"[actionに合わせる]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/vein_fix_place {dim:turn,x:$(x),y:$(y),z:$(z),id:$(vein)}"}},{text:" "},{text:"[turnに合わせる]",color:aqua,click_event:{action:"run_command",command:"/function test:debug/vein_fix_place {dim:action,x:$(x),y:$(y),z:$(z),id:$(other_vein)}"}}]
+$function test:debug/menu/link {key:"l0",label:"[actionに合わせる]",cmd:"function test:debug/vein_fix_place {dim:turn,x:$(x),y:$(y),z:$(z),id:$(vein)}"}
+$function test:debug/menu/link {key:"l1",label:"[turnに合わせる]",cmd:"function test:debug/vein_fix_place {dim:action,x:$(x),y:$(y),z:$(z),id:$(other_vein)}"}
+$tellraw @a[tag=debug_vein_viewer] [{text:" $(x) $(y) $(z) ",color:gray},{text:"action:",color:gray},{text:"$(vein)",color:gold},{text:" turn:",color:gray},{text:"$(other_vein)",color:gold},{text:" 違う ",color:red},{storage:"test:",nbt:"debug_work.link.l0",interpret:true},{text:" "},{storage:"test:",nbt:"debug_work.link.l1",interpret:true}]

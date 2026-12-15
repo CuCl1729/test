@@ -11,7 +11,7 @@
 # @within
 #   function test:action/material/right_click
 #   function test:job/skill/magic/profile
-#   function test:magic/crafter/calculate
+#   function test:magic/table/calc
 
 scoreboard players set #cost_total test.temporary 0
 scoreboard players set #stage_invalid test.temporary 0

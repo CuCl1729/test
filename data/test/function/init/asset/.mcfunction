@@ -64,3 +64,6 @@ function test:init/asset/quest/
 function test:init/asset/station
 
 function test:init/asset/debug/rng
+
+# メニュー(G キーとポーズ画面)のボタンで呼ぶ関数。ボタンの名前と説明は data/test/dialog/menu.json(どちらも「メニュー」タブから生成)
+function test:init/asset/menu/generated/menu

@@ -5,7 +5,9 @@
 # @input
 #   macro {id}
 #       判定したい職業id
-# @within function test:job/station/click_list_try_unlock
+# @within
+#   function test:job/ui/list_item
+#   function test:job/ui/unlock
 
 scoreboard players set #job_requires_ok test.job.work 1
 

@@ -11,9 +11,11 @@ const GEN = '# 自動生成: tools/datasheet/generate.ps1';
 const MAX_LIST = 8, MAX_FOLDERS = 6;
 // 文字列で関数名を渡し、マクロの $function で呼ぶ所。名前が書かれたファイル → 呼ぶ側
 const STRING_DISPATCH = [
-  { where: /^test\/function\/(init\/asset\/station|station\/|craft\/|job\/station\/|job\/reset\/|magic\/crafter\/)/, text: /call:"|craft:"|main:"|enter:"/, within: 'function test:station/**' },
+  { where: /^test\/function\/(init\/asset\/station|station\/|craft\/|magic\/crafter\/)/, text: /call:"|craft:"|main:"|enter:"/, within: 'function test:station/**' },
   { where: /^test\/function\/(init\/asset\/buff\/|buff\/)/, within: 'function test:buff/**' },
   { where: /^test\/function\/init\/asset\/quest\//, within: 'function test:quest/**' },
+  // メニューのボタン(asset.menu の fn)。ほかに呼び出し元があっても足す
+  { where: /^test\/function\/init\/asset\/menu\//, within: 'function test:ui/dialog/menu_run', always: true },
 ];
 
 const walk = (d, out = []) => { if (!fs.existsSync(d)) return out; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
@@ -48,18 +50,18 @@ for (const f of files) {
   for (const m of JSON.stringify(j).matchAll(/"function":"([a-z0-9_.-]+:[a-z0-9_./-]+)"/g)) add(m[1], `* ${km ? `${km[1]}:${km[3]}` : r}`);
 }
 // タグ経由: #tag を呼ぶ関数は、タグの中身の呼び出し元ではない(タグ自身が呼び出し元)
-const mentions = (id) => {
+const mentions = (id, always = false) => {
   const p = id.slice(id.indexOf(':') + 1), out = new Set();
   for (const [cid, { file, raw }] of fns) {
     if (cid === id || !(raw.includes(`"${p}"`) || raw.includes(`"${id}"`))) continue;
-    for (const d of STRING_DISPATCH) if (d.where.test(rel(file)) && (!d.text || d.text.test(raw))) out.add(d.within);
+    for (const d of STRING_DISPATCH) if (!!d.always === always && d.where.test(rel(file)) && (!d.text || d.text.test(raw))) out.add(d.within);
   }
   return [...out];
 };
 function access(id) {
   const st = callers.get(id) ? [...callers.get(id)] : [];
   const dy = dyn.filter(d => d.prefix.length > d.prefix.indexOf(':') + 1 && id.startsWith(d.prefix) && (!d.one || named(id.slice(d.prefix.length)))).map(d => `function ${d.caller}`);
-  let list = [...new Set([...st, ...dy])];
+  let list = [...new Set([...st, ...dy, ...mentions(id, true)])];
   if (!list.length) list = mentions(id);
   if (!list.length) return ['# @public'];
   list.sort();

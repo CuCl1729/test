@@ -60,6 +60,7 @@ $Tabs = [ordered]@{
   quests           = 'クエスト'
   quest_stages     = 'クエストの段階'
   shops            = '店'
+  menu             = 'メニュー'
 }
 
 # 似た形のものをまとめたタブ。行は「種類」(kind の列)の値で、今までのタブ(to のキー)の行に振り分けてから検証・生成する。
@@ -243,6 +244,7 @@ $RequiredHeaders = @{
   quests           = @('id','名前','種類','説明','報酬')
   quest_stages     = @('クエスト','段階','目標','対象','数','説明')
   shops            = @('店','品物','個数','買値','売値')
+  menu             = @('名前','説明','関数')
 }
 foreach ($key in $Tabs.Keys) {
   $text = Tab-Text $key
@@ -347,6 +349,8 @@ function Mp-Text($v) { ([decimal]$v / 100).ToString('#,0.##', [Globalization.Cul
 
 function Esc([string]$s) { return $s.Replace('\', '\\').Replace('"', '\"').Replace("`r", '\r').Replace("`n", '\n').Replace("`t", '\t') }
 function Json-Str([string]$s) { return (ConvertTo-Json -InputObject $s -Compress) }
+# 任意の「説明」列を、宣言の末尾に足す ,desc:"…"(空なら何も足さない)。Dialog のボタンのポインタの説明になる
+function Desc-Field([string]$d) { if ($d -eq '') { return '' } return ",desc:`"$(Esc $d)`"" }
 
 function Check-Id($tab, $row, $col, $value) {
   if ($value -eq '') { Add-Err $tab $row "「$col」が空です"; return $false }
@@ -905,7 +909,7 @@ foreach ($r in $data.jobs) {
     if ($JobStats -notcontains $k) { Add-Err $tab $n "「成長」の $k は職業で伸ばせるステータスではありません(使えるもの: $($JobStats -join ' / '))"; continue }
     $growth.Add("{stat:`"$k`",amount:$(To-Internal $tab $n '成長' $gp[$k])}")
   }
-  $jobs[$id] = @{ row = $n; label = $label; color = $color; coef = $coef; growth = ($growth -join ','); requires = (Parse-Pairs $tab $n '前提' (Cell $r '前提') ';'); skills = [ordered]@{} }
+  $jobs[$id] = @{ row = $n; desc = (Cell $r '説明'); label = $label; color = $color; coef = $coef; growth = ($growth -join ','); requires = (Parse-Pairs $tab $n '前提' (Cell $r '前提') ';'); skills = [ordered]@{} }
 }
 foreach ($jid in $jobs.Keys) {
   foreach ($k in $jobs[$jid].requires.Keys) {
@@ -914,12 +918,15 @@ foreach ($jid in $jobs.Keys) {
   }
 }
 $pendingMagicRefs = New-Object System.Collections.Generic.List[object]
+$skillDesc = @{}
 foreach ($r in $data.job_skills) {
   $tab = $Tabs.job_skills; $n = $r.__row
   $jid = Cell $r '職業'; $id = Cell $r 'id'
   if (-not $jobs.Contains($jid)) { Add-Err $tab $n "職業「$jid」が「職業」タブにありません"; continue }
   if (-not (Check-Id $tab $n 'id' $id)) { continue }
   if ($jobs[$jid].skills.Contains($id)) { Add-Err $tab $n "職業「$jid」のスキル「$id」が重複しています"; continue }
+  # 説明(任意の列): Dialog でボタンにポインタを重ねたときに、条件の上に出す
+  $skillDesc["$jid/$id"] = Cell $r '説明'
   $label = Cell $r '名前'; $lv = Cell $r '必要レベル'; $cost = Cell $r 'コスト'; $kind = Cell $r '種類'
   if ($label -eq '') { Add-Err $tab $n '「名前」が空です' }
   [void](Check-Int $tab $n '必要レベル' $lv 1)
@@ -969,7 +976,7 @@ foreach ($r in $data.job_skills) {
   $jobs[$jid].skills[$id] = @{ row = $n; reqs = $reqs; snbt = "label:`"$(Esc $label)`",requires_level:$lv,requires_nodes:[REQS],cost:$cost,kind:`"$kind`",params:{$ps}"; label = $label; lv = $lv; cost = $cost; kind = $kind; params = $params }
 }
 $jobDecls = New-Object System.Collections.Generic.List[string]
-# 職業・スキルの数に上限は無い(Jobステーションは7つずつページを送って表示する)
+# 職業・スキルの数に上限は無い(ジョブの Dialog は全部をボタンに並べる)
 foreach ($jid in $jobs.Keys) {
   $j = $jobs[$jid]
   $sk = New-Object System.Collections.Generic.List[string]
@@ -977,10 +984,10 @@ foreach ($jid in $jobs.Keys) {
     $s = $j.skills[$sid]
     foreach ($q in $s.reqs) { if (-not $j.skills.Contains($q)) { Add-Err $Tabs.job_skills $s.row "前提スキル「$q」が職業「$jid」のスキルにありません" } }
     $rq = @($s.reqs | ForEach-Object { "`"$_`"" }) -join ','
-    $sk.Add("{id:`"$sid`"," + $s.snbt.Replace('[REQS]', "[$rq]") + '}')
+    $sk.Add("{id:`"$sid`"," + $s.snbt.Replace('[REQS]', "[$rq]") + (Desc-Field $skillDesc["$jid/$sid"]) + '}')
   }
   $req = @($j.requires.Keys | ForEach-Object { "{job:`"$_`",level:$($j.requires[$_])}" }) -join ','
-  $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],exp_coefficient:$($j.coef),growth:[$($j.growth)],skills:[$($sk -join ',')]}")
+  $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],exp_coefficient:$($j.coef),growth:[$($j.growth)],skills:[$($sk -join ',')]$(Desc-Field $j.desc)}")
 }
 
 # ---------------------------------------------------------------- 魔法の数値(要素ごとのコストと、要素の関数に渡す params)
@@ -2601,7 +2608,7 @@ $researchDecls.Add("data modify storage test: asset.scan_entity set value [$(@($
 $researchDecls.Add("data modify storage test: asset.scan_block set value [$(@($scanLists.block) -join ',')]")
 $researchDecls.Add("data modify storage test: asset.scan_item set value [$(@($scanLists.item_custom + $scanLists.item_vanilla) -join ',')]")
 
-# 研究: asset.research.<id> = {id, name, icon, cost, pre:[研究id], scans:[観測id], knowledge:[{el, label, n}], unlock:[{kind, id, path}]}。
+# 研究: asset.research.<id> = {id, name, icon, cost, pre:[研究id], scans:[観測id], knowledge:[{el, label, n}], unlock:[{kind, id, path}], desc?}。
 #   path は解放の記録先(oh_my_dat の test.<path>.<id>)。magic は今までの習得と同じ magic.known
 $UnlockPath = [ordered]@{ magic = 'magic.known'; crop = 'unlock.crop'; machine = 'unlock.machine'; recipe = 'unlock.recipe' }
 $MachineIds = @([regex]::Matches($machineBody, '(?m)^data modify storage test: asset\.machine\.([a-z0-9_]+) set value') | ForEach-Object { $_.Groups[1].Value })
@@ -2634,7 +2641,7 @@ foreach ($r in $data.researches) {
     $unl += "{kind:`"$uk`",id:`"$ui`",path:`"$($UnlockPath[$uk])`"}"
   }
   $researches[$id] = @{ pre = $pre }
-  $researchDecls.Add("data modify storage test: asset.research.$id set value {id:`"$id`",name:`"$(Esc $name)`",icon:`"$icon`",cost:$cost,pre:$(Snbt-Strs $pre),scans:$(Snbt-Strs $sc),knowledge:$($k.snbt),unlock:[$($unl -join ',')]}")
+  $researchDecls.Add("data modify storage test: asset.research.$id set value {id:`"$id`",name:`"$(Esc $name)`",icon:`"$icon`",cost:$cost,pre:$(Snbt-Strs $pre),scans:$(Snbt-Strs $sc),knowledge:$($k.snbt),unlock:[$($unl -join ',')]$(Desc-Field (Cell $r '説明'))}")
   $researchDecls.Add("data modify storage test: asset.research_ids append value `"$id`"")
 }
 # 前提: あるか、循環していないか(前提が全部決まったものから順に外していき、残ったものが循環)
@@ -3064,6 +3071,21 @@ foreach ($nid in $npcs.Keys) {
 
 foreach ($fr in $flagReads) { if (-not $flagWrites.ContainsKey($fr.key)) { Add-Warn $fr.tab $fr.row "フラグ「$($fr.key)」を条件で読んでいますが、どの処理も書いていません(打ち間違いかもしれません)" } }
 
+# ---------------------------------------------------------------- メニュー(G キーとポーズ画面の Dialog のボタン)
+
+# 行の順にボタンを並べ、n 行目のボタンは /trigger test.ui.dialog set n を送る。test:ui/dialog/press が asset.menu[n-1].fn を呼ぶ。
+# 関数はプレイヤーとして呼ばれ、その画面を開く(例: research/ui/list)
+$menuButtons = New-Object System.Collections.Generic.List[object]
+foreach ($r in $data.menu) {
+  $tab = $Tabs.menu; $n = $r.__row
+  $label = Cell $r '名前'; $fn = Cell $r '関数'
+  if ($label -eq '') { Add-Err $tab $n '「名前」が空です'; continue }
+  if ($fn -notmatch '^[a-z0-9_]+(/[a-z0-9_]+)*$') { Add-Err $tab $n "「関数」($fn) は test: を付けない関数のパス(例: research/ui/list)にしてください"; continue }
+  if (-not (Test-Path -LiteralPath (Join-Path $fnRoot (($fn -replace '/', '\') + '.mcfunction')) -PathType Leaf)) { Add-Err $tab $n "関数 test:$fn がありません"; continue }
+  $menuButtons.Add(@{ label = $label; desc = (Cell $r '説明'); fn = $fn })
+}
+if ($menuButtons.Count -gt 999) { Add-Err $Tabs.menu 0 'ボタンは999個までです' }
+
 # ---------------------------------------------------------------- 誤りがあれば何も書かずに終える
 
 foreach ($w in $Warnings) { Write-Host "  警告: $w" -ForegroundColor Yellow }
@@ -3350,8 +3372,15 @@ $outputs[$rel] = $lines + $magicCropDecls
 $rel = 'init\asset\research\generated\research.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
   '# 研究(スプレッドシートの「観測」「研究」タブ)。asset.scan.<id> / asset.scan_ids / asset.scan_{entity,block,item}(調べるときの照合用)、',
-  '# asset.research.<id> / asset.research_ids、asset.knowledge_types(知識の6属性)。調べるのは test:research/scan/、研究は craft/magic/research/', '')
+  '# asset.research.<id> / asset.research_ids、asset.knowledge_types(知識の6属性)。調べるのは test:research/scan/、研究はメニューの Dialog(test:research/ui/)', '')
 $outputs[$rel] = $lines + $researchDecls
+
+$rel = 'init\asset\menu\generated\menu.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# メニューのボタン(スプレッドシートの「メニュー」タブ)。asset.menu[n-1] = {fn}: n 番目のボタン(/trigger test.ui.dialog set n)で呼ぶ関数。',
+  '# ボタンの名前と説明は data/test/dialog/menu.json(同じタブから毎回まるごと書き直す)', '')
+$menuFns = @($menuButtons | ForEach-Object { '{fn:"' + $_.fn + '"}' }) -join ','
+$outputs[$rel] = $lines + @("data modify storage test: asset.menu set value [$menuFns]")
 
 $rel = 'init\asset\recipe\generated\recipes.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
@@ -3404,7 +3433,7 @@ function Format-ImpDoc([string]$rel, $lines) {
 $managedDirs = @('init\generated', 'init\asset\generated', 'init\asset\equip\generated', 'craft\weapon\forge\recipe', 'craft\equip\recipe', 'init\asset\rune\generated', 'init\asset\consumable\generated',
   'init\asset\material\generated', 'init\asset\enemy\generated', 'init\asset\job\generated', 'init\asset\magic\generated', 'init\asset\action\generated', 'init\asset\buff\generated', 'init\asset\status\generated',
   'init\asset\ore\generated', 'init\asset\mine\generated', 'init\asset\pickaxe\generated', 'init\asset\refine\generated', 'init\asset\machine\generated', 'init\asset\gather\generated', 'init\asset\fish\generated', 'init\asset\crop\generated',
-  'init\asset\research\generated', 'init\asset\recipe\generated', 'talk\generated\cond', 'talk\generated\act',
+  'init\asset\research\generated', 'init\asset\menu\generated', 'init\asset\recipe\generated', 'talk\generated\cond', 'talk\generated\act',
   'init\asset\npc\generated', 'talk\generated\node', 'npc\generated\entry',
   'init\asset\quest\generated', 'quest\generated', 'quest\generated\npc', 'init\asset\shop\generated', 'shop\generated\sell', 'init\asset\enchant\generated')
 $removed = @()
@@ -3445,6 +3474,16 @@ $mineOresDir = Split-Path $mineOresPath -Parent
 if (-not (Test-Path $mineOresDir)) { New-Item -ItemType Directory -Path $mineOresDir | Out-Null }
 [IO.File]::WriteAllText($mineOresPath, $mineOresJson, $utf8)
 
+# メニューの Dialog(data/test/dialog/menu.json)。G キー(#minecraft:quick_actions)とポーズ画面から開く。毎回まるごと書き直す
+$menuActions = @(for ($i = 0; $i -lt $menuButtons.Count; $i++) {
+  $b = $menuButtons[$i]
+  $tip = if ($b.desc -ne '') { ", `"tooltip`": {`"text`": $(Json-Str $b.desc)}" } else { '' }
+  "    {`"label`": {`"text`": $(Json-Str $b.label)}$tip, `"action`": {`"type`": `"minecraft:run_command`", `"command`": `"/trigger test.ui.dialog set $($i + 1)`"}}"
+})
+$menuActionsText = $menuActions -join ("," + [char]10)
+$menuJson = "{`n  `"type`": `"minecraft:multi_action`",`n  `"title`": {`"text`": `"メニュー`"},`n  `"external_title`": {`"text`": `"メニュー`"},`n  `"pause`": false,`n  `"columns`": 2,`n  `"actions`": [`n$menuActionsText`n  ],`n  `"exit_action`": {`"label`": {`"text`": `"閉じる`"}}`n}`n"
+[IO.File]::WriteAllText((Join-Path $repoRoot 'data\test\dialog\menu.json'), $menuJson, $utf8)
+
 # 全筐体のブロックのタグ(#test:machine_casings)。機械の形の判定・置ける場所・レンチで壊せるものに使う。毎回まるごと書き直す
 $casingsTagPath = Join-Path $repoRoot 'data\test\tags\block\machine_casings.json'
 $casingLines = @($casings.Values | ForEach-Object { "    `"minecraft:$($_.block)`"" })
@@ -3469,11 +3508,12 @@ $advManifestEntries = @($advFiles.Keys | ForEach-Object { "  $(Json-Str $_)" })
 $advManifestJson = if ($advManifestEntries.Count -gt 0) { "[`n$($advManifestEntries -join ",`n")`n]`n" } else { "[]`n" }
 [IO.File]::WriteAllText($advManifestPath, $advManifestJson, $utf8)
 
-Write-Host "生成しました($($outputs.Count + $blockLoot.Count + 2) ファイル)。ゲーム内で /reload してください(ルートテーブルやタグを変えたときはワールドの読み直し)。" -ForegroundColor Green
+Write-Host "生成しました($($outputs.Count + $blockLoot.Count + 3) ファイル)。ゲーム内で /reload してください(ルートテーブルやタグを変えたときはワールドの読み直し)。" -ForegroundColor Green
 foreach ($relPath in $outputs.Keys) { Write-Host "  data/test/function/$($relPath -replace '\\','/')" }
 if ($blockLoot.Count -gt 0) { Write-Host '  筐体と鉱石ブロックのルートテーブル(古いものは自動で消さないので、筐体や鉱脈を消したときは手で消す):' }
 foreach ($relPath in $blockLoot.Keys) { Write-Host "  data/minecraft/$($relPath -replace '\\','/')" }
-Write-Host '  ブロックのタグ(毎回まるごと書き直す):'
+Write-Host '  ブロックのタグとメニュー(毎回まるごと書き直す):'
 Write-Host '  data/test/tags/block/mine_ores.json'
 Write-Host '  data/test/tags/block/machine_casings.json'
+Write-Host '  data/test/dialog/menu.json'
 foreach ($relPath in $removed) { Write-Host "  (削除) data/test/function/$($relPath -replace '\\','/')" -ForegroundColor Yellow }
