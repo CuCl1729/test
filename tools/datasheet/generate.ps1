@@ -335,10 +335,12 @@ $IdPattern = '^[a-z0-9_]+$'
 $ItemPattern = '^([a-z0-9_.-]+:)?[a-z0-9_./-]+$'
 # 素材・原石・加工途中の原石・目印の元のアイテム(全部これ1種類に揃え、見た目は item_model で付ける)。
 # バニラのクラフト・かまど・ディスペンサーなどはアイテムのidだけを見るので、素材がバニラのアイテムとして使われないようにする。
-# 回復コンパスは 26.3 の jar で確かめた: どのレシピの材料にもならず(タグは compasses だけで、データでは使われていない)、
+# 回復コンパスは 26.3 と 26.4 の jar で確かめた: どのレシピの材料にもならず(タグは compasses だけで、データでは使われていない)、
 # 燃料・コンポスター・醸造・ディスペンサーの特別な動き・右クリック・設置のどれにも当たらず、64個まで重なる
 $CommonBaseItem = 'minecraft:recovery_compass'
 $NumPattern = '^-?\d+(\.\d+)?$'
+# MPは内部では100倍の整数。ゲーム内のMPの表示(test:big/text)と同じく100で割り、カンマを付けて末尾の0を省く
+function Mp-Text($v) { ([decimal]$v / 100).ToString('#,0.##', [Globalization.CultureInfo]::InvariantCulture) }
 
 # 「バフ効果」タブの効果の書き方を読むもの(関数を足すだけ)
 . (Join-Path $toolDir 'buff-effects.ps1')
@@ -1443,7 +1445,7 @@ foreach ($jid in $jobs.Keys) {
       $descParts.Add("魔法: $($elemLabels -join '→')")
     } elseif ($s.kind -eq 'damage_cone') {
       $p = $s.params
-      $descParts.Add("扇状攻撃: 威力$($p['multiplier'])%、角度$($p['angle'])°、射程$($p['reach'])、MP消費$($p['mp_cost'])")
+      $descParts.Add("扇状攻撃: 威力$($p['multiplier'])%、角度$($p['angle'])°、射程$($p['reach'])、MP消費$(Mp-Text $p['mp_cost'])")
     } elseif ($s.kind -eq 'self_buff') {
       $p = $s.params
       $buffId = $p['buff_id']
@@ -1451,7 +1453,7 @@ foreach ($jid in $jobs.Keys) {
       $descParts.Add("自分に『$advBuffText』を$($p['stacks'])重ね付与")
     } elseif ($s.kind -eq 'revive') {
       $p = $s.params
-      $descParts.Add("味方を復活: HP$($p['percent'])%、範囲$($p['radius'])、MP消費$($p['mp_cost'])")
+      $descParts.Add("味方を復活: HP$($p['percent'])%、範囲$($p['radius'])、MP消費$(Mp-Text $p['mp_cost'])")
     } else {
       $effectTerms = @($s.params.Keys | ForEach-Object { "$($_)=$($s.params[$_])" })
       $descParts.Add("$($s.kind): $($effectTerms -join '、')")

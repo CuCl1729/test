@@ -3,7 +3,7 @@
   "display": {
     "icon": {"id": "minecraft:fire_charge"},
     "title": {"text": "回し斬り"},
-    "description": {"text": "必要レベル 3 / 消費SP 1 / 扇状攻撃: 威力150%、角度60°、射程5、MP消費10"},
+    "description": {"text": "必要レベル 3 / 消費SP 1 / 扇状攻撃: 威力150%、角度60°、射程5、MP消費0.1"},
     "show_toast": false,
     "announce_to_chat": false,
     "hidden": false
