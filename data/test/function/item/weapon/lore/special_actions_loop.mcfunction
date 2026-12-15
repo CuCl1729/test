@@ -14,7 +14,7 @@ function test:item/weapon/lore/num
 data modify storage test: lore_work.line append value {text:"%",color:"aqua"}
 data modify storage test: lore_work.line append value {text:"・MP",color:"gray"}
 data modify storage test: lore_work.n set from storage test: lore_work.act_q[0].cost
-function test:item/weapon/lore/num
+function test:item/weapon/lore/num_mp
 function test:item/weapon/lore/commit
 data remove storage test: lore_work.act_q[0]
 function test:item/weapon/lore/special_actions_loop

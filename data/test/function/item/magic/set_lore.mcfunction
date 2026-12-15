@@ -3,17 +3,15 @@
 # @within
 #   function test:enchant/apply_magic
 #   function test:item/magic/give
-#   function test:magic/crafter/populate_preview
+#   function test:magic/table/preview
 
 data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"消費MP:"}]
-data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.cost"}
-data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+function test:item/magic/lore_mp {key:"cost"}
 
 # 押している間だけ払う形(ビーム)は、唱えたときの前払いが無い代わりに毎秒の維持MPが掛かる。
 # 「1本あたり」なので、複数発射の設定ぶんだけ増える
 execute if data storage test: loot.item.components.minecraft:custom_data.test.upkeep run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"維持MP/秒(1本):"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.upkeep run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.upkeep"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.upkeep run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.upkeep run function test:item/magic/lore_mp {key:"upkeep"}
 
 # この組み合わせが何になるか。文言は組み合わせの表の「説明」そのまま(クラフト時に焼き込んである)
 execute if data storage test: loot.item.components.minecraft:custom_data.test.combo run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:blue,text:""}]

@@ -5,6 +5,7 @@
 #   function test:battle/**
 #   function test:big/**
 #   function test:debug/**
+#   function test:item/**
 #   function test:status/**
 #   function test:ui/**
 scoreboard players set #big_frac_on test.temporary 1
