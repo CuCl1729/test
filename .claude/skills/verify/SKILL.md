@@ -1,11 +1,11 @@
 ---
 name: verify
-description: Drive the running Minecraft 26.3 client to prove a change to this data pack (namespace test) works in game - reload, run commands, talk to NPCs, click chat buttons and GUIs, fight, and read the chat log as evidence. Use after editing any .mcfunction/JSON or generator output, when asked to "test it in game", or to reproduce an in-game bug. Windows only; needs agent-desktop and the user's open world.
+description: Drive the running Minecraft 26.4 client to prove a change to this data pack (namespace test) works in game - reload, run commands, talk to NPCs, click chat buttons and GUIs, fight, and read the chat log as evidence. Use after editing any .mcfunction/JSON or generator output, when asked to "test it in game", or to reproduce an in-game bug. Windows only; needs agent-desktop and the user's open world.
 ---
 
 # Verify in game
 
-The app is the user's own Minecraft 26.3 client with the world `test` open. This pack is loaded from
+The app is the user's own Minecraft 26.4 client with the world `test` open. This pack is loaded from
 `saves/test/datapacks/test`, and there is one instance only: the user's, on the user's desktop. You
 drive it with keystrokes and mouse clicks and read what happened from the game log.
 
@@ -26,7 +26,7 @@ loop.
 You cannot launch Minecraft yourself, because it needs the launcher and the user's account. Ask the user
 to do these steps:
 
-1. Start Minecraft 26.3.
+1. Start Minecraft 26.4.
 2. Open the world `test` in creative mode.
 3. Leave the window in front and take their hands off the PC.
 

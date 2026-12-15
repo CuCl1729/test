@@ -5,7 +5,7 @@ use the matching feature file as the recipe. `MC` is the helper defined in [../S
 
 ## Baseline preconditions
 
-- Minecraft 26.3 runs the world `test` in creative mode.
+- Minecraft 26.4 runs the world `test` in creative mode.
 - The Minecraft window is in front and the user is away from the PC.
 - `MC -Doctor` shows `foreground: True` and `errors since last reload: 0` after `MC -Cmd "/reload"`.
 - The player is in `test:action` (`/function test:debug/goto_action`), flying (see SKILL.md, Positioning).

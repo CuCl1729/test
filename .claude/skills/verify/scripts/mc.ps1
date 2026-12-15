@@ -1,4 +1,4 @@
-# Drive the running Minecraft 26.3 client for verification.
+# Drive the running Minecraft 26.4 client for verification.
 # Every input action re-checks that Minecraft is the foreground window and sends nothing otherwise
 # (exit 2), so keys never land in another app. Only the Minecraft window is ever listed or captured.
 #
@@ -18,7 +18,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$TitlePattern = 'Minecraft 26.3*'
+$TitlePattern = 'Minecraft 26.4*'
 $Repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 $Log = Join-Path $Repo '..\..\..\..\logs\latest.log'
 $WorkDir = Join-Path $env:TEMP 'mc-verify'
@@ -60,7 +60,7 @@ function Read-LogLines {
 if ($Doctor) {
   $w = Get-McWindow
   if ($w) { Write-Output ("window: {0} bounds x={1} y={2} w={3} h={4} minimized={5}" -f $w.id, $w.bounds.x, $w.bounds.y, $w.bounds.width, $w.bounds.height, $w.minimized) }
-  else { Write-Output 'window: NONE (start Minecraft 26.3 and open the world "test")' }
+  else { Write-Output 'window: NONE (start Minecraft 26.4 and open the world "test")' }
   Write-Output ("foreground: {0}" -f (Test-Foreground))
   if (Test-Path $Log) {
     $lines = Read-LogLines

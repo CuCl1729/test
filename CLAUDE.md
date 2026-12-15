@@ -14,14 +14,17 @@ A Minecraft Java Edition data pack (namespace `test`) implementing a turn-based/
 system (stats, buffs/debuffs, magic crafting, weapons, enemy AI) entirely in `.mcfunction` + JSON. There
 is no compiler, linter, or test runner — every `.mcfunction` file is loaded verbatim by the game.
 
-**The folder path says `1.20.5` but the actual game version in use is 26.3** (`pack.mcmeta` is
-format 121, written as bare integers in `min_format`/`max_format`). Do not assume 1.20.5-era
-syntax/mechanics; when unsure, check how an existing, working file in this pack already does something
-rather than relying on general Minecraft knowledge. For vanilla schemas, the authoritative source is the
-installed client jar (`.minecraft/versions/<version>/<version>.jar`): read its bundled
-`data/minecraft/...` JSON, or the class files' strings for codec field names — web/wiki summaries were
-wrong or contradictory several times during the 26.3 migration. `MIGRATION-26.3.md` records what
-actually changed in 26.3 and how this pack followed; it lives outside `data/` so the game ignores it.
+**The folder path says `1.20.5` but the actual game version in use is 26.4** (data pack format 129;
+`pack.mcmeta` declares `min_format` 121 to `max_format` 129 as bare integers, so 26.3 still loads it). The move
+from 26.3 needed no pack changes: the vanilla data files this pack overrides or relies on are the same in both
+jars, and the headless test suites give the same results on 26.4 as on 26.3. Notes below that name 26.3 were
+checked there and still hold in 26.4. Do not assume 1.20.5-era syntax/mechanics; when unsure, check how an
+existing, working file in this pack already does something rather than relying on general Minecraft knowledge.
+For vanilla schemas, the authoritative source is the installed client jar
+(`.minecraft/versions/<version>/<version>.jar`): read its bundled `data/minecraft/...` JSON, or the class files'
+strings for codec field names — web/wiki summaries were wrong or contradictory several times during the 26.3
+migration. `MIGRATION-26.3.md` records what actually changed in 26.3 and how this pack followed; it lives
+outside `data/` so the game ignores it.
 
 A third-party library is bundled under another namespace and should not be edited: `data/oh_my_dat`
 (per-player/per-entity storage library, loaded via `test:load` → `oh_my_dat:sys/load`). Trig and
@@ -435,7 +438,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     item and get their look from `minecraft:item_model`.** Vanilla crafting, smelting, fuel, composting,
     brewing and dispensers look only at the item id, never at `custom_data`, so a material on `copper_ingot` or
     `bone` would craft into nuggets or bone meal. The base is the script's `$CommonBaseItem`
-    (`minecraft:recovery_compass`, checked against the 26.3 jar: no recipe uses it, its only tag `compasses`
+    (`minecraft:recovery_compass`, checked against the 26.3 and 26.4 jars: no recipe uses it, its only tag `compasses`
     is used by no data, and it isn't fuel/compostable/brewable/usable/placeable and stacks to 64). The アイテム
     tab's 見た目 column only chooses the look.
   - Materials (`asset.material.<id> = {item, model, name, role, data}`, roles material/catalyst/special/pattern/essence)
