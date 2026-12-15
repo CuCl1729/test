@@ -33,7 +33,11 @@
         "job_skills": "",
         "magic_values": "",
         "buff_values": "",
-        "buff_effects": ""
+        "combos": "",
+        "action_recipes": "",
+        "buff_effects": "",
+        "enchants": "",
+        "special_material_effects": ""
       }
     },
     "industry": {

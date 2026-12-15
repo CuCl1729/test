@@ -13,7 +13,7 @@ Googleスプレッドシートに書いたゲームデータから、`.mcfunctio
 |---|---|---|
 | `common` 共通 | `stats` / `items` / `tools` / `drops` / `config` / `player_base` / `recipes` / `menu` | ステータス / アイテム / 道具 / ドロップ / 定数 / プレイヤー初期値 / レシピ / メニュー |
 | `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ |
-| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `jobs` / `job_skills` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` | 敵 / 敵のギミック / 職業 / 職業スキル / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 |
+| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `jobs` / `job_skills` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 職業 / 職業スキル / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
 | `industry` 採掘・機械 | `mines` / `veins` / `refine_main` / `refine_by` / `pre_by` / `fuels` / `casings` | 鉱山 / 鉱脈 / 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 筐体 |
 | `field` 採集・研究 | `gathers` / `fishing_spots` / `magic_crops` / `scans` / `researches` / `npcs` / `dialogues` / `quests` / `quest_stages` / `shops` | 採取物 / 釣り場 / 魔法作物 / 観測 / 研究 / NPC / 会話 / クエスト / クエストの段階 / 店 |
 

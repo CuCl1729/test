@@ -58,3 +58,5 @@ data modify storage test: asset.material.earth_essence set value {item:"minecraf
 data modify storage test: asset.material_ids append value "earth_essence"
 data modify storage test: asset.material.water_essence set value {item:"minecraft:recovery_compass",model:"minecraft:light_blue_dye",name:"水のエッセンス",role:"essence",data:{essence:{kind:"water_essence"}}}
 data modify storage test: asset.material_ids append value "water_essence"
+data modify storage test: asset.material.stick set value {item:"minecraft:recovery_compass",model:"minecraft:stick",name:"木の棒",role:"material",data:{material:{kind:"stick"}}}
+data modify storage test: asset.material_ids append value "stick"

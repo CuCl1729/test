@@ -4,6 +4,7 @@
 #       wooden_sword | iron_sword | diamond_sword
 # @within
 #   function test:craft/weapon/forge/recipe/bone
+#   function test:craft/weapon/forge/recipe/stick
 #   function test:debug/give_test_weapon
 
 data remove storage test: loot.item
