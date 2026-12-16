@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>魔法台の画面の案</title>
+<style>
+  :root { --s: 2px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 "Yu Gothic UI", "Meiryo", sans-serif; background: #1e1f22; color: #ddd; }
+  header { display: flex; gap: 8px; align-items: center; padding: 6px 12px; background: #111; position: sticky; top: 0; z-index: 5; }
+  header button.tab { background: #333; color: #ddd; border: 1px solid #555; padding: 4px 14px; cursor: pointer; }
+  header button.tab.on { background: #4a6; color: #fff; }
+  #msg { margin-left: 12px; white-space: pre-wrap; font-size: 12px; }
+  #msg.ng { color: #f77; } #msg.ok { color: #7d7; }
+  .hide { display: none !important; }
+  button.act { background: #3a3d44; color: #eee; border: 1px solid #666; padding: 3px 10px; cursor: pointer; border-radius: 3px; }
+  button.act:hover { background: #4a4f58; }
+  button.act.main { background: #2f6b3f; }
+  input, select { background: #2a2c31; color: #eee; border: 1px solid #555; padding: 2px 4px; font: inherit; font-size: 13px; }
+  h3 { margin: 10px 0 4px; font-size: 14px; color: #fff; }
+  .hint { color: #999; font-size: 12px; }
+
+  /* 画面の案 */
+  #tab-layout { display: grid; grid-template-columns: 400px 1fr; gap: 12px; padding: 12px; }
+  #editor { overflow: auto; max-height: calc(100vh - 60px); }
+  .screen-box { border: 1px solid #444; padding: 6px; margin-bottom: 10px; background: #26282c; }
+  .screen-box .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .zone { min-height: 30px; border: 1px dashed #555; padding: 3px; margin: 2px 0 6px; }
+  .zone.over { border-color: #8c8; background: #2c3a2c; }
+  .item { display: flex; gap: 4px; align-items: center; background: #33363c; border: 1px solid #555; margin: 2px 0; padding: 2px 4px; cursor: grab; font-size: 13px; }
+  .item.over { border-top: 3px solid #8c8; }
+  .item .nm { flex: 1; }
+  .item input { width: 70px; }
+  .item input.w { width: 46px; }
+  .item .x { cursor: pointer; color: #f88; padding: 0 4px; }
+  #palette .item { cursor: grab; }
+  #sample { background: #26282c; border: 1px solid #444; padding: 6px 8px; margin-bottom: 10px; }
+  #sample .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 3px 0; }
+
+  /* ゲームの Dialog に似せた見た目(1ドット = var(--s)) */
+  #stage { background: #5a5a5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23585a57'/%3E%3Crect width='4' height='4' fill='%23626460'/%3E%3C/svg%3E"); min-height: 600px; position: relative; overflow: auto; }
+  .mc { position: relative; min-height: 100%; background: rgba(16, 16, 16, .72); padding: calc(var(--s) * 8) 0 calc(var(--s) * 10); font-family: "MS Gothic", "Osaka-Mono", monospace; font-size: calc(var(--s) * 8); line-height: calc(var(--s) * 9); color: #fff; text-shadow: var(--s) var(--s) 0 rgba(0, 0, 0, .55); }
+  .mc-title { text-align: center; margin-bottom: calc(var(--s) * 8); }
+  /* 本文: 部品の間 10、文字の部品は上下左右に余白 4(ゲームの DialogScreen / FocusableTextWidget と同じ) */
+  .mc-body { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 10); margin-bottom: calc(var(--s) * 8); }
+  .mc-msg { text-align: center; overflow-wrap: anywhere; padding: calc(var(--s) * 4); }
+  .mc-msg .line { white-space: nowrap; }
+  .mc-item { width: calc(var(--s) * 16); height: calc(var(--s) * 16); display: flex; align-items: center; justify-content: center; cursor: default; }
+  .mc-item::before { content: ""; width: calc(var(--s) * 12); height: calc(var(--s) * 12); background: #f0f0d0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .mc-grid { display: grid; justify-content: center; gap: calc(var(--s) * 2); }
+  .mc-lastrow { display: flex; justify-content: center; gap: calc(var(--s) * 2); margin-top: calc(var(--s) * 2); }
+  .mc-btn { height: calc(var(--s) * 20); display: flex; align-items: center; justify-content: center; background: #6f6f6f; border: var(--s) solid #000; box-shadow: inset var(--s) var(--s) 0 #a9a9a9, inset calc(var(--s) * -1) calc(var(--s) * -2) 0 #555; cursor: pointer; white-space: nowrap; overflow: hidden; }
+  .mc-btn:hover { border-color: #fff; }
+  .mc-exit { display: flex; justify-content: center; margin-top: calc(var(--s) * 10); }
+  .click { cursor: pointer; }
+  .click:hover { text-decoration: underline; }
+  .glyph { display: inline-block; height: calc(var(--s) * 8); vertical-align: calc(var(--s) * -1); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; image-rendering: pixelated; }
+  .gap { display: inline-block; }
+  .plate { display: inline-block; position: relative; height: calc(var(--s) * 8); vertical-align: calc(var(--s) * -1); cursor: pointer; }
+  .plate > .glyph { position: absolute; top: 0; left: 0; }
+  .blank { height: calc(var(--s) * 9); }
+  #tip { position: fixed; pointer-events: none; z-index: 20; background: rgba(16, 0, 16, .94); border: var(--s) solid #2a0b5e; padding: calc(var(--s) * 3) calc(var(--s) * 4); font-family: "MS Gothic", monospace; font-size: calc(var(--s) * 8); line-height: calc(var(--s) * 10); color: #fff; text-shadow: var(--s) var(--s) 0 #3f3f3f; white-space: pre; }
+
+  /* アイコン */
+  #tab-icons { display: grid; grid-template-columns: 440px 1fr; gap: 12px; padding: 12px; }
+  #icon-list { overflow: auto; max-height: calc(100vh - 60px); }
+  .tiles { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tile { width: 96px; background: #2a2c31; border: 1px solid #444; padding: 4px; text-align: center; cursor: pointer; font-size: 11px; }
+  .tile.on { border-color: #8c8; background: #2c3a2c; }
+  .tile .pix { display: block; margin: 0 auto 2px; image-rendering: pixelated; }
+  #pixels { display: inline-grid; gap: 1px; background: #444; border: 1px solid #444; user-select: none; }
+  #pixels div { width: 30px; height: 30px; background: #18191c; }
+  #pixels.big div { width: 22px; height: 22px; }
+  #pixels div.edge { background: #0b0b0d; }
+  #pixels div.edge.on { background: #fff; }
+  #pixels div.on { background: #fff; }
+  #pixels div.frame { background: #2b2d33; }
+  #pixels div.frame.on { background: #8a8d96; }
+  #pixels div.inner { outline: 1px solid #3d6a47; }
+  #pixels div.off { background: #101012; }
+  #icon-edit .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+  #icon-errors { color: #f77; white-space: pre-wrap; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <button class="tab on" data-tab="layout">画面</button>
+  <button class="tab" data-tab="icons">アイコン</button>
+  <span id="msg"></span>
+</header>
+
+<div id="tab-layout">
+  <section id="editor">
+    <div id="sample">
+      <h3>見本の状態</h3>
+      <div class="row">
+        判定 <select id="s-mode"><option value="ok">作れる</option><option value="bad">不正</option></select>
+        理由 <input id="s-reason" value="2段: 形がない" style="width:160px">
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="s-notice"> お知らせを出す</label>
+        <button class="act" id="s-clear">組み立てを空にする</button>
+      </div>
+      <div class="hint">右の画面の要素を押すと組み立てに足されます。判定はしないので、作れるかどうかは上で選びます。</div>
+    </div>
+    <h3>置いていない部品</h3>
+    <div class="hint">ドラッグして、下の画面の「本文」か「ボタン」へ入れます。</div>
+    <div id="palette" class="zone"></div>
+    <div id="screens"></div>
+    <div class="row" style="display:flex;gap:6px">
+      <button class="act" id="add-screen">画面を足す</button>
+      <button class="act main" id="save-layout">案を保存</button>
+    </div>
+  </section>
+  <section id="stage"></section>
+</div>
+
+<div id="tab-icons" class="hide">
+  <section id="icon-list"></section>
+  <section id="icon-edit"></section>
+</div>
+
+<div id="tip" class="hide"></div>
+
+<script src="/icon-data.js"></script>
+<script>
+'use strict';
+const MC_COLORS = { black: '#000000', dark_blue: '#0000AA', dark_green: '#00AA00', dark_aqua: '#00AAAA', dark_red: '#AA0000', dark_purple: '#AA00AA', gold: '#FFAA00', gray: '#AAAAAA', dark_gray: '#555555', blue: '#5555FF', green: '#55FF55', aqua: '#55FFFF', red: '#FF5555', light_purple: '#FF55FF', yellow: '#FFFF55', white: '#FFFFFF' };
+const S = 2; // 1ドットの大きさ(画面のピクセル)
+const COL_GAP = 6; // 段の並びの列の間(ドット)
+
+// 部品。where は置ける場所(body 本文 / buttons ボタンの格子)。once は全部の画面で1つだけ
+const PARTS = {
+  notice: { name: 'お知らせ(作った・作れない)', where: ['body'], once: true },
+  preview: { name: '完成品のアイテム', where: ['body'], once: true },
+  stages: { name: '段の並び', where: ['body'], once: true },
+  state: { name: '状態の行', where: ['body'], once: true },
+  craft: { name: '作成する', where: ['body', 'buttons'], once: true },
+  remove: { name: '外す', where: ['body', 'buttons'], once: true },
+  clear: { name: '全て消去', where: ['body', 'buttons'], once: true },
+  filters: { name: '絞り込み', where: ['body', 'buttons'], once: true },
+  elements: { name: '要素', where: ['body', 'buttons'], once: true },
+  goto: { name: '別の画面を開く', where: ['body', 'buttons'], fields: ['label', 'screen'] },
+  text: { name: '文字', where: ['body'], fields: ['text'] },
+  blank: { name: '空のボタン', where: ['buttons'] },
+  newrow: { name: '行を変える(残りを空のボタンで埋める)', where: ['buttons'] },
+};
+const DEFAULT_LAYOUT = { screens: [{ id: 'main', title: '魔法台', columns: 4, width: 110, body: [{ part: 'notice' }, { part: 'preview' }, { part: 'stages' }, { part: 'state' }], buttons: [{ part: 'craft' }, { part: 'remove' }, { part: 'clear' }, { part: 'filters' }, { part: 'elements' }] }] };
+
+let ICONS; let KINDS; let ELEMENTS; let L;
+const sample = { screen: 'main', build: [], filter: '', notice: null };
+let dirtyLayout = false; let dirtyIcons = false;
+
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) e.append(c.nodeType ? c : String(c));
+  return e;
+}
+function say(text, ok) { const m = $('#msg'); m.textContent = text; m.className = ok ? 'ok' : 'ng'; }
+
+// ---------- 文字とアイコン
+const glyphCache = new Map();
+function iconByCp(cp) { return ICONS.icons.find((ic) => ic.cp.toUpperCase() === cp.toUpperCase()); }
+function glyphUrl(ic) {
+  const art = IconData.compose(ICONS, ic);
+  const key = ic.cp + art.join('/');
+  if (glyphCache.has(key)) return glyphCache.get(key);
+  const c = document.createElement('canvas'); [c.width, c.height] = cellOf(ic);
+  const g = c.getContext('2d'); g.fillStyle = '#fff';
+  art.forEach((l, y) => [...l].forEach((ch, x) => { if (ch === '#') g.fillRect(x, y, 1, 1); }));
+  const url = c.toDataURL(); glyphCache.set(key, url); return url;
+}
+function cellOf(ic) { return ic.kind === 'plate' ? [IconData.plateSize(ICONS).w, IconData.plateSize(ICONS).h] : [IconData.CELL_W, IconData.CELL_H]; }
+function glyph(cp, color) {
+  const ic = iconByCp(cp);
+  if (!ic) return h('span', { style: { color: '#f55' } }, '□');
+  const url = glyphUrl(ic);
+  return h('span', { class: `glyph${ic.kind === 'plate' ? ' p' : ''}`, style: { width: `${IconData.advance(ic) * S}px`, background: MC_COLORS[color] || color || '#fff', WebkitMaskImage: `url(${url})`, maskImage: `url(${url})`, WebkitMaskSize: cellOf(ic).map((n) => `${n * S}px`).join(' '), maskSize: cellOf(ic).map((n) => `${n * S}px`).join(' ') } });
+}
+// 種類の形をしたボタン(本文の押せる文字)。ゲームでは IconData.plate の文字を並べる。ここでは同じ位置に重ねて描く
+const PLATE_GAP = 2; // ボタンの間(ドット)
+function plateButton(e, k) {
+  const ic = iconByCp(e.icon);
+  if (!ic || !ICONS.plates[e.kind]) return { width: 10, el: glyph(e.icon, e.color) };
+  const p = IconData.plate(ICONS, e.kind, ic, PLATE_GAP);
+  const icon = glyph(e.icon, e.color);
+  icon.style.left = `${p.off * S}px`;
+  const frame = glyph(ICONS.plates[e.kind], 'gray');
+  const ps = IconData.plateSize(ICONS);
+  Object.assign(frame.style, { top: `${-ps.above * S}px`, height: `${ps.h * S}px` }); // 文字の行の上下にはみ出す
+  const el = h('span', { class: 'plate', style: { width: `${p.width * S}px` }, onclick: add(e.id) }, frame, icon);
+  return { width: p.width, el: tipOn(el, `${e.label}\n${k.label}`) };
+}
+function advOf(cp) { const ic = iconByCp(cp); return ic ? IconData.advance(ic) : 8; }
+function gap(dots) { return h('span', { class: 'gap', style: { width: `${dots * S}px` } }); }
+// 文字の行。parts: {text, color} / {icon, color} / {gap}
+function line(parts, attrs) {
+  return h('span', Object.assign({ class: 'line' }, attrs || {}), parts.map((p) => {
+    if (p.icon) return glyph(p.icon, p.color);
+    if (p.gap !== undefined) return gap(p.gap);
+    return h('span', { style: { color: MC_COLORS[p.color] || '#fff' } }, p.text);
+  }));
+}
+function tipOn(el, text) {
+  if (!text) return el;
+  el.addEventListener('mousemove', (e) => { const t = $('#tip'); t.textContent = text; t.classList.remove('hide'); t.style.left = `${e.clientX + 14}px`; t.style.top = `${e.clientY + 10}px`; });
+  el.addEventListener('mouseleave', () => $('#tip').classList.add('hide'));
+  return el;
+}
+
+// ---------- 見本の状態から出すもの
+const el = (id) => ELEMENTS.find((e) => e.id === id);
+const kindIndex = (k) => KINDS.findIndex((x) => x.id === k);
+const okNow = () => sample.build.length > 0 && $('#s-mode').value === 'ok';
+
+// 段の並び: 段ごとに縦1列、つなぎは段の間の列。同じ段の同じ要素は ×n にまとめる
+function stageColumns() {
+  const cols = [{ cells: [] }];
+  for (const id of sample.build) {
+    const e = el(id); if (!e) continue;
+    if (e.kind === 'link') { cols.push({ cells: [{ e, n: 1 }], link: true }); cols.push({ cells: [] }); continue; }
+    const cur = cols[cols.length - 1].cells;
+    const hit = cur.find((c) => c.e.id === id);
+    if (hit) hit.n++; else cur.push({ e, n: 1 });
+  }
+  for (const c of cols) if (!c.link) c.cells.sort((a, b) => kindIndex(a.e.kind) - kindIndex(b.e.kind));
+  return cols.filter((c) => c.cells.length);
+}
+// ×n の幅(ゲームの文字幅は写していないので、1文字6ドットとみなす)
+const countText = (n) => (n > 1 ? `×${n}` : '');
+const countW = (n) => countText(n).length * 6;
+function stageLines() {
+  const cols = stageColumns();
+  const rows = Math.max(0, ...cols.map((c) => c.cells.length));
+  const widths = cols.map((c) => Math.max(...c.cells.map((x) => advOf(x.e.icon) + countW(x.n))));
+  const lines = [];
+  for (let r = 0; r < rows; r++) {
+    const parts = [];
+    cols.forEach((c, i) => {
+      const x = c.cells[r];
+      let w = 0;
+      if (x) {
+        parts.push({ icon: x.e.icon, color: x.e.color }); w += advOf(x.e.icon);
+        if (x.n > 1) { parts.push({ count: x.n, color: x.e.color }); w += countW(x.n); }
+      }
+      const pad = widths[i] - w + (i < cols.length - 1 ? COL_GAP : 0);
+      if (pad > 0) parts.push({ gap: pad }); // 行の幅をそろえる(本文は中央寄せなので、そろわないと列がずれる)
+    });
+    lines.push(parts);
+  }
+  return lines;
+}
+function countSpan(p) { return h('span', { class: 'gap', style: { width: `${countW(p.count) * S}px`, color: MC_COLORS[p.color] } }, countText(p.count)); }
+
+// ---------- 部品を本文・ボタンに広げる
+function act(kind) {
+  return () => {
+    if (kind === 'craft') {
+      if (okNow()) { const names = stageColumns().filter((c) => !c.link).map((c) => c.cells[0].e.label).join('・'); sample.notice = { text: `作った: ${names}の魔法`, color: 'green' }; sample.build = []; }
+      else sample.notice = { text: '作れません', color: 'red' };
+    }
+    if (kind === 'remove') sample.build.pop();
+    if (kind === 'clear') sample.build = [];
+    drawStage();
+  };
+}
+const add = (id) => () => { if (sample.build.length < 27) sample.build.push(id); drawStage(); };
+const setFilter = (k) => () => { sample.filter = k; drawStage(); };
+const goto = (screen) => () => { sample.screen = screen; drawStage(); };
+function visibleKinds() { return KINDS.filter((k) => !sample.filter || sample.filter === k.id); }
+
+// ボタンの格子に置く部品 → ボタン [{parts, tip, on, width}]
+function expandButtons(item, screen, index) {
+  const w = item.width || screen.width;
+  const b = (parts, on, tip) => ({ parts, on, tip, width: w });
+  const has = sample.build.length > 0;
+  switch (item.part) {
+    case 'craft': return [b([{ text: '作成する', color: okNow() ? 'green' : 'dark_gray' }], act('craft'))];
+    case 'remove': return [b([{ text: '外す', color: has ? 'white' : 'dark_gray' }], act('remove'), '見本では最後の1つを外します(ゲームでは外す要素を選ぶ画面)')];
+    case 'clear': return [b([{ text: '全て消去', color: has ? 'red' : 'dark_gray' }], act('clear'))];
+    case 'filters': return [b([{ text: 'すべて', color: sample.filter ? 'white' : 'yellow' }], setFilter(''), '絞り込みをやめる'),
+      ...KINDS.map((k) => b([{ icon: k.icon, color: sample.filter === k.id ? 'yellow' : 'white' }], setFilter(k.id), `${k.label}\n${k.desc}`))];
+    case 'elements': return visibleKinds().flatMap((k) => ELEMENTS.filter((e) => e.kind === k.id).map((e) => b([{ icon: e.icon, color: e.color }, { text: ` ${e.label}`, color: e.color }], add(e.id), `${e.label}\n${k.label}`)));
+    case 'goto': return [b([{ text: item.label || '開く', color: 'white' }], goto(item.screen || 'main'))];
+    case 'blank': return [b([], null)];
+    case 'newrow': {
+      const n = (screen.columns - (index % screen.columns)) % screen.columns;
+      return Array.from({ length: n }, () => b([], null));
+    }
+    default: return [];
+  }
+}
+
+// 本文に置く部品 → 要素(DOM)の配列
+function bracket(label, color, on) { return line([{ text: `[${label}]`, color }], { class: 'line click', onclick: on }); }
+function expandBody(item) {
+  const has = sample.build.length > 0;
+  const msg = (...lines) => h('div', { class: 'mc-msg', style: { maxWidth: `${(item.width || 200) * S}px` } }, lines.map((l) => h('div', null, l)));
+  const textWidth = (item.width || 200) - 2 * MSG_PAD; // 文字が折り返す幅
+  switch (item.part) {
+    case 'notice': return sample.notice ? [msg(line([sample.notice]))] : [];
+    case 'preview': return has ? [tipOn(h('div', { class: 'mc-item' }), '完成品(ゲームではカーソルで説明が出る)')] : [];
+    case 'stages': {
+      if (!has) return [];
+      return [msg(...stageLines().map((parts) => h('span', { class: 'line' }, parts.map((p) => (p.count ? countSpan(p) : line([p]))))))];
+    }
+    case 'state': {
+      let st = { text: '要素を追加してください', color: 'gray' };
+      if (has) st = okNow() ? { text: 'クラフトできます', color: 'green' } : { text: $('#s-reason').value || '組み合わせが不正です', color: 'red' };
+      return [msg(line([st]))];
+    }
+    case 'craft': return [msg(bracket('作成する', okNow() ? 'green' : 'dark_gray', act('craft')))];
+    case 'remove': return [msg(bracket('外す', has ? 'white' : 'dark_gray', act('remove')))];
+    case 'clear': return [msg(bracket('全て消去', has ? 'red' : 'dark_gray', act('clear')))];
+    case 'filters': {
+      const parts = [bracket('すべて', sample.filter ? 'white' : 'yellow', setFilter(''))];
+      for (const k of KINDS) {
+        const c = sample.filter === k.id ? 'yellow' : 'white';
+        parts.push(' ', tipOn(h('span', { class: 'line click', onclick: setFilter(k.id) }, line([{ text: '[', color: c }, { icon: k.icon, color: c }, { text: ']', color: c }])), `${k.label}\n${k.desc}`));
+      }
+      return [msg(h('span', null, parts))];
+    }
+    case 'elements': {
+      // 1つの本文に、種類ごとに本文の幅に収まるだけ1行に並べる。枠は文字の行の上下にはみ出すので、
+      // 行の間(種類の切れ目も)に枠の高さから決まる数の空の行を入れる(IconData.plateSize の blank)
+      const max = textWidth;
+      const lines = [];
+      for (const k of visibleKinds()) {
+        let w = Infinity;
+        for (const e of ELEMENTS.filter((x) => x.kind === k.id)) {
+          const b = plateButton(e, k);
+          if (w + b.width > max) { lines.push([]); w = 0; }
+          lines[lines.length - 1].push(b.el); w += b.width;
+        }
+      }
+      const blank = () => Array.from({ length: IconData.plateSize(ICONS).blank }, () => h('div', { class: 'blank' }));
+      return lines.length ? [msg(...lines.flatMap((l, i) => [i ? blank() : null, h('span', { class: 'line' }, l)].flat()))] : [];
+    }
+    case 'goto': return [msg(bracket(item.label || '開く', 'white', goto(item.screen || 'main')))];
+    case 'text': return [msg(line([{ text: item.text || '', color: 'gray' }]))];
+    default: return [];
+  }
+}
+
+function mcButton(btn) {
+  const e = h('div', { class: 'mc-btn', style: { width: `${btn.width * S}px` }, onclick: btn.on || undefined }, line(btn.parts));
+  return tipOn(e, btn.tip);
+}
+function drawStage() {
+  const screen = L.screens.find((s) => s.id === sample.screen) || L.screens[0];
+  sample.screen = screen.id;
+  const body = h('div', { class: 'mc-body' }, screen.body.flatMap((it) => expandBody(it)));
+  const btns = [];
+  screen.buttons.forEach((it) => btns.push(...expandButtons(it, screen, btns.length)));
+  const full = Math.floor(btns.length / screen.columns) * screen.columns;
+  const grid = h('div', { class: 'mc-grid', style: { gridTemplateColumns: `repeat(${screen.columns}, auto)` } }, btns.slice(0, full).map(mcButton));
+  const last = h('div', { class: 'mc-lastrow' }, btns.slice(full).map(mcButton));
+  const exit = h('div', { class: 'mc-exit' }, mcButton({ parts: [{ text: screen.id === 'main' ? '閉じる' : '戻る' }], width: 200, on: screen.id === 'main' ? null : goto('main') }));
+  $('#stage').replaceChildren(h('div', { class: 'mc' }, h('div', { class: 'mc-title' }, screen.title), body, grid, last, exit));
+}
+
+// ---------- 画面の案の編集(ドラッグで並べる)
+let drag = null; // {from:'palette', part} / {from:'list', si, zone, i}
+function placed(part) { return L.screens.some((s) => s.body.concat(s.buttons).some((x) => x.part === part)); }
+function itemLabel(it) { return PARTS[it.part] ? PARTS[it.part].name : it.part; }
+function dropTo(si, zone, at) {
+  if (!drag) return;
+  const screen = L.screens[si];
+  let item;
+  if (drag.from === 'palette') item = { part: drag.part };
+  else item = L.screens[drag.si][drag.zone][drag.i];
+  if (!PARTS[item.part].where.includes(zone)) { say(`「${itemLabel(item)}」は${zone === 'body' ? '本文' : 'ボタン'}に置けません`); return; }
+  if (drag.from === 'list') {
+    L.screens[drag.si][drag.zone].splice(drag.i, 1);
+    if (drag.si === si && drag.zone === zone && drag.i < at) at--;
+  }
+  screen[zone].splice(at, 0, item);
+  drag = null; changed();
+}
+function zoneEl(si, zone) {
+  const list = L.screens[si][zone];
+  const z = h('div', { class: 'zone', ondragover: (e) => { e.preventDefault(); z.classList.add('over'); }, ondragleave: () => z.classList.remove('over'), ondrop: (e) => { e.preventDefault(); dropTo(si, zone, list.length); } });
+  list.forEach((it, i) => {
+    const row = h('div', { class: 'item', draggable: 'true',
+      ondragstart: () => { drag = { from: 'list', si, zone, i }; },
+      ondragover: (e) => { e.preventDefault(); e.stopPropagation(); row.classList.add('over'); },
+      ondragleave: () => row.classList.remove('over'),
+      ondrop: (e) => { e.preventDefault(); e.stopPropagation(); dropTo(si, zone, i); } },
+    h('span', { class: 'nm' }, itemLabel(it)));
+    const f = (PARTS[it.part] && PARTS[it.part].fields) || [];
+    if (f.includes('label')) row.append(h('input', { value: it.label || '', placeholder: '文字', oninput: (e) => { it.label = e.target.value; changed(true); } }));
+    if (f.includes('text')) row.append(h('input', { value: it.text || '', placeholder: '文字', oninput: (e) => { it.text = e.target.value; changed(true); } }));
+    if (f.includes('screen')) {
+      const sel = h('select', { onchange: (e) => { it.screen = e.target.value; changed(true); } }, L.screens.map((s) => h('option', { value: s.id, selected: s.id === it.screen }, s.title)));
+      if (!it.screen) it.screen = sel.value;
+      row.append(sel);
+    }
+    if (it.part !== 'newrow' && (zone === 'buttons' || ['notice', 'stages', 'state', 'text', 'filters', 'elements'].includes(it.part))) {
+      row.append(h('input', { class: 'w', type: 'number', min: 1, max: 1024, value: it.width || '', placeholder: zone === 'buttons' ? '幅' : '200', title: zone === 'buttons' ? 'ボタンの幅(空なら画面の幅)' : '本文の幅(空なら200)', oninput: (e) => { it.width = Number(e.target.value) || undefined; changed(true); } }));
+    }
+    row.append(h('span', { class: 'x', title: '外す', onclick: () => { list.splice(i, 1); changed(); } }, '✕'));
+    z.append(row);
+  });
+  return z;
+}
+function drawEditor() {
+  const pal = $('#palette'); pal.replaceChildren();
+  for (const [id, p] of Object.entries(PARTS)) {
+    if (p.once && placed(id)) continue;
+    pal.append(h('div', { class: 'item', draggable: 'true', ondragstart: () => { drag = { from: 'palette', part: id }; } }, h('span', { class: 'nm' }, p.name), h('span', { class: 'hint' }, p.where.map((w) => (w === 'body' ? '本文' : 'ボタン')).join('/'))));
+  }
+  const box = $('#screens'); box.replaceChildren();
+  L.screens.forEach((s, si) => {
+    box.append(h('div', { class: 'screen-box' },
+      h('div', { class: 'row' },
+        h('b', null, s.id === 'main' ? '最初の画面' : '別の画面'),
+        '題名', h('input', { value: s.title, style: { width: '110px' }, oninput: (e) => { s.title = e.target.value; changed(true); } }),
+        h('button', { class: 'act', onclick: () => { sample.screen = s.id; drawStage(); } }, '表示')),
+      h('div', { class: 'row' },
+        '列', h('input', { type: 'number', min: 1, max: 12, value: s.columns, style: { width: '46px' }, oninput: (e) => { s.columns = Math.max(1, Number(e.target.value) || 1); changed(true); } }),
+        'ボタンの幅', h('input', { type: 'number', min: 1, max: 1024, value: s.width, style: { width: '56px' }, oninput: (e) => { s.width = Math.min(1024, Math.max(1, Number(e.target.value) || 150)); changed(true); } }),
+        s.id === 'main' ? null : h('button', { class: 'act', onclick: () => removeScreen(si) }, 'この画面を消す')),
+      h('div', { class: 'hint' }, '本文(上から順に)'), zoneEl(si, 'body'),
+      h('div', { class: 'hint' }, `ボタン(左から順に ${s.columns} 列で詰まる。最後の行が足りないと中央に寄る)`), zoneEl(si, 'buttons')));
+  });
+}
+function removeScreen(si) {
+  const s = L.screens[si];
+  L.screens.splice(si, 1);
+  for (const o of L.screens) for (const z of ['body', 'buttons']) o[z] = o[z].filter((it) => !(it.part === 'goto' && it.screen === s.id));
+  if (sample.screen === s.id) sample.screen = 'main';
+  changed();
+}
+function changed(keepEditor) { dirtyLayout = true; if (!keepEditor) drawEditor(); drawStage(); }
+
+// ---------- アイコン
+let sel = null; // {type:'icon', i} / {type:'frame', id}
+const EDGE = { w7: 7, w9: 9 };
+function pixCanvas(art, scale, w = IconData.CELL_W, hh = IconData.CELL_H) {
+  const c = document.createElement('canvas'); c.width = w * scale; c.height = hh * scale; c.className = 'pix';
+  const g = c.getContext('2d'); g.fillStyle = '#18191c'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff';
+  art.forEach((l, y) => [...l].forEach((ch, x) => { if (ch === '#') g.fillRect(x * scale, y * scale, scale, scale); }));
+  return c;
+}
+function drawIconList() {
+  const box = $('#icon-list'); box.replaceChildren();
+  // ボタンの枠のかけら(kind plate)は大きさが違うので、ここでは出さない
+  const groups = [...new Set(ICONS.icons.filter((ic) => ic.kind !== 'plate').map((ic) => ic.group))];
+  box.append(h('div', { class: 'row', style: { display: 'flex', gap: '6px', margin: '0 0 6px' } },
+    h('button', { class: 'act', onclick: newIcon }, 'アイコンを足す'),
+    h('button', { class: 'act', onclick: newFrame }, '枠を足す'),
+    h('button', { class: 'act main', onclick: saveIcons }, '保存してゲームに入れる')));
+  box.append(h('h3', null, 'ボタンの枠(魔法台の本文の要素)'), h('div', { class: 'tiles' }, KINDS.filter((k) => ICONS.plates[k.id]).map((k) => {
+    const ic = iconByCp(ICONS.plates[k.id]);
+    return h('div', { class: `tile${sel && sel.type === 'plate' && sel.kind === k.id ? ' on' : ''}`, onclick: () => { sel = { type: 'plate', kind: k.id }; drawIcons(); } }, pixCanvas(ic.art, 4, IconData.plateSize(ICONS).w, IconData.plateSize(ICONS).h), k.label);
+  })));
+  box.append(h('h3', null, '枠'), h('div', { class: 'tiles' }, Object.entries(ICONS.frames).map(([id, f]) => h('div', { class: `tile${sel && sel.type === 'frame' && sel.id === id ? ' on' : ''}`, onclick: () => { sel = { type: 'frame', id }; drawIcons(); } }, pixCanvas(f.grid, 4), `${f.name} (${id})`))));
+  for (const g of groups) {
+    box.append(h('h3', null, g || '(群なし)'), h('div', { class: 'tiles' }, ICONS.icons.map((ic, i) => (ic.group === g && ic.kind !== 'plate' ? h('div', { class: `tile${sel && sel.type === 'icon' && sel.i === i ? ' on' : ''}`, onclick: () => { sel = { type: 'icon', i }; drawIcons(); } }, pixCanvas(IconData.compose(ICONS, ic), 4), ic.name, h('br'), h('span', { class: 'hint' }, `U+${ic.cp}`)) : null))));
+  }
+  box.append(h('h3', null, '見えない空白(列をそろえる用)'), h('div', { class: 'hint' }, (ICONS.spaces || []).map((s) => `U+${s.cp} = ${s.width}ドット`).join(' / ')));
+}
+// 編集する格子: 枠つきなら 10×8 全体を出し、中の絵の場所だけ描ける。枠なしなら幅7/9 × 高さ8 を描ける
+function drawPixels(ic) {
+  const f = ic.frame ? ICONS.frames[ic.frame] : null;
+  const comp = IconData.compose(ICONS, ic);
+  const grid = h('div', { id: 'pixels', style: { gridTemplateColumns: `repeat(${IconData.CELL_W}, 30px)` } });
+  let paint = null;
+  const stop = () => { paint = null; };
+  for (let y = 0; y < IconData.CELL_H; y++) for (let x = 0; x < IconData.CELL_W; x++) {
+    const inner = f ? (x >= f.x && x < f.x + f.w && y >= f.y && y < f.y + f.h) : x < EDGE[ic.kind];
+    const ax = f ? x - f.x : x; const ay = f ? y - f.y : y;
+    const on = (comp[y] || '')[x] === '#';
+    const artOn = ((ic.art[ay] || '')[ax] === '#');
+    const cell = h('div', { class: `${on ? 'on ' : ''}${f && !inner ? 'frame ' : ''}${f && inner ? 'inner ' : ''}${!f && !inner ? 'off' : ''}` });
+    if (inner) {
+      const set = (v) => { setArt(ic, ax, ay, v); };
+      cell.addEventListener('mousedown', (e) => { e.preventDefault(); paint = !artOn; set(paint); window.addEventListener('mouseup', stop, { once: true }); });
+      cell.addEventListener('mouseenter', () => { if (paint !== null) set(paint); });
+    }
+    grid.append(cell);
+  }
+  return grid;
+}
+function artSize(ic) { return ic.frame ? { w: ICONS.frames[ic.frame].w, h: ICONS.frames[ic.frame].h } : { w: EDGE[ic.kind], h: IconData.CELL_H }; }
+function setArt(ic, x, y, v) {
+  const { w, h: hh } = artSize(ic);
+  const g = Array.from({ length: hh }, (_, r) => (ic.art[r] || '').padEnd(w, '.').slice(0, w).split(''));
+  g[y][x] = v ? '#' : '.';
+  let art = g.map((r) => r.join(''));
+  if (!ic.frame) { while (art.length && !art[art.length - 1].includes('#')) art.pop(); }
+  ic.art = art; dirtyIcons = true; drawIcons();
+}
+function setFramePixel(f, x, y, v) {
+  const g = Array.from({ length: IconData.CELL_H }, (_, r) => (f.grid[r] || '').padEnd(IconData.CELL_W, '.').split(''));
+  g[y][x] = v ? '#' : '.';
+  // 右の空き列は残さない(幅は絵の右端で決まる)
+  const right = Math.max(...g.map((r) => r.lastIndexOf('#')));
+  f.grid = g.map((r) => r.slice(0, Math.max(right + 1, f.x + f.w)).join(''));
+  dirtyIcons = true; drawIcons();
+}
+function previews(art, ic) {
+  const colors = ['white', 'red', 'gold', 'aqua', 'green', 'light_purple', 'gray'];
+  const tmp = { ...ic };
+  return h('div', { class: 'previews' },
+    pixCanvas(art, 1), pixCanvas(art, 2), pixCanvas(art, 4),
+    h('div', { class: 'mc', style: { minHeight: 0, padding: '4px 8px', background: 'transparent' } }, h('span', { class: 'line' }, colors.map((c) => [glyph(tmp.cp, c), gap(2)]).flat(), h('span', null, ` ${ic.name || ''}`))));
+}
+function drawIcons() {
+  drawIconList();
+  const box = $('#icon-edit'); box.replaceChildren();
+  const errors = IconData.check(ICONS);
+  if (!sel) box.append(h('p', { class: 'hint' }, '左から枠かアイコンを選びます。'));
+  else if (sel.type === 'icon') {
+    const ic = ICONS.icons[sel.i];
+    const groups = [...new Set(ICONS.icons.map((x) => x.group))];
+    box.append(
+      h('div', { class: 'row' }, '名前', h('input', { value: ic.name, onchange: (e) => { ic.name = e.target.value; dirtyIcons = true; drawIcons(); } }),
+        '文字コード U+', h('input', { value: ic.cp, style: { width: '60px' }, onchange: (e) => { ic.cp = e.target.value.toUpperCase(); dirtyIcons = true; glyphCache.clear(); drawIcons(); } }),
+        '群', h('input', { value: ic.group, list: 'groups', onchange: (e) => { ic.group = e.target.value; dirtyIcons = true; drawIcons(); } }), h('datalist', { id: 'groups' }, groups.map((g) => h('option', { value: g })))),
+      h('div', { class: 'row' }, '幅', h('select', { onchange: (e) => { ic.kind = e.target.value; if (!ic.frame) ic.art = ic.art.map((l) => l.padEnd(EDGE[ic.kind], '.').slice(0, EDGE[ic.kind])); dirtyIcons = true; drawIcons(); } }, ['w7', 'w9'].map((k) => h('option', { value: k, selected: ic.kind === k }, k === 'w7' ? '幅7' : '幅9'))),
+        '枠', h('select', { onchange: (e) => changeFrame(ic, e.target.value) }, h('option', { value: '' }, 'なし'), Object.entries(ICONS.frames).map(([id, f]) => h('option', { value: id, selected: ic.frame === id }, f.name))),
+        h('button', { class: 'act', onclick: () => { if (confirm(`${ic.name} を消しますか(ゲームで使っていると□になります)`)) { ICONS.icons.splice(sel.i, 1); sel = null; dirtyIcons = true; drawIcons(); } } }, 'このアイコンを消す')),
+      h('div', { class: 'hint' }, ic.frame ? '緑の線の中だけ描けます(枠は「枠」から直します)。' : `左端の列と右端(${EDGE[ic.kind]}列目)の列を必ず使います。`),
+      drawPixels(ic), previews(IconData.compose(ICONS, ic), ic));
+  } else if (sel.type === 'plate') {
+    box.append(...plateEditor(sel.kind));
+  } else {
+    const f = ICONS.frames[sel.id];
+    const users = ICONS.icons.filter((ic) => ic.frame === sel.id);
+    const grid = h('div', { id: 'pixels', style: { gridTemplateColumns: `repeat(${IconData.CELL_W}, 30px)` } });
+    let paint = null;
+    for (let y = 0; y < IconData.CELL_H; y++) for (let x = 0; x < IconData.CELL_W; x++) {
+      const on = (f.grid[y] || '')[x] === '#';
+      const inner = x >= f.x && x < f.x + f.w && y >= f.y && y < f.y + f.h;
+      const cell = h('div', { class: `${on ? 'on ' : ''}${inner ? 'inner' : ''}` });
+      cell.addEventListener('mousedown', (e) => { e.preventDefault(); paint = !on; setFramePixel(f, x, y, paint); window.addEventListener('mouseup', () => { paint = null; }, { once: true }); });
+      cell.addEventListener('mouseenter', () => { if (paint !== null) setFramePixel(f, x, y, paint); });
+      grid.append(cell);
+    }
+    const num = (k, min, max) => h('input', { type: 'number', min, max, value: f[k], style: { width: '46px' }, onchange: (e) => { f[k] = Number(e.target.value); dirtyIcons = true; drawIcons(); } });
+    box.append(
+      h('div', { class: 'row' }, '名前', h('input', { value: f.name, onchange: (e) => { f.name = e.target.value; dirtyIcons = true; drawIcons(); } }), h('span', { class: 'hint' }, `id: ${sel.id}`),
+        users.length ? null : h('button', { class: 'act', onclick: () => { delete ICONS.frames[sel.id]; sel = null; dirtyIcons = true; drawIcons(); } }, 'この枠を消す')),
+      h('div', { class: 'row' }, '中の絵の場所 x', num('x', 0, 9), 'y', num('y', 0, 7), '幅', num('w', 1, 10), '高さ', num('h', 1, 8),
+        '中の絵の点を', h('select', { onchange: (e) => { f.ink = e.target.value; dirtyIcons = true; drawIcons(); } }, h('option', { value: '#', selected: f.ink === '#' }, '描く'), h('option', { value: '.', selected: f.ink === '.' }, '抜く'))),
+      h('div', { class: 'hint' }, '緑の線の中が、この枠を使うアイコンの中の絵の場所です。'),
+      grid,
+      h('h3', null, `この枠を使うアイコン(${users.length})`),
+      h('div', { class: 'tiles' }, users.map((ic) => h('div', { class: 'tile', onclick: () => { sel = { type: 'icon', i: ICONS.icons.indexOf(ic) }; drawIcons(); } }, pixCanvas(IconData.compose(ICONS, ic), 4), ic.name))));
+  }
+  box.append(h('h3', null, errors.length ? `直すところ(${errors.length})` : '誤りなし'), h('div', { id: 'icon-errors' }, errors.join('\n')));
+}
+// ボタンの枠: 16×12 に描く。上下2ドットは文字の行からはみ出す所
+function plateEditor(kind) {
+  const ic = iconByCp(ICONS.plates[kind]);
+  const k = KINDS.find((x) => x.id === kind);
+  const ps = IconData.plateSize(ICONS); const W = ps.w; const H = ps.h;
+  const grid = h('div', { id: 'pixels', class: 'big', style: { gridTemplateColumns: `repeat(${W}, 22px)` } });
+  let paint = null;
+  const set = (x, y, v) => {
+    const g = Array.from({ length: H }, (_, r) => (ic.art[r] || '').padEnd(W, '.').split(''));
+    g[y][x] = v ? '#' : '.';
+    const right = Math.max(...g.map((r) => r.lastIndexOf('#')));
+    ic.art = g.map((r) => r.slice(0, Math.max(right + 1, 1)).join(''));
+    dirtyIcons = true; glyphCache.clear(); drawIcons();
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const on = (ic.art[y] || '')[x] === '#';
+    const text = y >= ps.above && y < ps.above + IconData.CELL_H; // 文字(アイコン)の行の高さ
+    const cell = h('div', { class: `${on ? 'on ' : ''}${text ? '' : 'edge'}` });
+    cell.addEventListener('mousedown', (e) => { e.preventDefault(); paint = !on; set(x, y, paint); window.addEventListener('mouseup', () => { paint = null; }, { once: true }); });
+    cell.addEventListener('mouseenter', () => { if (paint !== null) set(x, y, paint); });
+    grid.append(cell);
+  }
+  const users = ELEMENTS.filter((e) => e.kind === kind);
+  return [
+    h('div', { class: 'row' }, h('b', null, `${k.label}のボタンの枠`), h('span', { class: 'hint' }, `U+${ic.cp}、送り幅 ${IconData.advance(ic)}`)),
+    h('div', { class: 'row' }, '枠の大きさ(全種類) 幅', sizeInput('w', W), '高さ', sizeInput('h', H),
+      h('span', { class: 'hint' }, `行の間の空の行 ${ps.blank}`)),
+    h('div', { class: 'hint' }, `暗い上${ps.above}行・下${ps.below}行は、文字の行からはみ出す所です。幅は右端の点で決まり、アイコンは真ん中に重なります。`),
+    ps.above > BODY_GAP || ps.below > BODY_GAP ? h('div', { style: { color: '#fc6' } }, `本文のほかの部品とは${BODY_GAP}ドットしか離れていないので、上下に${BODY_GAP + 1}ドット以上はみ出すと重なります(画面タブで確かめられます)。`) : null,
+    grid,
+    h('h3', null, '見本'),
+    h('div', { class: 'previews' }, h('div', { class: 'mc', style: { minHeight: 0, padding: '8px', background: 'transparent' } }, h('span', { class: 'line' }, users.map((e) => plateButton(e, k).el)))),
+  ];
+}
+// 枠の大きさを変える。文字の行に対する位置が変わらないよう、上下に行を足し引きする
+const MSG_PAD = 4; // 文字の部品の余白(ドット)
+const BODY_GAP = 10 + 2 * MSG_PAD; // 本文の部品どうしの、文字の行の間(ドット)
+function sizeInput(key, v) {
+  return h('input', { type: 'number', min: key === 'w' ? IconData.CELL_W : IconData.CELL_H, max: 32, value: v, style: { width: '46px' }, onchange: (e) => {
+    const n = Math.min(32, Math.max(key === 'w' ? IconData.CELL_W : IconData.CELL_H, Number(e.target.value) || v));
+    const old = IconData.plateSize(ICONS);
+    ICONS.plate = { w: old.w, h: old.h, [key]: n };
+    const now = IconData.plateSize(ICONS);
+    const shift = now.above - old.above;
+    for (const cp of Object.values(ICONS.plates)) {
+      const ic = iconByCp(cp);
+      let rows = shift >= 0 ? [...Array(shift).fill(''), ...ic.art] : ic.art.slice(-shift);
+      rows = Array.from({ length: now.h }, (_, r) => (rows[r] || '').slice(0, now.w));
+      const right = Math.max(...rows.map((r) => r.lastIndexOf('#')));
+      ic.art = rows.map((r) => r.padEnd(right + 1, '.').slice(0, Math.max(right + 1, 1)));
+    }
+    dirtyIcons = true; glyphCache.clear(); drawIcons();
+  } });
+}
+function changeFrame(ic, id) {
+  if (id && !ic.frame) { const f = ICONS.frames[id]; ic.art = Array.from({ length: f.h }, () => '.'.repeat(f.w)); ic.kind = 'w9'; }
+  else if (!id && ic.frame) ic.art = IconData.compose(ICONS, ic);
+  else if (id) { const f = ICONS.frames[id]; ic.art = Array.from({ length: f.h }, (_, r) => (ic.art[r] || '').padEnd(f.w, '.').slice(0, f.w)); }
+  if (id) ic.frame = id; else delete ic.frame;
+  dirtyIcons = true; drawIcons();
+}
+function newIcon() {
+  const group = sel && sel.type === 'icon' ? ICONS.icons[sel.i].group : (ICONS.icons[ICONS.icons.length - 1] || {}).group || '';
+  const used = new Set([...ICONS.icons.map((i) => parseInt(i.cp, 16)), ...(ICONS.spaces || []).map((s) => parseInt(s.cp, 16))]);
+  const inGroup = ICONS.icons.filter((i) => i.group === group).map((i) => parseInt(i.cp, 16));
+  let cp = (inGroup.length ? Math.max(...inGroup) : 0xE0AF) + 1;
+  while (used.has(cp)) cp++;
+  ICONS.icons.push({ cp: cp.toString(16).toUpperCase(), kind: 'w7', name: '新しいアイコン', group, art: [] });
+  sel = { type: 'icon', i: ICONS.icons.length - 1 }; dirtyIcons = true; drawIcons();
+}
+function newFrame() {
+  const id = prompt('枠の id(英小文字。例: effect)');
+  if (!id) return;
+  if (!/^[a-z_]+$/.test(id) || ICONS.frames[id]) { say('id は英小文字と _ で、ほかの枠と重ならないようにします'); return; }
+  ICONS.frames[id] = { name: id, grid: ['#########', '#.......#', '#.......#', '#.......#', '#.......#', '#.......#', '#.......#', '#########'], x: 2, y: 1, w: 5, h: 6, ink: '#' };
+  sel = { type: 'frame', id }; dirtyIcons = true; drawIcons();
+}
+async function saveIcons() {
+  say('保存中…', true);
+  const r = await (await fetch('/api/icons', { method: 'POST', body: JSON.stringify(ICONS) })).json();
+  if (r.ok) { dirtyIcons = false; say(`${r.out}\nゲームでは F3+T と /reload で映ります。`, true); } else say(r.out);
+}
+
+// ---------- 起動
+async function main() {
+  const d = await (await fetch('/api/data')).json();
+  ICONS = d.icons; KINDS = d.kinds; ELEMENTS = d.elements; L = d.layout || JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
+  document.querySelectorAll('header .tab').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('header .tab').forEach((x) => x.classList.toggle('on', x === b));
+    for (const t of ['layout', 'icons']) $(`#tab-${t}`).classList.toggle('hide', b.dataset.tab !== t);
+    if (b.dataset.tab === 'layout') { glyphCache.clear(); drawStage(); } else drawIcons();
+  }));
+  for (const id of ['#s-mode', '#s-reason']) $(id).addEventListener('input', drawStage);
+  $('#s-notice').addEventListener('change', (e) => { sample.notice = e.target.checked ? { text: '作った: 火炎の魔法', color: 'green' } : null; drawStage(); });
+  $('#s-clear').addEventListener('click', () => { sample.build = []; drawStage(); });
+  $('#add-screen').addEventListener('click', () => {
+    let n = 1; while (L.screens.some((s) => s.id === `s${n}`)) n++;
+    L.screens.push({ id: `s${n}`, title: `画面${n}`, columns: 4, width: 110, body: [], buttons: [] });
+    changed();
+  });
+  $('#save-layout').addEventListener('click', async () => {
+    const r = await (await fetch('/api/layout', { method: 'POST', body: JSON.stringify(L) })).json();
+    if (r.ok) dirtyLayout = false;
+    say(r.out, r.ok);
+  });
+  window.addEventListener('beforeunload', (e) => { if (dirtyLayout || dirtyIcons) { e.preventDefault(); e.returnValue = ''; } });
+  sample.build = ['projectile', 'fire', 'fire', 'fire', 'poison', 'on_land', 'aoe', 'water'];
+  drawEditor(); drawStage();
+  if (location.hash === '#icons') { sel = { type: 'icon', i: ICONS.icons.findIndex((ic) => ic.frame) }; document.querySelector('header .tab[data-tab=icons]').click(); }
+}
+main().catch((e) => say(String(e)));
+</script>
+</body>
+</html>

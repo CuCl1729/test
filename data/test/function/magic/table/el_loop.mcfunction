@@ -10,5 +10,6 @@ data modify storage test: magic_table.el set from storage test: magic_table.els[
 data remove storage test: magic_table.els[0]
 execute unless data storage test: magic_table.el.icon run data modify storage test: magic_table.el.icon set value "・"
 function test:magic/registry/known_check with storage test: magic_table.el
+data modify storage test: magic_table.el.form set from storage test: magic_table.form
 execute if score #known test.temporary matches 1 run function test:magic/table/el_btn with storage test: magic_table.el
 function test:magic/table/el_loop

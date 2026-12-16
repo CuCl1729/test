@@ -277,7 +277,8 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 - **Chained magic (段とつなぎ)**. Types with `role:"link"` (つなぎ: `on_land` 着弾で, `on_recast` 再使用で,
   `on_touch` 接触で, `on_timer` 時間で) have no effect of their own. Each has `after`, the forms the stage before it
   may have. The form is the stage's `magic_type`, except that a stage with 継続 counts as `beam` (投射), `field` (範囲)
-  or `self_sustain` (自己) (`crafter/stage_link`). A 一定間隔 link also needs a 組み合わせ link row, or the stage is invalid.
+  or `self_sustain` (自己) (`crafter/link_form`, shared by
+  `crafter/stage_link` and the 魔法台's hint). A 一定間隔 link also needs a 組み合わせ link row, or the stage is invalid.
   - **Crafting**: the 魔法台's ordered `build` is split at links into stages (`magic/table/calc` → `magic/recipe/compile` →
     `stage_loop` / `stage_close` / `stage_assemble`). Each stage is built and validated like a whole magic used to
     be. The item keeps stage 1 as today's status, plus `chain: [{link, link_params, stage}]` and a `uid`
@@ -286,6 +287,10 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     - a stage needs a delivery
     - a 設置 (`place`) stage is `place` alone and must be followed by a link
     - effects' `requires_type` must be inside the same stage
+
+    Every rule breaks through `crafter/stage_bad {why, add}`, which keeps only the first reason as
+    `registry_work.invalid_reason` = `<N>段: <why>` (shown by the 魔法台). The reasons are 不完全な魔法です (no
+    delivery, or ends in 設置), 不正な段とつなぎの組み合わせです (a link's `after`) and 不正な組み合わせです (everything else).
   - **Runtime**:
     - The carrier holds `data.chain` / `data.uid` and `test.owner`. A projectile tagged `on_land` uses
       `projectile/on/<event>/on_land`. A device is an armor stand `tag=magic_device`, made by `magic/place/put`
@@ -834,16 +839,26 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     removes the barrel; the next `station/tick` returns the egg through `no_barrel`, which also kills the interaction.
   - The build is per player: oh_my_dat `test.magic_table.build` (element ids, up to 27). `magic/table/calc` builds from
     `storage test: magic_table.build`; `load` copies the player's list there and sets `#mt_ok`.
-  - The screen shows the last action's result, a preview item (`magic/table/preview`, hover for the lore), the build
-    on one line (icon + name in the element's color; a link gets ` → ` on both sides) and whether it can be made.
-  - Buttons, 4 columns of width 110:
-    - row 1: 作成する, 外す (a screen of `× <icon> <要素>` buttons) and 全て消去, always shown and dark gray when they can't
-      do anything; then the filter すべて
-    - row 2: one filter per kind (`magic/table/filter {k}`, oh_my_dat `test.magic_table.filter`; the chosen one is yellow)
-    - then every known element, kind by kind in `asset.magic.kinds` order (only the chosen kind when filtered). A press
-      adds it at the end; the tooltip is the element's `desc` (the 魔法の数値 tab's 説明) and its kind.
+  - The body, top to bottom:
+    - the last action's result, and a preview item (`magic/table/preview`, hover for the lore)
+    - the build: one column per stage, stages left to right with the link's icon between them on the first row
+      (`magic/table/line` → `stage_add` / `stage_link` → `row_loop`). Icons only, the name in the hover; a repeated
+      element shows once as `×n`. Every row is padded to the column widths with `asset.magic.pad[n]` (n dots), because
+      a plain_message centers each line
+    - whether it can be made
+    - the filters, clickable body text (`magic/table/filters`): `[すべて]`, then one `[<icon>]` per kind (hover: the kind
+      and its desc; `magic/table/filter {k}`, oh_my_dat `test.magic_table.filter`; the chosen one is yellow)
+    - every known element as a plate button (`magic/table/elements` → `el_btn`), kind by kind in `asset.magic.kinds`
+      order (only the chosen kind when filtered), a new row per kind. A press adds it at the end; the hover is the name,
+      the element's `desc` (the 魔法の数値 tab's 説明) and its kind. What can't attach now is dark gray but still clickable:
+      a link whose `after` misses the last stage's form (`magic_table.form`, from the walk in `line`), and a 2nd delivery
+      in the last stage (`#mt_del`).
+  - Body clicks register their command like buttons do (`ui/dialog/cmd` → `ui_work.click`, a `run_command` of
+    `/trigger test.ui.dialog`, which needs no confirmation).
+  - Buttons, width 110: 作成する, 外す (a screen of `× <icon> <要素>` buttons) and 全て消去, always shown and dark gray when
+    they can't do anything.
   - Kinds (`asset.magic.kinds` in `init/asset/magic/types`: 形 / 修飾 / つなぎ / 効果) come from each element's `kind`, not
-    its `role` (範囲 is a modifier by role but also works alone, so it is listed as 形). Each kind has its own icon frame.
+    its `role` (範囲 is a modifier by role but also works alone, so it is listed as 形). Each kind has its own plate shape.
   - Icons are resource-pack glyphs (`icon:""` in the registries). See "Resource pack" below.
   - Every button first checks for a table within 6 (`magic/table/near`). 作成する drops the item at the player's feet
     (`loot.context` "give") and empties the build.
@@ -1231,9 +1246,21 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   length of the existing lore lines rather than writing full explanations.
 - **Resource pack** (`resourcepack/`, outside `data/`, so the data pack ignores it): font glyphs in the private-use
   area (U+E000…), white pixel art colored by the text's `color`. Write them in SNBT as `""`. The art lives in
-  `tools/icons/icons.cjs`. `node tools/icons/build.cjs` regenerates the PNG, the fonts and `pack.mcmeta`; `--install`
+  `tools/icons/icons.json` (frames, icons, the invisible spacers U+E0F0… of 1 to 32 dots and U+E0F8… of −1 to −64 dots, and the
+  魔法台's per-kind button plates U+E100…; format in `tools/icons/icon-data.js`).
+  All plates share one size (`plate {w, h}`, 16×12 now, editable in the tool) and stick out equally above and below
+  the text line. `IconData.plate` lays out one element button as body text: the plate, a negative space back to the
+  icon's spot, the icon, then the space to the next button. The name goes only in the hover text. The elements are one
+  body text, and every row (kinds included) is followed by `IconData.plateSize(...).blank` empty lines, so plates
+  never overlap each other. Text lines of neighbouring body parts are 18 dots apart (spacing 10, padding 4), so only a
+  plate sticking out more than that overlaps them. `node tools/icons/build.cjs` regenerates the PNG, the fonts, `pack.mcmeta`
+  and `init/asset/icon/generated/magic_plates` (`asset.magic.plate.<element> = {frame, icon, w}`, read by
+  `magic/table/el_btn`; rows wrap at 192 dots); `--install`
   copies the pack to `versions/1.20.5/resourcepacks/resources`. Never edit the generated files. `tools/icons/ICON-MAP.md`
   lists every code point and where it is used. Without the pack, the icons show as boxes.
+  `node tools/dialog-mock/serve.cjs` opens a local page for drafting the 魔法台 screen (parts placed only where a
+  Dialog allows them, saved to `tools/dialog-mock/layouts/magic_table.json`) and for drawing icons and frames
+  (saved to `icons.json`, then `build.cjs --install`).
 
 - **Every action-bar message is written as `execute store success score @s test.ui.bar_shown run title @s
   actionbar …`.** `tick` → `ui/status/` writes the MP display to the action bar every tick. A plain `title … actionbar`

@@ -1,0 +1,41 @@
+{
+  "screens": [
+    {
+      "id": "main",
+      "title": "魔法台",
+      "columns": 4,
+      "width": 110,
+      "body": [
+        {
+          "part": "notice"
+        },
+        {
+          "part": "preview"
+        },
+        {
+          "part": "stages"
+        },
+        {
+          "part": "state"
+        },
+        {
+          "part": "filters"
+        },
+        {
+          "part": "elements"
+        }
+      ],
+      "buttons": [
+        {
+          "part": "craft"
+        },
+        {
+          "part": "remove"
+        },
+        {
+          "part": "clear"
+        }
+      ]
+    }
+  ]
+}

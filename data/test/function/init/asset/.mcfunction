@@ -15,6 +15,7 @@ function test:init/asset/magic/types
 function test:init/asset/magic/effects
 function test:init/asset/magic/generated/values
 function test:init/asset/magic/generated/combos
+function test:init/asset/icon/generated/magic_plates
 
 # 信頼済みの組み立て列(コード側が使う既定の魔法構成)はスプレッドシートから生成する。魔法の数値・組み合わせの後に読む
 function test:init/asset/action/generated/recipes

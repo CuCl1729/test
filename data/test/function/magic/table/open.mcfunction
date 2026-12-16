@@ -1,6 +1,6 @@
 #> test:magic/table/open
-# 魔法台の Dialog を開く。本文は直前の操作の結果、できる魔法の見本(ポインタを重ねると説明)、並べた要素、作れるか。
-# ボタンは「作成する」「外す」「全て消去」(使えないときは暗い色)、絞り込み(すべてと種類)、覚えた要素(種類の順。押すと末尾に足す)
+# 魔法台の Dialog を開く。本文は直前の操作の結果、できる魔法の見本(ポインタを重ねると説明)、並べた要素、作れるか、
+# 絞り込み(すべてと種類)、覚えた要素(種類の形の枠。押すと末尾に足す)。ボタンは「作成する」「外す」「全て消去」(使えないときは暗い色)
 # @context プレイヤー(魔法台の interaction を右クリックした人、またはこの画面のボタンを押した人)
 # @within
 #   function test:gather/interact
@@ -25,7 +25,11 @@ data remove storage test: ui_work.notice
 execute if data storage test: magic_table.build[0] run function test:magic/table/preview
 function test:magic/table/line
 
-# 1行目: 作成する・外す・全て消去(押しても何も起きないときは暗い色)と、絞り込みの「すべて」
+# 絞り込み(すべて・種類)と、覚えた要素(種類の形の枠のボタン)は本文の押せる文字
+function test:magic/table/filters
+function test:magic/table/elements
+
+# ボタン: 作成する・外す・全て消去(押しても何も起きないときは暗い色)
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/craft"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"作成する",color:"dark_gray"}
 execute if score #mt_ok test.temporary matches 1 run data modify storage test: ui_work.dlg.actions[-1].label.color set value "green"
@@ -35,15 +39,5 @@ execute if data storage test: magic_table.build[0] run data modify storage test:
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/clear"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"全て消去",color:"dark_gray"}
 execute if data storage test: magic_table.build[0] run data modify storage test: ui_work.dlg.actions[-1].label.color set value "red"
-function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/filter {k:\"\"}"}
-data modify storage test: ui_work.dlg.actions[-1].label set value {text:"すべて",color:"white"}
-execute unless data storage test: magic_table.filter run data modify storage test: ui_work.dlg.actions[-1].label.color set value "yellow"
-data modify storage test: ui_work.dlg.actions[-1].tooltip set value "絞り込みをやめる"
-
-# 2行目: 種類ごとの絞り込み。3行目から: 覚えた要素
-data modify storage test: magic_table.kq set from storage test: asset.magic.kinds
-function test:magic/table/kind_loop
-data modify storage test: magic_table.kq set from storage test: asset.magic.kinds
-function test:magic/table/el_kinds
 data modify storage test: ui_work.dlg.actions[].width set value 110
 return run function test:ui/dialog/show

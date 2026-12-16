@@ -3,7 +3,7 @@
 # @context プレイヤー
 # @within
 #   function test:magic/table/el_kinds
-#   function test:magic/table/open
+#   function test:magic/table/elements
 
 execute unless data storage test: magic_table.kq[0] run return 0
 data modify storage test: magic_table.k set from storage test: magic_table.kq[0]

@@ -5,8 +5,8 @@
 #   macro {k}
 #       種類の id(asset.magic.kinds)。空ならすべて
 # @within
+#   function test:magic/table/filters
 #   function test:magic/table/kind_btn
-#   function test:magic/table/open
 
 execute unless function test:magic/table/near run return fail
 function #oh_my_dat:please

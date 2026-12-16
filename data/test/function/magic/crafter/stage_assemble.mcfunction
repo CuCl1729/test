@@ -10,5 +10,5 @@ data remove storage test: registry_work.chain_src[0]
 function test:magic/crafter/stage_chain_loop
 scoreboard players operation #cost test.temporary = #cost_total test.temporary
 
-execute if data storage test: registry_work.stages[-1].status{magic_type:"place"} run scoreboard players set #stage_invalid test.temporary 1
+execute if data storage test: registry_work.stages[-1].status{magic_type:"place"} run function test:magic/crafter/stage_bad {why:"不完全な魔法です",add:0}
 execute if score #stage_invalid test.temporary matches 1 run data modify storage test: magic.loot.invalid set value 1b

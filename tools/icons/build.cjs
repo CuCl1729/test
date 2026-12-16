@@ -1,55 +1,27 @@
-// resourcepack/ のアイコンの画像とフォントを tools/icons/icons.cjs から作る。
+// resourcepack/ のアイコンの画像とフォントを tools/icons/icons.json から作る(書き方は icon-data.js)。
 //   node tools/icons/build.cjs                 作る
 //   node tools/icons/build.cjs --preview <png> 確認用の拡大画像も作る
 //   node tools/icons/build.cjs --install       作ったあと、ゲームが読むフォルダ(versions/<版>/resourcepacks/resources)へ写す
 //   node tools/icons/build.cjs --zip           作ったあと、配布用にワールドのフォルダへ resources.zip を書き出す
+// 魔法台の要素のボタン(種類の形の枠にアイコンを重ねた本文の文字)も、データパックの生成ファイルに書く(PLATE_FN)
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const { ICONS } = require('./icons.cjs');
+const IconData = require('./icon-data.js');
+const magicElements = require('./magic-elements.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const PACK = path.join(ROOT, 'resourcepack');
-const CELL_W = 10;
-const CELL_H = 8;
+const { CELL_W, CELL_H } = IconData;
 const COLS = 16;
 
 // ---- 検査
-const errors = [];
-const seenCp = new Map();
-const seenArt = new Map();
-for (const ic of ICONS) {
-  const id = `U+${ic.cp.toString(16).toUpperCase()} ${ic.name}`;
-  if (ic.cp < 0xE000 || ic.cp > 0xF8FF) errors.push(`${id}: 私用領域の外です`);
-  if (seenCp.has(ic.cp)) errors.push(`${id}: 文字コードが ${seenCp.get(ic.cp)} と重なっています`);
-  seenCp.set(ic.cp, id);
-  const a = ic.art;
-  if (a.length > CELL_H || a.some((l) => l.length > CELL_W)) errors.push(`${id}: ${CELL_W}×${CELL_H} を超えています`);
-  if (a.some((l) => /[^#.]/.test(l))) errors.push(`${id}: '#' と '.' 以外の文字があります`);
-  const left = Math.min(...a.map((l) => (l.indexOf('#') < 0 ? 99 : l.indexOf('#'))));
-  const right = Math.max(...a.map((l) => l.lastIndexOf('#')));
-  const want = { w7: 6, w9: 8 }[ic.kind];
-  if (want === undefined) errors.push(`${id}: kind は w7 か w9 です`);
-  else if (left !== 0 || right !== want) errors.push(`${id}: 送り幅をそろえるため、左端の列と右端の列(${want + 1}列目)を使ってください`);
-  const key = a.join('/');
-  if (seenArt.has(key)) errors.push(`${id}: ${seenArt.get(key)} と同じ絵です`);
-  seenArt.set(key, id);
-}
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'icons.json'), 'utf8'));
+const errors = IconData.check(DATA);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-
-// ---- 画像(行 = 文字コードの 0xE000 からの上位、列 = 下位4ビット)
-const rows = Math.max(...ICONS.map((ic) => (ic.cp - 0xE000) >> 4)) + 1;
-const W = COLS * CELL_W;
-const H = rows * CELL_H;
-const px = Buffer.alloc(W * H * 4);
-for (const ic of ICONS) {
-  const r = (ic.cp - 0xE000) >> 4;
-  const c = ic.cp & 15;
-  ic.art.forEach((l, y) => [...l].forEach((ch, x) => {
-    if (ch !== '#') return;
-    px.fill(255, ((r * CELL_H + y) * W + c * CELL_W + x) * 4, ((r * CELL_H + y) * W + c * CELL_W + x) * 4 + 4);
-  }));
-}
+const glyphs = (list) => list.map((ic) => ({ cp: parseInt(ic.cp, 16), art: IconData.compose(DATA, ic) }));
+const ICONS = glyphs(DATA.icons.filter((ic) => ic.kind !== 'plate'));
+const PLATES = glyphs(DATA.icons.filter((ic) => ic.kind === 'plate'));
 
 function crc32(buf) {
   let c = ~0;
@@ -70,14 +42,51 @@ function png(w, h, rgba) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
-// ---- フォント(バニラの include/default.json と同じ bitmap の書き方。空きマスは \u0000)
+// ---- 画像とフォントの bitmap(行 = 文字コードの base からの上位、列 = 下位4ビット。空きマスは \u0000)
 const u = (cp) => '\\u' + cp.toString(16).padStart(4, '0');
-const charRows = [];
-for (let r = 0; r < rows; r++) {
-  let s = '';
-  for (let c = 0; c < COLS; c++) { const cp = 0xE000 + r * 16 + c; s += seenCp.has(cp) ? u(cp) : '\\u0000'; }
-  charRows.push(`                "${s}"`);
+function sheet(list, cw, ch, base) {
+  const seen = new Set(list.map((ic) => ic.cp));
+  const rows = Math.max(...list.map((ic) => (ic.cp - base) >> 4)) + 1;
+  const w = COLS * cw;
+  const h = rows * ch;
+  const px = Buffer.alloc(w * h * 4);
+  for (const ic of list) {
+    const r = (ic.cp - base) >> 4;
+    const c = ic.cp & 15;
+    ic.art.forEach((l, y) => [...l].forEach((p, x) => {
+      if (p !== '#') return;
+      const o = ((r * ch + y) * w + c * cw + x) * 4;
+      px.fill(255, o, o + 4);
+    }));
+  }
+  const chars = [];
+  for (let r = 0; r < rows; r++) {
+    let s = '';
+    for (let c = 0; c < COLS; c++) { const cp = base + r * 16 + c; s += seen.has(cp) ? u(cp) : '\\u0000'; }
+    chars.push(`                "${s}"`);
+  }
+  return { w, h, px, chars };
 }
+const iconSheet = sheet(ICONS, CELL_W, CELL_H, 0xE000);
+const { w: W, h: H, px } = iconSheet;
+const plateSheet = PLATES.length ? sheet(PLATES, IconData.plateSize(DATA).w, IconData.plateSize(DATA).h, Math.min(...PLATES.map((p) => p.cp)) & ~15) : null;
+const plateProvider = plateSheet ? `,
+        {
+            "type": "bitmap",
+            "file": "test:font/plates.png",
+            "height": ${IconData.plateSize(DATA).h},
+            "ascent": ${IconData.plateSize(DATA).ascent},
+            "chars": [
+${plateSheet.chars.join(',\n')}
+            ]
+        }` : '';
+// 見えない空白の文字(列をそろえるため。width ドット空ける)
+const spaces = (DATA.spaces || []).map((s) => `"${u(parseInt(s.cp, 16))}": ${s.width}`);
+const spaceProvider = spaces.length ? `,
+        {
+            "type": "space",
+            "advances": { ${spaces.join(', ')} }
+        }` : '';
 const font = `{
     "providers": [
         {
@@ -86,9 +95,9 @@ const font = `{
             "height": 8,
             "ascent": 7,
             "chars": [
-${charRows.join(',\n')}
+${iconSheet.chars.join(',\n')}
             ]
-        }
+        }${plateProvider}${spaceProvider}
     ]
 }
 `;
@@ -109,12 +118,49 @@ const out = {
   'assets/test/font/icon.json': font,
   'assets/test/textures/font/icons.png': png(W, H, px),
 };
+if (plateSheet) out['assets/test/textures/font/plates.png'] = png(plateSheet.w, plateSheet.h, plateSheet.px);
+else fs.rmSync(path.join(PACK, 'assets/test/textures/font/plates.png'), { force: true });
+// ---- 魔法台の要素のボタン(データパックの生成ファイル。送り幅の計算は mcfunction ではできないので、ここで文字列にする)
+//   frame は灰色の枠とアイコンの位置まで戻る空白、icon はアイコンと次のボタンまでの空白、w はボタンの送り幅、adv はアイコンの送り幅
+const PLATE_FN = path.join(ROOT, 'data/test/function/init/asset/icon/generated/magic_plates.mcfunction');
+const PLATE_GAP = 2; // ボタンの間(ドット)
+{
+  const esc = (str) => [...str].map((c) => '\\u' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')).join('');
+  const byCp = (cp) => DATA.icons.find((ic) => ic.cp === cp);
+  const lines = [];
+  for (const e of magicElements().elements) {
+    const ic = byCp(e.icon);
+    if (!ic) { console.error(`魔法の要素 ${e.id} のアイコン U+${e.icon} が icons.json にありません`); process.exit(1); }
+    if (!DATA.plates || !DATA.plates[e.kind]) { console.error(`種類 ${e.kind} のボタンの枠が icons.json の plates にありません`); process.exit(1); }
+    const p = IconData.plate(DATA, e.kind, ic, PLATE_GAP);
+    const [frame, icon] = [p.text.slice(0, p.text.indexOf(String.fromCharCode(parseInt(ic.cp, 16)))), p.text.slice(p.text.indexOf(String.fromCharCode(parseInt(ic.cp, 16))))];
+    lines.push(`data modify storage test: asset.magic.plate.${e.id} set value {frame:"${esc(frame)}",icon:"${esc(icon)}",w:${p.width},adv:${IconData.advance(ic)}}`);
+  }
+  const brk = '\\n'.repeat(IconData.plateSize(DATA).blank + 1);
+  const pad = Array.from({ length: 65 }, (_, n) => `{text:"${esc(IconData.spaceRun(DATA, n))}"}`).join(',');
+  const text = `#> test:init/asset/icon/generated/magic_plates
+# 自動生成: tools/icons/build.cjs。直接編集しない(tools/icons/icons.json か魔法の登録を直して node tools/icons/build.cjs)
+# 魔法台の要素のボタン(本文の押せる文字。種類の形の枠にアイコンを重ねる)。plate.<要素> = {frame, icon, w, adv}
+#   frame は枠と、アイコンの位置まで戻る空白(灰色で出す)。icon はアイコンと次のボタンまでの空白(要素の色で出す)
+#   w はボタンの送り幅、adv はアイコンの送り幅。plate_break はボタンの行の区切り(枠が重ならないよう空の行を挟む)
+#   pad[n] は n ドット進む空白(0〜64。並べた要素の列を揃える)
+# @within function test:init/asset/
+
+data modify storage test: asset.magic.plate set value {}
+data modify storage test: asset.magic.plate_break set value "${brk}"
+data modify storage test: asset.magic.pad set value [${pad}]
+${lines.join('\n')}
+`;
+  fs.mkdirSync(path.dirname(PLATE_FN), { recursive: true });
+  fs.writeFileSync(PLATE_FN, text);
+}
+
 for (const [rel, data] of Object.entries(out)) {
   const f = path.join(PACK, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, data);
 }
-console.log(`ok: ${ICONS.length} icons, ${W}x${H}`);
+console.log(`ok: ${ICONS.length} icons, ${W}x${H}` + (plateSheet ? `, ${PLATES.length} plates, ${plateSheet.w}x${plateSheet.h}` : ''));
 
 const pi = process.argv.indexOf('--preview');
 if (pi > 0) {

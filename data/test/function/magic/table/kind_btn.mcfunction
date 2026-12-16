@@ -1,12 +1,12 @@
 #> test:magic/table/kind_btn
-# 種類1つの絞り込みボタン(枠のアイコンと名前。選んでいる種類は黄色。ポインタで種類の説明)
+# 絞り込みの行(storage test: magic_table.fl)に種類1つの [枠のアイコン] を足す(選んでいる種類は黄色。ポインタで種類の名前と説明)
 # @context プレイヤー
 # @input
-#   macro {id, label, icon}
-#       種類の定義(asset.magic.kinds の1件)
+#   macro {id, label, icon, desc}
+#       種類(asset.magic.kinds の1つ)
 # @within function test:magic/table/kind_loop
 
-$function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/filter {k:\"$(id)\"}"}
-$data modify storage test: ui_work.dlg.actions[-1].label set value {text:"$(icon) $(label)",color:"white"}
-$execute if data storage test: magic_table{filter:"$(id)"} run data modify storage test: ui_work.dlg.actions[-1].label.color set value "yellow"
-data modify storage test: ui_work.dlg.actions[-1].tooltip set from storage test: magic_table.k.desc
+$function test:ui/dialog/cmd {cmd:"function test:magic/table/filter {k:\"$(id)\"}"}
+$data modify storage test: magic_table.fl.extra append value {text:" [$(icon)]",color:"white",hover_event:{action:"show_text",value:[{text:"$(label)",color:"white"},"\n",{text:"$(desc)",color:"gray"}]}}
+$execute if data storage test: magic_table{filter:"$(id)"} run data modify storage test: magic_table.fl.extra[-1].color set value "yellow"
+data modify storage test: magic_table.fl.extra[-1].click_event set from storage test: ui_work.click

@@ -5,5 +5,4 @@
 # @within function test:magic/crafter/stage_link
 scoreboard players set #link_ok test.temporary 0
 function test:magic/crafter/stage_link_loop
-execute if score #link_ok test.temporary matches 0 run scoreboard players set #stage_invalid test.temporary 1
-execute if score #link_ok test.temporary matches 0 run data modify storage test: registry_work.invalid_reason set value "このつなぎは前の段に付かない"
+execute if score #link_ok test.temporary matches 0 run function test:magic/crafter/stage_bad {why:"不正な段とつなぎの組み合わせです",add:0}

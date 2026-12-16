@@ -12,10 +12,6 @@
 #   function test:ui/**
 
 $data modify storage test: ui_work.cmds append value {cmd:'$(cmd)'}
-execute store result score #ui_n test.temporary run data get storage test: ui_work.cmds
-scoreboard players operation #ui_v test.temporary = @s test.ui.dialog.seq
-scoreboard players operation #ui_v test.temporary *= #1000 test.constant
-scoreboard players operation #ui_v test.temporary += #ui_n test.temporary
-execute store result storage test: ui_work.btn.v int 1 run scoreboard players get #ui_v test.temporary
+function test:ui/dialog/num
 $data modify storage test: ui_work.btn.label set value "$(label)"
 function test:ui/dialog/btn_add with storage test: ui_work.btn

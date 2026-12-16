@@ -10,4 +10,5 @@ $execute if data storage test: magic_table.filter unless data storage test: magi
 data modify storage test: magic_table.els set value []
 $data modify storage test: magic_table.els append from storage test: asset.magic.types[{kind:"$(id)"}]
 $data modify storage test: magic_table.els append from storage test: asset.magic.effects[{kind:"$(id)"}]
+scoreboard players set #mt_new test.temporary 1
 function test:magic/table/el_loop
