@@ -85,6 +85,8 @@ scoreboard players operation @n[tag=summoned] test.earth_resist.pene = #enemy te
 scoreboard players operation @n[tag=summoned] test.physics_resist.pene = #enemy test.physics_resist.pene
 
 tag @n[tag=summoned] add enemy
+# ボス(シートの「ボス」)はボスバーを出し(test:boss/)、逃げられない(test:battle/action/flee)
+execute if data storage test: enemy.data.boss run tag @n[tag=summoned] add boss
 
 # 頭上のHP表示をこの敵に騎乗させる(billboard:centerで向きの影響を受けず、translationで頭上へオフセット)
 execute at @n[tag=summoned] run summon text_display ~ ~ ~ {Tags:[hp_display,hp_display_new],billboard:"center",transformation:{translation:[0.0f,0.3f,0.0f],scale:[1.0f,1.0f,1.0f],left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f]},text:{text:""},background:0}

@@ -6,7 +6,7 @@
 # @within
 #   function test:battle/action/attack_damage_enemy_element
 #   function test:battle/action/job_skill/handler/damage_cone
-#   function test:battle/enemy_ai/gimmick/magic
+#   function test:battle/enemy_ai/part/strike_damage
 #   function test:job/skill/handler/damage_cone
 
 execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi

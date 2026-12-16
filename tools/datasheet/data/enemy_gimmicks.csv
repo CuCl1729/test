@@ -1,3 +1,7 @@
 ﻿敵,id,重み,HP以下,クールダウン,params
 goblin,enrage,40,30,2,buff=atk_up; stacks=2
 golem,enrage,40,30,2,buff=atk_up; stacks=2
+serpent,bite,1,,,element=physics; power=100; buff=venom; stacks=1
+serpent,mist,1,,,element=physics; power=50; buff=venom; stacks=1
+serpent,squeeze,1,,,element=physics; power=200
+serpent,molt,1,51,,percent=15

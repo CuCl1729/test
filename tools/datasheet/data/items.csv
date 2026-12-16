@@ -37,3 +37,5 @@ mana_dust,消耗品,魔力の粉,lapis_lazuli,,,3,heal_mp,flat=20
 power_dust,消耗品,力の粉,sugar,,,3,self_buff,id=atk_up; stacks=1
 revive_feather,消耗品,蘇生の羽,feather,,,1,revive,percent=30; radius=8
 stick,素材,木の棒,stick,,,,,
+serpent_scale,素材,大蛇の鱗,turtle_scute,,,,,
+serpent_gland,素材,大蛇の毒腺,spider_eye,,,,,

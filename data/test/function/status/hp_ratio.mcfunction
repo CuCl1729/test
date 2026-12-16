@@ -6,6 +6,7 @@
 # @context HPを持つ相手
 # @within
 #   function test:battle/enemy_ai/decide
+#   function test:boss/bar_set
 #   function test:consumable/heal
 #   function test:status/hp_display_tick
 execute store result score #hp_c test.big.hi run scoreboard players get @s test.status.hp.hi

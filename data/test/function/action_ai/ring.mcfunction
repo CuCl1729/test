@@ -3,7 +3,9 @@
 # @context 敵(実行位置は敵)
 # @input
 #   macro {r}
-# @within function test:action_ai/windup
+# @within
+#   function test:action_ai/move/telegraph_ring
+#   function test:action_ai/windup
 $execute rotated 0 0 positioned ^ ^ ^$(r) run particle minecraft:dust{color:[1.0,0.25,0.2],scale:1.2} ~ ~0.2 ~ 0 0 0 0 1 force @a[distance=..48]
 $execute rotated 15 0 positioned ^ ^ ^$(r) run particle minecraft:dust{color:[1.0,0.25,0.2],scale:1.2} ~ ~0.2 ~ 0 0 0 0 1 force @a[distance=..48]
 $execute rotated 30 0 positioned ^ ^ ^$(r) run particle minecraft:dust{color:[1.0,0.25,0.2],scale:1.2} ~ ~0.2 ~ 0 0 0 0 1 force @a[distance=..48]

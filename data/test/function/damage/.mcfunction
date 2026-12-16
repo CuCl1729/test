@@ -1,6 +1,7 @@
 #> test:damage/
 # @within
 #   function test:action_ai/hit
+#   function test:action_ai/move/hit
 #   function test:attack/hit_apply
 #   function test:battle/action/attack_hit
 #   function test:battle/action/job_skill/hit_one

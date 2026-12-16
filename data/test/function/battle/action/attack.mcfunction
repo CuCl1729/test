@@ -4,6 +4,8 @@
 # @within
 #   function test:battle/enemy_ai/decide
 #   function test:battle/enemy_ai/gimmick/enrage
+#   function test:battle/enemy_ai/pattern_gimmick
+#   function test:battle/enemy_ai/pattern_step
 #   function test:battle/ui/chat_select
 #   function test:battle/ui/item_select
 

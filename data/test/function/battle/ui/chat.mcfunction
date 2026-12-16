@@ -2,6 +2,7 @@
 # チャットのクリックで行動を選択させる
 # @context 現在手番のプレイヤー
 # @within
+#   function test:battle/action/flee_refused
 #   function test:battle/action/item
 #   function test:battle/action/mp_short
 #   function test:battle/action/no_target

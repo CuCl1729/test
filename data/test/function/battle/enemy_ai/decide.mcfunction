@@ -11,6 +11,9 @@ scoreboard players set #hp_digits test.temporary 2
 function test:status/hp_ratio
 scoreboard players operation #hp_percent test.buff.work = #hp_ratio test.temporary
 
+# 行動パターン(シートの「行動パターン」)がある敵は抽選せず、決まった順に動く
+execute if data entity @s data.ai.pattern[0] run return run function test:battle/enemy_ai/pattern
+
 # 攻撃の重みは固定。防御はHPが減っても増えない固定値(戦闘が長引くのを防ぐため、敵は基本的に
 # 防御を選ばない。宣言が無ければ既定値0=一切防御しない。特定の敵にだけ防御行動を持たせたい場合は
 # data.ai.defend_weightで明示的に重みを宣言する)

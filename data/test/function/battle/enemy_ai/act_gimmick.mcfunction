@@ -7,7 +7,10 @@
 # @input
 #   macro {id}
 #       選ばれたギミック1件ぶん
-# @within function test:battle/enemy_ai/dispatch_gimmick_loop
+# @within
+#   function test:battle/enemy_ai/dispatch_gimmick_loop
+#   function test:battle/enemy_ai/interrupt_go
+#   function test:battle/enemy_ai/pattern_gimmick
 
 scoreboard players set #cooldown_value test.buff.work 1
 execute store result score #cooldown_value test.buff.work run data get storage test: enemy_ai_work.dispatch_entry.cooldown

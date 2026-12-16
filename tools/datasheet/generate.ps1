@@ -32,6 +32,7 @@ $Tabs = [ordered]@{
   enemies          = '敵'
   enemy_gimmicks   = '敵のギミック'
   enemy_growth     = '敵のレベル成長'
+  enemy_action_moves = '敵のアクション技'
   jobs             = '職業'
   job_skills       = '職業スキル'
   magic_values     = '魔法の数値'
@@ -208,9 +209,10 @@ $RequiredHeaders = @{
   items            = @('id','種類','名前','見た目','部位','能力','every','効果','params')
   tools            = @('id','種類','名前','見た目','ランク','採掘速度')
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
-  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ','復活時間')
+  enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ','復活時間','ボス','行動回数','行動パターン')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   enemy_growth     = @('ステータス','割合')
+  enemy_action_moves = @('敵','id','形','射程','予兆','角度','威力','命中時バフ')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
   magic_values     = @('要素','コスト','params')
@@ -709,6 +711,23 @@ foreach ($r in $data.consumables) {
 }
 
 # ---------------------------------------------------------------- 敵(ステータス・耐性・命中時バフ・装備ドロップ・ギミック・素材のドロップ)
+# 命中時バフ: 「バフのid 段数 確率%; …」(確率は省くと必ず)。{id,stacks,chance?} をカンマでつないで返す
+function Parse-HitBuffs($tab, $n, [string]$text) {
+  $buffs = New-Object System.Collections.Generic.List[string]
+  foreach ($part in ($text -split ';')) {
+    $p = $part.Trim(); if ($p -eq '') { continue }
+    $tk = @($p -split '\s+')
+    if ($tk.Count -lt 2 -or $tk.Count -gt 3) { Add-Err $tab $n "「命中時バフ」の「$p」は「バフのid 段数 確率%」の形で書いてください(例: poison 1 50)"; continue }
+    if ($BuffIds -notcontains $tk[0]) { Add-Err $tab $n "「命中時バフ」のバフ「$($tk[0])」が init/asset/buff/buffs にありません"; continue }
+    if (-not (Check-Int $tab $n '命中時バフの段数' $tk[1] 1)) { continue }
+    $b = "{id:`"$($tk[0])`",stacks:$($tk[1])"
+    if ($tk.Count -eq 3) { if (-not (Check-Int $tab $n '命中時バフの確率' $tk[2] 1)) { continue }; $b += ",chance:$($tk[2])" }
+    $buffs.Add("$b}")
+  }
+  return ($buffs -join ',')
+}
+# 「敵のアクション技」に行のある敵(その敵の射程・予兆・範囲は技から決まる)
+$EnemyMoveOwners = @($data.enemy_action_moves | ForEach-Object { Cell $_ '敵' })
 
 $buffsBody = Read-Fn 'init\asset\buff\buffs.mcfunction'
 $BuffIds = @([regex]::Matches($buffsBody, 'asset\.buff\.types append value \{id:"([a-z_]+)"') | ForEach-Object { $_.Groups[1].Value })
@@ -755,7 +774,7 @@ foreach ($r in $data.enemies) {
   $ent = Cell $r '見た目'
   if ($ent -ne '' -and $ent -notmatch '^([a-z0-9_.-]+:)?[a-z0-9_./-]+$') { Add-Err $tab $n "「見た目」($ent) はエンティティのid(例: zombie)にしてください"; $ent = '' }
   if ($ent -ne '' -and $ent -notmatch ':') { $ent = "minecraft:$ent" }
-  $e = @{ entity = $ent; name = (Cell $r '名前'); color = (Cell $r '色'); gimmicks = (New-Object System.Collections.Generic.List[string]); drops = (New-Object System.Collections.Generic.List[object]) }
+  $e = @{ entity = $ent; name = (Cell $r '名前'); color = (Cell $r '色'); gimmicks = (New-Object System.Collections.Generic.List[string]); gids = (New-Object System.Collections.Generic.List[string]); row = $n; drops = (New-Object System.Collections.Generic.List[object]) }
 
   $stats = New-Object System.Collections.Generic.List[string]
   foreach ($col in $EnemyStatCols.Keys) {
@@ -804,33 +823,36 @@ foreach ($r in $data.enemies) {
   if ($act -eq '1') {
     $inv = [Globalization.CultureInfo]::InvariantCulture
     $num = @{}
-    foreach ($c in @('追う距離','射程','攻撃の間隔','移動の速さ')) {
+    $hasMoves = $EnemyMoveOwners -contains $id
+    $cols = if ($hasMoves) { @('追う距離','攻撃の間隔','移動の速さ') } else { @('追う距離','射程','攻撃の間隔','移動の速さ') }
+    foreach ($c in $cols) {
       $v = Cell $r $c
       if ($v -notmatch '^\d+(\.\d+)?$' -or [double]::Parse($v, $inv) -le 0) { Add-Err $tab $n "「$c」($v) は0より大きい数にしてください"; $v = '1' }
       $num[$c] = [double]::Parse($v, $inv)
     }
-    $wu = Cell $r '予兆'; if (-not (Check-Int $tab $n '予兆' $wu 1)) { $wu = '1' }
-    $rad = Cell $r '範囲'; if ($rad -eq '') { $rad = '0' }; if (-not (Check-Int $tab $n '範囲' $rad 0)) { $rad = '0' }
+    if ($hasMoves) { $num['射程'] = 0.0; $wu = '1'; $rad = '0' } else {
+      $wu = Cell $r '予兆'; if (-not (Check-Int $tab $n '予兆' $wu 1)) { $wu = '1' }
+      $rad = Cell $r '範囲'; if ($rad -eq '') { $rad = '0' }; if (-not (Check-Int $tab $n '範囲' $rad 0)) { $rad = '0' }
+    }
     # 攻撃の間隔は秒で書き、tick に直す。歩き回る速さは移動の速さの半分
     $ticks = [int][Math]::Round($num['攻撃の間隔'] * 20)
     $e.action = "chase:$($num['追う距離'].ToString($inv)),range:$($num['射程'].ToString($inv)),interval:$ticks,windup:$wu,radius:$rad,speed:$($num['移動の速さ'].ToString($inv)),wander:$(($num['移動の速さ'] / 2).ToString($inv))"
+    $e.moves = New-Object System.Collections.Generic.List[object]
   }
   $e.defend = Cell $r '防御の重み'
+  # ボス: 1 ならボスバーを出し(test:boss/)、その戦闘からは逃げられない(test:battle/action/flee)
+  $boss = Cell $r 'ボス'
+  if ($boss -ne '' -and $boss -ne '1') { Add-Err $tab $n "「ボス」($boss) は 1 か空にしてください" }
+  $e.boss = ($boss -eq '1')
+  # 行動回数: ターン制で1手番に何回動くか(空なら1。test:battle/enemy_again)
+  $e.actions = Cell $r '行動回数'; if ($e.actions -eq '') { $e.actions = '1' }
+  if (-not (Check-Int $tab $n '行動回数' $e.actions 1)) { $e.actions = '1' }
+  elseif ([int]$e.actions -gt 5) { Add-Err $tab $n "「行動回数」($($e.actions)) は5以下にしてください"; $e.actions = '1' }
+  # 行動パターン: ターン制で抽選せず、この順に繰り返す(test:battle/enemy_ai/pattern)。中身は下でギミックを読んだあとに確かめる
+  $e.pattern = @(((Cell $r '行動パターン') -split ';') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
   if ($e.defend -ne '') { [void](Check-Int $tab $n '防御の重み' $e.defend 0) }
 
-  # 命中時バフ: 「バフのid 段数 確率%; …」(確率は省くと必ず)
-  $buffs = New-Object System.Collections.Generic.List[string]
-  foreach ($part in ((Cell $r '命中時バフ') -split ';')) {
-    $p = $part.Trim(); if ($p -eq '') { continue }
-    $tk = @($p -split '\s+')
-    if ($tk.Count -lt 2 -or $tk.Count -gt 3) { Add-Err $tab $n "「命中時バフ」の「$p」は「バフのid 段数 確率%」の形で書いてください(例: poison 1 50)"; continue }
-    if ($BuffIds -notcontains $tk[0]) { Add-Err $tab $n "「命中時バフ」のバフ「$($tk[0])」が init/asset/buff/buffs にありません"; continue }
-    if (-not (Check-Int $tab $n '命中時バフの段数' $tk[1] 1)) { continue }
-    $b = "{id:`"$($tk[0])`",stacks:$($tk[1])"
-    if ($tk.Count -eq 3) { if (-not (Check-Int $tab $n '命中時バフの確率' $tk[2] 1)) { continue }; $b += ",chance:$($tk[2])" }
-    $buffs.Add("$b}")
-  }
-  $e.buffs = $buffs -join ','
+  $e.buffs = Parse-HitBuffs $tab $n (Cell $r '命中時バフ')
 
   # 装備ドロップ: 「装備のid=確率%; …」
   $edrops = New-Object System.Collections.Generic.List[string]
@@ -867,6 +889,47 @@ foreach ($r in $data.enemy_gimmicks) {
   if ($cd -ne '') { if (-not (Check-Int $tab $n 'クールダウン' $cd 0)) { continue }; $g += ",cooldown:$cd" }
   $g += ",params:{$ps}"
   $enemies[$eid].gimmicks.Add("$g}")
+  $enemies[$eid].gids.Add($gid)
+}
+
+# 行動パターンの手は attack / defend か、その敵の「敵のギミック」の id
+foreach ($id in $enemies.Keys) {
+  $e = $enemies[$id]
+  foreach ($s in $e.pattern) {
+    if (@('attack','defend') -cnotcontains $s -and -not $e.gids.Contains($s)) { Add-Err $Tabs.enemies $e.row "「行動パターン」の「$s」は attack / defend か、この敵の「敵のギミック」の id にしてください" }
+  }
+}
+
+# 敵のアクション技: test:action で距離により選ぶ技(test:action_ai/move/)。射程の短い順に並べ、一番近い人に届く最初の技を使う
+foreach ($r in $data.enemy_action_moves) {
+  $tab = $Tabs.enemy_action_moves; $n = $r.__row
+  $eid = Cell $r '敵'; $mid = Cell $r 'id'; $shape = Cell $r '形'
+  if (-not $enemies.Contains($eid)) { Add-Err $tab $n "敵「$eid」が「敵」タブにありません"; continue }
+  if ($enemies[$eid].action -eq '') { Add-Err $tab $n "敵「$eid」の「アクションAI」を 1 にしてください"; continue }
+  if ($mid -notmatch '^[a-z0-9_]+$') { Add-Err $tab $n "id「$mid」は英小文字・数字・_ にしてください"; continue }
+  if (@('one','ring','cone') -cnotcontains $shape) { Add-Err $tab $n "「形」($shape) は one / ring / cone のどれかにしてください"; continue }
+  $inv = [Globalization.CultureInfo]::InvariantCulture
+  $rg = Cell $r '射程'
+  if ($rg -notmatch '^\d+(\.\d+)?$' -or [double]::Parse($rg, $inv) -le 0) { Add-Err $tab $n "「射程」($rg) は0より大きい数にしてください"; continue }
+  $wu = Cell $r '予兆'; if (-not (Check-Int $tab $n '予兆' $wu 1)) { continue }
+  $pw = Cell $r '威力'; if (-not (Check-Int $tab $n '威力' $pw 1)) { continue }
+  $ang = Cell $r '角度'
+  if ($shape -eq 'cone') { if (-not (Check-Int $tab $n '角度' $ang 1)) { continue }; if ([int]$ang -gt 360) { Add-Err $tab $n "「角度」($ang) は360以下にしてください"; continue } }
+  elseif ($ang -ne '') { Add-Err $tab $n "「角度」は形が cone のときだけ書いてください"; continue }
+  $rv = [double]::Parse($rg, $inv)
+  $half = if ($shape -eq 'cone') { [int]$ang / 2 } else { 0 }
+  $hb = Parse-HitBuffs $tab $n (Cell $r '命中時バフ')
+  $m = "{id:`"$mid`",shape:`"$shape`",range:$($rv.ToString($inv)),windup:$wu,half:$($half.ToString($inv)),mid:$(($rv / 2).ToString($inv)),power:$pw,buffs:[$hb]}"
+  $enemies[$eid].moves.Add(@{ range = $rv; snbt = $m })
+}
+foreach ($id in $enemies.Keys) {
+  $e = $enemies[$id]
+  if ($e.action -ne '' -and ($EnemyMoveOwners -contains $id) -and $e.moves.Count -eq 0) { Add-Err $Tabs.enemies $e.row "敵「$id」の技がひとつも読めませんでした" }
+  if ($e.action -eq '' -or $e.moves.Count -eq 0) { continue }
+  $sorted = @($e.moves | Sort-Object { $_.range })
+  $inv = [Globalization.CultureInfo]::InvariantCulture
+  $e.action = $e.action -replace 'range:[^,]*', "range:$($sorted[-1].range.ToString($inv))"
+  $e.action += ",moves:[$(@($sorted | ForEach-Object { $_.snbt }) -join ',')]"
 }
 
 foreach ($r in $data.enemy_drops) {
@@ -905,10 +968,15 @@ foreach ($id in $enemies.Keys) {
   if ($mdrops.Count -gt 0) { $dp.Add("material_drops:[$($mdrops -join ',')]") }
   if ($e.edrops -ne '') { $dp.Add("equip_drops:[$($e.edrops)]") }
   if ($e.field) { $dp.Add('ai_field_enabled:1b') }
+  if ($e.boss) { $dp.Add('boss:1b') }
+  if ([int]$e.actions -gt 1) { $dp.Add("actions:$($e.actions)") }
   if ($e.action -ne '') { $dp.Add("ai_action:{$($e.action)}") }
   $ai = New-Object System.Collections.Generic.List[string]
-  if ($e.gimmicks.Count -gt 0) { $ai.Add("gimmicks:[$($e.gimmicks -join ',')]") }
+  # 行動パターンのある敵で、パターンに無いギミックは割り込み(interrupt:1b、test:battle/enemy_ai/interrupt)
+  $gs = @(for ($i = 0; $i -lt $e.gimmicks.Count; $i++) { $g = $e.gimmicks[$i]; if ($e.pattern.Count -gt 0 -and $e.pattern -cnotcontains $e.gids[$i]) { $g.Substring(0, $g.Length - 1) + ',interrupt:1b}' } else { $g } })
+  if ($gs.Count -gt 0) { $ai.Add("gimmicks:[$($gs -join ',')]") }
   if ($e.defend -ne '') { $ai.Add("defend_weight:$($e.defend)") }
+  if ($e.pattern.Count -gt 0) { $pat = @($e.pattern | ForEach-Object { '"' + $_ + '"' }) -join ','; $ai.Add("pattern:[$pat]") }
   if ($ai.Count -gt 0) { $dp.Add("ai:{$($ai -join ',')}") }
   $parts.Add("data:{$($dp -join ',')}")
   $enemyDecls.Add("data modify storage test: asset.enemy.$id set value {$($parts -join ',')}")

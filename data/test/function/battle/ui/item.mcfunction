@@ -1,5 +1,6 @@
 #> test:battle/ui/item
 # @within
+#   function test:battle/action/flee_refused
 #   function test:battle/action/mp_short
 #   function test:battle/action/no_target
 #   function test:battle/action/passive_refused

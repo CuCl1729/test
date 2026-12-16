@@ -186,6 +186,26 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `battle.temporary.level`. Material counts get +`enemy_drop_per_level` % per level, with the fraction rolled
   (`item/material/level_count`, rng `material_level`, capped at 64). Equipment rarity is `equip/drop/rare`: one roll
   1..100, the top p5 % is 5, the next p4 % is 4, the rest 3 (constants `equip_rare*`; level 1 is 50/50 for 3 and 4).
+- **Bosses** (the sheet's ボス / 行動回数 / 行動パターン → `data.boss`, `data.actions`, `data.ai.pattern`; `summon` tags them `boss`).
+  - Bossbar (`boss/`): `tick` runs `boss/bar` on each boss. It hands out a number (`test.boss.bar`, `#boss_next`) and makes
+    `test:boss_<n>` (purple, max 100, `{selector:"@s"}` as the name) when `storage test: boss_world.bars` lacks it. The value is
+    the HP % (`status/hp_ratio`). Viewers are the same battle's members in turn-based battle, players within 32 in
+    `test:action`, nobody in the `test:turn` field. Bossbars are saved with the world and can't be listed, so `boss/bar_gc`
+    removes every recorded bar whose boss isn't loaded, once a second.
+  - Turns: `turn_start_enemy` sets `test.ai.actions` = 行動回数 − 1. `turn_end` returns early through `battle/enemy_again`
+    while it is ≥ 1, the enemy is alive and a player of that battle is alive: it re-arms `enemy_delay` and the same enemy
+    acts again. The buff step, `proc_all` and `check_end` run once, after the last action.
+  - Pattern: `enemy_ai/decide` skips the roll for an enemy with `data.ai.pattern` and runs step `test.ai.step` (`attack`,
+    `defend`, or one of its gimmick ids, with that row's params; weights, `hp_below` and cooldowns are ignored).
+    A gimmick of that enemy that is not in the pattern is an interrupt (the generator marks it `interrupt:1b`): the first
+    action with HP % below its `hp_below` runs it instead, once per enemy (`data.ai.used.<id>`), and the step doesn't move
+    (`enemy_ai/interrupt`).
+  - `battle/action/flee` refuses (逃げられない, the turn isn't used) while a living boss is in the battle.
+  - The 大蛇 (`serpent`) is an elder guardian. `NoAI` stops its mining fatigue (`customServerAiStep` only runs with AI), but
+    guardian thorns fire before the invulnerability check, so `minecraft:player_attack` is added to
+    `#minecraft:avoids_guardian_thorns`. Turn-based it repeats 噛みつき `bite` → 毒霧 `mist` → `bite` → 締めつけ `squeeze`, and
+    脱皮 `molt` (removes its debuffs, heals) interrupts once at HP ≤ 50 %. In `test:action` its moves are 噛みつき (one, 3),
+    薙ぎ払い (ring, 6) and 吐息 (cone 60°, 8).
 - **Action AI** (`action_ai/`, `test:action` only): enemies with the sheet's アクションAI get `data.ai_action = {chase,
   range, interval, windup, radius, speed, wander}` (interval in ticks, wander = speed ÷ 2). One `tick` line runs
   `action_ai/tick` on each:
@@ -198,12 +218,20 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - Movement is `tp` on the ground (`step_to`): it looks 0.3 ahead for walls, steps up or down one block, and never
     enters liquids (`#test:ai_passable` / `#test:ai_liquid`). A vex moves 1 block above the ground. Gimmicks are
     turn-based only.
+  - Enemies with rows in the sheet's 敵のアクション技 get `ai_action.moves` (`{id, shape: one|ring|cone, range, windup, half,
+    mid, power, buffs}`, shortest range first; `range` becomes the longest). `move/pick` takes the first move that reaches
+    the nearest player and keeps it as `ai_action.cur` through the telegraph (`move/windup` → `move/telegraph_<shape>`).
+    `move/strike` picks `target_<shape>` (the cone turns to face each candidate and compares yaws, like `magic/homing/steer`),
+    builds the damage with the turn-based `part/strike_damage` (atk × power %, the enemy's attack element, no crit) and
+    gives the move's buffs.
 - **AI gimmicks**: a per-enemy `data.ai.gimmicks` entry (`{id, weight, hp_below?, cooldown?, params}`, from
   the sheet's 敵のギミック tab) is matched to `battle/enemy_ai/gimmick/<id>.mcfunction`, which `act_gimmick`
   calls `with` the entry's `params` (the generator requires every `$(…)` of that file). Existing ones:
   `enrage` (buff self + attack), `magic` (element/power/target/label; its own `#damage`, no crit — the
   player magic path needs MP/burnout/effect_damage that enemies don't have), `heal`, `curse` (debuff
-  players), `rally` (buff allied enemies). Targeting players goes through `enemy_ai/part/target_{one,all}
+  players), `rally` (buff allied enemies), `bite` / `mist` (`part/strike` + a buff on each hit, one / all), `squeeze`
+  (`part/strike`), `molt` (`buff/remove` on every debuff, then `heal`). `part/strike {element, power, target, label, fn}`
+  is `magic`'s damage without ending the turn. Targeting players goes through `enemy_ai/part/target_{one,all}
   {fn}`; helpers live in `enemy_ai/part/` (not in `gimmick/`, whose files are all treated as gimmicks).
   Extending an enemy's move set is: write that one function (it must end by calling
   `battle/action/attack`, `.../defend`, or `battle/turn_end` directly) and add a sheet row.
@@ -222,7 +250,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     The parser is `tools/datasheet/buff-effects.ps1`; nothing parses strings at run time.
   - Entry points (@s = target): `buff/apply {id,stacks}`, `buff/apply_list` (`buff_work.pending`, with `chance`),
     `buff/apply_source {id,stacks,key,duration,initial}` / `buff/remove_source {id,key}` (fields: staying never adds
-    stacks; leaving removes only that key), `buff/clear {reason}`, `buff/step` (`#buff_step` seconds: 1 a second in real
+    stacks; leaving removes only that key), `buff/clear {reason}`, `buff/remove {id}` (every stack of one id), `buff/step` (`#buff_step` seconds: 1 a second in real
     time via `tick_second_all`, 10 per turn in `battle/turn_end`). All go through `buff/op` → `buff/events/submit` →
     `buff/runtime/operate`, then the chat notices and the HP-bar icons.
   - The caster (whose stats a formula reads): `buff/apply` always uses the target itself, so use it for self buffs only.

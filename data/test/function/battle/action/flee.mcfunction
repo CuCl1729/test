@@ -1,11 +1,17 @@
 #> test:battle/action/flee
-# 戦闘から必ず逃げられる。
+# 戦闘から逃げる(生きているボスがいる戦闘では逃げられない)。
 # - ほかに生きているプレイヤーがいなければ、戦闘そのものを終える(test:battle/end。敵もフィールドへ戻る。勝敗は付かない)
 # - いれば自分だけフィールドへ戻り(test:battle/return_member)、戦闘マーカーが手番を進める(test:battle/turn_end)
 # @context 手番のプレイヤー
 # @within
 #   function test:battle/ui/chat_select
 #   function test:battle/ui/item_select
+
+# 生きているボスがいる戦闘からは逃げられない(手番は使わず、行動を選び直す)
+scoreboard players operation #flee_battle test.battle.id = @s test.battle.id
+scoreboard players set #flee_boss test.temporary 0
+execute as @e[tag=boss,tag=battle_member,distance=..64,scores={test.status.alive=1}] if score @s test.battle.id = #flee_battle test.battle.id run scoreboard players set #flee_boss test.temporary 1
+execute if score #flee_boss test.temporary matches 1 run return run function test:battle/action/flee_refused
 
 function test:battle/ui/cleanup
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は逃げ出した",color:gray}]

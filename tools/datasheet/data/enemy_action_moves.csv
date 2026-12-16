@@ -1,0 +1,4 @@
+﻿敵,id,形,射程,予兆,角度,威力,命中時バフ
+serpent,bite,one,3,10,,100,venom 1
+serpent,sweep,ring,6,30,,150,
+serpent,breath,cone,8,20,60,50,venom 1

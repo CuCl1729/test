@@ -4,6 +4,10 @@
 
 execute if score #log_battle test.debug.enabled matches 1 run function test:debug/trace/battle/turn_end
 
+# 1手番に何回も動く敵(シートの「行動回数」)は、まだ動けるうちは手番を終えずにもう一度動く。
+# バフの経過・防具の自動発動・報酬・勝敗の判定は、最後の行動のあとに1回だけ
+execute if score @s test.ai.actions matches 1.. if entity @s[tag=enemy] if function test:battle/enemy_again run return 0
+
 # ターン制ではバフ/デバフの継続時間を時間経過で減らさず、保持者の手番が終わるたびに10秒ぶん進める
 # (バフは常に「秒」で持っているので、これだけで「継続時間(秒)/10 ターン」になる)。
 # HPが0の実行者でturn_endが呼ばれる経路(turn_start_actor)があるため、そこでは進めない

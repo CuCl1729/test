@@ -5,7 +5,7 @@
 #       who: スコアの持ち主(#damage / @s など)、el: 属性
 # @within
 #   function test:action/weapon/use
-#   function test:battle/enemy_ai/gimmick/magic
+#   function test:battle/enemy_ai/part/strike_damage
 #   function test:damage/pre_attack
 #   function test:damage/pre_magic
 #   function test:enchant/weapon_damage_one

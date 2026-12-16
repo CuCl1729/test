@@ -7,13 +7,7 @@
 # pendingは消費せずコピーして使う。複数の対象へ「as @e[...] run function test:buff/apply_list」と
 # 同じ一覧を配れるようにするため
 # @context 付与対象
-# @within
-#   function test:attack/**
-#   function test:battle/**
-#   function test:enchant/**
-#   function test:equip/**
-#   function test:job/**
-#   function test:magic/**
+# @public
 
 data modify storage test: buff_work.queue set from storage test: buff_work.pending
 function test:buff/apply_queue_loop

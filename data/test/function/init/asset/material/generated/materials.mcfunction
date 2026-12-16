@@ -60,3 +60,7 @@ data modify storage test: asset.material.water_essence set value {item:"minecraf
 data modify storage test: asset.material_ids append value "water_essence"
 data modify storage test: asset.material.stick set value {item:"minecraft:recovery_compass",model:"minecraft:stick",name:"木の棒",role:"material",data:{material:{kind:"stick"}}}
 data modify storage test: asset.material_ids append value "stick"
+data modify storage test: asset.material.serpent_scale set value {item:"minecraft:recovery_compass",model:"minecraft:turtle_scute",name:"大蛇の鱗",role:"material",data:{material:{kind:"serpent_scale"}}}
+data modify storage test: asset.material_ids append value "serpent_scale"
+data modify storage test: asset.material.serpent_gland set value {item:"minecraft:recovery_compass",model:"minecraft:spider_eye",name:"大蛇の毒腺",role:"material",data:{material:{kind:"serpent_gland"}}}
+data modify storage test: asset.material_ids append value "serpent_gland"

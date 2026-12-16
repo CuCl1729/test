@@ -39,6 +39,8 @@ execute as @e[tag=skill_effect_minecart] at @s run function test:battle/ui/skill
 execute as @e[tag=target_minecart] at @s run function test:battle/ui/target_cart_tick
 execute as @e[tag=item_minecart] at @s run function test:battle/ui/item_cart_tick
 execute as @e[tag=enemy] at @s run function test:status/hp_display_tick
+# ボス(シートの「ボス」)のボスバー
+execute as @e[tag=boss] at @s run function test:boss/bar
 execute in test:turn as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] at @s if data entity @s data.ai_field_enabled run function test:battle/field_ai/tick
 # test:action の敵(シートの「アクションAI」)は追ってきて、予兆のあとに攻撃する
 execute in test:action as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] if data entity @s data.ai_action at @s run function test:action_ai/tick
@@ -93,6 +95,7 @@ scoreboard players add #clock test.time 1
 execute if score #clock test.time matches 20.. run scoreboard players set #clock test.time 0
 execute if score #clock test.time matches 0 run function test:buff/tick_second_all
 execute if score #clock test.time matches 0 run function test:init/axis
+execute if score #clock test.time matches 0 run function test:boss/bar_gc
 # 鉱山のリセット(誰もいない鉱山に最初の1人が入ったら元に戻す)
 execute if score #clock test.time matches 0 run function test:mine/tick_second
 # 採取ポイント(5秒ごとに置き直し、毎秒復活を見る)

@@ -17,6 +17,11 @@ scoreboard objectives add test.magic.press dummy
 scoreboard objectives add test.magic.press_fresh dummy
 scoreboard objectives add test.ai.cd dummy
 scoreboard objectives add test.ai.windup dummy
+# ターン制で、この手番にあと何回動くか(シートの「行動回数」− 1。test:battle/enemy_again) / 行動パターンの次の手(test:battle/enemy_ai/pattern)
+scoreboard objectives add test.ai.actions dummy
+scoreboard objectives add test.ai.step dummy
+# ボスのボスバーの番号(test:boss/。#boss_next が最後に配った番号)
+scoreboard objectives add test.boss.bar dummy
 scoreboard objectives add test.give_up trigger
 scoreboard objectives add test.spawn.point dummy
 scoreboard objectives add test.enemy.level dummy

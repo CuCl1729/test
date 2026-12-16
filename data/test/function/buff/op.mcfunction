@@ -11,6 +11,7 @@
 #   function test:buff/apply_queue_entry
 #   function test:buff/apply_source
 #   function test:buff/clear
+#   function test:buff/remove
 #   function test:buff/remove_source
 #   function test:buff/step
 

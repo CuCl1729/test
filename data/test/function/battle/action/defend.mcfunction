@@ -3,6 +3,7 @@
 # @context 防御を選んだ行動者(プレイヤー・敵どちらも共通)
 # @within
 #   function test:battle/enemy_ai/decide
+#   function test:battle/enemy_ai/pattern_step
 #   function test:battle/turn_timeout
 #   function test:battle/ui/chat_select
 #   function test:battle/ui/item_select
