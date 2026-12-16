@@ -16,6 +16,8 @@ execute if data storage test: item_ref{p:"gather:"} run data modify storage test
 execute if data storage test: item_ref{p:"gather:"} run function test:gather/egg/build with storage test: item_ref.a
 data modify storage test: item_ref.p set string storage test: item_ref.d.test.egg 0 6
 execute if data storage test: item_ref{p:"spawn:"} run data modify storage test: item_ref.a.id set string storage test: item_ref.d.test.egg 6
+execute if data storage test: item_ref{p:"spawn:"} run data modify storage test: item_ref.a.level set value 1
+execute if data storage test: item_ref{p:"spawn:"} if data storage test: item_ref.d.test.level run data modify storage test: item_ref.a.level set from storage test: item_ref.d.test.level
 execute if data storage test: item_ref{p:"spawn:"} run function test:spawn/egg/build with storage test: item_ref.a
 execute unless data storage test: loot.item.id run return 0
 # 機械・ステーションのエッグは out/* が付ける。ほかの3つも test:loot/give で渡すので同じ形にする

@@ -92,6 +92,7 @@ execute as @e[type=armor_stand,tag=magic_sustain] at @s run function test:magic/
 scoreboard players add #clock test.time 1
 execute if score #clock test.time matches 20.. run scoreboard players set #clock test.time 0
 execute if score #clock test.time matches 0 run function test:buff/tick_second_all
+execute if score #clock test.time matches 0 run function test:init/axis
 # 鉱山のリセット(誰もいない鉱山に最初の1人が入ったら元に戻す)
 execute if score #clock test.time matches 0 run function test:mine/tick_second
 # 採取ポイント(5秒ごとに置き直し、毎秒復活を見る)

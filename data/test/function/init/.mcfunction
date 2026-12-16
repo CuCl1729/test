@@ -18,11 +18,8 @@ execute unless entity @e[tag=Ray,limit=1] run summon armor_stand 0.0 0.0 0.0 {Ta
 execute unless entity @e[tag=Temp,limit=1] run summon armor_stand 0.0 0.0 0.0 {Tags:[Temp],Marker:1b}
 execute unless block 0 -64 0 red_shulker_box run setblock 0 -64 0 red_shulker_box
 
-# Axisは「ちょうど2体」で1組(scan/circleが2体の回転を組み合わせて座標を出すため)。
-# 個数が合っていないと座標がずれるので、毎回作り直して数を確定させる(状態を持たないマーカーなので作り直して問題ない)
-kill @e[tag=Axis]
-summon armor_stand 0.0 0.0 0.0 {Tags:[Axis],Marker:1b}
-summon armor_stand 0.0 0.0 0.0 {Tags:[Axis],Marker:1b}
+# Axisは「ちょうど2体」で1組。数が違えば作り直す(ワールドを開いた直後の取りこぼしは tick が毎秒直す)
+function test:init/axis
 
 data remove storage test: class
 data remove storage test: asset

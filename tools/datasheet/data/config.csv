@@ -24,3 +24,9 @@ fuse_xp_levels,10,鍛冶台の合成1回に使うバニラの経験値レベル
 revive_radius,2,倒れた人を起こすとき、しゃがむ距離(ブロック)
 revive_seconds,5,起こすのにしゃがみ続ける時間(秒)
 revive_percent,30,起こされたときのHP(%)
+enemy_drop_per_level,5,敵のレベルが1上がるごとに素材の個数を何%増やすか(端数は乱数)
+equip_rare5_per_level,1,落とした装備がレア度5になる確率を、敵のレベルが1上がるごとに何%足すか
+equip_rare5_max,30,レア度5の確率の上限(%)
+equip_rare4_base,50,レベル1の敵が落とした装備がレア度4になる確率(%)
+equip_rare4_per_level,1,レア度4の確率を、敵のレベルが1上がるごとに何%足すか
+equip_rare45_max,80,レア度4と5を合わせた確率の上限(%。残りはレア度3)

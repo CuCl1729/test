@@ -2,12 +2,13 @@
 # エッグで出たアーマースタンドの位置(ブロック)を、湧き場所 s<n> として記録する(両マップ共通。storage test: spawn_world)
 # @context エッグを使った人(実行位置はエッグで出たアーマースタンド)
 # @input
-#   macro {egg}
-#       敵のid
+#   macro {egg, level}
+#       敵のid / 出す敵のレベル
 # @within function test:trigger/place
 execute as @n[type=armor_stand,tag=summoned,tag=spawn_egg] at @s align xyz run tp @s ~ ~ ~
 data modify storage test: spawn_work.new set value {}
 $data modify storage test: spawn_work.new.enemy set value "$(egg)"
+$data modify storage test: spawn_work.new.level set value $(level)
 execute store result storage test: spawn_work.new.x int 1 run data get entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] Pos[0]
 execute store result storage test: spawn_work.new.y int 1 run data get entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] Pos[1]
 execute store result storage test: spawn_work.new.z int 1 run data get entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] Pos[2]

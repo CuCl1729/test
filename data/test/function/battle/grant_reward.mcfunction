@@ -18,6 +18,11 @@ execute store result score #reward test.temporary run scoreboard players get @s 
 # バニラの経験値(得点の無い敵は0)
 execute store result storage test: battle.temporary.vanilla_exp int 1 run scoreboard players get @s test.vanilla_exp
 
+# 敵のレベル(レベルが入る前の敵は1)。素材の個数(#drop_lv)と装備のレア度(battle.temporary.level)が使う
+execute store result score #drop_lv test.temporary run scoreboard players get @s test.enemy.level
+execute unless score #drop_lv test.temporary matches 1.. run scoreboard players set #drop_lv test.temporary 1
+execute store result storage test: battle.temporary.level int 1 run scoreboard players get #drop_lv test.temporary
+
 # 前の敵の結果が残らないよう、先に空にする
 data modify storage test: battle.temporary.material_hits set value []
 data modify storage test: battle.temporary.equip_hits set value []

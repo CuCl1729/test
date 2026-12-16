@@ -8,11 +8,13 @@
 
 data modify storage test: asset.buff.types[{id:"atk_up"}] merge value {duration:30,max_stacks:3,stack_lifetime:"refresh_all",params:{}}
 data modify storage test: asset.buff.types[{id:"poison"}] merge value {duration:30,max_stacks:3,interval:5,stack_lifetime:"refresh_all",params:{}}
+data modify storage test: asset.buff.types[{id:"venom"}] merge value {duration:30,max_stacks:5,interval:3,stack_lifetime:"refresh_all",params:{}}
 data modify storage test: asset.buff.types[{id:"guard"}] merge value {duration:30,max_stacks:1,stack_lifetime:"refresh_all",params:{}}
 data modify storage test: asset.buff.types[{id:"speed_up"}] merge value {duration:10,max_stacks:3,stack_lifetime:"refresh_all",params:{per_stack:2000}}
 data modify storage test: asset.buff.types[{id:"jump_up"}] merge value {duration:10,max_stacks:3,stack_lifetime:"refresh_all",params:{per_stack:10}}
 data modify storage test: asset.buff.types[{id:"atk_up"}] merge value {"effects":[{"kind":"stat","stat":"atk","mode":"add","sign":1,"terms":[],"flat":500,"reference_flat":true}]}
-data modify storage test: asset.buff.types[{id:"poison"}] merge value {"effects":[{"kind":"damage","resource":"hp","terms":[],"flat":200,"type":"true","event":"interval"}]}
+data modify storage test: asset.buff.types[{id:"poison"}] merge value {"effects":[{"kind":"damage","resource":"hp","terms":[{"stat":"atk","percent":1000}],"flat":100,"type":"true","event":"interval"}]}
+data modify storage test: asset.buff.types[{id:"venom"}] merge value {"effects":[{"kind":"damage","resource":"hp","terms":[{"stat":"atk","percent":2000}],"flat":200,"type":"true","event":"interval"}]}
 data modify storage test: asset.buff.types[{id:"speed_up"}] merge value {"effects":[{"kind":"function","path":"test:buff/on/apply/speed_up","tag":false,"event":"apply"},{"kind":"function","path":"test:buff/on/expire/speed_up","tag":false,"event":"expire"}]}
 data modify storage test: asset.buff.types[{id:"jump_up"}] merge value {"effects":[{"kind":"function","path":"test:buff/on/apply/jump_up","tag":false,"event":"apply"},{"kind":"function","path":"test:buff/on/expire/jump_up","tag":false,"event":"expire"}]}
 data modify storage test: asset.buff.types[{id:"guard"}] merge value {"effects":[{"kind":"stat","stat":"def","mode":"add","sign":1,"terms":[],"flat":1000,"reference_flat":true}]}

@@ -13,7 +13,7 @@ Googleスプレッドシートに書いたゲームデータから、`.mcfunctio
 |---|---|---|
 | `common` 共通 | `stats` / `items` / `tools` / `drops` / `config` / `player_base` / `recipes` / `menu` | ステータス / アイテム / 道具 / ドロップ / 定数 / プレイヤー初期値 / レシピ / メニュー |
 | `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ |
-| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `jobs` / `job_skills` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 職業 / 職業スキル / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
+| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `enemy_growth` / `jobs` / `job_skills` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 職業 / 職業スキル / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
 | `industry` 採掘・機械 | `mines` / `veins` / `refine_main` / `refine_by` / `pre_by` / `fuels` / `casings` | 鉱山 / 鉱脈 / 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 筐体 |
 | `field` 採集・研究 | `gathers` / `fishing_spots` / `magic_crops` / `scans` / `researches` / `npcs` / `dialogues` / `quests` / `quest_stages` / `shops` | 採取物 / 釣り場 / 魔法作物 / 観測 / 研究 / NPC / 会話 / クエスト / クエストの段階 / 店 |
 
@@ -230,6 +230,14 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - **アクションAI**: `1` なら `test:action` で追ってきて、予兆のあとに攻撃します。`追う距離`(ブロック)、`射程`(ブロック)、`攻撃の間隔`(秒)、`予兆`(tick)、`範囲`(半径。0 は1人だけ)、`移動の速さ`(ブロック/tick)がいります
 - **復活時間**: 湧き場所(エッグで置く)で倒されてから次が出るまでの秒。空なら30
 - **防御の重み**: ターン制で防御を選ぶ重み(攻撃は60)。空なら防御しません
+- 数値はすべてレベル1のときの値です。レベルで増える分は「敵のレベル成長」タブで決めます
+
+### 敵のレベル成長(列: `ステータス` / `割合`)
+
+敵のレベル(1〜100。湧き場所のエッグとデバッグメニューで決めます)が1上がるごとに、レベル1の値の何%を足すか。全部の敵に共通です。
+
+- `ステータス`: `HP` / `MP` / `攻撃` / `防御` / `経験値` / `バニラ経験値`。6つとも行が要ります。会心・耐性・防御係数は変わりません
+- `割合`: 0〜2000 の整数(%)。レベル L で `値 × (1 + 割合 × (L − 1) ÷ 100)` になります。経験値はレベル100で桁があふれないかを調べます
 - **命中時バフ**: 攻撃を当てたときに付けるバフ。`poison 1 50; …`(バフのid 段数 確率%。確率を省くと必ず)
 - **装備ドロップ**: `goblin_helmet=5; …`(防具のid=確率%)
 
@@ -506,6 +514,10 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 | `revive_radius` | 倒れた人を起こすとき、しゃがむ距離(ブロック) |
 | `revive_seconds` | 起こすのにしゃがみ続ける時間(秒) |
 | `revive_percent` | 起こされたときのHP(%) |
+| `enemy_drop_per_level` | 敵のレベルが1上がるごとに素材の個数を何%増やすか(端数は乱数。1回に64個まで) |
+| `equip_rare5_per_level` / `equip_rare5_max` | 落とした装備がレア度5になる確率を、敵のレベルが1上がるごとに何%足すかと、その上限(%) |
+| `equip_rare4_base` / `equip_rare4_per_level` | レベル1の敵が落とした装備がレア度4になる確率(%)と、レベルが1上がるごとに足す%。残りはレア度3 |
+| `equip_rare45_max` | レア度4と5を合わせた確率の上限(%。100以下で、`equip_rare5_max` 以上) |
 
 ### 鉱山(列: `id` / `名前` / `範囲` / `入口` / `リセット間隔`)
 

@@ -21,6 +21,7 @@ data remove storage test: asset.buff.types
 
 data modify storage test: asset.buff.types append value {id:"atk_up",label:"攻撃力上昇",color:"gold",icon:{text:" \uE030",color:"gold"},kind:"buff"}
 data modify storage test: asset.buff.types append value {id:"poison",label:"毒",color:"dark_green",icon:{text:" \uE050",color:"dark_green"},kind:"debuff"}
+data modify storage test: asset.buff.types append value {id:"venom",label:"猛毒",color:"dark_purple",icon:{text:" \uE050",color:"dark_purple"},kind:"debuff"}
 
 # 移動速度・ジャンプ強度を上げるバフ。ステータスではなく自分の名前付き属性修飾子(test:speed_up/test:jump_up)を
 # 使う(test:buff/native/reconcile が段の合計に合わせて入れ直し、他の移動速度・ジャンプ効果には触れない)

@@ -4,6 +4,7 @@
 # (ph は欄の置き場所 "$(<input>)"。0以上214747以下の整数の欄だけに使える)
 # @context メニューを開いたプレイヤー
 # @within
+#   function test:debug/menu/enemy_button
 #   function test:debug/menu/material_button
 #   function test:debug/menu/page/factory
 #   function test:debug/menu/rng_key_build

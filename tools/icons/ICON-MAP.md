@@ -76,6 +76,7 @@
 | U+E032 | `jump_up` | 跳躍 | green | 地面から上へ |
 | U+E033 | `guard` | 防御 | aqua | 盾 |
 | U+E050 | `poison` | 毒 | dark_green | どくろ |
+| U+E050 | `venom` | 猛毒 | dark_purple | どくろ(毒と同じ絵を色だけ変える) |
 
 ### 説明文の見出し(U+E070〜U+E07F、送り幅8)
 

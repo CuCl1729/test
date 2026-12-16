@@ -24,7 +24,7 @@ Preconditions:
   `herb` is active at stage 1: run `quest_op reset` then `quest_op start`. Hotbar slot 4 holds a sword.
 
 - **Field kill.** Run these commands:
-  - `MC -Cmd "/execute positioned 11.5 -59 0.5 run function test:asset/enemy/spawn {id:\"goblin\"}"`
+  - `MC -Cmd "/execute positioned 11.5 -59 0.5 run function test:asset/enemy/spawn {id:\"goblin\",level:1}"`
   - `MC -Cmd "/tp @s 9.5 -59 0.5 facing 11.5 -58.6 0.5"`
   - `MC -Keys "4"`
   - `MC -Click <center>`

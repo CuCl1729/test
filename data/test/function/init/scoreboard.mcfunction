@@ -19,6 +19,7 @@ scoreboard objectives add test.ai.cd dummy
 scoreboard objectives add test.ai.windup dummy
 scoreboard objectives add test.give_up trigger
 scoreboard objectives add test.spawn.point dummy
+scoreboard objectives add test.enemy.level dummy
 # 継続(ビーム・場・自己持続)と追尾
 #   test.magic.hold    押し続けを記録した時刻(gametime)。途切れたらプレイヤーのビームが止まる
 #   test.magic.beam    プレイヤーのビームが出ている間 1

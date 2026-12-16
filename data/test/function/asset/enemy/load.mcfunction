@@ -1,9 +1,10 @@
 #> test:asset/enemy/load
 # 定義から、test:asset/enemy/summon が読む storage test: enemy(Tags・名前・data)と #enemy のスコアを作る。
-# HP・MP は最大値と同じで始まる。被ダメージ増加率・与ダメージ倍率は100、貫通・デバフは0で固定
+# HP・MP は最大値と同じで始まる。被ダメージ増加率・与ダメージ倍率は100、貫通・デバフは0で固定。
+# 名前の前に「Lv.N 」を付け、レベル2以上なら HP・MP・攻撃・防御・経験値をレベルの割合で増やす(test:asset/enemy/grow)
 # @input
-#   macro {id}
-#       敵のid(asset.enemy.<id>。スプレッドシートの「敵」タブから生成)
+#   macro {id, level}
+#       敵のid(asset.enemy.<id>。スプレッドシートの「敵」タブから生成) / レベル(1〜100)
 # @within function test:asset/enemy/spawn
 
 data remove storage test: enemy
@@ -11,7 +12,9 @@ $data modify storage test: enemy.Tags set value ["$(id)"]
 # 出すエンティティ(シートの「見た目」。無ければアーマースタンド)
 data modify storage test: enemy.id set value "minecraft:armor_stand"
 $execute if data storage test: asset.enemy.$(id).entity run data modify storage test: enemy.id set from storage test: asset.enemy.$(id).entity
-$execute if data storage test: asset.enemy.$(id).name run data modify storage test: enemy.name set from storage test: asset.enemy.$(id).name
+$execute if data storage test: asset.enemy.$(id).name run data modify storage test: enemy.name set value [{text:"Lv.$(level) "}]
+$execute if data storage test: asset.enemy.$(id).name run data modify storage test: enemy.name append from storage test: asset.enemy.$(id).name
+$scoreboard players set #enemy test.enemy.level $(level)
 $data modify storage test: enemy.data set from storage test: asset.enemy.$(id).data
 
 $execute store result score #enemy test.status.hp_max.hi run data get storage test: asset.enemy.$(id).stats.hp.hi
@@ -36,6 +39,8 @@ scoreboard players set #enemy test.status.effect_damage 0
 scoreboard players set #enemy test.status.magic_efficiency 0
 scoreboard players set #enemy test.def.debuff 0
 scoreboard players set #enemy test.def.pene 0
+$scoreboard players set #enemy_lv test.temporary $(level)
+$execute if score #enemy_lv test.temporary matches 2.. run function test:asset/enemy/grow {id:"$(id)"}
 
 $execute store result score #enemy test.physics_resist run data get storage test: asset.enemy.$(id).resist.physics
 $execute store result score #enemy test.fire_resist run data get storage test: asset.enemy.$(id).resist.fire

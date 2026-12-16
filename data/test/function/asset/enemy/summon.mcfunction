@@ -11,10 +11,9 @@ execute as @n[tag=summoned,type=minecraft:vex] at @s run teleport @s ~ ~1 ~
 data modify entity @n[tag=summoned] Tags append from storage test: enemy.Tags[]
 data modify entity @n[tag=summoned] data set from storage test: enemy.data
 
-# 名前(テキストコンポーネントのコンパウンド。アイテムのcustom_nameコンポーネントと同じ形式)を
-# 宣言していれば表示名として設定する(省略可。dummyは無名のまま)
+# 名前(テキストコンポーネント。「Lv.N 」+ 定義の名前)を宣言していれば設定する(省略可。dummyは無名のまま)。
+# 頭上には HP バー(test:status/hp_display_render)の1行目として出す。バニラの名前札はバーに隠れるので出さない
 execute if data storage test: enemy.name run data modify entity @n[tag=summoned] CustomName set from storage test: enemy.name
-execute if data storage test: enemy.name run data modify entity @n[tag=summoned] CustomNameVisible set value 1b
 
 scoreboard players operation @n[tag=summoned] test.status.atk.hi = #enemy test.status.atk.hi
 scoreboard players operation @n[tag=summoned] test.status.atk.lo = #enemy test.status.atk.lo
@@ -36,6 +35,7 @@ scoreboard players operation @n[tag=summoned] test.status.mp.hi = #enemy test.st
 scoreboard players operation @n[tag=summoned] test.status.mp.lo = #enemy test.status.mp.lo
 scoreboard players operation @n[tag=summoned] test.status.exp = #enemy test.status.exp
 scoreboard players operation @n[tag=summoned] test.vanilla_exp = #enemy test.vanilla_exp
+scoreboard players operation @n[tag=summoned] test.enemy.level = #enemy test.enemy.level
 scoreboard players operation @n[tag=summoned] test.def.debuff = #enemy test.def.debuff
 scoreboard players operation @n[tag=summoned] test.def.coefficient = #enemy test.def.coefficient
 scoreboard players operation @n[tag=summoned] test.def.pene = #enemy test.def.pene

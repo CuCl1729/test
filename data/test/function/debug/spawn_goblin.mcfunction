@@ -4,4 +4,4 @@
 # フィールドのAIは test:turn でのみ動くので、test:action では動かない。
 # @public
 
-execute positioned ~1 ~ ~ run function test:asset/enemy/spawn {id:"goblin"}
+execute positioned ~1 ~ ~ run function test:asset/enemy/spawn {id:"goblin",level:1}

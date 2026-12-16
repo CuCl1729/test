@@ -161,8 +161,8 @@ that data to decide what to do. Adding a new instance of something almost never 
 generic driver — it means adding a declaration plus a small per-id handler function.
 
 - **Enemies** are declared in the sheet's 敵 / 敵のギミック tabs and the 敵 rows of ドロップ (generated, see below) as
-  `asset.enemy.<id> = {name?, stats:{hp,mp,atk,def,coef,crit_rate,crit_damage,exp}, resist:{…}, data}`.
-  `test:asset/enemy/spawn {id}` → `asset/enemy/load` builds the `enemy.*` storage root and the `#enemy`
+  `asset.enemy.<id> = {name?, stats:{hp,mp,atk,def,coef,crit_rate,crit_damage,exp}, resist:{…}, growth, data}`.
+  `test:asset/enemy/spawn {id, level}` → `asset/enemy/load` builds the `enemy.*` storage root and the `#enemy`
   scores from it (HP/MP start full; damage bonuses 100, pene/debuff 0 are fixed in `load`), then
   `asset/enemy/summon.mcfunction` copies `enemy.data` onto the summoned entity's `data` tag verbatim.
   The entity type is the sheet's 見た目 (`asset.enemy.<id>.entity`, armor stand when empty). Every enemy is summoned
@@ -176,7 +176,16 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `ai_field_enabled`, `ai` (weighted attack/defend/gimmick behavior read by
   `battle/enemy_ai/decide.mcfunction`). `dummy` is intentionally kept static (a balance-testing
   mannequin, no `ai`/`ai_field_enabled`); new behaviors go on new enemies like `goblin`, not on `dummy`.
-  Spawn any enemy with `test:debug/spawn_enemy_id {id}` (also in the debug menu).
+  Spawn any enemy with `test:debug/spawn_enemy_id {id, level}` (also in the debug menu, whose 敵 page has a level field).
+- **Enemy levels** (1–100, `test.enemy.level` on the entity; `spawn` clamps the range). `growth` is the sheet's 敵のレベル成長
+  tab (% of the level-1 value per level, the same for every enemy), copied into each enemy by the generator so a
+  per-enemy override column can be added there later. At level ≥ 2, `asset/enemy/grow` multiplies HP, MP, atk, def
+  (`big/mul_pct`), exp and vanilla exp by 100 + growth × (level − 1) %; crit, resists and def coefficient stay. The name
+  becomes `["Lv.N ", <name>]` and is shown as the first line of the HP bar (`status/hp_display_render`); the vanilla
+  name tag is off, because the bar sits on top of it. Drops: `grant_reward` puts the level (1 for an enemy without one) in `#drop_lv` and
+  `battle.temporary.level`. Material counts get +`enemy_drop_per_level` % per level, with the fraction rolled
+  (`item/material/level_count`, rng `material_level`, capped at 64). Equipment rarity is `equip/drop/rare`: one roll
+  1..100, the top p5 % is 5, the next p4 % is 4, the rest 3 (constants `equip_rare*`; level 1 is 50/50 for 3 and 4).
 - **Action AI** (`action_ai/`, `test:action` only): enemies with the sheet's アクションAI get `data.ai_action = {chase,
   range, interval, windup, radius, speed, wander}` (interval in ticks, wander = speed ÷ 2). One `tick` line runs
   `action_ai/tick` on each:
@@ -419,7 +428,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     single-file `sheet_id`/`tabs` still works as a fallback):
     - common: stats, items, tools, drops, constants, player base stats, recipes
     - equip: weapons, forge recipes, armor/accessories, series, 4-piece effects, workshop recipes
-    - battle: enemies, enemy gimmicks, jobs, job skills, magic values, element combinations, action recipes,
+    - battle: enemies, enemy gimmicks, enemy level growth, jobs, job skills, magic values, element combinations, action recipes,
       special material effects, buff values
     - industry: mines, veins, refining main / by-products, pre-processing by-products, fuels, machine casings
     - field: gathering kinds, fishing spots, magic crops, scans, researches, NPCs, dialogues, quests,
@@ -456,7 +465,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     whole on every run, so they never go stale.
   - Registries that keep their structure hand-written and only get numbers merged in from the sheet:
     `init/asset/magic/{types,effects}` (+ `magic/generated/values`), `init/asset/buff/buffs`
-    (+ `buff/generated/values`). Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*}`.
+    (+ `buff/generated/values`). Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*,enemy_drop_per_level,equip_rare*}`.
     Player base stats are set by `init/asset/status/generated/base` (from `vanilla` on first join, and for
     everyone online on every `/reload`).
   - The script validates everything before writing anything:
@@ -763,9 +772,9 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - Debug menu 採取: all tools, nearby points (`debug/gather_status`, seconds to respawn), respawn nearby now.
 - **Enemy spawn points** (`spawn/`), in both `test:action` and `test:turn` at the same coordinates, like gathering
   points.
-  - Placing: a spawn egg per enemy (`spawn/egg/give {id}`, `custom_data.test.egg:"spawn:<id>"`, the debug menu's 敵
-    page) → `trigger/place` → `spawn/egg/place`. It records `storage test: spawn_world = {point.s<n> = {n, enemy, x, y,
-    z}, ids, at."x_y_z"}`, which init never wipes. A block can hold one point. `debug/remove_spawn` removes the point
+  - Placing: a spawn egg per enemy and level (`spawn/egg/give {id, level}`, `custom_data.test = {egg:"spawn:<id>", level}`,
+    the debug menu's 敵 page) → `trigger/place` → `spawn/egg/place`. It records `storage test: spawn_world = {point.s<n> =
+    {n, enemy, level, x, y, z}, ids, at."x_y_z"}`. Eggs and points from before levels count as level 1, which init never wipes. A block can hold one point. `debug/remove_spawn` removes the point
     within 3 blocks, with its state and its enemies (no rewards).
   - Every second, `spawn/tick_second` checks each point in each map where it is loaded
     (`spawn_state.<action|turn>.s<n>.ready_at`):

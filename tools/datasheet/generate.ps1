@@ -31,6 +31,7 @@ $Tabs = [ordered]@{
   workshop_recipes = '防具工房レシピ'
   enemies          = '敵'
   enemy_gimmicks   = '敵のギミック'
+  enemy_growth     = '敵のレベル成長'
   jobs             = '職業'
   job_skills       = '職業スキル'
   magic_values     = '魔法の数値'
@@ -209,6 +210,7 @@ $RequiredHeaders = @{
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
   enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ','復活時間')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
+  enemy_growth     = @('ステータス','割合')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
   magic_values     = @('要素','コスト','params')
@@ -724,6 +726,25 @@ $GimmickTargets = @('one','all')
 $EnemyStatCols = [ordered]@{ 'HP' = 'hp'; 'MP' = 'mp'; '攻撃' = 'atk'; '防御' = 'def'; '防御係数' = 'coef'; '会心率' = 'crit_rate'; '会心ダメージ' = 'crit_damage' }
 $ResistCols = [ordered]@{ '物理耐性' = 'physics'; '火耐性' = 'fire'; '水耐性' = 'water'; '木耐性' = 'wood'; '金耐性' = 'metal'; '土耐性' = 'earth' }
 
+# 敵のレベル成長: 1レベルごとに元の値の何%を足すか(全部の敵に共通。test:asset/enemy/load が ×(レベル−1) する)。
+# 敵ごとの growth に写して出すので、敵ごとに上書きしたくなったら「敵」タブに列を足してここで差し替えればよい
+$EnemyGrowthCols = [ordered]@{ 'HP' = 'hp'; 'MP' = 'mp'; '攻撃' = 'atk'; '防御' = 'def'; '経験値' = 'exp'; 'バニラ経験値' = 'vexp' }
+$EnemyLevelMax = 100
+$enemyGrowth = [ordered]@{}
+foreach ($r in $data.enemy_growth) {
+  $tab = $Tabs.enemy_growth; $n = $r.__row
+  $s = Cell $r 'ステータス'; $v = Cell $r '割合'
+  if (-not $EnemyGrowthCols.Contains($s)) { Add-Err $tab $n "ステータス「$s」は $(@($EnemyGrowthCols.Keys) -join ' / ') のどれかにしてください"; continue }
+  $k = $EnemyGrowthCols[$s]
+  if ($enemyGrowth.Contains($k)) { Add-Err $tab $n "ステータス「$s」が重複しています"; continue }
+  if (-not (Check-Int $tab $n '割合' $v 0)) { continue }
+  # 最大レベルでの倍率(100+割合×99 %)が big/mul_pct の上限 200000% を超えない
+  if ([int]$v -gt 2000) { Add-Err $tab $n "「割合」($v) は2000以下にしてください"; continue }
+  $enemyGrowth[$k] = $v
+}
+foreach ($s in $EnemyGrowthCols.Keys) { if (-not $enemyGrowth.Contains($EnemyGrowthCols[$s])) { Add-Err $Tabs.enemy_growth 0 "ステータス「$s」の行がありません" } }
+$enemyGrowthSnbt = @($enemyGrowth.Keys | ForEach-Object { "$($_):$($enemyGrowth[$_])" }) -join ','
+
 $enemies = [ordered]@{}
 foreach ($r in $data.enemies) {
   $tab = $Tabs.enemies; $n = $r.__row
@@ -752,6 +773,10 @@ foreach ($r in $data.enemies) {
   # バニラの経験値(ポイント)。倒した人全員がそのまま受け取り、エンチャントなどの費用に使う
   $vexp = Cell $r 'バニラ経験値'; if ($vexp -eq '') { $vexp = '0' }
   if (Check-Int $tab $n 'バニラ経験値' $vexp 0) { $stats.Add("vexp:$vexp") }
+  # 経験値は普通の整数なので、最大レベルの倍率を掛けても32bitに収まること
+  foreach ($c in @(@{ col = '経験値'; v = $exp; k = 'exp' }, @{ col = 'バニラ経験値'; v = $vexp; k = 'vexp' })) {
+    if ($c.v -match '^\d+$' -and $enemyGrowth.Contains($c.k) -and [long]$c.v * (100 + [long]$enemyGrowth[$c.k] * ($EnemyLevelMax - 1)) -gt [int]::MaxValue) { Add-Err $tab $n "「$($c.col)」($($c.v)) はレベル$EnemyLevelMax で桁があふれます" }
+  }
   $e.stats = $stats -join ','
 
   # 攻撃属性: 物理/火/水/木/金/土(空なら物理)
@@ -868,6 +893,7 @@ foreach ($id in $enemies.Keys) {
   if ($e.entity -ne '') { $parts.Add("entity:`"$($e.entity)`"") }
   $parts.Add("stats:{$($e.stats)}")
   $parts.Add("respawn:$($e.respawn)")
+  $parts.Add("growth:{$enemyGrowthSnbt}")
   $parts.Add("resist:{$($e.resist)}")
   $dp = New-Object System.Collections.Generic.List[string]
   $dp.Add("attack_element:`"$($e.element)`"")
@@ -1762,7 +1788,8 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
   enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
-  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1 }   # キー => 最小値
+  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1
+  enemy_drop_per_level = 0; equip_rare5_per_level = 0; equip_rare5_max = 0; equip_rare4_base = 0; equip_rare4_per_level = 0; equip_rare45_max = 0 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }
 $constCfg = [ordered]@{}
@@ -1779,6 +1806,9 @@ foreach ($r in $data.config) {
   if (Check-Int $tab $n $k $v $ConfigKeys[$k]) { $constCfg[$k] = $v }
 }
 foreach ($k in @($ConfigKeys.Keys) + @($ConfigStrKeys.Keys)) { if (-not $constCfg.Contains($k)) { Add-Err $Tabs.config 0 "キー「$k」の行がありません" } }
+# 落とした装備のレア度は 1〜100 の抽選で分けるので、確率は100以下で、5の上限は4と5を合わせた上限以下
+foreach ($k in @('equip_rare5_max', 'equip_rare4_base', 'equip_rare45_max')) { if ($constCfg.Contains($k) -and [int]$constCfg[$k] -gt 100) { Add-Err $Tabs.config 0 "キー「$k」は100以下にしてください" } }
+if ($constCfg.Contains('equip_rare5_max') -and $constCfg.Contains('equip_rare45_max') -and [int]$constCfg.equip_rare5_max -gt [int]$constCfg.equip_rare45_max) { Add-Err $Tabs.config 0 'equip_rare5_max は equip_rare45_max 以下にしてください' }
 if ($constCfg.Contains('enchant_count_1') -and $constCfg.Contains('enchant_count_2') -and $constCfg.Contains('enchant_count_3') -and ([int]$constCfg.enchant_count_1 + [int]$constCfg.enchant_count_2 + [int]$constCfg.enchant_count_3) -lt 1) { Add-Err $Tabs.config 0 'enchant_count_1〜3(エンチャントが付く数の重み)の合計を1以上にしてください' }
 
 # ---------------------------------------------------------------- エンチャント
@@ -3192,7 +3222,7 @@ $outputs[$rel] = $lines + $materialDecls
 $rel = 'init\asset\enemy\generated\enemies.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
   '# 敵の宣言(スプレッドシートの「敵」「敵のギミック」タブ)。asset.enemy.<id> = {name?, stats, resist, data}。',
-  '# stats は内部の値(×100済み)。出すのは test:asset/enemy/spawn {id}(test:asset/enemy/load が #enemy と storage test: enemy を作る)', '')
+  '# stats は内部の値(×100済み)。出すのは test:asset/enemy/spawn {id, level}(test:asset/enemy/load が #enemy と storage test: enemy を作る)', '')
 $outputs[$rel] = $lines + $enemyDecls
 
 $rel = 'init\asset\job\generated\jobs.mcfunction'

@@ -38,6 +38,12 @@ scoreboard players operation #a test.big.lo = #hp_m test.big.lo
 function test:big/text
 data modify storage test: hp_bar.text.extra[5].text set from storage test: big.text
 
+# 乗っている敵の名前(「Lv.N 名前」)を1行目に出す。バニラの名前札はこのバーに隠れるので出していない
+data remove storage test: hp_bar.name
+execute on vehicle if data entity @s CustomName run data modify storage test: hp_bar.name set from entity @s CustomName
+execute if data storage test: hp_bar.name run data modify storage test: hp_bar.text.extra prepend value {text:"\n"}
+execute if data storage test: hp_bar.name run data modify storage test: hp_bar.text.extra prepend from storage test: hp_bar.name
+
 # 掛かっているバフ/デバフのアイコンをHPバーの後ろに連結する。組み立て自体は毎tickではなく
 # バフが変化したときだけ行い(test:buff/refresh_icons)、結果をこのtext_display自身のNBTに
 # 置いてあるので、ここではリストをまとめて足すだけで済む

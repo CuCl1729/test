@@ -4,6 +4,7 @@
 # 値×p÷100 = (hi÷100)×p×10000 + s、s = (hi mod 100)×p×100 + (lo×p÷100)。s は p が ±200000(2000倍)までなら32bitに収まる
 # shortcut: p がそれより大きいと、答えが範囲内でも止める側に回る。そこまで大きい倍率が要るようになったら、s をもう1段分ける
 # @within
+#   function test:asset/**
 #   function test:buff/**
 #   function test:consumable/**
 #   function test:damage/**
