@@ -24,6 +24,10 @@ function test:job/bundle/rebuild_loop
 # スキルバンドルを持っていないプレイヤー(スキル解放時など)には新しく渡さない
 execute unless items entity @s container.* *[custom_data~{test:{skill_bundle:1b}}] unless items entity @s weapon.offhand *[custom_data~{test:{skill_bundle:1b}}] run return 0
 
+# 古いバンドルは組み立てより先に消す。持ち物が変わると、その場で動く test:cache/update が
+# 0 -64 0 を使うことがあるため
+clear @s *[custom_data~{test:{skill_bundle:1b}}]
+
 # プレイヤーのNBTは/dataで書き換えられないため、test:loot/giveと同じくオーバーワールドの
 # 0 -64 0(シュルカーボックス)で完成品のバンドルを組み立てる
 execute in minecraft:overworld run item replace block 0 -64 0 container.0 with bundle[custom_data={test:{skill_bundle:1b}},custom_name={text:"スキルバンドル",italic:false}]

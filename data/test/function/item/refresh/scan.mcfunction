@@ -17,8 +17,8 @@ execute if data entity @s equipment.legs.components."minecraft:custom_data" run 
 execute if data entity @s equipment.feet.components."minecraft:custom_data" run function test:item/refresh/equip {key:"feet",slot:"armor.feet"}
 execute if data entity @s equipment.offhand.components."minecraft:custom_data" run function test:item/refresh/equip {key:"offhand",slot:"weapon.offhand"}
 # カーソルに持ち上げている物はプレイヤーのデータに無いので、シュルカーボックスに写して読む
-item replace block 0 -64 0 container.0 from entity @s player.cursor
-execute if data block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data" run function test:item/refresh/cursor
+# 持ち物が変わるたびに 0 -64 0 を上書きしないよう、直す候補があるときだけ写す(呼び出し元が組み立て中のことがある)
+execute if items entity @s player.cursor *[minecraft:custom_data] run function test:item/refresh/cursor
 execute if score #iv_e test.temporary matches 1 run function test:item/refresh/ender
 
 execute if score #iv_n test.temporary matches 1.. run tellraw @s [{score:{name:"#iv_n",objective:"test.temporary"},color:"gray"},{text:"個の持ち物をアップデートしました",color:"gray"}]
