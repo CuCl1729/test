@@ -13,6 +13,8 @@
 # max:           選択状態を循環させる段階数(2なら0↔1のON/OFF、4なら0〜3の重ねがけ)
 # category:      効果の系統。選択中のタイプのeffect_categoriesに含まれるものだけUIに出す
 # requires_type: 指定したタイプが選ばれているときだけUIに出す(省略可)
+# conflict:      競合グループ(省略可)。同じグループの別の要素とは同じ段に入れられない(test:magic/conflict/mark)
+# stat:          威力上昇の仲間が見るステータス(test:damage/pre_magic_atk)
 # folder:        アセット関数の置き場所(test:asset/magic/<folder>/<id>)
 # name:          アイテム名に使う雰囲気名フラグメント(省略可。test:magic/build_nameがそのまま
 #                storage test: magic.loot.name へ丸ごとコピーする形なので、既に整形済みのcompoundにしておく)
@@ -25,7 +27,10 @@ data modify storage test: asset.magic.effects append value {id:"water",label:"�
 data modify storage test: asset.magic.effects append value {id:"wood",label:"樹木",color:"green",icon:"\uE023",kind:"effect",item:"oak_sapling",max:2,category:"attack",folder:"effect",name:{italic:0b,color:"green",text:"Wood"}}
 data modify storage test: asset.magic.effects append value {id:"metal",label:"金属",color:"gray",icon:"\uE024",kind:"effect",item:"iron_ingot",max:2,category:"attack",folder:"effect",name:{italic:0b,color:"gray",text:"Metal"}}
 data modify storage test: asset.magic.effects append value {id:"earth",label:"大地",color:"gold",icon:"\uE025",kind:"effect",item:"clay_ball",max:2,category:"attack",folder:"effect",name:{italic:0b,color:"gold",text:"Earth"}}
-data modify storage test: asset.magic.effects append value {id:"atk",label:"威力上昇",color:"gold",icon:"\uE0A0",kind:"effect",item:"redstone",max:4,category:"attack",folder:"status"}
+data modify storage test: asset.magic.effects append value {id:"atk",label:"威力上昇",color:"gold",icon:"\uE0A0",kind:"effect",item:"redstone",max:4,category:"attack",folder:"status",conflict:"power",stat:"atk"}
+data modify storage test: asset.magic.effects append value {id:"atk_hp",label:"HP威力上昇",color:"red",icon:"\uE0AA",kind:"effect",item:"red_dye",max:4,category:"attack",folder:"status",conflict:"power",stat:"hp_max"}
+data modify storage test: asset.magic.effects append value {id:"atk_mp",label:"MP威力上昇",color:"aqua",icon:"\uE0AB",kind:"effect",item:"lapis_lazuli",max:4,category:"attack",folder:"status",conflict:"power",stat:"mp_max"}
+data modify storage test: asset.magic.effects append value {id:"atk_def",label:"防御威力上昇",color:"gray",icon:"\uE0AC",kind:"effect",item:"iron_nugget",max:4,category:"attack",folder:"status",conflict:"power",stat:"def"}
 data modify storage test: asset.magic.effects append value {id:"gravity",label:"重力",color:"gray",icon:"\uE0A1",kind:"effect",item:"feather",max:2,category:"attack",requires_type:"projectile",folder:"effect"}
 data modify storage test: asset.magic.effects append value {id:"heal",label:"回復",color:"white",icon:"\uE077",kind:"effect",item:"ghast_tear",max:2,category:"support",folder:"effect",name:{italic:0b,color:"white",text:"Heal"}}
 # 蘇生: 範囲と組み合わせたときだけ使える(倒れた味方を起こす。自分にかけても意味が無いため)

@@ -82,6 +82,8 @@ scoreboard players operation @s test.Z0 /= #100 test.constant
 # 壁・地面に阻まれた(hit_block)。既定では跳ね返るが、タイプ側で処理を差し込める。
 # 反射はこのタイミングでないと今tickの移動計算に反映されないため、判定位置はここから動かさない
 execute if entity @s[tag=block] run function test:projectile/event {event:"hit_block"}
+# 分裂弾(大魔導士): 壁や地面でも分かれる。分かれた子は来た向きへ扇に飛ぶ
+execute if entity @s[tag=block] if function test:projectile/split/can run return run function test:projectile/split/block
 execute if entity @s[tag=block] if score #event_result test.temporary matches 0 run function test:projectile/reflect
 execute if entity @s[tag=block] if score #event_result test.temporary matches 2 run return run function test:projectile/kill
 
@@ -151,8 +153,13 @@ execute if score #proj_touch test.temporary matches 1 run return run function te
 
 # HPを持つ対象のヒットボックスに触れたか(hit_entity)。詠唱者を含むプレイヤーには反応しない
 # (プレイヤーを除外しないと、撃った直後に自分へ反応して暴発する)
+# 分裂で生まれた子は、親が当たった敵(test.magic.skip)には当たらない
+scoreboard players set #proj_skip test.temporary 0
+execute if score @s test.magic.skip matches 1.. run scoreboard players operation #proj_skip test.temporary = @s test.magic.skip
 scoreboard players set #hit_entity test.temporary 0
-execute as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run scoreboard players set #hit_entity test.temporary 1
+execute as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] unless score @s test.magic.eid = #proj_skip test.temporary positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run scoreboard players set #hit_entity test.temporary 1
+# 分裂弾: 当たった敵を先に覚えておく(当たりの処理で倒れても分かれる)
+execute if score #hit_entity test.temporary matches 1 if function test:projectile/split/can as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] unless score @s test.magic.eid = #proj_skip test.temporary positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run tag @s add split_hit
 
 # 武器弾なら、HP対象と同じ二重AABBで乱入用マーカーにも接触させる。マーカーはダメージ対象ではないので
 # magic/hitは呼ばない(下のHP判定がhp=0のマーカーを自然に除外する)が、接触自体は旧剣AoEと同じく
@@ -166,7 +173,8 @@ execute if score #hit_entity test.temporary matches 1 run function test:projecti
 # バフの振り分けは@sがまだ投射体のうちに済ませておく(magic/hitの中では@sが対象に変わっているため)
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 run function test:projectile/prepare_buff
 # 当てるのは命中判定と同じ「HPを持つプレイヤー以外」だけ(自分や味方、HP表示の文字やアイテムには当てない)
-execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
+execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] unless score @s test.magic.eid = #proj_skip test.temporary positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
+execute if entity @e[tag=split_hit,limit=1] run return run function test:projectile/split/entity
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 2 run return run function test:projectile/kill
 
 tag @a remove damage_attacker

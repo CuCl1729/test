@@ -7,6 +7,7 @@
 #   function test:status/hp/heal
 #   function test:status/mp/heal
 #   function test:status/mp/spend
+#   function test:status/mp/spend_blood
 execute if score #a test.big.hi < #b test.big.hi run return -1
 execute if score #a test.big.hi > #b test.big.hi run return 1
 execute if score #a test.big.lo < #b test.big.lo run return -1

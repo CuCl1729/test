@@ -24,7 +24,7 @@ execute if data storage test: magic.player{prepaid:1b} run scoreboard players se
 # MP不足を呼び出し元に知らせる(#battle_mp_short。メニューから選んだものは手番を使わずに選び直す)
 scoreboard players set #battle_mp_short test.temporary 0
 execute if score #skill_sufficient test.temporary matches 0 run scoreboard players set #battle_mp_short test.temporary 1
-execute if score #skill_sufficient test.temporary matches 0 run return run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run return run function test:status/mp/short
 
 function test:battle/action/skill_cast/prepare_damage
 
@@ -45,5 +45,7 @@ execute if data storage test: magic.player.buff[0] run data modify storage test:
 function test:magic/buff/prepare
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
 execute if data storage test: magic_buff.debuff[0] as @e[tag=battle_target,scores={test.status.alive=1}] if score @s test.battle.id = #target_battle test.battle.id run function test:buff/apply_list
+# 分裂弾(大魔導士): ランダムな敵へ追加で当てる
+execute if score @s test.job.split matches 1.. run function test:battle/action/skill_cast/split_hits
 function test:buff/from/end
 tag @e remove ench_extra

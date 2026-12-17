@@ -18,4 +18,5 @@ execute if score #job_active test.job.work matches 0 run return 0
 
 $function test:job/skill/load_entry {job:"$(job)",node:"$(node)"}
 
+execute unless function test:job/skill/cd/check run return 0
 function test:job/skill/dispatch with storage test: job_work.skill_entry

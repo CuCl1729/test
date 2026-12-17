@@ -17,4 +17,5 @@ $execute if data storage test: asset.magic.types[{id:"$(id)"}] run data modify s
 $execute if data storage test: asset.magic.effects[{id:"$(id)"}] run data modify storage test: registry_work.magic_args set from storage test: asset.magic.effects[{id:"$(id)"}].params
 $execute if data storage test: asset.magic.effects[{id:"$(id)"}] run data modify storage test: registry_work.magic_args.cost set from storage test: asset.magic.effects[{id:"$(id)"}].cost
 
+$execute if data storage test: asset.magic.effects[{id:"$(id)"}].conflict run function test:magic/conflict/mark with storage test: asset.magic.effects[{id:"$(id)"}]
 $function test:asset/magic/$(folder)/$(id) with storage test: registry_work.magic_args

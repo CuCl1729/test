@@ -7,6 +7,7 @@
 # 戦闘中のバフ・デバフと、防具の自動発動の残った予約を消す(test:battle/return_member と同じ)
 function test:buff/clear {reason:"battle_end"}
 execute if entity @s[type=player] run function test:equip/proc/clear_queue
+execute if entity @s[type=player] run function test:job/skill/cd/battle_end
 
 scoreboard players operation @s test.status.hp.hi = @s test.status.hp_max.hi
 scoreboard players operation @s test.status.hp.lo = @s test.status.hp_max.lo

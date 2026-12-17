@@ -11,7 +11,8 @@ data remove entity @n[tag=target_minecart] Items
 data remove entity @n[tag=battle_marker,distance=..64] data.turn.target_slot
 
 scoreboard players set #target_slot test.temporary 0
-execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run function test:battle/ui/target_minecart_populate_slot
+execute unless data entity @n[tag=battle_marker,distance=..64] data.turn{pick_ally:1b} as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run function test:battle/ui/target_minecart_populate_slot
+execute if data entity @n[tag=battle_marker,distance=..64] data.turn{pick_ally:1b} as @a[tag=battle_member,distance=..64,scores={test.status.alive=1}] run function test:battle/ui/target_minecart_populate_slot
 
 data modify entity @n[tag=target_minecart] Items append value {Slot:8b,id:"ender_eye",count:1,components:{"minecraft:custom_name":{text:"決定する",italic:false},"minecraft:custom_data":{test:{target_pick:"confirm"}}}}
 

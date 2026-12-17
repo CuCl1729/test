@@ -20,3 +20,8 @@ function test:job/recalc_bonus_growth_loop
 data modify storage test: job_work.passive_queue set value []
 data modify storage test: job_work.passive_queue append from storage test: job_work.recalc_entry.skills[{kind:"stat_bonus"}]
 $function test:job/recalc_bonus_passive_loop {job:"$(id)"}
+
+# 取得済みのユニークスキル(passive:1b)の効果
+data modify storage test: job_work.passive_queue set value []
+data modify storage test: job_work.passive_queue append from storage test: job_work.recalc_entry.skills[{passive:1b}]
+$function test:job/recalc_trait_loop {job:"$(id)"}

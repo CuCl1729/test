@@ -9,6 +9,7 @@
 # @within function test:magic/table/line_loop
 
 $data modify storage test: magic_table.cur.flags.$(id) set value 1b
+execute if data storage test: magic_table.lab.conflict run function test:magic/table/stage_conflict with storage test: magic_table.lab
 $execute if data storage test: magic_table.lab{role:"delivery"} run data modify storage test: magic_table.cur.form set value "$(id)"
 execute if data storage test: magic_table.lab{role:"delivery"} run scoreboard players add #mt_del test.temporary 1
 $execute if data storage test: magic_table.lab{id:"aoe"} unless data storage test: magic_table.cur.form run data modify storage test: magic_table.cur.form set value "$(id)"

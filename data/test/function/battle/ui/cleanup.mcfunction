@@ -18,5 +18,7 @@ scoreboard players set @s test.battle.pending_target_action 0
 # 対象選択中の他の効果で個別ストレージの指す先が変わっていることがあるため、@s向けに取り直してから消す
 function #oh_my_dat:please
 data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.pending_magic
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.pending_party
+data remove entity @n[tag=battle_marker,distance=..64] data.turn.pick_ally
 
 function test:battle/target/clear

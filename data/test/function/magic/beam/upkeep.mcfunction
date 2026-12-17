@@ -22,8 +22,8 @@ scoreboard players operation #beam_rate test.temporary *= #beam_count test.tempo
 execute if score #beam_rate test.temporary matches ..0 run return 1
 
 # ここから先は維持MPが正。MPが尽きていたら、この tick の請求が切り捨てで0になる場合でも止める
-# (MPが無いのにダメージを出し続けられないようにするため)
-execute unless score @s test.status.mp.hi matches 1.. unless score @s test.status.mp.lo matches 1.. run return 0
+# (MPが無いのにダメージを出し続けられないようにするため)。血の契約はMPが常に0なので見ず、HPで払えなければ下で止まる
+execute unless score @s test.job.blood_rate matches 1.. unless score @s test.status.mp.hi matches 1.. unless score @s test.status.mp.lo matches 1.. run return 0
 
 # 押していた tick の回数ぶんまとめて
 scoreboard players operation #beam_rate test.temporary *= #beam_owed test.temporary

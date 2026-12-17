@@ -27,6 +27,10 @@ scoreboard players set @s test.job_bonus.hp_regene.lo 0
 scoreboard players set @s test.job_bonus.mp_regene.hi 0
 scoreboard players set @s test.job_bonus.mp_regene.lo 0
 
+# ユニークスキルの効果もゼロから(取得済みのものを test:job/skill/passive/<種類> が立て直す)
+scoreboard players set @s test.job.split 0
+scoreboard players set @s test.job.blood_rate 0
+
 data modify storage test: job_work.recalc_queue set from storage test: asset.job.jobs
 
 function test:job/recalc_bonus_loop

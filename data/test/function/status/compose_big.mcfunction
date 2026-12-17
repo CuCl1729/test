@@ -11,6 +11,10 @@
 #   function test:consumable/heal
 #   function test:status/compose
 
+# 血の契約のあいだ、最大MPは0のまま
+$data modify storage test: compose_work.status set value "$(status)"
+execute if score @s test.job.blood_rate matches 1.. if data storage test: compose_work{status:"mp_max"} run return run function test:status/blood_mp_zero
+
 $execute store result score #compose_p_ok test.buff.work run function test:status/passive_big {status:"$(status)"}
 execute if score #compose_p_ok test.buff.work matches 0 run return 0
 $execute store result score #compose_m test.buff.work run scoreboard players get @s test.buff.m.$(status)

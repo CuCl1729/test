@@ -18,4 +18,6 @@ scoreboard players add #select test.temporary 1
 $scoreboard players set #toggle_max test.temporary $(max)
 scoreboard players operation #select test.temporary %= #toggle_max test.temporary
 
+# 競合グループの要素を選んだら、同じグループのほかの要素の選択を外す
+$execute if score #select test.temporary matches 1.. if data storage test: asset.magic.effects[{id:"$(id)"}].conflict run function test:battle/ui/skill_effect_conflict with storage test: asset.magic.effects[{id:"$(id)"}]
 $execute store result storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect.$(id) int 1 run scoreboard players get #select test.temporary

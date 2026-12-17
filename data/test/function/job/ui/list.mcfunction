@@ -3,6 +3,8 @@
 # (条件を満たしていれば黄色で、押すと解放する)。ポインタを重ねると説明(シートの「説明」)と、スキルポイントか条件が出る。上に直前の操作の結果
 # @context プレイヤー
 # @within
+#   function test:job/ui/abandon_ask
+#   function test:job/ui/abandon_do
 #   function test:job/ui/acquire
 #   function test:job/ui/reset_ask
 #   function test:job/ui/tree

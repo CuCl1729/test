@@ -9,6 +9,7 @@
 # 防具の自動発動の残った予約も、フィールドで実行しないよう消す
 function test:buff/clear {reason:"battle_end"}
 execute if entity @s[type=player] run function test:equip/proc/clear_queue
+execute if entity @s[type=player] run function test:job/skill/cd/battle_end
 
 execute store result storage test: battle.temporary.x int 1 run scoreboard players get @s test.battle.return_x
 execute store result storage test: battle.temporary.y int 1 run scoreboard players get @s test.battle.return_y

@@ -40,6 +40,8 @@ scoreboard objectives add test.magic.beam dummy
 scoreboard objectives add test.magic.beam_root dummy
 scoreboard objectives add test.magic.mp_frac dummy
 scoreboard objectives add test.magic.eid dummy
+# 分裂で生まれた弾が当たらない敵の test.magic.eid(親が当たった敵)
+scoreboard objectives add test.magic.skip dummy
 scoreboard objectives add test.homing.target dummy
 scoreboard objectives add test.homing.launch dummy
 scoreboard objectives add test.magic.manual_launch dummy
@@ -365,6 +367,12 @@ scoreboard objectives add test.vanilla_exp dummy
 # 職業関連のループ処理・一時判定用(test.buff.workと同じ理由で専用のobjectiveに分ける。
 # 職業の判定処理からbuff/apply_list等の別系統の関数を呼ぶことがあるため、共有スコアの衝突を避ける)
  scoreboard objectives add test.job.work dummy
+# ターン制で自分の手番が来た回数(職業スキルのクールダウンをターンで数える。test:job/skill/cd/)
+ scoreboard objectives add test.job.turns dummy
+# 職業のユニークスキルの効果(test:job/skill/passive/。取得済みなら test:job/recalc_bonus が毎回組み直す)
+#   split: 投射の弾が分裂する(1 / 0)。blood_rate: MPの代わりにHPで払う比率(%。0 ならMPで払う)
+ scoreboard objectives add test.job.split dummy
+ scoreboard objectives add test.job.blood_rate dummy
 
 # 防具・アクセサリー(test:equip/recalc)が集計した装備の合計。値は×100(status/updateの内部の倍率と同じ)。
 # status/updateが $(status)_add / $(status)_m を読むので、ステータスごとに両方を必ず用意しておくこと

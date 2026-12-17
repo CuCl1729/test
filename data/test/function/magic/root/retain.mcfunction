@@ -13,6 +13,7 @@
 #   function test:magic/periodic/self_spawn
 #   function test:magic/place/put
 #   function test:magic/timer/spawn
+#   function test:projectile/split/one
 #   function test:projectile/summon
 execute if data entity @s data.magic_root run return 1
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0

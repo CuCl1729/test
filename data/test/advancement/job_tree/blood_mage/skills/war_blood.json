@@ -1,0 +1,14 @@
+{
+  "parent": "test:job_tree/blood_mage/skills/vitality",
+  "display": {
+    "icon": {"id": "minecraft:nether_star"},
+    "title": {"text": "鼓舞の血"},
+    "description": {"text": "必要レベル 5 / 消費SP 2 / 前提: 鮮血 / party_buff: buff_id=atk_up、stacks=2、radius=8、target=one、cooldown_sec=60"},
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "learned": {"trigger": "minecraft:impossible"}
+  }
+}

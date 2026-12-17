@@ -11,6 +11,7 @@ execute if score @s test.battle.id matches 1.. run data modify storage test: ui_
 execute if score @s test.battle.id matches 1.. run return run function test:job/ui/list
 $function test:job/requires_check {id:"$(id)"}
 execute if score #job_requires_ok test.job.work matches 0 run data modify storage test: ui_work.notice set value {text:"条件が足りない",color:"red"}
+execute if score #job_conflict test.job.work matches 1 run data modify storage test: ui_work.notice set value {text:"競合する職業がある",color:"red"}
 execute if score #job_requires_ok test.job.work matches 0 run return run function test:job/ui/list
 
 $function test:job/unlock {id:"$(id)"}

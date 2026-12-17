@@ -5,6 +5,7 @@
 # @context プレイヤー
 # @within
 #   function test:big/migrate/
+#   function test:job/abandon/run
 #   function test:job/reset/run
 #   function test:job/skill/unlock
 #   function test:load

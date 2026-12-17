@@ -16,7 +16,7 @@ $scoreboard players set #mp_cost test.job.work $(mp_cost)
 
 scoreboard players operation #big_x test.temporary = #mp_cost test.job.work
 execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
-execute if score #skill_sufficient test.temporary matches 0 run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run function test:status/mp/short
 execute if score #skill_sufficient test.temporary matches 0 run return 0
 
 scoreboard players set #damage test.fire_damage.hi 0
@@ -47,3 +47,4 @@ scoreboard players operation #aoe_half_angle test.temporary /= #2 test.constant
 $scoreboard players set #aoe_reach test.temporary $(reach)
 
 function test:scan/aoe/
+function test:job/skill/cd/start

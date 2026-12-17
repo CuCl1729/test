@@ -26,6 +26,9 @@ data modify storage test: asset.magic.plate.wood set value {frame:"\uE103\uE0FB\
 data modify storage test: asset.magic.plate.metal set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE024\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.earth set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE025\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.atk set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A0\uE0F2\uE0F0",w:16,adv:8}
+data modify storage test: asset.magic.plate.atk_hp set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0AA\uE0F2\uE0F0",w:16,adv:8}
+data modify storage test: asset.magic.plate.atk_mp set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0AB\uE0F2\uE0F0",w:16,adv:8}
+data modify storage test: asset.magic.plate.atk_def set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0AC\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.gravity set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A1\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.heal set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE077\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.revive set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A2\uE0F2\uE0F0",w:16,adv:8}

@@ -19,9 +19,10 @@ scoreboard players set #mt_any test.temporary 1
 
 $function test:ui/dialog/cmd {cmd:"function test:magic/table/add {id:\"$(id)\"}"}
 $data modify storage test: magic_table.c set value {text:"",extra:[{text:"",color:"gray"},{text:"",color:"$(color)"}],hover_event:{action:"show_text",value:{text:"",extra:[{text:"$(label)",color:"$(color)"}]}}}
-# 今足しても付かないもの(前の段に合わないつなぎ、同じ段の2つ目の届け方)は暗くする。押せるのは同じ
+# 今足しても付かないもの(前の段に合わないつなぎ、同じ段の2つ目の届け方、同じ段の競合する要素)は暗くする。押せるのは同じ
 $execute if data storage test: magic_table.el{kind:"link"} unless data storage test: magic_table.el{after:["$(form)"]} run data modify storage test: magic_table.c.extra[] merge value {color:"dark_gray"}
 execute if data storage test: magic_table.el{role:"delivery"} if score #mt_del test.temporary matches 1.. run data modify storage test: magic_table.c.extra[] merge value {color:"dark_gray"}
+execute if data storage test: magic_table.el.conflict run function test:magic/table/el_conflict with storage test: magic_table.el
 $data modify storage test: magic_table.c.extra[0].text set from storage test: asset.magic.plate.$(id).frame
 $data modify storage test: magic_table.c.extra[1].text set from storage test: asset.magic.plate.$(id).icon
 data modify storage test: magic_table.c.click_event set from storage test: ui_work.click

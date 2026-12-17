@@ -274,13 +274,15 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - `buff` は `init/asset/buff/buffs` のバフ、`element` は `physics` / `fire` / `water` / `wood` / `metal` / `earth`、
   `target` は `one`(一番近い1人)か `all`(全員)です。`chance` は付く確率(%)です
 
-### 職業(列: `id` / `名前` / `色` / `前提` / `経験値係数` / `成長` / `説明`)
+### 職業(列: `id` / `名前` / `色` / `前提` / `経験値係数` / `成長` / `説明` / `競合`)
 
 - **前提**: 解放の条件。`warrior=5; …`(職業のid=レベル)
 - **経験値係数**: 次のレベルまでの経験値 = レベル² × 係数(1以上)
 - **成長**: 1レベルごとの伸び。`atk=2; def=0.05`(表示の単位)。使えるのは `atk` / `def` / `hp_max` / `mp_max` / `crit_rate` /
   `crit_damage` / `effect_damage` / `magic_efficiency` / `divergence` / `hp_regene` / `mp_regene`
 - **説明**(無くてもよい列): ジョブの画面で、職業のボタンにポインタを重ねると上に出ます
+- **競合**(無くてもよい列): 同時に解放できない職業のid(`;` で区切る)。片方に書けば両方に効きます。
+  自分自身や無いidはエラーです。解放済みの職業は、ジョブの画面の「職業を手放す」で未解放に戻せます
 - 並び順がジョブの画面(メニューの「ジョブ」)の表示順です
 
 ### 職業スキル(列: `職業` / `id` / `名前` / `必要レベル` / `前提スキル` / `コスト` / `種類` / `params` / `説明`)
@@ -289,9 +291,16 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - **前提スキル**: 先に覚えるスキル。同じ職業のスキルのidを `;` で区切ります
 - **コスト**: 覚えるのに使うスキルポイント
 - **種類**: `job/skill/handler/<種類>.mcfunction` があるもの(`damage_cone` 扇状の範囲攻撃 / `self_buff` 自分にバフ /
-  `revive` 倒れた味方を1人起こす)。ターン制で使うには `battle/action/job_skill/handler/<種類>.mcfunction` も要ります
+  `revive` 倒れた味方を1人起こす / `restore` 自分のHPかMPを回復 / `burnout_reset` 反動を0にする /
+  `party_buff` 味方にバフ)。ターン制で使うには `battle/action/job_skill/handler/<種類>.mcfunction` も要ります
 - **params**: その種類に渡す値(例: `angle=60; multiplier=150; mp_cost=10; reach=5`。
   `revive` は `mp_cost=30; percent=30; radius=8` = 消費MP・戻すHP(最大HPの%)・リアルタイムで届く距離)
+- **`cooldown_sec`**(どの種類の params にも書ける): 使ったあと次に使えるまでの秒数。ターン制では10秒を自分の手番1回と数え、
+  戦闘が終わると消えます。`restore` は `resource=mp; percent=30; flat=0`、`party_buff` は
+  `buff_id=guard; stacks=1; radius=8; target=all`(`target` は `all` で範囲内の全員、`one` で見ている味方1人。
+  ターン制の `one` は味方の一覧から選びます)
+- **ユニークスキル**: `job/skill/passive/<種類>.mcfunction` がある種類は、取ると常に効く決まりの変更です(発動はしません)。
+  `split` 分裂弾(params なし)、`blood_pact` 血の契約(`rate=100` = MP 1 の代わりに払うHPの%)
 - **`stat_bonus`(パッシブ)**: 取ると常にステータスが上がり、発動はしません(バンドルや戦闘の一覧に出ません)。
   params は `atk=5; hp_max=20`(表示の単位。使えるステータスは職業の「成長」と同じ)。増加量は0より大きく
 - **`magic`(職業魔法)**: params は `recipe=<id>` だけです。`id` には「魔法構成」タブのidを指定します。

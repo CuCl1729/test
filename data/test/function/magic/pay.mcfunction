@@ -15,6 +15,8 @@ scoreboard players operation #cost test.status.magic_efficiency = @s test.status
 scoreboard players operation #pay_cost test.temporary += @s test.status.burnout
 scoreboard players operation #big_x test.temporary = #pay_cost test.temporary
 execute unless function test:status/mp/spend run return fail
+# 血の契約で払ったときは反動を増やさない
+execute if score @s test.job.blood_rate matches 1.. run return 1
 scoreboard players operation #pay_cost test.temporary *= #10 test.constant
 scoreboard players operation #pay_cost test.temporary /= #cost test.status.magic_efficiency
 scoreboard players operation @s test.status.burnout += #pay_cost test.temporary

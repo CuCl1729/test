@@ -10,6 +10,7 @@
 #   function test:consumable/effect/heal_hp
 #   function test:consumable/effect/heal_mp
 #   function test:enchant/kill_heal
+#   function test:job/skill/handler/restore
 #   function test:status/revive
 
 # HP・MPとその最大値は大きな数。flat×100 を先に作って #b に置き、最大値×percent÷100 を足す

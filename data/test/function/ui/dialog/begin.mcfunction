@@ -6,6 +6,7 @@
 #   macro {title}
 #       題名
 # @within
+#   function test:job/ui/abandon_ask
 #   function test:job/ui/list
 #   function test:job/ui/reset_ask
 #   function test:job/ui/tree_head

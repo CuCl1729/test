@@ -36,6 +36,12 @@ data modify storage test: asset.research.magic_earth set value {id:"magic_earth"
 data modify storage test: asset.research_ids append value "magic_earth"
 data modify storage test: asset.research.magic_atk set value {id:"magic_atk",name:"威力上昇",icon:"redstone",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"atk",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_atk"
+data modify storage test: asset.research.magic_atk_hp set value {id:"magic_atk_hp",name:"HP威力上昇",icon:"red_dye",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"atk_hp",path:"magic.known"}]}
+data modify storage test: asset.research_ids append value "magic_atk_hp"
+data modify storage test: asset.research.magic_atk_mp set value {id:"magic_atk_mp",name:"MP威力上昇",icon:"lapis_lazuli",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"atk_mp",path:"magic.known"}]}
+data modify storage test: asset.research_ids append value "magic_atk_mp"
+data modify storage test: asset.research.magic_atk_def set value {id:"magic_atk_def",name:"防御威力上昇",icon:"iron_nugget",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"atk_def",path:"magic.known"}]}
+data modify storage test: asset.research_ids append value "magic_atk_def"
 data modify storage test: asset.research.magic_gravity set value {id:"magic_gravity",name:"重力",icon:"feather",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"gravity",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_gravity"
 data modify storage test: asset.research.magic_heal set value {id:"magic_heal",name:"回復",icon:"ghast_tear",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"heal",path:"magic.known"}]}

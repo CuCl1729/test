@@ -988,6 +988,9 @@ foreach ($id in $enemies.Keys) {
 $JobStats = @([regex]::Matches((Read-Fn 'init\scoreboard.mcfunction'), 'test\.job_bonus\.([a-z_]+)(?:\.hi)? dummy') | ForEach-Object { $_.Groups[1].Value })
 $SkillParams = @{}
 foreach ($f in Get-ChildItem (Join-Path $fnRoot 'job\skill\handler') -Filter *.mcfunction) { $SkillParams[$f.BaseName] = Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)) }
+# ユニークスキル(発動しないパッシブ。取ると job/skill/passive/<種類> が効果を立てる)
+$PassiveParams = @{}
+foreach ($f in Get-ChildItem (Join-Path $fnRoot 'job\skill\passive') -Filter *.mcfunction) { $PassiveParams[$f.BaseName] = Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)) }
 
 $jobs = [ordered]@{}
 foreach ($r in $data.jobs) {
@@ -1005,12 +1008,20 @@ foreach ($r in $data.jobs) {
     if ($JobStats -notcontains $k) { Add-Err $tab $n "「成長」の $k は職業で伸ばせるステータスではありません(使えるもの: $($JobStats -join ' / '))"; continue }
     $growth.Add("{stat:`"$k`",amount:$(To-Internal $tab $n '成長' $gp[$k])}")
   }
-  $jobs[$id] = @{ row = $n; desc = (Cell $r '説明'); label = $label; color = $color; coef = $coef; growth = ($growth -join ','); requires = (Parse-Pairs $tab $n '前提' (Cell $r '前提') ';'); skills = [ordered]@{} }
+  $jobs[$id] = @{ row = $n; desc = (Cell $r '説明'); label = $label; color = $color; coef = $coef; growth = ($growth -join ','); requires = (Parse-Pairs $tab $n '前提' (Cell $r '前提') ';'); conflicts = [System.Collections.Generic.List[string]]@(((Cell $r '競合') -split ';') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }); skills = [ordered]@{} }
 }
 foreach ($jid in $jobs.Keys) {
   foreach ($k in $jobs[$jid].requires.Keys) {
     if (-not $jobs.Contains($k)) { Add-Err $Tabs.jobs $jobs[$jid].row "「前提」の職業「$k」が「職業」タブにありません" }
     [void](Check-Int $Tabs.jobs $jobs[$jid].row '前提のレベル' $jobs[$jid].requires[$k] 1)
+  }
+}
+# 競合: 片方に書けば両方向に効く(相手の一覧にも足す)
+foreach ($jid in @($jobs.Keys)) {
+  foreach ($k in @($jobs[$jid].conflicts)) {
+    if ($k -eq $jid) { Add-Err $Tabs.jobs $jobs[$jid].row "「競合」に自分の id「$k」は書けません"; continue }
+    if (-not $jobs.Contains($k)) { Add-Err $Tabs.jobs $jobs[$jid].row "「競合」の職業「$k」が「職業」タブにありません"; continue }
+    if (-not $jobs[$k].conflicts.Contains($jid)) { $jobs[$k].conflicts.Add($jid) }
   }
 }
 $pendingMagicRefs = New-Object System.Collections.Generic.List[object]
@@ -1065,6 +1076,13 @@ foreach ($r in $data.job_skills) {
     $jobs[$jid].skills[$id] = @{ row = $n; reqs = $reqs; snbt = "label:`"$(Esc $label)`",requires_level:$lv,requires_nodes:[REQS],cost:$cost,kind:`"magic`",params:{recipe:`"$(Esc $recipeId)`"}"; label = $label; lv = $lv; cost = $cost; kind = $kind; recipeId = $recipeId }
     continue
   }
+  if (@($PassiveParams.Keys) -ccontains $kind) {
+    $params = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
+    foreach ($need in $PassiveParams[$kind]) { if (-not $params.Contains($need)) { Add-Err $tab $n "種類「$kind」には params の $need が必要です" } }
+    $ps = @($params.Keys | ForEach-Object { "$($_):$(Snbt-Value $params[$_])" }) -join ','
+    $jobs[$jid].skills[$id] = @{ row = $n; reqs = $reqs; snbt = "label:`"$(Esc $label)`",requires_level:$lv,requires_nodes:[REQS],cost:$cost,kind:`"$kind`",passive:1b,params:{$ps}"; label = $label; lv = $lv; cost = $cost; kind = $kind; params = $params }
+    continue
+  }
   if (@($SkillParams.Keys) -cnotcontains $kind) { Add-Err $tab $n "種類「$kind」の関数 job/skill/handler/$kind.mcfunction がありません(今あるもの: $(@($SkillParams.Keys) -join ' / '))"; continue }
   $params = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
   foreach ($need in $SkillParams[$kind]) { if (-not $params.Contains($need)) { Add-Err $tab $n "種類「$kind」には params の $need が必要です" } }
@@ -1083,7 +1101,8 @@ foreach ($jid in $jobs.Keys) {
     $sk.Add("{id:`"$sid`"," + $s.snbt.Replace('[REQS]', "[$rq]") + (Desc-Field $skillDesc["$jid/$sid"]) + '}')
   }
   $req = @($j.requires.Keys | ForEach-Object { "{job:`"$_`",level:$($j.requires[$_])}" }) -join ','
-  $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],exp_coefficient:$($j.coef),growth:[$($j.growth)],skills:[$($sk -join ',')]$(Desc-Field $j.desc)}")
+  $cf = @($j.conflicts | ForEach-Object { '"' + $_ + '"' }) -join ','
+  $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],exp_coefficient:$($j.coef),growth:[$($j.growth)],conflicts:[$cf],skills:[$($sk -join ',')]$(Desc-Field $j.desc)}")
 }
 
 # ---------------------------------------------------------------- 魔法の数値(要素ごとのコストと、要素の関数に渡す params)

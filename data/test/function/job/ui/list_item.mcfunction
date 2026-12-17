@@ -19,5 +19,7 @@ data modify storage test: ui_work.lines set value []
 function test:job/ui/desc with storage test: job_work.ui_e
 data modify storage test: job_work.req_q set from storage test: job_work.ui_e.requires
 function test:job/ui/req_loop
+data modify storage test: job_work.req_q set from storage test: job_work.ui_e.conflicts
+function test:job/ui/conflict_loop
 function test:ui/dialog/lines
 execute if data storage test: ui_work.joined.extra[0] run data modify storage test: ui_work.dlg.actions[-1].tooltip set from storage test: ui_work.joined

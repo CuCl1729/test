@@ -7,6 +7,7 @@
 #       職業id
 # @within
 #   function test:job/reset/names_loop
+#   function test:job/ui/abandon_ask
 #   function test:job/ui/reset_ask
 
 execute unless data storage test: job_work.reset_queue[0] run return 0

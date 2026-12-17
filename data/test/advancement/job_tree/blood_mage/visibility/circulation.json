@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/blood_mage/skills/circulation",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

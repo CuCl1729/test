@@ -112,6 +112,10 @@ scoreboard objectives remove test.status.base.atk
 scoreboard objectives remove test.status.gear.atk
 scoreboard objectives remove test.buff.atk
 scoreboard objectives remove test.buff.flat.atk
+scoreboard objectives remove test.job.turns
+scoreboard objectives remove test.job.split
+scoreboard objectives remove test.magic.skip
+scoreboard objectives remove test.job.blood_rate
 scoreboard objectives remove test.job_bonus.atk
 scoreboard objectives remove test.level_bonus.atk
 scoreboard objectives remove test.equip.atk_add

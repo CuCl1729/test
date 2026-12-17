@@ -4,6 +4,7 @@
 function test:status/refresh {status:"atk"}
 function test:status/refresh {status:"hp_max"}
 function test:status/refresh {status:"def"}
+function test:status/refresh {status:"mp_max"}
 
 # 魔法は物理を作らない(@s の物理は消しておく)
 scoreboard players reset @s test.physics_damage.hi

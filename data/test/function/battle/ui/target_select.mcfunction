@@ -4,6 +4,7 @@
 # @context 対象を選ぶプレイヤー(チャット式)
 # @within
 #   function test:battle/action/attack
+#   function test:battle/action/job_skill/handler/party_buff
 #   function test:battle/action/job_skill/magic/projectile
 #   function test:battle/action/skill_cast/projectile
 #   function test:battle/action/weapon_skill/cast

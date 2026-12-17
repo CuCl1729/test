@@ -13,6 +13,9 @@ data modify storage test: asset.magic.effects[{id:"wood"}] merge value {cost:50,
 data modify storage test: asset.magic.effects[{id:"metal"}] merge value {cost:50,params:{base:1000},desc:"金のダメージ"}
 data modify storage test: asset.magic.effects[{id:"earth"}] merge value {cost:50,params:{base:1000},desc:"土のダメージ"}
 data modify storage test: asset.magic.effects[{id:"atk"}] merge value {cost:100,params:{per_stack:1000,max_stacks:3},desc:"ダメージを上げる。重ねられる"}
+data modify storage test: asset.magic.effects[{id:"atk_hp"}] merge value {cost:100,params:{per_stack:1000,max_stacks:3},desc:"最大HPでダメージを上げる。重ねられる"}
+data modify storage test: asset.magic.effects[{id:"atk_mp"}] merge value {cost:100,params:{per_stack:1000,max_stacks:3},desc:"最大MPでダメージを上げる。重ねられる"}
+data modify storage test: asset.magic.effects[{id:"atk_def"}] merge value {cost:100,params:{per_stack:1000,max_stacks:3},desc:"防御でダメージを上げる。重ねられる"}
 data modify storage test: asset.magic.effects[{id:"gravity"}] merge value {cost:10,params:{gravity:100},desc:"弾が落ちながら飛ぶ。投射のみ"}
 data modify storage test: asset.magic.effects[{id:"heal"}] merge value {cost:200,params:{power:3},desc:"HPを回復する"}
 data modify storage test: asset.magic.effects[{id:"range"}] merge value {cost:60,params:{per_stack:2,max_stacks:3},desc:"範囲を広げる。重ねられる"}

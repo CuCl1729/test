@@ -13,3 +13,4 @@ $data modify storage test: buff_work.pending[0].id set value "$(buff_id)"
 $data modify storage test: buff_work.pending[0].stacks set value $(stacks)
 
 function test:buff/apply_list
+function test:job/skill/cd/start

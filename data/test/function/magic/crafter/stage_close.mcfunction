@@ -13,9 +13,10 @@ function test:magic/crafter/finalize
 # 生成レシピ向けの段ごと数値設定(あれば)を、確定した段の内容に適用する
 function test:magic/recipe/settings
 
-# 段の決まり: 届け方が1つで相反しない / 届け方がある / 設置の段は設置だけ / 効果の requires_type が段の中にある
+# 段の決まり: 競合グループの要素は1種類まで / 届け方が1つで相反しない / 届け方がある / 設置の段は設置だけ / 効果の requires_type が段の中にある
 function test:magic/crafter/validate
 execute if score #combo_invalid test.temporary matches 1 run function test:magic/crafter/stage_bad {why:"不正な組み合わせです",add:1}
+execute if data storage test: magic.loot.conflict_bad run function test:magic/crafter/stage_bad {why:"不正な組み合わせです",add:1}
 execute unless data storage test: magic.loot.status.magic_type run function test:magic/crafter/stage_bad {why:"不完全な魔法です",add:1}
 execute if data storage test: magic.loot.status{magic_type:"place"} if data storage test: registry_work.stage_ids[1] run function test:magic/crafter/stage_bad {why:"不正な組み合わせです",add:1}
 data modify storage test: registry_work.requires_queue set from storage test: registry_work.stage_ids

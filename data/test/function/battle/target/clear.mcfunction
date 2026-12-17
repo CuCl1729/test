@@ -4,6 +4,7 @@
 # @within
 #   function test:battle/**
 #   function test:equip/**
+#   function test:job/**
 
 scoreboard players operation #target_battle test.battle.id = @s test.battle.id
 execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run tag @s remove battle_target

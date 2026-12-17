@@ -8,6 +8,7 @@
 #   function test:battle/action/job_skill_cast
 #   function test:battle/action/skill_list/add_job
 #   function test:job/bundle/build_entry
+#   function test:job/skill/party/battle_resolve
 #   function test:job/skill/unlock
 #   function test:job/skill/use
 

@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/archmage/skills/mastery",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

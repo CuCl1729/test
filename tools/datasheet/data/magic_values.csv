@@ -8,6 +8,9 @@ wood,50,base=1000,木のダメージ
 metal,50,base=1000,金のダメージ
 earth,50,base=1000,土のダメージ
 atk,100,per_stack=1000; max_stacks=3,ダメージを上げる。重ねられる
+atk_hp,100,per_stack=1000; max_stacks=3,最大HPでダメージを上げる。重ねられる
+atk_mp,100,per_stack=1000; max_stacks=3,最大MPでダメージを上げる。重ねられる
+atk_def,100,per_stack=1000; max_stacks=3,防御でダメージを上げる。重ねられる
 gravity,10,gravity=100,弾が落ちながら飛ぶ。投射のみ
 heal,200,power=3,HPを回復する
 range,60,per_stack=2; max_stacks=3,範囲を広げる。重ねられる

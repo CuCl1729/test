@@ -62,7 +62,9 @@ data modify storage test: registry_work.lore_element_queue set from storage test
 function test:item/magic/set_lore_element_loop
 
 # 威力上昇は属性共通のdata.magic.atkに統合済み。無い場合だけ、旧版の属性別キー(data.magic.fire.atk)を表示する
-execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gold,text:"威力上昇:"}]
+data modify storage test: registry_work.lore_atk set value {atk_id:"atk"}
+data modify storage test: registry_work.lore_atk.atk_id set from storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk_id
+execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run function test:item/magic/lore_atk with storage test: registry_work.lore_atk
 execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.data.magic.atk"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
 

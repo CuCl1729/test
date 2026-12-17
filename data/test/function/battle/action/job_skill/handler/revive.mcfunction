@@ -13,11 +13,12 @@ $scoreboard players set #mp_cost test.job.work $(mp_cost)
 scoreboard players operation #big_x test.temporary = #mp_cost test.job.work
 execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
 execute if score #skill_sufficient test.temporary matches 0 run tag @a remove revive_target
-execute if score #skill_sufficient test.temporary matches 0 run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run function test:status/mp/short
 execute if score #skill_sufficient test.temporary matches 0 run return run function test:battle/action/mp_short
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" のスキル！",color:gold}]
 $execute as @a[tag=revive_target,limit=1] run function test:status/revive {percent:$(percent)}
 tag @a remove revive_target
+function test:job/skill/cd/start
 
 function test:battle/turn_end

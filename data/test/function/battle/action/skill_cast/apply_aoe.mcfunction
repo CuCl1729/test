@@ -20,7 +20,7 @@ execute if data storage test: magic.player{prepaid:1b} run scoreboard players se
 # MP不足を呼び出し元に知らせる(#battle_mp_short。メニューから選んだものは手番を使わずに選び直す)
 scoreboard players set #battle_mp_short test.temporary 0
 execute if score #skill_sufficient test.temporary matches 0 run scoreboard players set #battle_mp_short test.temporary 1
-execute if score #skill_sufficient test.temporary matches 0 run return run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run return run function test:status/mp/short
 
 function test:battle/action/skill_cast/prepare_damage
 

@@ -40,3 +40,5 @@ data modify storage test: asset.debug.rng append value {key:"enchant_pick",label
 data modify storage test: asset.debug.rng append value {key:"substatus_regrow",label:"鍛冶台で伸び直すサブステ",range:"0..サブステの数−1 (伸びた回数ぶん引く)",fixable:1b}
 
 data modify storage test: asset.debug.rng append value {key:"device_direction",label:"設置物の発射方向",range:"0..359999 (度 × 1000)",fixable:1b}
+
+data modify storage test: asset.debug.rng append value {key:"split_target",label:"分裂弾の追加の当たり先",range:"0..生きている敵の数−1 (候補の何番目か)",fixable:1b}

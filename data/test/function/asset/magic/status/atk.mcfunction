@@ -5,7 +5,11 @@
 # @input
 #   macro {cost, per_stack, max_stacks}
 #       1段ごとのコスト・威力(攻撃力に対する倍率、1000で×10)・最大段数(「魔法の数値」タブ)
-# @within function test:asset/magic/run
+# @within
+#   function test:asset/magic/run
+#   function test:asset/magic/status/atk_def
+#   function test:asset/magic/status/atk_hp
+#   function test:asset/magic/status/atk_mp
 scoreboard players set #atk_apply test.temporary 0
 $execute unless score #atk_stack test.temporary matches $(max_stacks).. run scoreboard players set #atk_apply test.temporary 1
 execute if score #atk_apply test.temporary matches 1 run scoreboard players add #atk_stack test.temporary 1

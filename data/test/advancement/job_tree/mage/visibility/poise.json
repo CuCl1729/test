@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/mage/skills/poise",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/blood_mage/skills/war_blood",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

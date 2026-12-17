@@ -4,6 +4,7 @@
 # @context ダメージを受ける対象(1体)
 # @within
 #   function test:battle/action/skill_cast/apply_aoe
+#   function test:battle/action/skill_cast/split_hit_one
 #   function test:battle/ui/skill_cast_dispatch
 
 # 魔法のルートは会心が出ない仕様(剣・職業スキルだけ会心がある)。武器の技(武器のルート、#battle_route 1)は

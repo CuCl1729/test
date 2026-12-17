@@ -14,4 +14,6 @@ $execute store result score #job_active test.job.work run function test:job/skil
 execute if score #job_active test.job.work matches 0 run return run function test:battle/action/passive_refused
 $function test:job/skill/load_entry {job:"$(job)",node:"$(node)"}
 
+# クールダウン中は手番を使わずに選び直しへ(「あとNターン」は check が出す)
+execute unless function test:job/skill/cd/check run return run function test:battle/action/mp_short
 function test:battle/action/job_skill_dispatch with storage test: job_work.skill_entry

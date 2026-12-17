@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/archmage/skills/barrier",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

@@ -8,6 +8,7 @@
 #   function test:consumable/**
 #   function test:job/**
 #   function test:magic/**
+execute if score @s test.job.blood_rate matches 1.. run return run function test:status/mp/spend_blood
 function test:big/from_int
 scoreboard players operation #b test.big.hi = #a test.big.hi
 scoreboard players operation #b test.big.lo = #a test.big.lo

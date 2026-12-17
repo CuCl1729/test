@@ -49,7 +49,7 @@ execute unless function test:magic/battle_allowed run return run function test:b
 execute store result score #ws_cost test.temporary run data get storage test: magic.player.cost
 scoreboard players operation #big_x test.temporary = #ws_cost test.temporary
 execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
-execute if score #skill_sufficient test.temporary matches 0 run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run function test:status/mp/short
 execute if score #skill_sufficient test.temporary matches 0 run return run function test:battle/action/mp_short
 data modify storage test: magic.player.prepaid set value 1b
 

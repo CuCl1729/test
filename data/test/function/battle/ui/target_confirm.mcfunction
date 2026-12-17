@@ -9,3 +9,4 @@ execute if score @s test.battle.pending_target_action matches 1 run function tes
 execute if score @s test.battle.pending_target_action matches 2 run function test:battle/action/skill_cast/projectile_resolve
 execute if score @s test.battle.pending_target_action matches 3 run function test:battle/action/job_skill/magic/resolve
 execute if score @s test.battle.pending_target_action matches 4 run function test:battle/action/weapon_skill/resolve
+execute if score @s test.battle.pending_target_action matches 5 run function test:job/skill/party/battle_resolve

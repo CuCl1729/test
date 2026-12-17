@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/mage/skills/cooldown",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

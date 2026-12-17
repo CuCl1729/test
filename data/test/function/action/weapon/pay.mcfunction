@@ -9,5 +9,5 @@ execute store result score #weapon_mp_cost test.temporary run data get storage t
 
 scoreboard players operation #big_x test.temporary = #weapon_mp_cost test.temporary
 execute if function test:status/mp/spend run return 1
-tellraw @s [{text:"MPが足りません",color:gray}]
+function test:status/mp/short
 return 0

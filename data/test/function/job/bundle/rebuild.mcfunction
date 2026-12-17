@@ -6,6 +6,7 @@
 # @context 対象プレイヤー(please実行済みであること)
 # @within
 #   function test:debug/give_skill_bundle
+#   function test:job/abandon/run
 #   function test:job/reset/run
 #   function test:job/skill/bundle_pick_front
 #   function test:job/skill/bundle_resolve_as_owner

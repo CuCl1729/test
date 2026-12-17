@@ -8,6 +8,7 @@
 # @context 対象を選ぶプレイヤー(トロッコ式)
 # @within
 #   function test:battle/action/attack
+#   function test:battle/action/job_skill/handler/party_buff
 #   function test:battle/action/job_skill/magic/projectile
 #   function test:battle/action/weapon_skill/cast
 #   function test:battle/ui/attack_hover_show

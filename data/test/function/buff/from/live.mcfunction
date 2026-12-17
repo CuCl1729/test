@@ -7,6 +7,7 @@
 #   function test:attack/**
 #   function test:battle/**
 #   function test:equip/**
+#   function test:job/**
 #   function test:magic/**
 function test:buff/from/push
 function test:buff/from/set

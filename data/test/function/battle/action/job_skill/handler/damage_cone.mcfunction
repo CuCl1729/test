@@ -13,7 +13,7 @@ $scoreboard players set #mp_cost test.job.work $(mp_cost)
 
 scoreboard players operation #big_x test.temporary = #mp_cost test.job.work
 execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
-execute if score #skill_sufficient test.temporary matches 0 run tellraw @s [{text:"MPが足りません",color:gray}]
+execute if score #skill_sufficient test.temporary matches 0 run function test:status/mp/short
 execute if score #skill_sufficient test.temporary matches 0 run return run function test:battle/action/mp_short
 
 scoreboard players set #damage test.fire_damage.hi 0
@@ -47,5 +47,6 @@ tag @s add battle_attacker
 execute as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run function test:battle/action/job_skill/hit_one
 tag @s remove damage_attacker
 tag @s remove battle_attacker
+function test:job/skill/cd/start
 
 function test:battle/turn_end

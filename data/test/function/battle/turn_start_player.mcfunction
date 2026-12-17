@@ -16,4 +16,7 @@ function test:magic/wand_bonus
 function test:status/regene/hp
 function test:status/regene/mp
 
+# 職業スキルのクールダウンは自分の手番の回数で数える(test:job/skill/cd/)
+scoreboard players add @s test.job.turns 1
+
 function test:battle/open_player_turn

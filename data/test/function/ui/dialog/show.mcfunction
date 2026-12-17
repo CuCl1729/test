@@ -3,6 +3,7 @@
 # 控えたコマンドと通し番号は、その人の分として oh_my_dat の test.ui に移す
 # @context Dialog を開くプレイヤー
 # @within
+#   function test:job/ui/abandon_ask
 #   function test:job/ui/list
 #   function test:job/ui/reset_ask
 #   function test:job/ui/tree_head
