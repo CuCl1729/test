@@ -22,14 +22,8 @@ scoreboard players set #passive_p test.buff.work 0
 $execute unless entity @s[type=player] run scoreboard players operation #passive_p test.buff.work = @s test.status.base.$(status)
 execute unless entity @s[type=player] run return 1
 
-# 3つとも32bitなので += で直に足すと折り返す(装備 2147483647 + 職業 1 が INT_MIN になっていた)。
-# スコアに合計を作らず、3項そのまま compute の整数加算へ渡して一度だけ範囲検査する(式の核は使わない)
-data modify storage test: buff_math.arg set value {a:0,b:0,c:0}
-$execute store result storage test: buff_math.arg.a int 1 run scoreboard players get @s test.status.gear.$(status)
-$execute store result storage test: buff_math.arg.b int 1 run scoreboard players get @s test.job_bonus.$(status)
-$execute store result storage test: buff_math.arg.c int 1 run scoreboard players get @s test.level_bonus.$(status)
-function test:buff/math/add3 with storage test: buff_math.arg
-execute if score #math_ok test.buff.work matches 0 run return 0
-
-scoreboard players operation #passive_p test.buff.work = #math_sum test.buff.work
+# 素の受け身(装備+職業+レベル)を求め、stat_scale の変換ルールがあればバフ・他変換前の値から1段だけ加算する
+$execute store result score #passive_ok test.buff.work run function test:status/passive_base {status:"$(status)"}
+execute if score #passive_ok test.buff.work matches 0 run return 0
+$execute if entity @s[tag=job_stat_scale] run return run function test:status/scale/apply_int {to:"$(status)"}
 return 1

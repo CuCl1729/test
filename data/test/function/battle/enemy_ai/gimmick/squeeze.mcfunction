@@ -1,5 +1,5 @@
 #> test:battle/enemy_ai/gimmick/squeeze
-# 締めつけ: 一番近い1人にその属性で攻撃力 × power% の攻撃(会心なし)
+# 締めつけ: 乱数で選んだ1人にその属性で攻撃力 × power% の攻撃(会心なし)
 # @context 手番の敵
 # @input
 #   macro {element, power}

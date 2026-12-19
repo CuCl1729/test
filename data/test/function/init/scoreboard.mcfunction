@@ -184,6 +184,10 @@ team modify test.dash nametagVisibility never
 # ターン制用
  scoreboard objectives add test.battle.id dummy
  scoreboard objectives add test.battle.turn_order dummy
+# 戦闘の参加者: 味方か敵の列の中の番号(0から)。立ち位置は test:battle/slot/tp が決める
+ scoreboard objectives add test.battle.slot dummy
+# 逃げたプレイヤー: 離すまでに待った tick 数、その後は猶予の残り(負の tick 数から 0 へ数え上げる。test:battle/action/flee_wait)
+ scoreboard objectives add test.battle.flee_wait dummy
  scoreboard objectives add test.battle.current_turn dummy
  scoreboard objectives add test.battle.member_count dummy
  scoreboard objectives add test.battle.next_id dummy
@@ -243,7 +247,6 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.mp.lo dummy
  
  scoreboard objectives add test.status.burnout dummy
- scoreboard objectives add test.ui.bar_shown dummy
  scoreboard objectives add test.ui.bar_hold dummy
  scoreboard objectives add test.magic.wand_bonus dummy
  scoreboard objectives add test.status.divergence dummy

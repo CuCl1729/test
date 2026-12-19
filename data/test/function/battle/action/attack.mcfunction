@@ -9,8 +9,10 @@
 #   function test:battle/ui/chat_select
 #   function test:battle/ui/item_select
 
-# 敵(プレイヤーでない)の場合は今まで通り最も近いプレイヤーを自動選択する
-execute unless entity @s[type=player] as @a[tag=battle_member,distance=..64,scores={test.status.alive=1},sort=nearest,limit=1] run tag @s add battle_target
+# 敵(プレイヤーでない)の場合は、生きているプレイヤーから乱数で1人を選ぶ
+execute unless entity @s[type=player] run function test:battle/target/random_player
+tag @a[tag=rp_pick] add battle_target
+tag @a remove rp_pick
 execute unless entity @s[type=player] run function test:battle/action/attack_resolve
 
 # プレイヤーの場合、生存している敵の数を数える(範囲攻撃剣を装備していても、通常攻撃は常に単体/選択式

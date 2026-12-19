@@ -17,5 +17,4 @@ scoreboard players set #attack_ready test.temporary 0
 execute if score #enemy_count test.temporary matches ..1 run scoreboard players set #attack_ready test.temporary 1
 
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem.components."minecraft:custom_data".test{battle_action:"attack"} if score #attack_ready test.temporary matches 1 run function test:battle/ui/item_select {action:"attack"}
-execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem.components."minecraft:custom_data".test{battle_action:"flee"} run function test:battle/ui/item_select {action:"flee"}
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem.components."minecraft:custom_data".test{battle_action:"defend"} run function test:battle/ui/item_select {action:"defend"}

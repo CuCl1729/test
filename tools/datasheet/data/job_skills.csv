@@ -15,7 +15,7 @@ archmage,wisdom,叡智,2,,1,stat_bonus,magic_efficiency=1; mp_max=20,
 archmage,split,分裂弾,3,,2,split,,投射の弾が当たると分裂する
 archmage,barrier,守りの結界,4,wisdom,2,party_buff,buff_id=guard; stacks=1; radius=8; target=all; cooldown_sec=60,まわりの味方全員に防御を掛ける
 archmage,mastery,魔の極み,6,split,2,stat_bonus,effect_damage=5; mp_max=30,
-blood_mage,blood_pact,血の契約,1,,1,blood_pact,rate=100,MPの代わりにHPで魔法を使う
+blood_mage,blood_pact,血の契約,1,,1,blood_pact,,MPの代わりにHPで魔法を使う
 blood_mage,vitality,鮮血,2,,1,stat_bonus,hp_max=20,
 blood_mage,circulation,血の巡り,3,blood_pact,1,stat_bonus,hp_regene=1,
 blood_mage,war_blood,鼓舞の血,5,vitality,2,party_buff,buff_id=atk_up; stacks=2; radius=8; target=one; cooldown_sec=60,見ている味方1人に攻撃力上昇を掛ける

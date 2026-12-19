@@ -21,6 +21,13 @@ execute unless block 0 -64 0 red_shulker_box run setblock 0 -64 0 red_shulker_bo
 # Axisは「ちょうど2体」で1組。数が違えば作り直す(ワールドを開いた直後の取りこぼしは tick が毎秒直す)
 function test:init/axis
 
+# バニラのハートと満腹度は表示しない(リソースパック)ので、見えないダメージで死なないようにする。
+# 空腹は test:tick が配る満腹の効果で起きない。奈落への落下だけは残る
+gamerule fall_damage false
+gamerule fire_damage false
+gamerule drowning_damage false
+gamerule freeze_damage false
+
 data remove storage test: class
 data remove storage test: asset
 

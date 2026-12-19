@@ -284,18 +284,28 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   entry points (`job/skill/use`, `battle/action/job_skill_cast`) still skip or refuse any node whose current kind is
   `stat_bonus` (`job/skill/is_active`), so a sheet change or an old marker item can't cast one. `job/skill/use` also
   refuses a node the player no longer has.
-- **Unique skills** (`passive:1b` job skills): a kind with a file in `job/skill/passive/` is a rule change, not an action
-  (`is_active` is 0). `recalc_bonus` zeroes the marks and calls `passive/<kind>` for each acquired one:
+- **Unique skills** (`passive:1b` job skills): a kind with a primitive file in `job/skill/passive/` (or a composite
+  kind grouping multiple primitives in `job_passive_effects` / ユニークスキル効果, emitted as `effects:[{kind,params}]`
+  and run in order by `job/recalc_trait_effect_loop`) is a rule change, not an action (`is_active` is 0). `recalc_bonus`
+  zeroes the marks and calls each acquired skill's effect(s):
   - `split` 分裂弾 sets `test.job.split`. A projectile of that owner that hits an enemy or a block (not at range end) becomes
     `multi_shot + 1` children (`projectile/split/`): a `magic_fan_angle` fan around the flight (enemy) or the way back
     (block), half range, tagged `split_child` (never split again). They copy the parent's data (chain, uid, homing,
     periodic) and retain its root. The enemy that was hit goes in `test.magic.skip`: children don't hit it, and homing
     skips it (`homing_skip`). Turn-based, `skill_cast/apply_projectile` adds `multi_shot + 1` hits on random living
     enemies of the battle (`split_hits`, rng `split_target`).
-  - `blood_pact` 血の契約 sets `test.job.blood_rate`. `status/mp/spend` then pays with HP (`spend_blood`, cost × rate %,
-    refused below 1 HP), so casts, upkeep, job skills and procs all follow. `magic/pay` adds no burnout. `compose_big`
-    pins mp_max and MP at 0, `regene/hp` adds mp_regene, `consumable/can_use` refuses `heal_mp`, and `restore` refuses
-    MP. `status/mp/short` prints the shortage (HP or MP).
+  - `blood_cost` sets `test.job.blood_rate` (`1..200000` %). `status/mp/spend` then pays with HP (`spend_blood`,
+    cost × rate %, refused below 1 HP), so casts, upkeep, job skills and procs all follow. `magic/pay` adds no burnout.
+    `compose_big` pins mp_max and MP at 0, `consumable/can_use` refuses `heal_mp`, and `restore` refuses MP.
+    `status/mp/short` prints the shortage (HP or MP).
+  - `stat_scale` (`from`, `to`, `rate` in integer %, `1..200000`) appends `{from, to, rate}` to the player's
+    oh_my_dat `.test.job.scales` and tags `job_stat_scale` (both cleared in `recalc_bonus`). `status/passive` /
+    `status/passive_big` compute the base passive `P_base` (`status/passive_base*`, gear + job + level without scales
+    or buffs), then `status/scale/` adds `floor(P_base(from) × rate / 100)` once per matching rule into `P` (refreshing
+    `status/gear` for `from` first so update order does not matter; never chains/loops, and sees pre-zero `mp_max`).
+    Reusable both directly from the `職業スキル` sheet and inside `job_passive_effects` composite definitions.
+  - `blood_pact` 血の契約 is defined in `job_passive_effects` as `blood_cost` (`rate=100`) + `stat_scale`
+    (`from=mp_regene; to=hp_regene; rate=100`).
 - **Job skill cooldowns**: any kind's params may hold `cooldown_sec`. `job/skill/cd/check` refuses with あとN秒 (real time,
   `data.<job>.cd.<id>` = game time) or あとNターン (battle: `cd_turn.<job>.<id>` against the player's own turn count
   `test.job.turns`, 10 s = 1 turn, cleared on return). A handler calls `cd/start` only when it succeeded. Kinds `restore`,
@@ -1250,8 +1260,8 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   `grant_reward_to_player` also gives the enemy's vanilla XP points (`test.vanilla_exp`, sheet column バニラ経験値;
   `battle/grant_vanilla_exp`), which pay for enchants.
 - Player actions: 攻撃 / スキル / アイテム (`action/item` chat list or `ui/item_hover_*` minecart →
-  `action/item_use` → `consumable/use`) / 防御 / 逃げる (`action/flee`; the last living player ending the
-  battle without a result). An action with no valid target (`action/no_target`) re-shows the menu
+  `action/item_use` → `consumable/use`) / 防御. There is no 逃げる button: a player flees by walking to the floor's
+  edge on their own turn (see "Standing places" below). An action with no valid target (`action/no_target`) re-shows the menu
   without using the turn, and so does a skill the player can't pay MP for (`action/mp_short`).
 - スキル is one list for chat and minecart alike (`action/skill_list/build` → `data.turn.active_skill_slot`):
   - 「魔法…」 opens the type → effect screens.
@@ -1272,6 +1282,28 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 - Battle minecarts (27 slots) list entries in slots 0–25; the confirm/cast button is slot 26.
 - Joining mid-battle: hitting the field's `battle_entrance` (shown with particles from `tick`) runs
   `battle/join` at it. `enter_arena` counts members on the marker with the same battle id.
+- **Standing places** (`battle/slot/`, `battle/edge/`). The arena floor is 14×14 from (x0, 100, 0), x0 = (arena − 1) × 500.
+  `enter_arena` gives each member a free `test.battle.slot` on its side (`slot/pick`, the smallest one no member of the same
+  side in that battle holds) and `slot/tp` puts it there:
+  - players on the z 4 row, 2 apart from x0 + 2, six to a row, a second row at z 2, facing south
+  - enemies on the z 10 row, 3 apart from x0 + 2, four to a row, a second row at z 12, facing north (a vex one block up)
+
+  A rejoining player (`battle/rejoin`) goes back to its slot. Players may walk; `tick` runs `edge/check` on every
+  `battle_member` in `test:arena`. Below y 100 they go back to their slot. On the outermost ring of the floor
+  (`edge/reach`), the current actor flees (`battle/action/flee`: the turn is used, refused while a living boss is in the
+  battle); anyone else, or a refused flee, goes back to the slot (今は逃げられない).
+  A player who fled is protected from field contact (`field_ai/chase_step` skips `flee_safe`) for the constant `flee_grace`
+  seconds (`tick` → `battle/action/flee_wait`). When the flee ends the battle, `flee_move` first waits until the spot is loaded,
+  then moves them 10 or 8 blocks away from the nearest enemy in the first of 8 directions with ground (`flee_dir`).
+- **First strike** (`battle/first_strike/`). The field hit that starts a battle (`action/finish` in `test:turn`, with
+  `equip_proc_queued`) first runs the queued equipment procs with the turn-based math (`run` → `equip/proc/run` →
+  `run_entry` → `first_strike/cast`): a projectile hits the struck enemy (`pick`), an aoe hits the enemies that would join
+  (within 8, `fs_foe`) and the players near who are not in a battle, and MP is paid as usual. If every `fs_foe` died, no
+  battle starts and the kills are paid like field kills; otherwise `battle/start` runs with their damage kept.
+  `skill_cast/apply_aoe` hits `cast_foe` / `cast_ally`, which it tags itself when the caller didn't.
+- **Enemy targets**: a turn-based enemy's single-target attack (`action/attack`, `skill_cast/projectile`, gimmicks through
+  `enemy_ai/part/target_one`) picks a random living player of its battle (`battle/target/random_player`, rng
+  `enemy_target`; a fixed value above the count picks the last one).
 - Revive (`status/revive {percent}` on a fallen player; `status/revive_pick {radius}` tags one
   `revive_target` and returns 0 if there's none — call it before spending anything): consumable kind
   `revive`, magic effect `revive` (aoe only: battle `apply_aoe`, real-time `magic/aoe/revive`), job skill
@@ -1323,10 +1355,31 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   Dialog allows them, saved to `tools/dialog-mock/layouts/magic_table.json`) and for drawing icons and frames
   (saved to `icons.json`, then `build.cjs --install`).
 
-- **Every action-bar message is written as `execute store success score @s test.ui.bar_shown run title @s
-  actionbar …`.** `tick` → `ui/status/` writes the MP display to the action bar every tick. A plain `title … actionbar`
-  is overwritten on the next tick, so nobody sees it. A set `bar_shown` makes `ui/status/` skip the MP display for 50
-  ticks.
+- **Every action-bar message goes through `function test:ui/bar/say {msg:<text>}`.** `tick` → `ui/bar/` rewrites the
+  action bar every tick (the HUD, below), so a plain `title … actionbar` is gone the next tick. `say` resolves the text once
+  (scores, selectors and storage, through the item modifier `test:ui/bar_resolve` on slot 26 of the 0 -64 0 shulker), keeps it in
+  `storage test: bar_msg.p<test.pid>` (it never moves the caller's oh_my_dat) and shows it for 50 ticks
+  (`test.ui.bar_hold`) with the HUD. Don't color a message `#E0xxxx`–`#EFxxxx`: the shader would move it.
+- **HUD** (`ui/hud/`, `tools/icons/hud.json` → `tools/icons/hud.cjs`). The vanilla hearts, hunger, armor and air are blank
+  sprites in the resource pack (mount hearts stay). The HP gauge sits where the hearts were, the MP gauge where the hunger
+  was, and the burnout number above MP; players with 血の契約 get no MP and burnout (`hide:"blood"` → `ui/hud/hide/blood`).
+  - `hud.json` declares the gauge colors and the elements `{id, kind: gauge|number, stat, max, color, icon, x, y, hide}`
+    (x from the screen center, y from the bottom to the top of the element). `build.cjs` writes the font `test:hud`, its
+    images, `assets/minecraft/shaders/core/text.vsh` (the game's `text.vsh`, kept in `tools/icons/vanilla-text.vsh`, plus the
+    HUD block) and `init/asset/icon/generated/hud` (`asset.hud`, the parts `asset.hud_t.<id>`, the glyphs `asset.hud_glyph`).
+  - Action-bar text moves left or right with the message's width, which a vertex can't know. So every HUD glyph is placed
+    absolutely: its color is `#E<kind><x + 128><y>`, and the shader (GUI text only: no fog define, orthographic `ProjMat`, at
+    the action bar's height) puts the glyph's corners (from the fraction of `UV0 × 256`: glyphs live in a 256×256 atlas with UVs 0.01 inside their edges; the vertex number is useless because the GUI vertex buffer is shared and a draw need not start at a multiple of 4) at that spot with the kind's size and draws it
+    white (colors are in the images). Each glyph comes paired with a space that goes back by its advance, so the HUD adds
+    no width and the message stays centered. Numbers are one glyph per character slot (`t.l` / `t.r` / `t.d`).
+  - Every tick `ui/hud/` collects each element's values and hide flag (`sig_<kind>`) and rebuilds only the elements whose
+    `test.hud.sig.<id>` changed (`render_<kind>`; gauges fill by `status/ratio`), then joins them into `test.hud.line`
+    (oh_my_dat). A new element is one line in `hud.json`; a new kind is a `sig_<kind>` / `render_<kind>` pair plus its parts in
+    `hud.cjs`. Shader changes can only be checked in the game: F3+T reloads the pack, and a compile error is in
+    `latest.log`.
+- **Vanilla damage and hunger are off**: `test:init` sets the game rules `fall_damage`, `fire_damage`, `drowning_damage` and
+  `freeze_damage` to false (the void below the world still kills), and `tick` keeps `saturation` on every player, because
+  the hearts and hunger bar aren't shown.
 - **Player NBT can be read with `/data get` but never written with `/data modify`/`data remove`.**
   To change a player's items, build the item in the overworld shulker box at `0 -64 0` and either
   `loot spawn` it and let the player pick it up (`test:loot/give`, `test:job/bundle/deliver`) or

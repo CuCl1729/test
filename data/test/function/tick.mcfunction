@@ -17,7 +17,7 @@ execute as @e[tag=projectile] at @s run function test:projectile/move
 execute as @a run function test:cache/slot_check
 execute as @a run function test:job/skill/bundle_check_inventory
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{test:{skill_marker:1b}}}}}] run function test:job/skill/bundle_check_dropped
-execute as @e[type=player] run function test:ui/status/
+execute as @e[type=player] run function test:ui/bar/
 # ステーション(工房・強化台・魔法台・Jobステーション)。種類ごとの違いは init/asset/station のレジストリにある
 execute as @e[tag=station] at @s if entity @e[type=player,distance=..6] run function test:station/tick
 # 期限切れの作業台ボタンを回収する。すべての台が入力を処理した後に行う。
@@ -31,6 +31,8 @@ execute as @a[scores={test.leave_game=1..}] run function test:job/advancement/sy
 execute as @a[scores={test.leave_game=1..}] run function test:item/refresh/run {ender:1}
 execute as @a[scores={test.leave_game=1..}] at @s run function test:battle/rejoin
 execute in test:arena as @e[tag=battle_marker] at @s run function test:battle/tick
+# 戦闘の床の端まで歩くと逃げる。落ちたら立ち位置へ戻す
+execute as @a[tag=battle_member] at @s if dimension test:arena run function test:battle/edge/check
 # 戦闘中の入り口(フィールドに残る。叩くと途中参加できる)を見えるようにする
 execute in test:turn as @e[tag=battle_entrance,distance=0..] at @s run particle minecraft:portal ~ ~1 ~ 0.3 0.6 0.3 0 2
 execute as @e[tag=skill_minecart,tag=!skill_effect_minecart,tag=!target_minecart,tag=!active_skill_minecart] at @s run function test:battle/ui/skill_type_cart_tick
@@ -41,6 +43,8 @@ execute as @e[tag=item_minecart] at @s run function test:battle/ui/item_cart_tic
 execute as @e[tag=enemy] at @s run function test:status/hp_display_tick
 # ボス(シートの「ボス」)のボスバー
 execute as @e[tag=boss] at @s run function test:boss/bar
+# 逃げた人を、戻った先の周りが読み込まれてから敵から離し、猶予が切れるまで見守る
+execute as @a[tag=flee_safe] at @s run function test:battle/action/flee_wait
 execute in test:turn as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] at @s if data entity @s data.ai_field_enabled run function test:battle/field_ai/tick
 # test:action の敵(シートの「アクションAI」)は追ってきて、予兆のあとに攻撃する
 execute in test:action as @e[tag=enemy,tag=!battle_member,distance=0..,scores={test.status.alive=1}] if data entity @s data.ai_action at @s run function test:action_ai/tick
@@ -120,6 +124,8 @@ execute as @a[tag=debug_user] unless score @s test.ui.dialog.debug matches 0 at 
 
 # プレイヤー用の Dialog(メニュー・研究・ジョブ)のボタン(/trigger test.ui.dialog)。メニューは G キー(クイックアクション)とポーズ画面から開くので、毎秒だれでも押せるようにする
 execute if score #clock test.time matches 0 run scoreboard players enable @a test.ui.dialog
+# 満腹度は表示しないので、いつも満腹にしておく(バニラのダメージは test:init のゲームルールで切ってある)
+execute if score #clock test.time matches 0 as @a unless entity @s[nbt={active_effects:[{id:"minecraft:saturation"}]}] run effect give @s minecraft:saturation infinite 0 true
 execute as @a[scores={test.ui.dialog=1..}] at @s run function test:ui/dialog/press
 
 # クエスト: 毎秒、場所に行く段階を見て、一覧の trigger を使えるようにする。一覧を押した人に出す

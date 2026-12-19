@@ -9,6 +9,7 @@ const path = require('path');
 const zlib = require('zlib');
 const IconData = require('./icon-data.js');
 const magicElements = require('./magic-elements.cjs');
+const hud = require('./hud.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const PACK = path.join(ROOT, 'resourcepack');
@@ -154,6 +155,12 @@ ${lines.join('\n')}
   fs.mkdirSync(path.dirname(PLATE_FN), { recursive: true });
   fs.writeFileSync(PLATE_FN, text);
 }
+
+// ---- HUD(hud.json → フォント・画像・文字用シェーダーとデータパックの表)。vanilla-text.vsh はゲームの jar の assets/minecraft/shaders/core/text.vsh の写し
+const HUD = hud(JSON.parse(fs.readFileSync(path.join(__dirname, 'hud.json'), 'utf8')), png, fs.readFileSync(path.join(__dirname, 'vanilla-text.vsh'), 'utf8'));
+if (HUD.errors.length) { HUD.errors.forEach((e) => console.error(e)); process.exit(1); }
+Object.assign(out, HUD.files);
+fs.writeFileSync(path.join(ROOT, 'data/test/function/init/asset/icon/generated/hud.mcfunction'), HUD.mcfunction);
 
 for (const [rel, data] of Object.entries(out)) {
   const f = path.join(PACK, rel);

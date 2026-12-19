@@ -20,6 +20,7 @@ execute if score #ba_err test.buff.work matches 1.. run return 0
 
 $execute store result score #ba_passive_ok test.buff.work run function test:status/passive {status:"$(stat)"}
 execute if score #ba_passive_ok test.buff.work matches 0 run scoreboard players set #ba_err test.buff.work 1
+execute if score #ba_passive_ok test.buff.work matches 0 if score #gear_err test.buff.work matches 2 run scoreboard players set #ba_err test.buff.work 2
 execute if score #ba_err test.buff.work matches 1.. run return 0
 $execute if data storage test: asset.big_stat.$(stat) run return run function test:buff/actor/stat_big {stat:"$(stat)"}
 

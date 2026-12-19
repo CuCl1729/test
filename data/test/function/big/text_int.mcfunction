@@ -3,5 +3,6 @@
 # @within
 #   function test:damage/pop_text
 #   function test:damage/total
+#   function test:ui/hud/render_gauge
 scoreboard players set #big_frac_on test.temporary 0
 function test:big/text_body

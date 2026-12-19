@@ -8,7 +8,9 @@
 function #oh_my_dat:please
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.type{aoe:1b} run return run function test:battle/action/skill_cast/aoe
 
-execute unless entity @s[type=player] as @a[tag=battle_member,distance=..64,scores={test.status.alive=1},sort=nearest,limit=1] run tag @s add battle_target
+execute unless entity @s[type=player] run function test:battle/target/random_player
+tag @a[tag=rp_pick] add battle_target
+tag @a remove rp_pick
 execute unless entity @s[type=player] run function test:battle/action/skill_cast/projectile_resolve
 
 execute if entity @s[type=player] run scoreboard players set #enemy_count test.temporary 0

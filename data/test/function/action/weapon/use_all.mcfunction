@@ -5,7 +5,7 @@
 # ターン制の戦闘中は右クリックの技を出さず、MPも払わない(戦闘では「スキル」の一覧から選ぶ)
 # @context 右クリックした人
 # @within function test:trigger/right_click/mainhand
-execute if score @s test.battle.id matches 1.. run return run execute store success score @s test.ui.bar_shown run title @s actionbar {text:"戦闘中は使えない",color:"gray"}
+execute if score @s test.battle.id matches 1.. run return run function test:ui/bar/say {msg:{text:"戦闘中は使えない",color:"gray"}}
 data remove storage test: weapon_use
 function test:action/weapon/use
 execute unless data storage test: attack.player.test.weapon_actions[1] run return 0

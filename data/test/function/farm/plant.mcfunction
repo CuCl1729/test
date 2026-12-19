@@ -7,9 +7,9 @@
 #       魔法作物のid
 # @within function test:trigger/right_click/mainhand
 
-execute at @s unless dimension test:factory run return run execute store success score @s test.ui.bar_shown run title @s actionbar {text:"工場の中で植える",color:"gray"}
+execute at @s unless dimension test:factory run return run function test:ui/bar/say {msg:{text:"工場の中で植える",color:"gray"}}
 # 研究で解放していない魔法作物は植えられない(oh_my_dat は呼び出し元の right_click/mainhand で @s を指している)
-$execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.unlock.crop.$(magic_seed) run return run execute store success score @s test.ui.bar_shown run title @s actionbar {text:"未研究",color:"red"}
+$execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.unlock.crop.$(magic_seed) run return run function test:ui/bar/say {msg:{text:"未研究",color:"red"}}
 $data modify storage test: farm_work.seed set value {id:"$(magic_seed)"}
 scoreboard players set #farm_ray test.temporary 50
 execute at @s anchored eyes positioned ^ ^ ^ anchored feet run function test:farm/ray

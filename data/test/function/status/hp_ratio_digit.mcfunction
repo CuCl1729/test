@@ -2,7 +2,7 @@
 # 内部。test:status/hp_ratio の割り算を1桁進める(#hp_ratio を10倍して、余り×10 ÷ 最大HP を足す)
 # @within
 #   function test:consumable/heal
-#   function test:status/hp_ratio
+#   function test:status/ratio
 scoreboard players operation #hp_ratio test.temporary *= #10 test.constant
 scoreboard players operation #hp_c_i test.temporary *= #10 test.constant
 scoreboard players operation #hp_d test.temporary = #hp_c_i test.temporary

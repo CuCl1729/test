@@ -42,7 +42,7 @@ execute in test:arena run function #test:battle_zones
 function test:battle/join
 
 execute as @a[distance=..8] at @s unless score @s test.battle.id matches 1.. run function test:battle/join
-execute as @e[tag=enemy,distance=..8] at @s unless score @s test.battle.id matches 1.. run function test:battle/join
+execute as @e[tag=enemy,distance=..8,scores={test.status.alive=1}] at @s unless score @s test.battle.id matches 1.. run function test:battle/join
 
 # ビーム・投射の着弾(hit)で狙われた敵は8ブロックを超えていてもこの戦闘に参加させる。
 # enter_arenaはエンティティNBTの帰還座標を使うので、ここで`at @s`してしまうと

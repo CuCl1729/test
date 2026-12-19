@@ -8,5 +8,5 @@
 # @within function test:research/scan/use
 
 execute if score #scan_t test.temporary matches ..18 run return run function test:research/scan/bar
-$execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.scanned.$(found) run return run execute store success score @s test.ui.bar_shown run title @s actionbar {text:"調べ済み",color:"gray"}
+$execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.scanned.$(found) run return run function test:ui/bar/say {msg:{text:"調べ済み",color:"gray"}}
 $function test:research/scan/complete with storage test: asset.scan.$(found)

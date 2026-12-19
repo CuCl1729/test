@@ -1,5 +1,5 @@
 #> test:battle/enemy_ai/gimmick/curse
-# 対象(one=一番近い1人 / all=全員)。プレイヤーにデバフをかける
+# 対象(one=乱数で選んだ1人 / all=全員)。プレイヤーにデバフをかける
 # @context 手番の敵
 # @input
 #   macro {buff, stacks, chance, target}

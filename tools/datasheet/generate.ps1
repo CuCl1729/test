@@ -35,6 +35,7 @@ $Tabs = [ordered]@{
   enemy_action_moves = '敵のアクション技'
   jobs             = '職業'
   job_skills       = '職業スキル'
+  job_passive_effects = 'ユニークスキル効果'
   magic_values     = '魔法の数値'
   combos           = '組み合わせ'
   action_recipes   = '魔法構成'
@@ -215,6 +216,7 @@ $RequiredHeaders = @{
   enemy_action_moves = @('敵','id','形','射程','予兆','角度','威力','命中時バフ')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
+  job_passive_effects = @('種類','効果','params')
   magic_values     = @('要素','コスト','params')
   combos           = @('id','適用','必須要素','禁止要素','発生元','挙動','支払い','params','説明')
   action_recipes   = @('id','段','要素','params','MPコスト','次のつなぎ','つなぎparams','つなぎMPコスト')
@@ -992,6 +994,44 @@ foreach ($f in Get-ChildItem (Join-Path $fnRoot 'job\skill\handler') -Filter *.m
 $PassiveParams = @{}
 foreach ($f in Get-ChildItem (Join-Path $fnRoot 'job\skill\passive') -Filter *.mcfunction) { $PassiveParams[$f.BaseName] = Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)) }
 
+function Check-PassiveParams($tab, $n, $kind, $params) {
+  foreach ($need in $PassiveParams[$kind]) { if (-not $params.Contains($need)) { Add-Err $tab $n "種類「$kind」には params の $need が必要です" } }
+  if ($kind -ceq 'stat_scale') {
+    foreach ($sk in @('from','to')) {
+      if ($params.Contains($sk) -and $JobStats -notcontains $params[$sk]) {
+        Add-Err $tab $n "種類「stat_scale」の params.$sk ($($params[$sk])) は使えるステータスではありません(使えるもの: $($JobStats -join ' / '))"
+      }
+    }
+    if ($params.Contains('rate') -and (Check-Int $tab $n 'params の rate' $params['rate'] 1)) {
+      if ([long]$params['rate'] -gt 200000) { Add-Err $tab $n "「params の rate」($($params['rate'])) は 200000 以下にしてください" }
+    }
+  }
+  if ($kind -ceq 'blood_cost') {
+    if ($params.Contains('rate') -and (Check-Int $tab $n 'params の rate' $params['rate'] 1)) {
+      if ([long]$params['rate'] -gt 200000) { Add-Err $tab $n "「params の rate」($($params['rate'])) は 200000 以下にしてください" }
+    }
+  }
+}
+
+# 複合ユニークスキル(「ユニークスキル効果」タブ: 基本部品 job/skill/passive/<効果> を複数まとめた種類)
+$CompositePassives = [ordered]@{}
+foreach ($r in $data.job_passive_effects) {
+  $tab = $Tabs.job_passive_effects; $n = $r.__row
+  $ckind = Cell $r '種類'; $eff = Cell $r '効果'
+  if (-not (Check-Id $tab $n '種類' $ckind)) { continue }
+  if ($ckind -ceq 'stat_bonus' -or $ckind -ceq 'magic' -or (@($PassiveParams.Keys) -ccontains $ckind) -or (@($SkillParams.Keys) -ccontains $ckind)) {
+    Add-Err $tab $n "種類「$ckind」は既存の基本部品・スキル種類と同じ名前なので使えません"; continue
+  }
+  if (@($PassiveParams.Keys) -cnotcontains $eff) {
+    Add-Err $tab $n "効果「$eff」の基本部品 job/skill/passive/$eff.mcfunction がありません(使えるもの: $(@($PassiveParams.Keys) -join ' / '))"; continue
+  }
+  $ep = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
+  Check-PassiveParams $tab $n $eff $ep
+  $eps = @($ep.Keys | ForEach-Object { "$($_):$(Snbt-Value $ep[$_])" }) -join ','
+  if (-not $CompositePassives.Contains($ckind)) { $CompositePassives[$ckind] = New-Object System.Collections.Generic.List[string] }
+  $CompositePassives[$ckind].Add("{kind:`"$eff`",params:{$eps}}")
+}
+
 $jobs = [ordered]@{}
 foreach ($r in $data.jobs) {
   $tab = $Tabs.jobs; $n = $r.__row
@@ -1076,9 +1116,14 @@ foreach ($r in $data.job_skills) {
     $jobs[$jid].skills[$id] = @{ row = $n; reqs = $reqs; snbt = "label:`"$(Esc $label)`",requires_level:$lv,requires_nodes:[REQS],cost:$cost,kind:`"magic`",params:{recipe:`"$(Esc $recipeId)`"}"; label = $label; lv = $lv; cost = $cost; kind = $kind; recipeId = $recipeId }
     continue
   }
+  if (@($CompositePassives.Keys) -ccontains $kind) {
+    if ((Cell $r 'params') -ne '') { Add-Err $tab $n "複合ユニークスキル「$kind」の params は空にしてください(各効果の params は「$($Tabs.job_passive_effects)」タブに書きます)" }
+    $jobs[$jid].skills[$id] = @{ row = $n; reqs = $reqs; snbt = "label:`"$(Esc $label)`",requires_level:$lv,requires_nodes:[REQS],cost:$cost,kind:`"$kind`",passive:1b,effects:[$($CompositePassives[$kind] -join ',')]"; label = $label; lv = $lv; cost = $cost; kind = $kind; params = @{} }
+    continue
+  }
   if (@($PassiveParams.Keys) -ccontains $kind) {
     $params = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
-    foreach ($need in $PassiveParams[$kind]) { if (-not $params.Contains($need)) { Add-Err $tab $n "種類「$kind」には params の $need が必要です" } }
+    Check-PassiveParams $tab $n $kind $params
     $ps = @($params.Keys | ForEach-Object { "$($_):$(Snbt-Value $params[$_])" }) -join ','
     $jobs[$jid].skills[$id] = @{ row = $n; reqs = $reqs; snbt = "label:`"$(Esc $label)`",requires_level:$lv,requires_nodes:[REQS],cost:$cost,kind:`"$kind`",passive:1b,params:{$ps}"; label = $label; lv = $lv; cost = $cost; kind = $kind; params = $params }
     continue
@@ -1875,7 +1920,7 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
   enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
-  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1
+  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0
   enemy_drop_per_level = 0; equip_rare5_per_level = 0; equip_rare5_max = 0; equip_rare4_base = 0; equip_rare4_per_level = 0; equip_rare45_max = 0 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }

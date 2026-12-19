@@ -10,6 +10,7 @@
 #   function test:battle/action/skill_cast/apply_self
 #   function test:battle/action/skill_cast/build
 #   function test:battle/action/weapon_skill/fire
+#   function test:battle/first_strike/cast
 #   function test:equip/proc/cast_battle
 
 execute unless data storage test: magic.player run return 0

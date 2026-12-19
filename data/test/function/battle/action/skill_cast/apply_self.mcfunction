@@ -6,6 +6,7 @@
 #   function test:battle/action/job_skill/handler/magic
 #   function test:battle/action/skill_cast/self
 #   function test:battle/action/weapon_skill/fire
+#   function test:battle/first_strike/cast
 #   function test:equip/proc/cast_battle
 
 # リアルタイム専用の要素(battle:0b)は手番で払う前に拒否する

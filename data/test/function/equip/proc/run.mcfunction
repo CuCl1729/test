@@ -4,6 +4,7 @@
 # ダウン中・倒れているときは実行せずに予約だけ消す
 # @context 自動発動の予約があるプレイヤー(at @s)
 # @within
+#   function test:battle/first_strike/run
 #   function test:battle/proc_all
 #   function test:tick
 

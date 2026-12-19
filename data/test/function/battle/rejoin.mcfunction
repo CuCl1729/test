@@ -15,6 +15,7 @@ function test:battle/ui/clear_items
 scoreboard players operation #rejoin test.battle.id = @s test.battle.id
 scoreboard players set #rejoin_running test.temporary 0
 execute in test:arena as @e[tag=battle_marker] if score @s test.battle.id = #rejoin test.battle.id run scoreboard players set #rejoin_running test.temporary 1
+execute if score #rejoin_running test.temporary matches 1 run function test:battle/slot/tp
 execute if score #rejoin_running test.temporary matches 1 run return run tellraw @s [{text:"戦闘に戻りました。次の自分の手番から行動できます",color:yellow}]
 
 tellraw @s [{text:"離れている間に戦闘が終わったため、元の場所に戻りました",color:yellow}]

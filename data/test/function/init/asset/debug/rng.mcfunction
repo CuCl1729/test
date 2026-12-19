@@ -41,4 +41,5 @@ data modify storage test: asset.debug.rng append value {key:"substatus_regrow",l
 
 data modify storage test: asset.debug.rng append value {key:"device_direction",label:"設置物の発射方向",range:"0..359999 (度 × 1000)",fixable:1b}
 
+data modify storage test: asset.debug.rng append value {key:"enemy_target",label:"敵が狙うプレイヤー",range:"0..生きているプレイヤーの数−1 (候補の何番目か)",fixable:1b}
 data modify storage test: asset.debug.rng append value {key:"split_target",label:"分裂弾の追加の当たり先",range:"0..生きている敵の数−1 (候補の何番目か)",fixable:1b}

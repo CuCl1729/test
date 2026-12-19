@@ -1,14 +1,13 @@
 #> test:battle/enter_arena
-# 呼び出し元で in test:arena 済み。$(x)(y)(z) = エリア座標
-# @context 参加者
-# @input
-#   macro {x, y, z}
+# 戻る場所を覚え、味方か敵の列の空いている番号を取って、その立ち位置へ転送する
+# @context 参加者(test.battle.id と test.battle.arena は設定済み)
 # @within function test:battle/join
 execute store result score @s test.battle.return_x run data get entity @s Pos[0] 1
 execute store result score @s test.battle.return_y run data get entity @s Pos[1] 1
 execute store result score @s test.battle.return_z run data get entity @s Pos[2] 1
 
-$teleport @s $(x) $(y) $(z)
+function test:battle/slot/pick
+function test:battle/slot/tp
 
 # 参加者の数と手番の順番は、同じ戦闘IDのマーカーで数える(実行位置はフィールドの座標のままなので、
 # 「一番近いマーカー」だと戦闘が複数あるときに別の戦闘のものを数えてしまう)

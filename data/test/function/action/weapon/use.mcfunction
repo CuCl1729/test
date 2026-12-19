@@ -35,7 +35,7 @@ scoreboard players set #weapon_legacy_cone test.temporary 0
 execute if data storage test: magic.player{magic_type:"aoe"} if data storage test: magic.player.aoe{shape:"cone"} unless data storage test: magic.player.type_flags{continuous:1b} unless data storage test: magic.player.chain[0] run scoreboard players set #weapon_legacy_cone test.temporary 1
 
 execute if score #weapon_legacy_cone test.temporary matches 0 if entity @s[tag=downed] run return 0
-execute if score #weapon_legacy_cone test.temporary matches 0 if score @s test.battle.id matches 1.. run execute store success score @s test.ui.bar_shown run title @s actionbar {text:"戦闘中は使えない",color:"gray"}
+execute if score #weapon_legacy_cone test.temporary matches 0 if score @s test.battle.id matches 1.. run function test:ui/bar/say {msg:{text:"戦闘中は使えない",color:"gray"}}
 execute if score #weapon_legacy_cone test.temporary matches 0 if score @s test.battle.id matches 1.. run return 0
 
 # 武器の範囲攻撃倍率(鍛冶で確定済み)を#damageの6属性に一度だけ掛ける。旧attack/aoeと同じ計算

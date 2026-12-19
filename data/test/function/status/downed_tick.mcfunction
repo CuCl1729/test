@@ -20,5 +20,5 @@ scoreboard players operation #rv_left test.temporary = #rv_need test.temporary
 scoreboard players operation #rv_left test.temporary -= @s test.status.downed_timer
 scoreboard players add #rv_left test.temporary 19
 scoreboard players operation #rv_left test.temporary /= #20 test.constant
-execute store success score @s test.ui.bar_shown run title @s actionbar [{text:"蘇生中 あと",color:"green"},{score:{name:"#rv_left",objective:"test.temporary"},color:"green"},{text:"秒",color:"green"}]
-$execute as @a[tag=!downed,gamemode=!spectator,distance=..$(revive_radius),predicate=test:sneaking] run execute store success score @s test.ui.bar_shown run title @s actionbar [{text:"蘇生中 あと",color:"green"},{score:{name:"#rv_left",objective:"test.temporary"},color:"green"},{text:"秒",color:"green"}]
+function test:ui/bar/say {msg:[{text:"蘇生中 あと",color:"green"},{score:{name:"#rv_left",objective:"test.temporary"},color:"green"},{text:"秒",color:"green"}]}
+$execute as @a[tag=!downed,gamemode=!spectator,distance=..$(revive_radius),predicate=test:sneaking] run function test:ui/bar/say {msg:[{text:"蘇生中 あと",color:"green"},{score:{name:"#rv_left",objective:"test.temporary"},color:"green"},{text:"秒",color:"green"}]}

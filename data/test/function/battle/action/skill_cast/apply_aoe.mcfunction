@@ -7,6 +7,7 @@
 #   function test:battle/action/job_skill/handler/magic
 #   function test:battle/action/skill_cast/aoe
 #   function test:battle/action/weapon_skill/fire
+#   function test:battle/first_strike/cast
 #   function test:equip/proc/cast_battle
 
 # リアルタイム専用の要素(battle:0b)は手番で払う前に拒否する
@@ -54,24 +55,30 @@ execute if data storage test: magic_buff.debuff[0] run scoreboard players set #o
 execute if score #offensive test.temporary matches 1 run tellraw @a[distance=..64] ["",{selector:"@s"},{text:" の範囲魔法！",color:light_purple}]
 execute if score #offensive test.temporary matches 0 run tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は味方全体に魔法を唱えた",color:light_purple}]
 
+# 当てる相手。呼び出し元が cast_foe / cast_ally を付けていなければ、この戦闘の参加者
+execute unless entity @e[tag=cast_foe,limit=1] at @s run tag @e[tag=battle_member,tag=enemy,distance=..64] add cast_foe
+execute unless entity @a[tag=cast_ally,limit=1] at @s run tag @a[tag=battle_member,distance=..64] add cast_ally
+
 # 攻撃効果は生存している敵全員へ(詠唱者は一時タグで参照する)
 # 付与者の場面(防具の枠の魔法はエンチャントの命中時の効果 data.ench も持つ)
 function test:buff/from/live
 execute if data storage test: magic.player.data.ench run data modify storage test: buff_from.ench set from storage test: magic.player.data.ench
 tag @s add battle_caster
-execute if score #has_damage test.temporary matches 1 at @s as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run function test:battle/action/skill_cast/magic_hit
+execute if score #has_damage test.temporary matches 1 as @e[tag=cast_foe,scores={test.status.alive=1}] run function test:battle/action/skill_cast/magic_hit
 tag @e remove battle_caster
 
 # 回復効果は生存している味方全員へ(対象ごとに回復量を表示する)
-execute if data storage test: magic.player.heal at @s as @a[tag=battle_member,distance=..64,scores={test.status.alive=1}] run function test:battle/action/skill_cast/heal_target
+execute if data storage test: magic.player.heal at @s as @a[tag=cast_ally,scores={test.status.alive=1}] run function test:battle/action/skill_cast/heal_target
 
 # デバフは生存している敵全員へ、バフは生存している味方全員へ配る(付与者は詠唱者)
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff
-execute if data storage test: magic_buff.debuff[0] at @s as @e[tag=battle_member,tag=enemy,distance=..64,scores={test.status.alive=1}] run function test:buff/apply_list
+execute if data storage test: magic_buff.debuff[0] as @e[tag=cast_foe,scores={test.status.alive=1}] run function test:buff/apply_list
 
 execute if data storage test: magic_buff.buff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.buff
-execute if data storage test: magic_buff.buff[0] at @s as @a[tag=battle_member,distance=..64,scores={test.status.alive=1}] run function test:buff/apply_list
+execute if data storage test: magic_buff.buff[0] as @a[tag=cast_ally,scores={test.status.alive=1}] run function test:buff/apply_list
 function test:buff/from/end
+tag @e remove cast_foe
+tag @a remove cast_ally
 
 # 蘇生は、回復とバフを配った後に、同じ戦闘で倒れている味方全員へ(起きた人にこの魔法の回復やバフは掛からない)
 scoreboard players operation #revive_battle test.battle.id = @s test.battle.id

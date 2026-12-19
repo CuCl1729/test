@@ -7,6 +7,7 @@
 #   function test:battle/action/job_skill/magic/resolve
 #   function test:battle/action/skill_cast/projectile_resolve
 #   function test:battle/action/weapon_skill/fire
+#   function test:battle/first_strike/cast
 #   function test:equip/proc/cast_battle_projectile
 
 # リアルタイム専用の要素(battle:0b)は払う前に拒否する

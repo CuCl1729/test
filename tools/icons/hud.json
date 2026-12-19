@@ -1,0 +1,11 @@
+{
+  "gauges": {
+    "red": "#d84040",
+    "blue": "#4078e0"
+  },
+  "elements": [
+    { "id": "hp", "kind": "gauge", "stat": "hp", "max": "hp_max", "color": "red", "x": -91, "y": 39 },
+    { "id": "mp", "kind": "gauge", "stat": "mp", "max": "mp_max", "color": "blue", "x": 10, "y": 39, "hide": "blood" },
+    { "id": "burnout", "kind": "number", "stat": "burnout", "icon": "burnout", "x": 10, "y": 49, "hide": "blood" }
+  ]
+}

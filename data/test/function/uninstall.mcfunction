@@ -115,6 +115,8 @@ scoreboard objectives remove test.buff.flat.atk
 scoreboard objectives remove test.job.turns
 scoreboard objectives remove test.job.split
 scoreboard objectives remove test.magic.skip
+scoreboard objectives remove test.battle.slot
+scoreboard objectives remove test.battle.flee_wait
 scoreboard objectives remove test.job.blood_rate
 scoreboard objectives remove test.job_bonus.atk
 scoreboard objectives remove test.level_bonus.atk
@@ -176,6 +178,7 @@ scoreboard objectives remove test.hp_display.max
  scoreboard objectives remove test.status.mp.lo
  
  scoreboard objectives remove test.status.burnout
+ scoreboard objectives remove test.ui.bar_hold
  scoreboard objectives remove test.magic.wand_bonus
  scoreboard objectives remove test.status.divergence
  

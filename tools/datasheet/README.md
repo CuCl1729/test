@@ -13,7 +13,7 @@ Googleスプレッドシートに書いたゲームデータから、`.mcfunctio
 |---|---|---|
 | `common` 共通 | `stats` / `items` / `tools` / `drops` / `config` / `player_base` / `recipes` / `menu` | ステータス / アイテム / 道具 / ドロップ / 定数 / プレイヤー初期値 / レシピ / メニュー |
 | `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ |
-| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `jobs` / `job_skills` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 職業 / 職業スキル / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
+| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `jobs` / `job_skills` / `job_passive_effects` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 職業 / 職業スキル / ユニークスキル効果 / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
 | `industry` 採掘・機械 | `mines` / `veins` / `refine_main` / `refine_by` / `pre_by` / `fuels` / `casings` | 鉱山 / 鉱脈 / 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 筐体 |
 | `field` 採集・研究 | `gathers` / `fishing_spots` / `magic_crops` / `scans` / `researches` / `npcs` / `dialogues` / `quests` / `quest_stages` / `shops` | 採取物 / 釣り場 / 魔法作物 / 観測 / 研究 / NPC / 会話 / クエスト / クエストの段階 / 店 |
 
@@ -266,13 +266,13 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 | `heal` | 自分のHPを回復 | `percent=20`(最大HPの%) |
 | `curse` | プレイヤーにバフ(デバフ)を付ける | `buff=poison; stacks=1; chance=100; target=all` |
 | `rally` | 同じ戦闘の敵全員にバフを付ける | `buff=atk_up; stacks=1` |
-| `bite` | 噛みつき。一番近い1人を攻撃(攻撃力×power%、会心なし)し、当たればバフ | `element=physics; power=100; buff=venom; stacks=1` |
+| `bite` | 噛みつき。乱数で選んだ1人を攻撃(攻撃力×power%、会心なし)し、当たればバフ | `element=physics; power=100; buff=venom; stacks=1` |
 | `mist` | 毒霧。全員を攻撃し、当たればバフ | `element=physics; power=50; buff=venom; stacks=1` |
-| `squeeze` | 締めつけ。一番近い1人を攻撃 | `element=physics; power=200` |
+| `squeeze` | 締めつけ。乱数で選んだ1人を攻撃 | `element=physics; power=200` |
 | `molt` | 脱皮。自分の弱体を全部外し、HPを回復 | `percent=15`(最大HPの%) |
 
 - `buff` は `init/asset/buff/buffs` のバフ、`element` は `physics` / `fire` / `water` / `wood` / `metal` / `earth`、
-  `target` は `one`(一番近い1人)か `all`(全員)です。`chance` は付く確率(%)です
+  `target` は `one`(乱数で選んだ1人)か `all`(全員)です。`chance` は付く確率(%)です
 
 ### 職業(列: `id` / `名前` / `色` / `前提` / `経験値係数` / `成長` / `説明` / `競合`)
 
@@ -299,8 +299,10 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
   戦闘が終わると消えます。`restore` は `resource=mp; percent=30; flat=0`、`party_buff` は
   `buff_id=guard; stacks=1; radius=8; target=all`(`target` は `all` で範囲内の全員、`one` で見ている味方1人。
   ターン制の `one` は味方の一覧から選びます)
-- **ユニークスキル**: `job/skill/passive/<種類>.mcfunction` がある種類は、取ると常に効く決まりの変更です(発動はしません)。
-  `split` 分裂弾(params なし)、`blood_pact` 血の契約(`rate=100` = MP 1 の代わりに払うHPの%)
+- **ユニークスキル**: `job/skill/passive/<種類>.mcfunction` がある基本部品、または「ユニークスキル効果」(`job_passive_effects`)タブで複数の基本部品をまとめた複合種類です(発動はしません)。
+  - 基本部品: `split` 分裂弾(params なし)、`blood_cost` HP支払い(`rate=100` = MP 1 の代わりに払うHPの%。最大MP 0・反動なし・MP回復不可)、
+    `stat_scale` ステータス変換(`from=hp_max; to=atk; rate=10` = 受け身値 `from` の `rate`%(整数、1〜200000、切り捨て)ぶん受け身値 `to` を上げる。バフ・他変換前の値から1段だけ加算)
+  - **ユニークスキル効果**(`job_passive_effects`、列: `種類` / `効果` / `params` / `説明`): `種類` に複合名(例: `blood_pact`)、`効果` に基本部品名、`params` にその引数を1行ずつ書きます。`職業スキル` 側では `種類` に複合名を指定し、`params` は空にします
 - **`stat_bonus`(パッシブ)**: 取ると常にステータスが上がり、発動はしません(バンドルや戦闘の一覧に出ません)。
   params は `atk=5; hp_max=20`(表示の単位。使えるステータスは職業の「成長」と同じ)。増加量は0より大きく
 - **`magic`(職業魔法)**: params は `recipe=<id>` だけです。`id` には「魔法構成」タブのidを指定します。

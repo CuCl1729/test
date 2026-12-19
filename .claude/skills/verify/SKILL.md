@@ -83,7 +83,8 @@ How to drive it:
   shot to confirm, because the window size changes these numbers.
 - **Turn-based battle.** The action items go to the inventory, and with a full hotbar you can't reach them.
   The chat UI uses the same score: `MC -Cmd "/scoreboard players set @s test.battle.chat_select 1"` attacks
-  (2 skill, 3 item, 4 defend, 5 flee).
+  (2 skill, 3 item, 4 defend). There is no flee choice: to flee, teleport to the floor's edge on your own turn
+  (`/tp @s ~ ~ ~-4` from a player's slot reaches z 0).
 - **Debug tools.** Use the pack's own debug functions instead of hand-made setups. The full list is in
   [features/README.md](features/README.md). The main ones:
   - `test:debug/quest_op {id,op}`
@@ -135,8 +136,7 @@ There are no processes to kill. Cleanup means undoing what the run changed in th
 - A stray number key changes the held item, and right-clicking with the factory key teleports you into the
   factory. Before right-clicking an NPC, select a harmless hotbar slot, such as the stone block.
 - Pressing Enter on a chat command closes the chat. Clicking a chat button does not.
-- The MP display owns the action bar every tick, unless a message was sent with
-  `execute store success score @s test.ui.bar_shown run title @s actionbar …` (see CLAUDE.md).
+- The HUD owns the action bar every tick; messages sent with `test:ui/bar/say` show with it for 50 ticks (see CLAUDE.md).
 - If the user is using the PC, stop and wait. That includes anything you notice in the shots or a sudden
   `NOT_FOREGROUND`.
 - Aim with an explicit rotation, `/tp @s <x> <y> <z> <yaw> <pitch>`. Then check the shot that the crosshair is

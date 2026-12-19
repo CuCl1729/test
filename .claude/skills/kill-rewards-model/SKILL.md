@@ -60,12 +60,12 @@ Each part of the model stands for code. The parts not read automatically are wri
 | Model part | Code |
 | --- | --- |
 | Tick phase order | `tick.mcfunction`: `projectile/move`, `battle/tick`, `field_ai/tick`, the continuous magic lines (beams, fields, devices), `buff/tick_second_all`, `reward/field_kill`, `battle/reward_flush`, `kill @e[tag=kill]` |
-| `Player` | `trigger/left_click/` → `attack/`, `trigger/right_click/mainhand` → `magic/` (aoe hits at once), `attack/damage` lines 12–13 (first strike and battle start) |
+| `Player` | `trigger/left_click/` → `attack/`, `trigger/right_click/mainhand` → `magic/` (aoe hits at once), `attack/damage` → `action/finish` (first strike; its queued equipment procs run first in `battle/first_strike/run` and may kill field enemies, then battle start) |
 | `Kill` | `damage/.mcfunction` (`if hp ..0 run function test:damage/kill`), `damage/kill.mcfunction`, `buff/resource/apply` (buff HP damage) |
 | `BattleAct` / `TurnEnd` | `battle/tick` → actions → `battle/turn_end` (buff/step, proc_all, check_end), `battle/turn_skip`, `battle/action/flee` |
 | proc step | `battle/proc_all.mcfunction`: `grant_reward` for `battle_reward_pending` of this battle id; `grant_reward` removes the tag |
 | `EndBattle` | `battle/end` (buff/clear may kill through `expire` damage; then reward_flush, gated by `EndSettlesBeforeReturn`), `battle/return_member` (alive), `battle/return_member_defeated` (HP reset to max, battle_member removed, teleported into test:turn) |
-| `StartBattle` | `battle/start`, `battle/setup`, `battle/enter_arena` (battle_member); `battle/field_ai/tick` only for HP ≥ 1, not battle_member |
+| `StartBattle` | `battle/start`, `battle/setup` (joins only enemies with `test.status.alive=1`), `battle/enter_arena` (battle_member); `battle/field_ai/tick` only for HP ≥ 1, not battle_member |
 | `Continuous` | beams, fields and periodic sources (`magic/beam/`, `magic/field/`, `magic/periodic/`). It may kill any enemy, `battle_member` too: leaving a field ends its buffs (`buff/remove_source`), whose `expire` damage runs outside `turn_end` |
 | `Poison` | `buff/tick_second_all` (not in test:turn or test:arena) |
 | `FieldKill` | `reward/field_kill` → `battle/grant_reward` |

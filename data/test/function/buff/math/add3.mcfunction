@@ -10,5 +10,5 @@
 # @within
 #   function test:buff/actor/stat_one
 #   function test:status/compose
-#   function test:status/passive
+#   function test:status/passive_base
 $execute store success score #math_ok test.buff.work store result score #math_sum test.buff.work run compute default integer {type:"minecraft:add",inputs:[$(a),$(b),$(c)]}

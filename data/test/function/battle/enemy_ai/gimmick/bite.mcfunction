@@ -1,5 +1,5 @@
 #> test:battle/enemy_ai/gimmick/bite
-# 噛みつき: 一番近い1人 にその属性で攻撃力 × power% の攻撃(会心なし)。当たった相手に buff を stacks 段付ける
+# 噛みつき: 乱数で選んだ1人にその属性で攻撃力 × power% の攻撃(会心なし)。当たった相手に buff を stacks 段付ける
 # @context 手番の敵
 # @input
 #   macro {element, power, buff, stacks}
