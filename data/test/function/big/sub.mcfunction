@@ -6,6 +6,8 @@
 #   function test:battle/enemy_ai/gimmick/heal
 #   function test:buff/resource/apply
 #   function test:buff/resource/room
+#   function test:shield/absorb
+#   function test:shield/absorb_rest
 #   function test:status/hp/lose
 #   function test:status/mp/spend
 scoreboard players operation #a test.big.lo -= #b test.big.lo

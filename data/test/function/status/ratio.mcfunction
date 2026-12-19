@@ -5,6 +5,7 @@
 # @within
 #   function test:consumable/heal
 #   function test:status/hp_ratio
+#   function test:ui/hud/frame_level
 #   function test:ui/hud/render_gauge
 execute if score #hp_m test.big.hi matches ..-1 run return 0
 execute if score #hp_m test.big.hi matches 0 if score #hp_m test.big.lo matches ..0 run return 0

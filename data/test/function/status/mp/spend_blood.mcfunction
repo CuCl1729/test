@@ -21,5 +21,7 @@ execute store result score #res_cmp test.temporary run function test:big/cmp
 execute if score #res_cmp test.temporary matches -1 run return 0
 scoreboard players operation #b test.big.hi = #blood_cost test.big.hi
 scoreboard players operation #b test.big.lo = #blood_cost test.big.lo
+scoreboard players set #hp_pay test.temporary 1
 function test:status/hp/lose
+scoreboard players set #hp_pay test.temporary 0
 return 1

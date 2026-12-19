@@ -10,5 +10,6 @@
 #   function test:battle/return_member_defeated
 #   function test:debug/reset_battle_state
 #   function test:status/downed_start
+execute if entity @s[type=player] run function test:shield/clear
 data modify storage test: buff_runtime.arg set value {op:"clear"}
 return run function test:buff/op

@@ -42,6 +42,7 @@ scoreboard players operation #b test.big.lo = #a test.big.lo
 scoreboard players operation #a test.big.hi = #br_cur test.big.hi
 scoreboard players operation #a test.big.lo = #br_cur test.big.lo
 execute if data storage test: buff_event.row{kind:"heal"} run function test:big/add
+execute if data storage test: buff_event.row{kind:"damage",resource:"hp"} run function test:shield/absorb
 execute if data storage test: buff_event.row{kind:"damage"} run function test:big/sub
 scoreboard players operation #br_new test.big.hi = #a test.big.hi
 scoreboard players operation #br_new test.big.lo = #a test.big.lo

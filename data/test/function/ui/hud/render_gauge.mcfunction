@@ -2,7 +2,7 @@
 # ゲージ(今の値の割合で塗る)と「今/最大」の数字を作り、oh_my_dat の test.hud.part.<id> に置く
 # @context プレイヤー(oh_my_dat はこのプレイヤーを指していること)
 # @input
-#   macro {id, kind, stat, max, color, icon, hide}
+#   macro {id, kind, stat, max, color, icon, hide, frame}
 #       HUD の宣言
 # @within function test:ui/hud/check
 $execute store result score #hp_c test.big.hi run scoreboard players get @s test.status.$(stat).hi
@@ -42,4 +42,5 @@ function test:big/text_int
 data modify storage test: hud_work.s set from storage test: big.text
 $data modify storage test: hud_work.slots set from storage test: asset.hud_t.$(id).r
 function test:ui/hud/digits_left
+execute unless data storage test: hud_work{frame:""} run function test:ui/hud/render_frame with storage test: hud_work.list[0]
 $data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.$(id) set from storage test: hud_work.part

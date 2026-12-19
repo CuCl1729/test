@@ -276,6 +276,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     stack count and per-stack values. Buff HP damage records the source with the most damage (`.test.buff_killer`) and
     goes through `damage/kill`; a battle enemy it kills outside `turn_end` is paid by `battle/reward_flush` in `tick`.
   - `speed_up` / `jump_up` are named attribute modifiers set from the ledger total (`buff/native/reconcile`).
+- **Shields** (`shield/`, players only): one pool per player, `test.status.shield.hi/.lo` (big) and `test.shield.time`
+  (seconds). `shield/add` (amount in `#b`, seconds in `#shield_sec`) adds to the pool, caps it at max HP ×
+  `asset.config.shield_cap` % and sets the time to the new seconds, so the whole pool ends together. Every HP loss hits
+  it first (`shield/absorb`, called by `status/hp/lose` and the buff `damage` rows in `buff/resource/apply`), except
+  blood_pact payments (`spend_blood` sets `#hp_pay`). The time runs like buffs: 1 a second in real time
+  (`buff/tick_second_all`, not in `test:turn` / `test:arena`), 10 at the holder's turn end (`battle/turn_end`).
+  `buff/clear` (battle end, downed) removes it.
 - **Job bonuses** (`test.job_bonus.<stat>`, added at the end of `status/update`): `job/recalc_bonus` rebuilds them
   from zero every time, from each unlocked job's `growth` × level and its acquired passive skills (kind `stat_bonus`,
   `bonus:[{stat, amount}]` from the 職業スキル tab's params, plus `lore` for the tree). `job/refresh_bonus` also rebuilds
@@ -537,7 +544,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     whole on every run, so they never go stale.
   - Registries that keep their structure hand-written and only get numbers merged in from the sheet:
     `init/asset/magic/{types,effects}` (+ `magic/generated/values`), `init/asset/buff/buffs`
-    (+ `buff/generated/values`). Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*,enemy_drop_per_level,equip_rare*}`.
+    (+ `buff/generated/values`). Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*,enemy_drop_per_level,equip_rare*,flee_grace,shield_cap}`.
     Player base stats are set by `init/asset/status/generated/base` (from `vanilla` on first join, and for
     everyone online on every `/reload`).
   - The script validates everything before writing anything:
@@ -1373,6 +1380,9 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 - **HUD** (`ui/hud/`, `tools/icons/hud.json` → `tools/icons/hud.cjs`). The vanilla hearts, hunger, armor and air are blank
   sprites in the resource pack (mount hearts stay). The HP gauge sits where the hearts were, the MP gauge where the hunger
   was, and the burnout number above MP; players with 血の契約 get no MP and burnout (`hide:"blood"` → `ui/hud/hide/blood`).
+  A gauge with `frame` (the HP gauge: `frame:"shield"`) also gets a white frame around it (`hud.json` `frame {thickness,
+  color}`, kind `frame`): left edge always, top and bottom as long as frame ÷ max, closed when ≥ max, none at 0
+  (`ui/hud/sig_frame`, `render_frame`).
   - `hud.json` declares the gauge colors and the elements `{id, kind: gauge|number, stat, max, color, icon, x, y, hide}`
     (x from the screen center, y from the bottom to the top of the element). `build.cjs` writes the font `test:hud`, its
     images, `assets/minecraft/shaders/core/text.vsh` (the game's `text.vsh`, kept in `tools/icons/vanilla-text.vsh`, plus the

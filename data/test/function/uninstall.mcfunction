@@ -101,6 +101,9 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.hp.hi
  scoreboard objectives remove test.status.hp.lo
  scoreboard objectives remove test.status.alive
+ scoreboard objectives remove test.status.shield.hi
+ scoreboard objectives remove test.status.shield.lo
+ scoreboard objectives remove test.shield.time
  scoreboard objectives remove test.hp_display.cur.hi
  scoreboard objectives remove test.hp_display.cur.lo
  scoreboard objectives remove test.hp_display.max.hi

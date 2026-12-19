@@ -15,6 +15,9 @@ execute if score @s test.ai.actions matches 1.. if entity @s[tag=enemy] if funct
 # HPが0の実行者でturn_endが呼ばれる経路(turn_start_actor)があるため、そこでは進めない
 execute if entity @s[tag=buffed] unless score @s test.status.alive matches 0 run scoreboard players set #buff_step test.buff.work 10
 execute if entity @s[tag=buffed] unless score @s test.status.alive matches 0 run function test:buff/step
+# シールドの残り時間もバフと同じく、自分の手番の終わりに10秒ぶん進める
+execute if score @s test.shield.time matches 1.. unless score @s test.status.alive matches 0 run scoreboard players set #buff_step test.buff.work 10
+execute if score @s test.shield.time matches 1.. unless score @s test.status.alive matches 0 run function test:shield/step
 
 # 行動の直後に、防具の自動発動と倒した敵の報酬(勝敗を決める check_end より前)
 execute at @s run function test:battle/proc_all

@@ -14,3 +14,6 @@
 # @within function test:tick
 
 execute as @e[tag=buffed] at @s unless dimension test:turn unless dimension test:arena run function test:buff/tick_second
+# シールドの残り時間(バフと同じく、ターン制のマップでは時間では減らない)
+scoreboard players set #buff_step test.buff.work 1
+execute as @a[scores={test.shield.time=1..}] at @s unless dimension test:turn unless dimension test:arena run function test:shield/step

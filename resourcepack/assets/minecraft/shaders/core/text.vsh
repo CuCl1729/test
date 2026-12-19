@@ -44,7 +44,7 @@ void main() {
         vec2 gui = vec2(2.0 / ProjMat[0][0], -2.0 / ProjMat[1][1]);
         if (Position.y > gui.y - 100.0 && Position.y < gui.y - 40.0) {
             int kind = hud.r & 15;
-            vec2 size = kind == 0 ? vec2(81.0, 9.0) : kind == 1 ? vec2(4.0, 6.0) : kind == 2 ? vec2(8.0, 8.0) : vec2(0.0);
+            vec2 size = kind == 0 ? vec2(81.0, 9.0) : kind == 1 ? vec2(4.0, 6.0) : kind == 2 ? vec2(8.0, 8.0) : kind == 3 ? vec2(85.0, 13.0) : vec2(0.0);
             // 文字の画像は 256×256 の置き場にあり、UV は端から 0.01 ドット内側(左上は .01、右下は .99)。頂点の番号は描く単位の始まりがずれるので使えない
             vec2 off = step(0.5, fract(UV0 * 256.0));
             vec2 p = vec2(gui.x * 0.5 + float(hud.g - 128), gui.y - float(hud.b)) + off * size;

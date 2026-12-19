@@ -234,6 +234,10 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.hp.hi dummy
  scoreboard objectives add test.status.hp.lo dummy
  scoreboard objectives add test.status.alive dummy
+ # シールド(大きな数)と、その残り時間(秒)
+ scoreboard objectives add test.status.shield.hi dummy
+ scoreboard objectives add test.status.shield.lo dummy
+ scoreboard objectives add test.shield.time dummy
  
  scoreboard objectives add test.status.crit_rate dummy
  scoreboard objectives add test.status.crit_damage dummy
