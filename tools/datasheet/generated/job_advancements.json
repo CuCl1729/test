@@ -33,5 +33,12 @@
   "data/test/advancement/job_tree/blood_mage/skills/circulation.json",
   "data/test/advancement/job_tree/blood_mage/skills/war_blood.json",
   "data/test/advancement/job_tree/blood_mage/visibility/circulation.json",
-  "data/test/advancement/job_tree/blood_mage/visibility/war_blood.json"
+  "data/test/advancement/job_tree/blood_mage/visibility/war_blood.json",
+  "data/test/advancement/job_tree/berserker/root.json",
+  "data/test/advancement/job_tree/berserker/skills/reckless.json",
+  "data/test/advancement/job_tree/berserker/skills/fury.json",
+  "data/test/advancement/job_tree/berserker/skills/bloodlust.json",
+  "data/test/advancement/job_tree/berserker/skills/rampage.json",
+  "data/test/advancement/job_tree/berserker/visibility/bloodlust.json",
+  "data/test/advancement/job_tree/berserker/visibility/rampage.json"
 ]

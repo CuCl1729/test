@@ -19,3 +19,7 @@ blood_mage,blood_pact,血の契約,1,,1,blood_pact,,MPの代わりにHPで魔法
 blood_mage,vitality,鮮血,2,,1,stat_bonus,hp_max=20,
 blood_mage,circulation,血の巡り,3,blood_pact,1,stat_bonus,hp_regene=1,
 blood_mage,war_blood,鼓舞の血,5,vitality,2,party_buff,buff_id=atk_up; stacks=2; radius=8; target=one; cooldown_sec=60,見ている味方1人に攻撃力上昇を掛ける
+berserker,reckless,捨て身,1,,1,reckless,,防御を0にし、その2倍を攻撃力に足す
+berserker,fury,憤怒,2,,1,stat_bonus,atk=10,
+berserker,bloodlust,血の渇き,3,reckless,1,stat_bonus,crit_damage=10,
+berserker,rampage,乱撃,5,fury,2,damage_cone,angle=90; multiplier=220; mp_cost=20; reach=4,前方の広い範囲をまとめて斬る

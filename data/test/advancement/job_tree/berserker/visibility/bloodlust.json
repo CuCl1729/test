@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/berserker/skills/bloodlust",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

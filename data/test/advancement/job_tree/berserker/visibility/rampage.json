@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/berserker/skills/rampage",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

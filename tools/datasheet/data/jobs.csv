@@ -1,6 +1,7 @@
 ﻿id,名前,色,前提,経験値係数,成長,説明,競合
 warrior,戦士,red,,50,atk=2; def=0.05,攻撃と防御が伸びる前衛,
-paladin,聖騎士,gold,warrior=5,60,def=0.08; hp_max=0.05,守りが固い、戦士の上位の職業,
+paladin,聖騎士,gold,warrior=5,60,def=0.08; hp_max=0.05,守りが固い、戦士の上位の職業,berserker
 mage,魔術師,aqua,,50,mp_max=5; hp_max=2,魔法を学ぶ職業,
 archmage,大魔導士,dark_purple,mage=5; research:archmage_study,60,mp_max=6; effect_damage=1,魔法を極める、魔術師の上位の職業,blood_mage
 blood_mage,血魔術師,dark_red,mage=5; research:blood_study,60,hp_max=8; effect_damage=1,HPを代償に魔法を使う、魔術師の上位の職業,
+berserker,狂戦士,dark_red,warrior=5,60,atk=3; crit_damage=0.5,守りを捨てて攻める、戦士の上位の職業,

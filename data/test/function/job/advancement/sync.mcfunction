@@ -75,3 +75,16 @@ execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.da
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage.skills{war_blood:1b} run advancement revoke @s only test:job_tree/blood_mage/skills/war_blood
 advancement grant @s only test:job_tree/blood_mage/visibility/circulation
 advancement grant @s only test:job_tree/blood_mage/visibility/war_blood
+# 職業「berserker」
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.berserker run advancement grant @s only test:job_tree/berserker/root
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.berserker run advancement revoke @s only test:job_tree/berserker/root
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{reckless:1b} run advancement grant @s only test:job_tree/berserker/skills/reckless
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{reckless:1b} run advancement revoke @s only test:job_tree/berserker/skills/reckless
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{fury:1b} run advancement grant @s only test:job_tree/berserker/skills/fury
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{fury:1b} run advancement revoke @s only test:job_tree/berserker/skills/fury
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{bloodlust:1b} run advancement grant @s only test:job_tree/berserker/skills/bloodlust
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{bloodlust:1b} run advancement revoke @s only test:job_tree/berserker/skills/bloodlust
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{rampage:1b} run advancement grant @s only test:job_tree/berserker/skills/rampage
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker.skills{rampage:1b} run advancement revoke @s only test:job_tree/berserker/skills/rampage
+advancement grant @s only test:job_tree/berserker/visibility/bloodlust
+advancement grant @s only test:job_tree/berserker/visibility/rampage

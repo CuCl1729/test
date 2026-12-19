@@ -311,6 +311,8 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     before zeroing.
   - The 分裂弾 node is the composite `arcane_split` = `split` + `stat_zero` (`stat=divergence`): burnout no longer decays
     by itself (that decay only runs in real time anyway).
+  - 狂戦士 `berserker` (warrior Lv5, conflicts with paladin): its 捨て身 is the composite `reckless` = `stat_zero`
+    (`stat=def`) + `stat_scale` (`from=def; to=atk; rate=200`).
 - **Job skill cooldowns**: any kind's params may hold `cooldown_sec`. `job/skill/cd/check` refuses with あとN秒 (real time,
   `data.<job>.cd.<id>` = game time) or あとNターン (battle: `cd_turn.<job>.<id>` against the player's own turn count
   `test.job.turns`, 10 s = 1 turn, cleared on return). A handler calls `cd/start` only when it succeeded. Kinds `restore`,
