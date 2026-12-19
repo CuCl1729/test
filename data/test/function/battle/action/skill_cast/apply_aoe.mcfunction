@@ -67,8 +67,10 @@ tag @s add battle_caster
 execute if score #has_damage test.temporary matches 1 as @e[tag=cast_foe,scores={test.status.alive=1}] run function test:battle/action/skill_cast/magic_hit
 tag @e remove battle_caster
 
-# 回復効果は生存している味方全員へ(対象ごとに回復量を表示する)
+# 回復効果とシールドは生存している味方全員へ(対象ごとに回復量を表示する。量は詠唱者のステータスから)
+function test:magic/effect/amounts
 execute if data storage test: magic.player.heal at @s as @a[tag=cast_ally,scores={test.status.alive=1}] run function test:battle/action/skill_cast/heal_target
+execute if data storage test: magic.player.shield at @s as @a[tag=cast_ally,scores={test.status.alive=1}] run function test:battle/action/skill_cast/shield_target
 
 # デバフは生存している敵全員へ、バフは生存している味方全員へ配る(付与者は詠唱者)
 execute if data storage test: magic_buff.debuff[0] run data modify storage test: buff_work.pending set from storage test: magic_buff.debuff

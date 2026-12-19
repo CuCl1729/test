@@ -2,9 +2,11 @@
 # @within
 #   function test:magic/combo/behavior/self
 #   function test:magic/combo/behavior/self_sustain
-scoreboard players reset @s test.repeat
-execute if data storage test: {magic:{player:{effect:["heal"]}}} unless function test:magic/root/commit run return 0
-execute if data storage test: {magic:{player:{effect:["heal"]}}} run function test:magic/effect/heal
+function test:magic/effect/amounts
+execute if data storage test: magic.player.heal unless function test:magic/root/commit run return 0
+execute if data storage test: magic.player.heal run function test:magic/effect/heal
+execute if data storage test: magic.player.shield unless function test:magic/root/commit run return 0
+execute if data storage test: magic.player.shield run function test:magic/effect/shield
 
 # 選んだバフを自分に付与する。自己タイプは支援系の効果しか組み合わせられないため、
 # 敵味方の振り分け(magic/buff/prepare)は挟まずそのまま全部自分に掛ける

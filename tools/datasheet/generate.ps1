@@ -1184,6 +1184,20 @@ $MagicParamMin = @{
   'periodic'   = [ordered]@{ interval = 1; count = 1 }
 }
 
+# 回復・シールドの量(test:magic/effect/amount)の params。ref は詠唱者のステータス(test.status.<ref>)で、
+# 説明文に名前を出すため「ステータス」タブに <ref>_add の行があるものだけ。percent は整数%、flat は表示の単位の整数、duration は秒
+$AmountRefs = @($BaseStats | Where-Object { $StatLabel.ContainsKey("$($_)_add") })
+$AmountSpec = [ordered]@{ percent = @(0, 200000); flat = @(0, 1000000); duration = @(1, 100000) }
+function Check-AmountParam($tab, $row, $col, [string]$key, [string]$value) {
+  if ($key -eq 'ref') {
+    if ($AmountRefs -cnotcontains $value) { Add-Err $tab $row "「$col」の ref ($value) は $($AmountRefs -join ' / ') のどれかにしてください"; return $null }
+    return "`"$value`""
+  }
+  $lim = $AmountSpec[$key]
+  if ($value -notmatch '^\d+$' -or [long]$value -lt $lim[0] -or [long]$value -gt $lim[1]) { Add-Err $tab $row "「$col」の $key ($value) は $($lim[0])〜$($lim[1]) の整数にしてください"; return $null }
+  return ([long]$value).ToString()
+}
+
 $magicDecls = New-Object System.Collections.Generic.List[string]
 $magicSeen = @{}
 $magicValueParams = @{}
@@ -1202,6 +1216,9 @@ foreach ($r in $data.magic_values) {
     foreach ($k in $MagicParamMin[$id].Keys) {
       if ($params.Contains($k)) { [void](Check-Int $tab $n "要素「$id」の params の $k" $params[$k] $MagicParamMin[$id][$k]) }
     }
+  }
+  if ($params.Contains('ref')) {
+    foreach ($k in @('ref') + @($AmountSpec.Keys)) { if ($params.Contains($k)) { [void](Check-AmountParam $tab $n "要素「$id」の params" $k $params[$k]) } }
   }
   # ダッシュの距離: 小数(例: 3.25)を許すため Check-Int は使わず、有限の正の数かを直接確かめる
   if ($id -eq 'dash') {
@@ -1351,6 +1368,13 @@ $ActionParamSpec = [ordered]@{
   'data.magic.metal.base'   = @{ kind = 'int'; min = 0;  max = $null; require = @('metal') }
   'data.magic.earth.base'   = @{ kind = 'int'; min = 0;  max = $null; require = @('earth') }
   'data.magic.atk'          = @{ kind = 'int'; min = 0;  max = $null; require = @('atk') }
+  'heal.ref'                = @{ kind = 'amount'; require = @('heal') }
+  'heal.percent'            = @{ kind = 'amount'; require = @('heal') }
+  'heal.flat'               = @{ kind = 'amount'; require = @('heal') }
+  'shield.ref'              = @{ kind = 'amount'; require = @('shield') }
+  'shield.percent'          = @{ kind = 'amount'; require = @('shield') }
+  'shield.flat'             = @{ kind = 'amount'; require = @('shield') }
+  'shield.duration'         = @{ kind = 'amount'; require = @('shield') }
 }
 
 # 「;」区切りの要素一覧を読む。段の要素は重ねがけ(同じidの重複)を許し、つなぎ(role:"link")は書けない
@@ -1439,6 +1463,9 @@ foreach ($id in $actionGroups.Keys) {
         if ($null -ne $norm) { $stageSettings[$k] = $norm }
       } elseif ($spec.kind -eq 'num') {
         $norm = ActionCheck-Num $tab $n "params の $k" $v $spec.min $spec.exclusive
+        if ($null -ne $norm) { $stageSettings[$k] = $norm }
+      } elseif ($spec.kind -eq 'amount') {
+        $norm = Check-AmountParam $tab $n 'params' ($k -split '\.')[1] $v
         if ($null -ne $norm) { $stageSettings[$k] = $norm }
       } else {
         if ($spec.values -cnotcontains $v) { Add-Err $tab $n "「params」の$k ($v) は $($spec.values -join ' / ') のどれかにしてください" }

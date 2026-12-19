@@ -14,8 +14,9 @@ scoreboard players operation #aoe_radius test.temporary = @s test.aoe_radius
 # 投射体が運んできたバフ一覧を振り分けておく(配布はmagic/aoe/applyとmagic/hitが行う)
 function test:projectile/prepare_buff
 
-# 投射タイプは攻撃系の効果しか組み合わせられないため、着弾では回復を行わない
+# 投射タイプは攻撃系の効果しか組み合わせられないため、着弾では回復もシールドも行わない
 scoreboard players set #aoe_heal test.temporary 0
+scoreboard players set #aoe_shield test.temporary 0
 scoreboard players set #aoe_revive test.temporary 0
 
 # 爆風(効果 blast)は投射体が運んできた速さと、この爆発の半径で

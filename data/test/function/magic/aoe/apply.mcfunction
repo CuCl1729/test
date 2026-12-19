@@ -19,11 +19,11 @@ execute if score #aoe_weapon_cone test.temporary matches 0 unless score #aoe_qui
 # ダメージ(test:magic/hitはfunction test:damage/のみの既存関数。投射魔法の着弾処理と同じ経路)
 execute as @e[tag=hit,type=!player,tag=!projectile,scores={test.status.alive=1}] run function test:magic/hit
 
-# 回復(magic/effect/healは@sを回復する再帰関数なので、対象ごとにtest.repeatをリセットしてから呼ぶ)
-# 回復するかどうかは呼び出し元が#aoe_healで指定する(投射体の着弾は詠唱から時間が経っており、
-# storage test: magic.playerが別の魔法のもので上書きされている可能性があるため直接は見ない)
-execute if score #aoe_heal test.temporary matches 1 as @a[tag=hit] run scoreboard players reset @s test.repeat
+# 回復とシールド。するかどうかは呼び出し元が#aoe_heal / #aoe_shieldで、量は #heal_r / #shield_r で用意する
+# (投射体の着弾は詠唱から時間が経っており、storage test: magic.playerが別の魔法のもので
+# 上書きされている可能性があるため直接は見ない)
 execute if score #aoe_heal test.temporary matches 1 as @a[tag=hit] run function test:magic/effect/heal
+execute if score #aoe_shield test.temporary matches 1 as @a[tag=hit] run function test:magic/effect/shield
 
 # 支援系のバフは範囲内の味方(プレイヤー)へ配る。攻撃系のデバフは対象ごとにmagic/hitの中で付与される。
 # 振り分け済みの一覧は呼び出し元(magic/aoe/cast または projectile/burst)が用意している

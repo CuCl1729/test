@@ -59,6 +59,7 @@ scoreboard objectives add test.magic.frac.metal dummy
 scoreboard objectives add test.magic.frac.earth dummy
 scoreboard objectives add test.magic.frac.physics dummy
 scoreboard objectives add test.magic.frac.heal dummy
+scoreboard objectives add test.magic.frac.shield dummy
 scoreboard objectives add test.Y0 dummy
 scoreboard objectives add test.Z0 dummy
 

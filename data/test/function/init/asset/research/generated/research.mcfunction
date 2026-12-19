@@ -46,6 +46,8 @@ data modify storage test: asset.research.magic_gravity set value {id:"magic_grav
 data modify storage test: asset.research_ids append value "magic_gravity"
 data modify storage test: asset.research.magic_heal set value {id:"magic_heal",name:"回復",icon:"ghast_tear",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"heal",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_heal"
+data modify storage test: asset.research.magic_shield set value {id:"magic_shield",name:"シールド",icon:"shield",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"shield",path:"magic.known"}]}
+data modify storage test: asset.research_ids append value "magic_shield"
 data modify storage test: asset.research.magic_revive set value {id:"magic_revive",name:"蘇生",icon:"totem_of_undying",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"revive",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_revive"
 data modify storage test: asset.research.magic_range set value {id:"magic_range",name:"範囲拡大",icon:"ender_pearl",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"range",path:"magic.known"}]}

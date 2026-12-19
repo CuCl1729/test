@@ -5,7 +5,7 @@
 # @input
 #   score #b test.big.hi / lo  足す量(大きな数)
 #   score #shield_sec test.temporary  秒
-# @public
+# @within function test:magic/effect/shield
 execute unless entity @s[type=player] run return 0
 execute store result score #a test.big.hi run scoreboard players get @s test.status.shield.hi
 execute store result score #a test.big.lo run scoreboard players get @s test.status.shield.lo

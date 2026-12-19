@@ -12,7 +12,8 @@ atk_hp,100,per_stack=1000; max_stacks=3,最大HPでダメージを上げる。�
 atk_mp,100,per_stack=1000; max_stacks=3,最大MPでダメージを上げる。重ねられる
 atk_def,100,per_stack=1000; max_stacks=3,防御でダメージを上げる。重ねられる
 gravity,10,gravity=100,弾が落ちながら飛ぶ。投射のみ
-heal,200,power=3,HPを回復する
+heal,200,ref=effect_damage; percent=20; flat=0,HPを回復する
+shield,200,ref=def; percent=100; flat=3; duration=30,シールドを張る
 range,60,per_stack=2; max_stacks=3,範囲を広げる。重ねられる
 atk_up,120,max_stacks=3,攻撃力上昇を付ける
 poison,90,max_stacks=3,毒を付ける

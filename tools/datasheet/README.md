@@ -355,6 +355,16 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 | 着弾で `on_land` / 再使用で `on_recast` | なし(行は要ります) |
 | 爆風 `blast` | `power`: 外向きの速さ / `lift`: 足す上向きの速さ(どちらも 0.01 ブロック/tick。120 で約7ブロック飛ぶ) |
 
+回復とシールドの params(量 = 詠唱者のステータス `ref` × `percent` ÷ 100 + `flat`。継続と組むと1秒あたりの量):
+
+| 要素 | params |
+| --- | --- |
+| 回復 `heal` | `ref`: 参照するステータス / `percent`: 0〜200000 の整数% / `flat`: 表示の単位の0以上の整数(例: `ref=effect_damage; percent=20; flat=0`) |
+| シールド `shield` | 回復と同じ3つと、`duration`: シールドが続く秒数(1以上の整数) |
+
+`ref` に書けるのは、プレイヤー初期値にあり「ステータス」タブに `<ref>_add` の行があるもの(`atk` / `def` / `hp_max` / `mp_max` /
+`crit_rate` / `crit_damage` / `effect_damage` / `magic_efficiency`)です。説明文にはその行の名前が出ます(例: `回復: 神秘20%+0`)
+
 時間をかけて効く要素の params(リアルタイム専用。ターン制の戦闘には出ません):
 
 | 要素 | params |
@@ -425,6 +435,10 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
   | `homing.delay_ticks` | 0以上の整数 | `homing` |
   | `data.magic.fire.base` / `water.base` / `wood.base` / `metal.base` / `earth.base` | 0以上の整数 | 対応する効果(`fire` など) |
   | `data.magic.atk` | 0以上の整数 | `atk` |
+  | `heal.ref` / `shield.ref` | 回復・シールドの `ref` に書けるステータス | `heal` / `shield` |
+  | `heal.percent` / `shield.percent` | 0〜200000 の整数 | `heal` / `shield` |
+  | `heal.flat` / `shield.flat` | 0〜1000000 の整数 | `heal` / `shield` |
+  | `shield.duration` | 1以上の整数 | `shield` |
 
   上の表以外のキーは使えません(武器の射程・ダメージなどは、後で武器の核が別に埋めます。固定値では上書きしません)
 - **MPコスト**: その段の見積りMP(内部の値)を上書きます。空ならそのまま(要素のコストの合計)

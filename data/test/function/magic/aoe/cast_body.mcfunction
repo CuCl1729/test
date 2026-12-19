@@ -43,6 +43,9 @@ execute store result score #aoe_radius test.temporary run data get storage test:
 
 scoreboard players set #aoe_heal test.temporary 0
 execute if data storage test: magic.player.heal run scoreboard players set #aoe_heal test.temporary 1
+scoreboard players set #aoe_shield test.temporary 0
+execute if data storage test: magic.player.shield run scoreboard players set #aoe_shield test.temporary 1
+function test:magic/effect/amounts
 
 # 蘇生(範囲内でダウンしている味方を起こす)。投射体の着弾(projectile/burst)では行わない
 scoreboard players set #aoe_revive test.temporary 0

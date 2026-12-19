@@ -72,9 +72,9 @@ execute unless data storage test: loot.item.components.minecraft:custom_data.tes
 execute unless data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.atk run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.data.magic.fire.atk"}
 execute unless data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.atk run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.heal.power run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:green,text:"回復量:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.heal.power run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.heal.power"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.heal.power run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+# 回復量・シールド量(例: 回復: 神秘15%+0 / シールド: 防御力100%+3 10秒)
+execute if data storage test: loot.item.components.minecraft:custom_data.test.heal.ref run function test:item/magic/lore_amount {key:"heal",name:"回復",color:"green"}
+execute if data storage test: loot.item.components.minecraft:custom_data.test.shield.ref run function test:item/magic/lore_amount {key:"shield",name:"シールド",color:"white"}
 
 # つないだ魔法の流れ(例: 投射 →着弾で→ 設置 →再使用で→ 範囲 爆風)
 function test:item/magic/set_lore_flow

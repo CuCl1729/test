@@ -26,7 +26,9 @@ execute if score #skill_sufficient test.temporary matches 0 run return run funct
 execute if entity @s[type=player] run function test:equip/event {event:"magic_cast"}
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は自分に魔法を唱えた！",color:light_purple}]
+function test:magic/effect/amounts
 execute if data storage test: magic.player.heal run function test:battle/action/skill_cast/heal_target
+execute if data storage test: magic.player.shield run function test:battle/action/skill_cast/shield_target
 
 # 選んだバフを自分に付与する。自己タイプは支援系の効果しか組み合わせられないため振り分けは不要
 execute if data storage test: magic.player.buff[0] run data modify storage test: buff_work.pending set from storage test: magic.player.buff

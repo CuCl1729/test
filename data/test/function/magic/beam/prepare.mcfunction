@@ -43,12 +43,23 @@ execute if data storage test: magic.player.data.action{kind:"weapon"} run scoreb
 execute if data storage test: magic.player.data.action{kind:"weapon"} run data modify storage test: action_hit set from storage test: magic.player.data.action
 execute if data storage test: magic.player.data.action{kind:"weapon"} run function test:action/weapon/load_hit
 
+# 回復量・シールド量は詠唱者(本体がプレイヤーでなければ持ち主)の今のステータスから求める
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 0
+scoreboard players set #shield_r test.big.hi 0
+scoreboard players set #shield_r test.big.lo 0
+execute if entity @s[type=player] run function test:magic/effect/amounts
+scoreboard players operation #amount_owner test.temporary = @s test.owner
+execute unless entity @s[type=player] as @a if score @s OhMyDatID = #amount_owner test.temporary run function test:magic/effect/amounts
+
 # 1秒あたりの数値を1パルスぶんに縮める(tick の細かさで総量が増えないように)
 function test:magic/cont/scale with storage test: magic.player.continuous
 
 # 行き止まりの範囲で使う値。貫いた敵それぞれでは出さない(magic/beam/ray)
 scoreboard players set #aoe_heal test.temporary 0
 execute if data storage test: magic.player.heal run scoreboard players set #aoe_heal test.temporary 1
+scoreboard players set #aoe_shield test.temporary 0
+execute if data storage test: magic.player.shield run scoreboard players set #aoe_shield test.temporary 1
 scoreboard players set #aoe_revive test.temporary 0
 execute if data storage test: magic.player.revive run scoreboard players set #aoe_revive test.temporary 1
 data modify storage test: magic_revive set value {radius:0,percent:0}

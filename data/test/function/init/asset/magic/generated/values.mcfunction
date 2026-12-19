@@ -17,7 +17,8 @@ data modify storage test: asset.magic.effects[{id:"atk_hp"}] merge value {cost:1
 data modify storage test: asset.magic.effects[{id:"atk_mp"}] merge value {cost:100,params:{per_stack:1000,max_stacks:3},desc:"最大MPでダメージを上げる。重ねられる"}
 data modify storage test: asset.magic.effects[{id:"atk_def"}] merge value {cost:100,params:{per_stack:1000,max_stacks:3},desc:"防御でダメージを上げる。重ねられる"}
 data modify storage test: asset.magic.effects[{id:"gravity"}] merge value {cost:10,params:{gravity:100},desc:"弾が落ちながら飛ぶ。投射のみ"}
-data modify storage test: asset.magic.effects[{id:"heal"}] merge value {cost:200,params:{power:3},desc:"HPを回復する"}
+data modify storage test: asset.magic.effects[{id:"heal"}] merge value {cost:200,params:{ref:"effect_damage",percent:20,flat:0},desc:"HPを回復する"}
+data modify storage test: asset.magic.effects[{id:"shield"}] merge value {cost:200,params:{ref:"def",percent:100,flat:3,duration:30},desc:"シールドを張る"}
 data modify storage test: asset.magic.effects[{id:"range"}] merge value {cost:60,params:{per_stack:2,max_stacks:3},desc:"範囲を広げる。重ねられる"}
 data modify storage test: asset.magic.effects[{id:"atk_up"}] merge value {cost:120,params:{max_stacks:3},desc:"攻撃力上昇を付ける"}
 data modify storage test: asset.magic.effects[{id:"poison"}] merge value {cost:90,params:{max_stacks:3},desc:"毒を付ける"}

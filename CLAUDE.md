@@ -282,7 +282,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   it first (`shield/absorb`, called by `status/hp/lose` and the buff `damage` rows in `buff/resource/apply`), except
   blood_pact payments (`spend_blood` sets `#hp_pay`). The time runs like buffs: 1 a second in real time
   (`buff/tick_second_all`, not in `test:turn` / `test:arena`), 10 at the holder's turn end (`battle/turn_end`).
-  `buff/clear` (battle end, downed) removes it.
+  `buff/clear` (battle end, downed) removes it. The magic element シールド adds to it (see 回復 / シールド under Magic).
 - **Job bonuses** (`test.job_bonus.<stat>`, added at the end of `status/update`): `job/recalc_bonus` rebuilds them
   from zero every time, from each unlocked job's `growth` × level and its acquired passive skills (kind `stat_bonus`,
   `bonus:[{stat, amount}]` from the 職業スキル tab's params, plus `lore` for the tree). `job/refresh_bonus` also rebuilds
@@ -362,6 +362,17 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 - **威力上昇** `atk` / `atk_hp` / `atk_mp` / `atk_def` add `per_stack` % of the caster's atk / hp_max / mp_max / def
   (`data.magic.atk_id`, read by `damage/pre_magic_atk`). They share `conflict:"power"`: two in one stage make it invalid
   (`magic/conflict/mark` → 不正な組み合わせです), the 魔法台 dims the others, and the battle selection keeps one.
+- **回復 `heal` / シールド `shield`** (self and aoe forms, battle too) share one amount: the caster's current composed
+  `test.status.<ref>` × `percent` ÷ 100 + `flat` × 100 (params `{ref, percent, flat}`, shield also `duration` seconds;
+  big stats through `big/mul_pct`, int ones through `big/from_int`; never below 0). `magic/effect/amounts`, run as the
+  caster, puts it in `#heal_r` / `#shield_r` (`test.big`) and `#shield_dur`; `magic/effect/heal` / `shield` (`shield/add`)
+  apply it to each target, so an aoe uses the caster's stats, not the target's. Every site computes it first:
+  `self/cast`, `aoe/cast_body` (with `#aoe_heal` / `#aoe_shield`), `beam/prepare` (a field or auto beam reads its
+  owner), `cont/self_tick` and the battle `skill_cast/apply_self` / `apply_aoe`. With 継続 it is the amount per second;
+  `cont/scale` → `cont/scale_amount {key}` cuts it to one pulse and carries the rest on the body
+  (`test.magic.frac.<key>`). `ref` must be a base stat with a `<ref>_add` row in ステータス (the lore shows that name:
+  `回復: 神秘20%+0`, `シールド: 防御力100%+3 30秒`). 魔法構成 can override `heal.*` / `shield.*`. Items from before (版 3,
+  `heal:{power}`) get the sheet's current heal params from `item/ver/migrate/v4` (root, `chain[].stage`, armor slots).
 - **Chained magic (段とつなぎ)**. Types with `role:"link"` (つなぎ: `on_land` 着弾で, `on_recast` 再使用で,
   `on_touch` 接触で, `on_timer` 時間で) have no effect of their own. Each has `after`, the forms the stage before it
   may have. The form is the stage's `magic_type`, except that a stage with 継続 counts as `beam` (投射), `field` (範囲)

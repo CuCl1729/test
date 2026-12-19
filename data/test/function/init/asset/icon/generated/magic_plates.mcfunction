@@ -31,6 +31,7 @@ data modify storage test: asset.magic.plate.atk_mp set value {frame:"\uE103\uE0F
 data modify storage test: asset.magic.plate.atk_def set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0AC\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.gravity set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A1\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.heal set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE077\uE0F2\uE0F0",w:16,adv:8}
+data modify storage test: asset.magic.plate.shield set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0AD\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.revive set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A2\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.blast set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A3\uE0F2\uE0F0",w:16,adv:8}
 data modify storage test: asset.magic.plate.range set value {frame:"\uE103\uE0FB\uE0F9\uE0F8",icon:"\uE0A4\uE0F2\uE0F0",w:16,adv:8}
