@@ -1,3 +1,5 @@
 ﻿種類,効果,params,説明
 blood_pact,blood_cost,rate=100,MPの代わりにHPで支払う(最大MP 0・反動なし・MP回復不可)
 blood_pact,stat_scale,from=mp_regene; to=hp_regene; rate=100,MP回復速度の100%ぶんHP回復速度を上げる
+arcane_split,split,,投射の弾が敵かブロックに当たると分裂する
+arcane_split,stat_zero,stat=divergence,反動が自然に減らない(反動の減る速さを0)

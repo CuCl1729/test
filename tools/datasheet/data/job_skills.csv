@@ -12,7 +12,7 @@ mage,wellspring,魔力の泉,3,,1,restore,resource=mp; percent=30; flat=0; coold
 mage,poise,落ち着き,3,mana,1,stat_bonus,hp_max=10,
 mage,cooldown,冷静,6,wellspring,2,burnout_reset,cooldown_sec=90,反動を0にする
 archmage,wisdom,叡智,2,,1,stat_bonus,magic_efficiency=1; mp_max=20,
-archmage,split,分裂弾,3,,2,split,,投射の弾が当たると分裂する
+archmage,split,分裂弾,3,,2,arcane_split,,投射の弾が当たると分裂する。反動が自然に減らなくなる
 archmage,barrier,守りの結界,4,wisdom,2,party_buff,buff_id=guard; stacks=1; radius=8; target=all; cooldown_sec=60,まわりの味方全員に防御を掛ける
 archmage,mastery,魔の極み,6,split,2,stat_bonus,effect_damage=5; mp_max=30,
 blood_mage,blood_pact,血の契約,1,,1,blood_pact,,MPの代わりにHPで魔法を使う

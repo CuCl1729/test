@@ -32,6 +32,17 @@ scoreboard players set @s test.job.split 0
 scoreboard players set @s test.job.blood_rate 0
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.scales set value []
 tag @s remove job_stat_scale
+tag @s remove job_zero.atk
+tag @s remove job_zero.def
+tag @s remove job_zero.hp_max
+tag @s remove job_zero.mp_max
+tag @s remove job_zero.crit_rate
+tag @s remove job_zero.crit_damage
+tag @s remove job_zero.effect_damage
+tag @s remove job_zero.magic_efficiency
+tag @s remove job_zero.divergence
+tag @s remove job_zero.hp_regene
+tag @s remove job_zero.mp_regene
 
 data modify storage test: job_work.recalc_queue set from storage test: asset.job.jobs
 

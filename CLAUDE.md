@@ -306,6 +306,11 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     Reusable both directly from the `職業スキル` sheet and inside `job_passive_effects` composite definitions.
   - `blood_pact` 血の契約 is defined in `job_passive_effects` as `blood_cost` (`rate=100`) + `stat_scale`
     (`from=mp_regene; to=hp_regene; rate=100`).
+  - `stat_zero` (`stat`) tags `job_zero.<stat>` (removed in `recalc_bonus`); `status/compose` / `compose_big` then pin that
+    stat's published value at 0 (`status/zero`), whatever gear, jobs or buffs add. `stat_scale` still reads the value
+    before zeroing.
+  - The 分裂弾 node is the composite `arcane_split` = `split` + `stat_zero` (`stat=divergence`): burnout no longer decays
+    by itself (that decay only runs in real time anyway).
 - **Job skill cooldowns**: any kind's params may hold `cooldown_sec`. `job/skill/cd/check` refuses with あとN秒 (real time,
   `data.<job>.cd.<id>` = game time) or あとNターン (battle: `cd_turn.<job>.<id>` against the player's own turn count
   `test.job.turns`, 10 s = 1 turn, cleared on return). A handler calls `cd/start` only when it succeeded. Kinds `restore`,

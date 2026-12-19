@@ -16,6 +16,8 @@
 #   function test:consumable/heal
 #   function test:status/update
 
+# ユニークスキル(stat_zero)で0に止めたステータス
+$execute if entity @s[tag=job_zero.$(status)] run return run function test:status/zero {status:"$(status)"}
 $execute if data storage test: asset.big_stat.$(status) run return run function test:status/compose_big {status:"$(status)"}
 
 $execute store result score #compose_p_ok test.buff.work run function test:status/passive {status:"$(status)"}

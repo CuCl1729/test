@@ -1006,6 +1006,9 @@ function Check-PassiveParams($tab, $n, $kind, $params) {
       if ([long]$params['rate'] -gt 200000) { Add-Err $tab $n "「params の rate」($($params['rate'])) は 200000 以下にしてください" }
     }
   }
+  if ($kind -ceq 'stat_zero' -and $params.Contains('stat') -and $JobStats -notcontains $params['stat']) {
+    Add-Err $tab $n "種類「stat_zero」の params.stat ($($params['stat'])) は使えるステータスではありません(使えるもの: $($JobStats -join ' / '))"
+  }
   if ($kind -ceq 'blood_cost') {
     if ($params.Contains('rate') -and (Check-Int $tab $n 'params の rate' $params['rate'] 1)) {
       if ([long]$params['rate'] -gt 200000) { Add-Err $tab $n "「params の rate」($($params['rate'])) は 200000 以下にしてください" }

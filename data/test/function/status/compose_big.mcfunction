@@ -11,6 +11,7 @@
 #   function test:consumable/heal
 #   function test:status/compose
 
+$execute if entity @s[tag=job_zero.$(status)] run return run function test:status/zero {status:"$(status)"}
 # 血の契約のあいだ、最大MPは0のまま
 $data modify storage test: compose_work.status set value "$(status)"
 execute if score @s test.job.blood_rate matches 1.. if data storage test: compose_work{status:"mp_max"} run return run function test:status/blood_mp_zero
