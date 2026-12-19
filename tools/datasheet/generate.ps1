@@ -1051,7 +1051,11 @@ foreach ($r in $data.jobs) {
     if ($JobStats -notcontains $k) { Add-Err $tab $n "「成長」の $k は職業で伸ばせるステータスではありません(使えるもの: $($JobStats -join ' / '))"; continue }
     $growth.Add("{stat:`"$k`",amount:$(To-Internal $tab $n '成長' $gp[$k])}")
   }
-  $jobs[$id] = @{ row = $n; desc = (Cell $r '説明'); label = $label; color = $color; coef = $coef; growth = ($growth -join ','); requires = (Parse-Pairs $tab $n '前提' (Cell $r '前提') ';'); conflicts = [System.Collections.Generic.List[string]]@(((Cell $r '競合') -split ';') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }); skills = [ordered]@{} }
+  # 前提: 職業=レベル と research:<研究id> を ; で並べる(研究は「研究」タブを読んだあとで確かめる)
+  $reqParts = @(((Cell $r '前提') -split ';') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
+  $reqRes = @($reqParts | Where-Object { $_ -like 'research:*' } | ForEach-Object { $_.Substring(9).Trim() })
+  $reqJobText = (@($reqParts | Where-Object { $_ -notlike 'research:*' }) -join ';')
+  $jobs[$id] = @{ row = $n; desc = (Cell $r '説明'); label = $label; color = $color; coef = $coef; growth = ($growth -join ','); requires = (Parse-Pairs $tab $n '前提' $reqJobText ';'); research = $reqRes; conflicts = [System.Collections.Generic.List[string]]@(((Cell $r '競合') -split ';') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }); skills = [ordered]@{} }
 }
 foreach ($jid in $jobs.Keys) {
   foreach ($k in $jobs[$jid].requires.Keys) {
@@ -1150,7 +1154,7 @@ foreach ($jid in $jobs.Keys) {
   }
   $req = @($j.requires.Keys | ForEach-Object { "{job:`"$_`",level:$($j.requires[$_])}" }) -join ','
   $cf = @($j.conflicts | ForEach-Object { '"' + $_ + '"' }) -join ','
-  $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],exp_coefficient:$($j.coef),growth:[$($j.growth)],conflicts:[$cf],skills:[$($sk -join ',')]$(Desc-Field $j.desc)}")
+  $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],research:[$(@($j.research | ForEach-Object { '{id:"' + $_ + '"}' }) -join ',')],exp_coefficient:$($j.coef),growth:[$($j.growth)],conflicts:[$cf],skills:[$($sk -join ',')]$(Desc-Field $j.desc)}")
 }
 
 # ---------------------------------------------------------------- 魔法の数値(要素ごとのコストと、要素の関数に渡す params)
@@ -2820,6 +2824,8 @@ foreach ($r in $data.researches) {
   $researchDecls.Add("data modify storage test: asset.research.$id set value {id:`"$id`",name:`"$(Esc $name)`",icon:`"$icon`",cost:$cost,pre:$(Snbt-Strs $pre),scans:$(Snbt-Strs $sc),knowledge:$($k.snbt),unlock:[$($unl -join ',')]$(Desc-Field (Cell $r '説明'))}")
   $researchDecls.Add("data modify storage test: asset.research_ids append value `"$id`"")
 }
+# 職業の前提に書いた研究があるか
+foreach ($jid in $jobs.Keys) { foreach ($q in $jobs[$jid].research) { if (-not $researches.Contains($q)) { Add-Err $Tabs.jobs $jobs[$jid].row "「前提」の研究「$q」が「研究」タブにありません" } } }
 # 前提: あるか、循環していないか(前提が全部決まったものから順に外していき、残ったものが循環)
 foreach ($id in $researches.Keys) { foreach ($p in $researches[$id].pre) { if (-not $researches.Contains($p)) { Add-Err $Tabs.researches 0 "研究「$id」の前提「$p」が「研究」タブにありません" } } }
 $resolved = @{}

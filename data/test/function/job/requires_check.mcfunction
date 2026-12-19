@@ -16,6 +16,11 @@ $data modify storage test: job_work.requires_queue set from storage test: asset.
 
 function test:job/requires_check_loop
 
+# 前提の研究(asset.job.jobs[id].research の各{id})が全部済んでいるか
+data remove storage test: job_work.research_queue
+$data modify storage test: job_work.research_queue set from storage test: asset.job.jobs[{id:"$(id)"}].research
+function test:job/research_check_loop
+
 # 競合する職業を解放していれば解放できない(#job_conflict test.job.work を 1 にする)
 scoreboard players set #job_conflict test.job.work 0
 $data modify storage test: job_work.conflict_queue set from storage test: asset.job.jobs[{id:"$(id)"}].conflicts

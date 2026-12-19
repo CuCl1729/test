@@ -335,6 +335,9 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `reset_do` → `job/reset/run {job}`. `run` empties that job's `skills`, sets `skill_point` to level − 1 (the total
     ever earned, never derived from current costs), drops that job's `skill_order` entries, then `refresh_bonus` and
     `bundle/rebuild`.
+  - A job's 前提 may list researches as `research:<id>` next to `warrior=5` (`asset.job.jobs[].research = [{id}]`):
+    `job/requires_check` also needs each `test.research.done.<id>` (`research_check_loop`), and the locked button's tooltip
+    shows 研究: <名前> green or red (`job/ui/research_line`). 大魔導士 and 血魔術師 need `archmage_study` / `blood_study`.
   - Jobs with a 競合 (`conflicts`, symmetric) can't both be unlocked (`job/requires_check`; tooltip 競合: <名前>). 職業を手放す
     (`job/ui/abandon_ask` → `job/abandon/run`) removes the job's level, exp, skills and points and locks it again; refused
     while another unlocked job requires it.

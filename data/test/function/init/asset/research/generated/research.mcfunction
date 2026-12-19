@@ -86,3 +86,7 @@ data modify storage test: asset.research.magic_homing set value {id:"magic_homin
 data modify storage test: asset.research_ids append value "magic_homing"
 data modify storage test: asset.research.magic_periodic set value {id:"magic_periodic",name:"一定間隔",icon:"repeater",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"periodic",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_periodic"
+data modify storage test: asset.research.archmage_study set value {id:"archmage_study",name:"大魔導の研究",icon:"amethyst_shard",cost:2,pre:["magic_projectile"],scans:[],knowledge:[{el:"water",label:"水",n:5},{el:"fire",label:"火",n:5}],unlock:[],desc:"大魔導士になれるようになる"}
+data modify storage test: asset.research_ids append value "archmage_study"
+data modify storage test: asset.research.blood_study set value {id:"blood_study",name:"血の魔術の研究",icon:"nether_wart",cost:2,pre:["magic_heal"],scans:["goblin"],knowledge:[{el:"wood",label:"木",n:5},{el:"physics",label:"物理",n:5}],unlock:[],desc:"血魔術師になれるようになる"}
+data modify storage test: asset.research_ids append value "blood_study"

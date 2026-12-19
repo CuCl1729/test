@@ -276,7 +276,7 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 
 ### 職業(列: `id` / `名前` / `色` / `前提` / `経験値係数` / `成長` / `説明` / `競合`)
 
-- **前提**: 解放の条件。`warrior=5; …`(職業のid=レベル)
+- **前提**: 解放の条件。`warrior=5; …`(職業のid=レベル)。研究も `research:<研究のid>` で並べられます(例: `mage=5; research:archmage_study`)
 - **経験値係数**: 次のレベルまでの経験値 = レベル² × 係数(1以上)
 - **成長**: 1レベルごとの伸び。`atk=2; def=0.05`(表示の単位)。使えるのは `atk` / `def` / `hp_max` / `mp_max` / `crit_rate` /
   `crit_damage` / `effect_damage` / `magic_efficiency` / `divergence` / `hp_regene` / `mp_regene`
