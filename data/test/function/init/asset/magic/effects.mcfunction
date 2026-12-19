@@ -33,6 +33,7 @@ data modify storage test: asset.magic.effects append value {id:"atk_mp",label:"M
 data modify storage test: asset.magic.effects append value {id:"atk_def",label:"防御威力上昇",color:"gray",icon:"\uE0AC",kind:"effect",item:"iron_nugget",max:4,category:"attack",folder:"status",conflict:"power",stat:"def"}
 data modify storage test: asset.magic.effects append value {id:"gravity",label:"重力",color:"gray",icon:"\uE0A1",kind:"effect",item:"feather",max:2,category:"attack",requires_type:"projectile",folder:"effect"}
 data modify storage test: asset.magic.effects append value {id:"heal",label:"回復",color:"white",icon:"\uE077",kind:"effect",item:"ghast_tear",max:2,category:"support",folder:"effect",name:{italic:0b,color:"white",text:"Heal"}}
+data modify storage test: asset.magic.effects append value {id:"arc",label:"連鎖",color:"yellow",icon:"\uE0AE",kind:"mod",item:"lightning_rod",max:1,category:"attack",requires_type:"projectile",folder:"effect",name:{italic:0b,color:"yellow",text:"Chain"}}
 data modify storage test: asset.magic.effects append value {id:"shield",label:"シールド",color:"white",icon:"\uE0AD",kind:"effect",item:"shield",max:2,category:"support",folder:"effect",name:{italic:0b,color:"white",text:"Shield"}}
 # 蘇生: 範囲と組み合わせたときだけ使える(倒れた味方を起こす。自分にかけても意味が無いため)
 data modify storage test: asset.magic.effects append value {id:"revive",label:"蘇生",color:"green",icon:"\uE0A2",kind:"effect",item:"totem_of_undying",max:2,category:"support",requires_type:"aoe",folder:"effect",name:{italic:0b,color:"green",text:"Revival"}}

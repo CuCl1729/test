@@ -49,6 +49,13 @@ execute if data storage test: loot.item.components.minecraft:custom_data.test.pr
 execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.projectile.speed"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
 
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"連鎖:"}]
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.arc.count"}
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append value {italic:0b,color:gray,text:"回 "}
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.arc.rate"}
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append value {italic:0b,color:gray,text:"%"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"重力:"}]
 execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.projectile.gravity"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text

@@ -48,5 +48,7 @@ execute if data storage test: magic_buff.debuff[0] run data modify storage test:
 execute if data storage test: magic_buff.debuff[0] as @e[tag=battle_target,scores={test.status.alive=1}] if score @s test.battle.id = #target_battle test.battle.id run function test:buff/apply_list
 # 分裂弾(大魔導士): ランダムな敵へ追加で当てる
 execute if score @s test.job.split matches 1.. run function test:battle/action/skill_cast/split_hits
+# 連鎖: まだ当たっていない敵へ跳ねる
+execute if data storage test: magic.player.arc run function test:battle/action/skill_cast/arc_hits
 function test:buff/from/end
 tag @e remove ench_extra

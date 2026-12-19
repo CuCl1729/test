@@ -161,6 +161,9 @@ execute as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25
 # 分裂弾: 当たった敵を先に覚えておく(当たりの処理で倒れても分かれる)
 execute if score #hit_entity test.temporary matches 1 if function test:projectile/split/can as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] unless score @s test.magic.eid = #proj_skip test.temporary positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run tag @s add split_hit
 
+# 連鎖: 当たった敵を先に覚えておく(当たりの処理で倒れても跳ね先から外す)
+execute if score #hit_entity test.temporary matches 1 if data entity @s data.arc as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] unless score @s test.magic.eid = #proj_skip test.temporary positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run tag @s add arc_hit
+
 # 武器弾なら、HP対象と同じ二重AABBで乱入用マーカーにも接触させる。マーカーはダメージ対象ではないので
 # magic/hitは呼ばない(下のHP判定がhp=0のマーカーを自然に除外する)が、接触自体は旧剣AoEと同じく
 # 通常のhit_entityとして扱う
@@ -174,6 +177,7 @@ execute if score #hit_entity test.temporary matches 1 run function test:projecti
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 run function test:projectile/prepare_buff
 # 当てるのは命中判定と同じ「HPを持つプレイヤー以外」だけ(自分や味方、HP表示の文字やアイテムには当てない)
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 0 as @e[type=!player,tag=!projectile,scores={test.status.alive=1},dx=-0.25,dy=-0.25,dz=-0.25] unless score @s test.magic.eid = #proj_skip test.temporary positioned ~-1 ~-1 ~-1 if entity @s[dx=0.25,dy=0.25,dz=0.25] run function test:magic/hit
+execute if entity @e[tag=arc_hit,limit=1] if function test:magic/arc/jump run return 1
 execute if entity @e[tag=split_hit,limit=1] run return run function test:projectile/split/entity
 execute if score #hit_entity test.temporary matches 1 if score #event_result test.temporary matches 2 run return run function test:projectile/kill
 

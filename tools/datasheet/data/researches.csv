@@ -36,3 +36,4 @@ magic_homing,追尾,ender_eye,1,,,,magic:homing,
 magic_periodic,一定間隔,repeater,1,,,,magic:periodic,
 archmage_study,大魔導の研究,amethyst_shard,2,magic_projectile,,water=5; fire=5,,大魔導士になれるようになる
 blood_study,血の魔術の研究,nether_wart,2,magic_heal,goblin,wood=5; physics=5,,血魔術師になれるようになる
+magic_arc,連鎖,lightning_rod,1,,,,magic:arc,

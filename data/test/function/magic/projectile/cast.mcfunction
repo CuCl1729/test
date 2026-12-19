@@ -61,6 +61,9 @@ execute if data storage test: chain_work{peek:{link:"on_recast"}} run data modif
 execute if data storage test: magic.player.homing run data modify storage test: status.data.homing set from storage test: magic.player.homing
 execute if data storage test: magic.player.homing unless score @s test.magic.manual_launch matches 1 run data modify storage test: status.data.homing.delay_ticks set value 0
 
+# 連鎖: 跳ねる回数・距離・ダメージの%を弾に運ばせる(test:magic/arc/jump)
+execute if data storage test: magic.player.arc run data modify storage test: status.data.arc set from storage test: magic.player.arc
+
 execute if data storage test: magic.player{device_radial:1b} run data modify storage test: status.radial set value 1b
 # 狙いを付けて撃つ(設置物の追尾)。向きは呼び出し元が execute facing で決めている
 execute if data storage test: magic.player{aimed:1b} run data modify storage test: status.aimed set value 1b

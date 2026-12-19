@@ -92,3 +92,5 @@ data modify storage test: asset.research.archmage_study set value {id:"archmage_
 data modify storage test: asset.research_ids append value "archmage_study"
 data modify storage test: asset.research.blood_study set value {id:"blood_study",name:"血の魔術の研究",icon:"nether_wart",cost:2,pre:["magic_heal"],scans:["goblin"],knowledge:[{el:"wood",label:"木",n:5},{el:"physics",label:"物理",n:5}],unlock:[],desc:"血魔術師になれるようになる"}
 data modify storage test: asset.research_ids append value "blood_study"
+data modify storage test: asset.research.magic_arc set value {id:"magic_arc",name:"連鎖",icon:"lightning_rod",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"arc",path:"magic.known"}]}
+data modify storage test: asset.research_ids append value "magic_arc"

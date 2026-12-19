@@ -30,3 +30,4 @@ blast,60,power=120; lift=80,まわりを吹き飛ばす。範囲のみ
 continuous,150,period=20; duration=10; mp_per_second=40,出し続ける。投射はビーム、範囲は場になる
 homing,80,radius=16; turn=180; delay_ticks=10,弾が近くの敵を追う
 periodic,60,interval=2; count=5,決まった間隔で次の段をくり返す
+arc,100,count=2; radius=8; rate=70,弾が当たると、まだ当たっていない近くの敵へ跳ねる

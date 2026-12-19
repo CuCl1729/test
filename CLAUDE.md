@@ -467,6 +467,14 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     Fields and auto beams emitted from a beam tip instead remain at that emission point for their own lifetime.
   - Fields use the buff source ledger (`buff/apply_source` / `remove_source`). Each field has its own contribution
     key; normal casts and other fields keep independent stacks and timers. Leaving a field removes only its key.
+- **連鎖 `arc`** (an effect, kind 修飾, `requires_type` projectile; the beam rows of 組み合わせ forbid it). `magic/projectile/cast`
+  puts `magic.player.arc = {count, radius, rate}` on the shot as `data.arc`. When it hits an enemy, `move_body` tags the
+  enemy `arc_hit`, and `magic/arc/jump` records its serial in `data.arc.hit`, makes it `test.magic.skip`, and, while
+  `count` ≥ 1, turns to the nearest living enemy within `radius` that is not in `data.arc.hit` and not in battle. It then
+  lowers `count`, scales the six element damages to `rate` % (`magic/arc/scale`), resets `test.time` and moves a homing
+  lock to it; the shot is not removed. Otherwise the shot goes on as before (split, burst or pierce). Turn-based,
+  `skill_cast/apply_projectile` → `arc_hits` jumps `count` times to the nearest living unhit enemy of the same battle,
+  with `#damage` scaled the same way.
 - **Shared actions** use `action/cast` for magic and weapon profiles. Special materials and `kind:magic` job skills
   refer to sheet-defined action recipes. Job skill acquisition spends job SP; casting spends the recipe's MP.
   `magic/battle_allowed` rejects real-time-only compiled effects before battle payment.

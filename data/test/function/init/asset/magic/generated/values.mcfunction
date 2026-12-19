@@ -35,3 +35,4 @@ data modify storage test: asset.magic.effects[{id:"blast"}] merge value {cost:60
 data modify storage test: asset.magic.types[{id:"continuous"}] merge value {cost:150,params:{period:20,duration:10,mp_per_second:40},desc:"出し続ける。投射はビーム、範囲は場になる"}
 data modify storage test: asset.magic.types[{id:"homing"}] merge value {cost:80,params:{radius:16,turn:180,delay_ticks:10},desc:"弾が近くの敵を追う"}
 data modify storage test: asset.magic.types[{id:"periodic"}] merge value {cost:60,params:{interval:2,count:5},desc:"決まった間隔で次の段をくり返す"}
+data modify storage test: asset.magic.effects[{id:"arc"}] merge value {cost:100,params:{count:2,radius:8,rate:70},desc:"弾が当たると、まだ当たっていない近くの敵へ跳ねる"}

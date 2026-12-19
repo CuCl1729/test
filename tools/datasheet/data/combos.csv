@@ -6,10 +6,10 @@ nova,段,aoe,continuous; homing; projectile; self; place,any,nova,前払い,,範
 self_cast,段,self,continuous; homing; projectile; aoe; place,any,self,前払い,,自己
 device,段,place,continuous; homing; projectile; self; aoe,player,device,前払い,,設置
 device_at,段,place,continuous; homing; projectile; self; aoe,source,device_at,前払い,,設置
-beam,段,continuous; projectile,homing; aoe; self; place,player,beam,維持,endpoint_aoe=0,ビーム(押している間)
-beam_aoe,段,continuous; projectile; aoe,homing; self; place,player,beam,維持,endpoint_aoe=1,ビーム(押している間・行き止まりで範囲)
-beam_auto,段,continuous; projectile,aoe; self; place,source,beam_auto,前払い,endpoint_aoe=0,自動ビーム
-beam_auto_aoe,段,continuous; projectile; aoe,self; place,source,beam_auto,前払い,endpoint_aoe=1,自動ビーム(行き止まりで範囲)
+beam,段,continuous; projectile,homing; arc; aoe; self; place,player,beam,維持,endpoint_aoe=0,ビーム(押している間)
+beam_aoe,段,continuous; projectile; aoe,homing; arc; self; place,player,beam,維持,endpoint_aoe=1,ビーム(押している間・行き止まりで範囲)
+beam_auto,段,continuous; projectile,arc; aoe; self; place,source,beam_auto,前払い,endpoint_aoe=0,自動ビーム
+beam_auto_aoe,段,continuous; projectile; aoe,arc; self; place,source,beam_auto,前払い,endpoint_aoe=1,自動ビーム(行き止まりで範囲)
 field,段,continuous; aoe,homing; projectile; self; place,any,field,前払い,,継続する場
 self_sustain,段,continuous; self,homing; projectile; aoe; place,any,self_sustain,前払い,,自己持続
 periodic_device,つなぎ,periodic; place,projectile; self,any,emit,前払い,,設置物から一定間隔
