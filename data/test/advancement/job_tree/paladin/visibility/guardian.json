@@ -1,0 +1,6 @@
+{
+  "parent": "test:job_tree/paladin/skills/guardian",
+  "criteria": {
+    "visible": {"trigger": "minecraft:impossible"}
+  }
+}

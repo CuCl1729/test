@@ -239,6 +239,11 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.status.shield.hi dummy
  scoreboard objectives add test.status.shield.lo dummy
  scoreboard objectives add test.shield.time dummy
+ # 聖騎士の加護: 受けている上がり分と、掛ける人の値
+ scoreboard objectives add test.aura.crit_damage dummy
+ scoreboard objectives add test.aura.effect_damage dummy
+ scoreboard objectives add test.aura.give.crit_damage dummy
+ scoreboard objectives add test.aura.give.effect_damage dummy
  
  scoreboard objectives add test.status.crit_rate dummy
  scoreboard objectives add test.status.crit_damage dummy

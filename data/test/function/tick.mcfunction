@@ -98,6 +98,8 @@ execute as @e[type=armor_stand,tag=magic_sustain] at @s run function test:magic/
 scoreboard players add #clock test.time 1
 execute if score #clock test.time matches 20.. run scoreboard players set #clock test.time 0
 execute if score #clock test.time matches 0 run function test:buff/tick_second_all
+# 聖騎士の加護(シールドに応じた会心ダメージ・神秘)
+execute if score #clock test.time matches 0 as @a at @s run function test:shield/aura with storage test: asset.config
 execute if score #clock test.time matches 0 run function test:init/axis
 execute if score #clock test.time matches 0 run function test:boss/bar_gc
 # 鉱山のリセット(誰もいない鉱山に最初の1人が入ったら元に戻す)

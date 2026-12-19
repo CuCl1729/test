@@ -1,2 +1,3 @@
 ﻿id,段,要素,params,MPコスト,次のつなぎ,つなぎparams,つなぎMPコスト
 core_cone,1,aoe,aoe.shape=cone; aoe.half_angle=45,20,,,
+paladin_aegis,1,aoe;shield,shield.ref=def; shield.percent=150; shield.flat=0,,,,

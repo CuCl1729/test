@@ -1,0 +1,14 @@
+{
+  "parent": "test:job_tree/paladin/skills/smite",
+  "display": {
+    "icon": {"id": "minecraft:enchanted_book"},
+    "title": {"text": "守りの光"},
+    "description": {"text": "必要レベル 4 / 消費SP 2 / 前提: 聖なる一撃 / 魔法: 範囲→シールド"},
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "learned": {"trigger": "minecraft:impossible"}
+  }
+}

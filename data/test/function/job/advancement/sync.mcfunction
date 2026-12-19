@@ -34,8 +34,13 @@ execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.da
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{resurrection:1b} run advancement revoke @s only test:job_tree/paladin/skills/resurrection
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{vigor:1b} run advancement grant @s only test:job_tree/paladin/skills/vigor
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{vigor:1b} run advancement revoke @s only test:job_tree/paladin/skills/vigor
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{aegis:1b} run advancement grant @s only test:job_tree/paladin/skills/aegis
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{aegis:1b} run advancement revoke @s only test:job_tree/paladin/skills/aegis
+execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{guardian:1b} run advancement grant @s only test:job_tree/paladin/skills/guardian
+execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{guardian:1b} run advancement revoke @s only test:job_tree/paladin/skills/guardian
 advancement grant @s only test:job_tree/paladin/visibility/resurrection
 advancement grant @s only test:job_tree/paladin/visibility/vigor
+advancement grant @s only test:job_tree/paladin/visibility/guardian
 # 職業「mage」
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.mage run advancement grant @s only test:job_tree/mage/root
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.mage run advancement revoke @s only test:job_tree/mage/root

@@ -23,3 +23,5 @@ berserker,reckless,捨て身,1,,1,reckless,,防御を0にし、その2倍を攻�
 berserker,fury,憤怒,2,,1,stat_bonus,atk=10,
 berserker,bloodlust,血の渇き,3,reckless,1,stat_bonus,crit_damage=10,
 berserker,rampage,乱撃,5,fury,2,damage_cone,angle=90; multiplier=220; mp_cost=20; reach=4,前方の広い範囲をまとめて斬る
+paladin,aegis,守りの光,4,smite,2,magic,recipe=paladin_aegis,まわりの味方に防御力のぶんシールドを張る
+paladin,guardian,守護の加護,6,aegis,2,shield_aura,crit_damage=30; effect_damage=30,シールドを持つ味方の会心ダメージと神秘を上げる

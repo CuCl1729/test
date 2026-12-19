@@ -14,6 +14,7 @@
 #   function test:damage/pre_magic
 #   function test:magic/pay
 #   function test:magic/prepare_damage
+#   function test:shield/aura_set
 
 execute unless entity @s[type=player] run return 0
 execute if function test:status/ui_in_hand run return 0

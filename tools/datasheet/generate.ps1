@@ -1009,6 +1009,13 @@ function Check-PassiveParams($tab, $n, $kind, $params) {
   if ($kind -ceq 'stat_zero' -and $params.Contains('stat') -and $JobStats -notcontains $params['stat']) {
     Add-Err $tab $n "種類「stat_zero」の params.stat ($($params['stat'])) は使えるステータスではありません(使えるもの: $($JobStats -join ' / '))"
   }
+  if ($kind -ceq 'shield_aura') {
+    foreach ($sk in @('crit_damage','effect_damage')) {
+      if ($params.Contains($sk) -and (Check-Int $tab $n "params の $sk" $params[$sk] 0)) {
+        if ([long]$params[$sk] -gt 100000) { Add-Err $tab $n "「params の $sk」($($params[$sk])) は 100000 以下にしてください" }
+      }
+    }
+  }
   if ($kind -ceq 'blood_cost') {
     if ($params.Contains('rate') -and (Check-Int $tab $n 'params の rate' $params['rate'] 1)) {
       if ([long]$params['rate'] -gt 200000) { Add-Err $tab $n "「params の rate」($($params['rate'])) は 200000 以下にしてください" }
@@ -1954,7 +1961,7 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
   enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
-  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0; shield_cap = 1
+  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0; shield_cap = 1; aura_radius = 1; aura_cap = 1
   enemy_drop_per_level = 0; equip_rare5_per_level = 0; equip_rare5_max = 0; equip_rare4_base = 0; equip_rare4_per_level = 0; equip_rare45_max = 0 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }

@@ -320,6 +320,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     by itself (that decay only runs in real time anyway).
   - 狂戦士 `berserker` (warrior Lv5, conflicts with paladin): its 捨て身 is the composite `reckless` = `stat_zero`
     (`stat=def`) + `stat_scale` (`from=def; to=atk; rate=200`).
+  - `shield_aura` (`crit_damage`, `effect_damage`: display-unit integers) tags `job_aura` and sets
+    `test.aura.give.<stat>` (×100). Every second `tick` runs `shield/aura` on each player: the givers are the same battle's
+    players in turn-based battle, else those not in battle within `asset.config.aura_radius`, self included, the largest
+    value wins. `test.aura.<stat>` = give × min(shield ÷ max HP, `aura_cap` %), and a changed one is rebuilt
+    (`status/refresh`). `status/passive` adds it to P for the stats in `asset.aura_stat` (not to P_base, so `stat_scale`
+    never reads it). The 聖騎士's 守護の加護 `guardian` is this; its 守りの光 `aegis` is `kind:magic` with the recipe
+    `paladin_aegis` (範囲 + シールド, `shield.ref=def`).
 - **Job skill cooldowns**: any kind's params may hold `cooldown_sec`. `job/skill/cd/check` refuses with あとN秒 (real time,
   `data.<job>.cd.<id>` = game time) or あとNターン (battle: `cd_turn.<job>.<id>` against the player's own turn count
   `test.job.turns`, 10 s = 1 turn, cleared on return). A handler calls `cd/start` only when it succeeded. Kinds `restore`,
@@ -555,7 +562,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     whole on every run, so they never go stale.
   - Registries that keep their structure hand-written and only get numbers merged in from the sheet:
     `init/asset/magic/{types,effects}` (+ `magic/generated/values`), `init/asset/buff/buffs`
-    (+ `buff/generated/values`). Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*,enemy_drop_per_level,equip_rare*,flee_grace,shield_cap}`.
+    (+ `buff/generated/values`). Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*,enemy_drop_per_level,equip_rare*,flee_grace,shield_cap,aura_radius,aura_cap}`.
     Player base stats are set by `init/asset/status/generated/base` (from `vanilla` on first join, and for
     everyone online on every `/reload`).
   - The script validates everything before writing anything:

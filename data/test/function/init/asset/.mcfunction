@@ -30,6 +30,8 @@ function test:init/asset/buff/generated/values
 
 # プレイヤーレベルによる共通の成長(「プレイヤー初期値」タブの「レベル成長」)
 function test:init/asset/status/generated/growth
+# 聖騎士の加護(test:shield/aura)が上げるステータス
+data modify storage test: asset.aura_stat set value {crit_damage:1b,effect_damage:1b}
 
 function test:init/asset/job/
 

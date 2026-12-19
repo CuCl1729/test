@@ -32,6 +32,9 @@ scoreboard players set @s test.job.split 0
 scoreboard players set @s test.job.blood_rate 0
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.scales set value []
 tag @s remove job_stat_scale
+scoreboard players set @s test.aura.give.crit_damage 0
+scoreboard players set @s test.aura.give.effect_damage 0
+tag @s remove job_aura
 tag @s remove job_zero.atk
 tag @s remove job_zero.def
 tag @s remove job_zero.hp_max

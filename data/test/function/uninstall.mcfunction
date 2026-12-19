@@ -104,6 +104,10 @@ scoreboard objectives remove test.def.coefficient
  scoreboard objectives remove test.status.shield.hi
  scoreboard objectives remove test.status.shield.lo
  scoreboard objectives remove test.shield.time
+ scoreboard objectives remove test.aura.crit_damage
+ scoreboard objectives remove test.aura.effect_damage
+ scoreboard objectives remove test.aura.give.crit_damage
+ scoreboard objectives remove test.aura.give.effect_damage
  scoreboard objectives remove test.hp_display.cur.hi
  scoreboard objectives remove test.hp_display.cur.lo
  scoreboard objectives remove test.hp_display.max.hi

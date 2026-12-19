@@ -4,6 +4,7 @@
 # shortcut: #hp_m が内部で1億以上のときは上の桁(hi)どうしの近似(誤差は最大で1%ほど)。正確な割合が要るようになったら桁を分けて割る
 # @within
 #   function test:consumable/heal
+#   function test:shield/aura
 #   function test:status/hp_ratio
 #   function test:ui/hud/frame_level
 #   function test:ui/hud/render_gauge
