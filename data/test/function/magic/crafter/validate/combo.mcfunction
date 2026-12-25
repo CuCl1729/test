@@ -3,7 +3,7 @@
 # 入力: storage test: registry_work.combo.type_flags (使われたタイプidのバイトフラグ)
 #       #delivery_count test.temporary (デリバリタイプの個数)
 # 出力: #combo_invalid test.temporary (0=成立 1=不正)
-# ルールはレジストリ(test:init/asset/magic/types)のデータ駆動なので、タイプを増やしても無改修
+# ルールはレジストリ(test:init/asset/magic/generated/elements)のデータ駆動なので、タイプを増やしても無改修
 # @within
 #   function test:battle/ui/skill/minecart_resolve
 #   function test:battle/ui/skill_type/confirm

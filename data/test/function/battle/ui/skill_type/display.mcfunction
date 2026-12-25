@@ -1,6 +1,6 @@
 #> test:battle/ui/skill_type/display
 # 現在の選択状態を表示し直す(トグルの度に呼ばれる)
-# レジストリ(test:init/asset/magic/types)を走査するので、タイプを増やしてもここは無改修
+# レジストリ(test:init/asset/magic/generated/elements)を走査するので、タイプを増やしてもここは無改修
 # @context タイプ選択中のプレイヤー(チャット式)
 # @within
 #   function test:battle/ui/skill/resolve

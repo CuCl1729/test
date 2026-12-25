@@ -1,0 +1,33 @@
+﻿id,名前,種類,色,アイコン,アイテム,置き場所,系統,最大,組める系統,併用不可,前の段,必要な形,競合グループ,ステータス,ターン制,弾の処理,品名,品名の色,バフ
+self,自己,form,aqua,E094,glass_bottle,type,delivery,,support,aoe,,,,,,,Self,white,
+projectile,投射,form,gold,E095,snowball,type,delivery,,attack,,,,,,,,Ball,,
+aoe,範囲,form,light_purple,E096,tnt,type,modifier,,attack; support; modifier,self,,,,,,hit_entity; hit_block; expire,Nova,light_purple,
+place,設置,form,yellow,E097,lodestone,type,delivery,,,,,,,,不可,,Trap,yellow,
+on_land,着弾で,link,gray,E09A,arrow,type,link,,,,projectile; beam,,,,不可,hit_entity; hit_block; expire,,,
+on_recast,再使用で,link,gray,E09B,lever,type,link,,,,place; projectile,,,,不可,,,,
+on_touch,接触で,link,gray,E09C,tripwire_hook,type,link,,,,place; projectile,,,,不可,,,,
+on_timer,時間で,link,gray,E09D,clock,type,link,,,,place; projectile; self; aoe,,,,不可,,,,
+continuous,継続,mod,blue,E098,soul_lantern,type,modifier,,attack; support; modifier,,,,,,不可,,Stream,blue,
+homing,追尾,mod,dark_aqua,E099,ender_eye,type,modifier,,attack; modifier,,,,,,不可,,Seeker,dark_aqua,
+periodic,一定間隔,link,gray,E09E,repeater,type,link,,,,place; projectile; beam; self; self_sustain; field,,,,不可,,,,
+fire,火炎,effect,red,E021,fire_charge,effect,attack,2,,,,,,,,,Fire,red,
+water,水流,effect,aqua,E022,water_bucket,effect,attack,2,,,,,,,,,Water,aqua,
+wood,樹木,effect,green,E023,oak_sapling,effect,attack,2,,,,,,,,,Wood,green,
+metal,金属,effect,gray,E024,iron_ingot,effect,attack,2,,,,,,,,,Metal,gray,
+earth,大地,effect,gold,E025,clay_ball,effect,attack,2,,,,,,,,,Earth,gold,
+atk,威力上昇,effect,gold,E0A0,redstone,status,attack,4,,,,,power,atk,,,,,
+atk_hp,HP威力上昇,effect,red,E0AA,red_dye,status,attack,4,,,,,power,hp_max,,,,,
+atk_mp,MP威力上昇,effect,aqua,E0AB,lapis_lazuli,status,attack,4,,,,,power,mp_max,,,,,
+atk_def,防御威力上昇,effect,gray,E0AC,iron_nugget,status,attack,4,,,,,power,def,,,,,
+gravity,重力,effect,gray,E0A1,feather,effect,attack,2,,,,projectile,,,,,,,
+heal,回復,effect,white,E077,ghast_tear,effect,support,2,,,,,,,,,Heal,white,
+arc,連鎖,mod,yellow,E0AE,lightning_rod,effect,attack,1,,,,projectile,,,,,Chain,yellow,
+shield,シールド,effect,white,E0AD,shield,effect,support,2,,,,,,,,,Shield,white,
+revive,蘇生,effect,green,E0A2,totem_of_undying,effect,support,2,,,,aoe,,,,,Revival,green,
+blast,爆風,effect,white,E0A3,wind_charge,effect,attack,1,,,,aoe,,,不可,,Blast,white,
+range,範囲拡大,effect,light_purple,E0A4,ender_pearl,status,modifier,4,,,,,,,,,,,
+atk_up,攻撃力上昇,effect,gold,E0A5,blaze_rod,effect,support,4,,,,,,,,,Might,gold,atk_up
+poison,毒,effect,dark_green,E0A6,spider_eye,effect,attack,4,,,,,,,,,Venom,dark_green,poison
+speed_up,加速,effect,aqua,E0A7,sugar,effect,support,4,,,,,,,不可,,Swift,aqua,speed_up
+jump_up,跳躍,effect,green,E0A8,rabbit_foot,effect,support,4,,,,,,,不可,,Leap,green,jump_up
+dash,ダッシュ,effect,aqua,E0A9,phantom_membrane,effect,support,2,,,,self,,,不可,,Dash,aqua,

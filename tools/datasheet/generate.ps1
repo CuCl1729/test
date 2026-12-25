@@ -36,6 +36,7 @@ $Tabs = [ordered]@{
   jobs             = '職業'
   job_skills       = '職業スキル'
   job_passive_effects = 'ユニークスキル効果'
+  magic_elements   = '魔法の要素'
   magic_values     = '魔法の数値'
   combos           = '組み合わせ'
   action_recipes   = '魔法構成'
@@ -217,6 +218,7 @@ $RequiredHeaders = @{
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
   job_passive_effects = @('種類','効果','params')
+  magic_elements   = @('id','名前','種類','色','アイコン','アイテム','置き場所','系統','最大','組める系統','併用不可','前の段','必要な形','競合グループ','ステータス','ターン制','弾の処理','品名','品名の色','バフ')
   magic_values     = @('要素','コスト','params')
   combos           = @('id','適用','必須要素','禁止要素','発生元','挙動','支払い','params','説明')
   action_recipes   = @('id','段','要素','params','MPコスト','次のつなぎ','つなぎparams','つなぎMPコスト')
@@ -360,6 +362,8 @@ function Json-Str([string]$s) { return (ConvertTo-Json -InputObject $s -Compress
 # 任意の「説明」列を、宣言の末尾に足す ,desc:"…"(空なら何も足さない)。Dialog のボタンのポインタの説明になる
 function Desc-Field([string]$d) { if ($d -eq '') { return '' } return ",desc:`"$(Esc $d)`"" }
 
+function Split-Ids([string]$text) { return @($text -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }) }
+function Snbt-Strs($ids) { $q = @(foreach ($i in $ids) { '"' + $i + '"' }) -join ','; return "[$q]" }
 function Check-Id($tab, $row, $col, $value) {
   if ($value -eq '') { Add-Err $tab $row "「$col」が空です"; return $false }
   if ($value -cnotmatch $IdPattern) { Add-Err $tab $row "「$col」($value) は半角英小文字・数字・_ だけで書いてください"; return $false }
@@ -1166,21 +1170,64 @@ foreach ($jid in $jobs.Keys) {
 
 # ---------------------------------------------------------------- 魔法の数値(要素ごとのコストと、要素の関数に渡す params)
 
+# 「魔法の要素」タブ: 要素の一覧。置き場所が type なら asset.magic.types、effect / status なら asset.magic.effects に、表の順で並べる。
+# 要素の関数は asset/magic/<置き場所>/<id>。「バフ」がある要素は関数を持たず、共通の asset/magic/buff を使う
+$MagicForms = @('self', 'projectile', 'aoe', 'place', 'beam', 'field', 'self_sustain')
+$MagicRoles = @{ type = @('delivery', 'modifier', 'link'); effect = @('attack', 'support', 'modifier'); status = @('attack', 'support', 'modifier') }
+$TextColors = @('black','dark_blue','dark_green','dark_aqua','dark_red','dark_purple','gold','gray','dark_gray','blue','green','aqua','red','light_purple','yellow','white')
 $magicReg = [ordered]@{}
-foreach ($list in @('types', 'effects')) {
-  foreach ($m in [regex]::Matches((Read-Fn "init\asset\magic\$list.mcfunction"), 'asset\.magic\.' + $list + ' append value \{id:"([a-z_]+)"[^\r\n]*?folder:"([a-z_]+)"')) {
-    $mid = $m.Groups[1].Value; $folder = $m.Groups[2].Value
-    $body = Read-Fn "asset\magic\$folder\$mid.mcfunction"
-    # role と after(role:"link" のみ)も読む。「組み合わせ」タブの検証で、つなぎの行が
-    # 前に置ける形態の一覧と食い違っていないかを見るために使う
-    $role = ''; $after = @(); $label = $mid
-    $rm = [regex]::Match($m.Value, 'role:"([a-z_]+)"'); if ($rm.Success) { $role = $rm.Groups[1].Value }
-    $lm = [regex]::Match($m.Value, 'label:"([^"]*)"'); if ($lm.Success) { $label = $lm.Groups[1].Value }
-    $am = [regex]::Match($m.Value, 'after:\[([^\]]*)\]')
-    if ($am.Success) { $after = @([regex]::Matches($am.Groups[1].Value, '"([a-z_]+)"') | ForEach-Object { $_.Groups[1].Value }) }
-    $magicReg[$mid] = @{ list = $list; role = $role; after = $after; label = $label; params = @(Macro-Args $body | Where-Object { $_ -ne 'cost' }) }
+$elementDecls = New-Object System.Collections.Generic.List[string]
+$elementRefs = New-Object System.Collections.Generic.List[object]
+foreach ($r in $data.magic_elements) {
+  $tab = $Tabs.magic_elements; $n = $r.__row; $mid = Cell $r 'id'; $folder = Cell $r '置き場所'; $role = Cell $r '系統'; $color = Cell $r '色'
+  if (-not (Check-Id $tab $n 'id' $mid)) { continue }
+  if ($magicReg.Contains($mid)) { Add-Err $tab $n "id「$mid」が重複しています"; continue }
+  if (-not $MagicRoles.ContainsKey($folder)) { Add-Err $tab $n "「置き場所」($folder) は type / effect / status のどれかにしてください"; continue }
+  $label = Cell $r '名前'; $kind = Cell $r '種類'; $icon = Cell $r 'アイコン'; $item = Cell $r 'アイテム'; $buff = Cell $r 'バフ'
+  if ($label -eq '' -or $item -eq '') { Add-Err $tab $n '「名前」と「アイテム」は必須です' }
+  if (@('form', 'mod', 'link', 'effect') -cnotcontains $kind) { Add-Err $tab $n "「種類」($kind) は form / mod / link / effect のどれかにしてください" }
+  if ($MagicRoles[$folder] -cnotcontains $role) { Add-Err $tab $n "「系統」($role) は、置き場所が $folder なら $($MagicRoles[$folder] -join ' / ') のどれかにしてください" }
+  foreach ($c in @($color, (Cell $r '品名の色'))) { if ($c -ne '' -and $TextColors -cnotcontains $c) { Add-Err $tab $n "色「$c」はありません" } }
+  if ($color -eq '') { Add-Err $tab $n '「色」は必須です' }
+  if ($icon -notmatch '^[0-9A-Fa-f]{4}$') { Add-Err $tab $n "「アイコン」($icon) はリソースパックの文字の番号(例: E021)にしてください" }
+  $cats = @(Split-Ids (Cell $r '組める系統')); $conf = @(Split-Ids (Cell $r '併用不可')); $after = @(Split-Ids (Cell $r '前の段')); $events = @(Split-Ids (Cell $r '弾の処理'))
+  foreach ($c in $cats) { if ($MagicRoles.effect -cnotcontains $c) { Add-Err $tab $n "「組める系統」の「$c」は $($MagicRoles.effect -join ' / ') のどれかにしてください" } }
+  foreach ($a in $after) { if ($MagicForms -cnotcontains $a) { Add-Err $tab $n "「前の段」の「$a」は $($MagicForms -join ' / ') のどれかにしてください" } }
+  if (($role -eq 'link') -ne ($after.Count -gt 0)) { Add-Err $tab $n '「前の段」は、つなぎ(系統 link)にだけ必ず書きます' }
+  $s = "id:`"$mid`",label:`"$(Esc $label)`",color:`"$color`",icon:`"\u$icon`",kind:`"$kind`",item:`"$item`""
+  if ($folder -eq 'type') {
+    $list = 'types'
+    foreach ($k in @('最大', '必要な形', '競合グループ', 'ステータス', 'バフ')) { if ((Cell $r $k) -ne '') { Add-Err $tab $n "「$k」は効果(置き場所 effect / status)だけの列です" } }
+    $s += ",role:`"$role`""
+    if ($after.Count) { $s += ",after:$(Snbt-Strs $after)" }
+    $s += ",conflicts:$(Snbt-Strs $conf),effect_categories:$(Snbt-Strs $cats)"
+    foreach ($c in $conf) { $elementRefs.Add(@($n, '併用不可', $c)) }
+    if ($events.Count) {
+      foreach ($ev in $events) { if (-not (Test-Path (Join-Path $fnRoot "projectile\on\$ev\$mid.mcfunction"))) { Add-Err $tab $n "「弾の処理」の $ev には projectile/on/$ev/$mid.mcfunction が必要です" } }
+      $s += ",projectile_events:{$(@($events | ForEach-Object { "$($_):1b" }) -join ',')}"
+    }
+  } else {
+    $list = 'effects'
+    foreach ($k in @('組める系統', '併用不可', '前の段', '弾の処理')) { if ((Cell $r $k) -ne '') { Add-Err $tab $n "「$k」はタイプ(置き場所 type)だけの列です" } }
+    [void](Check-Int $tab $n '最大' (Cell $r '最大') 1)
+    $s += ",max:$(Cell $r '最大'),category:`"$role`""
+    $need = Cell $r '必要な形'; $group = Cell $r '競合グループ'; $stat = Cell $r 'ステータス'
+    if ($need -ne '') { $elementRefs.Add(@($n, '必要な形', $need)); $s += ",requires_type:`"$need`"" }
+    if ($group -ne '') { $s += ",conflict:`"$group`"" }
+    if ($stat -ne '') { if ($BaseStats -cnotcontains $stat) { Add-Err $tab $n "「ステータス」($stat) がありません" }; $s += ",stat:`"$stat`"" }
+    if ($buff -ne '') { if ($BuffIds -cnotcontains $buff) { Add-Err $tab $n "バフ「$buff」が init/asset/buff/buffs にありません" }; $s += ",buff:`"$buff`"" }
   }
+  $turn = Cell $r 'ターン制'
+  if ($turn -eq '不可') { $s += ',battle:0b' } elseif ($turn -ne '') { Add-Err $tab $n "「ターン制」($turn) は 不可 か空にしてください" }
+  $iname = Cell $r '品名'
+  if ($iname -ne '') { $ic = Cell $r '品名の色'; if ($ic -ne '') { $ic = "color:`"$ic`"," }; $s += ",name:{italic:0b,$($ic)text:`"$(Esc $iname)`"}" }
+  $elementDecls.Add("data modify storage test: asset.magic.$list append value {$s,folder:`"$folder`"}")
+  $rel = if ($buff -ne '') { 'asset\magic\buff.mcfunction' } else { "asset\magic\$folder\$mid.mcfunction" }
+  $params = @()
+  if (Test-Path (Join-Path $fnRoot $rel)) { $params = @(Macro-Args (Read-Fn $rel) | Where-Object { $_ -ne 'cost' -and $_ -ne 'buff' }) } else { Add-Err $tab $n "要素「$mid」の関数 $($rel -replace '\\', '/') がありません(バフを付けるだけなら「バフ」を書きます)" }
+  $magicReg[$mid] = @{ list = $list; role = $(if ($folder -eq 'type') { $role } else { '' }); after = $after; label = $label; params = $params }
 }
+foreach ($x in $elementRefs) { if (-not $magicReg.Contains($x[2]) -or $magicReg[$x[2]].list -ne 'types') { Add-Err $Tabs.magic_elements $x[0] "「$($x[1])」のタイプ「$($x[2])」がありません" } }
 # 時間に関わる要素の params の下限。0以下だと壊れるものは1以上、0でも意味が通るものは0以上。
 #   period/interval: 0 だと進まない / duration: 0 だと出た瞬間に消える / count: 0 だと一度も起きない
 #   max_alive: 0 だと1つも出せない / mp_per_second: 0 は「無料」として意味がある
@@ -1211,7 +1258,7 @@ $magicValueParams = @{}
 foreach ($r in $data.magic_values) {
   $tab = $Tabs.magic_values; $n = $r.__row
   $id = Cell $r '要素'; $cost = Cell $r 'コスト'
-  if (-not $magicReg.Contains($id)) { Add-Err $tab $n "要素「$id」が魔法の一覧(init/asset/magic/types・effects)にありません"; continue }
+  if (-not $magicReg.Contains($id)) { Add-Err $tab $n "要素「$id」が「魔法の要素」タブにありません"; continue }
   if ($magicSeen.ContainsKey($id)) { Add-Err $tab $n "要素「$id」が重複しています"; continue }
   $magicSeen[$id] = $true
   [void](Check-Int $tab $n 'コスト' $cost 0)
@@ -1264,7 +1311,7 @@ function Parse-Elements($tab, $row, $col, [string]$text) {
   $out = New-Object System.Collections.Generic.List[string]
   foreach ($part in ($text -split ';')) {
     $p = $part.Trim(); if ($p -eq '') { continue }
-    if (-not $magicReg.Contains($p)) { Add-Err $tab $row "「$col」の要素「$p」が魔法の一覧(init/asset/magic/types・effects)にありません"; continue }
+    if (-not $magicReg.Contains($p)) { Add-Err $tab $row "「$col」の要素「$p」が「魔法の要素」タブにありません"; continue }
     if ($out.Contains($p)) { Add-Err $tab $row "「$col」の要素「$p」が重複しています"; continue }
     $out.Add($p)
   }
@@ -1304,7 +1351,7 @@ foreach ($r in $data.combos) {
       $rest = @($rest | Where-Object { $_ -ne 'continuous' } | ForEach-Object { if ($contForm.ContainsKey($_)) { $contForm[$_] } else { $_ } })
     }
     foreach ($h in $rest) {
-      if ($magicReg[$links[0]].after -notcontains $h) { Add-Warn $tab $n "つなぎ「$($links[0])」の after に「$h」がありません(init/asset/magic/types。このままではこの行は当たりません)" }
+      if ($magicReg[$links[0]].after -notcontains $h) { Add-Warn $tab $n "つなぎ「$($links[0])」の「前の段」に「$h」がありません(「魔法の要素」タブ。このままではこの行は当たりません)" }
     }
   } else {
     foreach ($e in $req) { if ($magicReg[$e].role -eq 'link') { Add-Err $tab $n "「適用」が 段 の行に、つなぎの要素「$e」は入れられません" } }
@@ -1389,7 +1436,7 @@ function Parse-StageElements($tab, $row, $col, [string]$text) {
   $out = New-Object System.Collections.Generic.List[string]
   foreach ($part in ($text -split ';')) {
     $p = $part.Trim(); if ($p -eq '') { continue }
-    if (@($magicReg.Keys) -cnotcontains $p) { Add-Err $tab $row "「$col」の要素「$p」が魔法の一覧(init/asset/magic/types・effects)にありません"; continue }
+    if (@($magicReg.Keys) -cnotcontains $p) { Add-Err $tab $row "「$col」の要素「$p」が「魔法の要素」タブにありません"; continue }
     if ($magicReg[$p].role -eq 'link') { Add-Err $tab $row "「$col」の要素「$p」はつなぎの要素なので段には書けません"; continue }
     $out.Add($p)
   }
@@ -2770,8 +2817,6 @@ function Parse-Knowledge($tab, $row, $col, [string]$text) {
   }
   return @{ snbt = "[$($list -join ',')]"; gain = ($gain -join ' ') }
 }
-function Split-Ids([string]$text) { return @($text -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }) }
-function Snbt-Strs($ids) { $q = @(foreach ($i in $ids) { '"' + $i + '"' }) -join ','; return "[$q]" }
 
 # 観測: asset.scan.<id> = {id, name, kind, target, knowledge, gain}。調べるときの照合用に、種類ごとの一覧も作る:
 #   asset.scan_entity = [{id, sel}](敵・採取ポイント・エンティティの順。sel はセレクタの中身)、
@@ -2846,7 +2891,7 @@ foreach ($r in $data.researches) {
     if ($kv.Count -ne 2 -or -not $UnlockPath.Contains($kv[0].Trim())) { Add-Err $tab $n "「解放」の「$u」は 種類:id の形(種類は $(@($UnlockPath.Keys) -join ' / '))で書いてください"; continue }
     $uk = $kv[0].Trim(); $ui = $kv[1].Trim()
     if (-not (Check-Id $tab $n "解放($uk)" $ui)) { continue }
-    if ($uk -eq 'magic' -and -not $magicReg.Contains($ui)) { Add-Err $tab $n "魔法要素「$ui」がありません(init/asset/magic/types・effects)"; continue }
+    if ($uk -eq 'magic' -and -not $magicReg.Contains($ui)) { Add-Err $tab $n "魔法要素「$ui」がありません(「魔法の要素」タブ)"; continue }
     if ($uk -eq 'crop' -and -not $magicCrops.ContainsKey($ui)) { Add-Err $tab $n "魔法作物「$ui」が「魔法作物」タブにありません"; continue }
     if ($uk -eq 'machine' -and $MachineIds -notcontains $ui) { Add-Err $tab $n "機械「$ui」がありません(init/asset/machine)"; continue }
     if ($uk -eq 'recipe' -and -not $recipes.Contains($ui)) { Add-Err $tab $n "レシピ「$ui」が「レシピ」タブにありません"; continue }
@@ -3406,9 +3451,16 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '# スキルの効果は job/skill/handler/<kind> が params を受け取る', '')
 $outputs[$rel] = $lines + $jobDecls
 
+$rel = 'init\asset\magic\generated\elements.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# 魔法の要素の一覧(スプレッドシートの「魔法の要素」タブ)。画面、組み立て、検証はすべてこの一覧を走査する。',
+  '# タイプ(形・修飾・つなぎ)は asset.magic.types、効果は asset.magic.effects。列の意味は tools/datasheet/README.md', '',
+  'data remove storage test: asset.magic.types', 'data remove storage test: asset.magic.effects')
+$outputs[$rel] = $lines + $elementDecls
+
 $rel = 'init\asset\magic\generated\values.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
-  '# 魔法の要素の数値(スプレッドシートの「魔法の数値」タブ)。手書きの一覧(init/asset/magic/types・effects)に cost と params を足す。',
+  '# 魔法の要素の数値(スプレッドシートの「魔法の数値」タブ)。要素の一覧(init/asset/magic/generated/elements)に cost と params を足す。',
   '# test:asset/magic/run が params と cost を asset/magic/<folder>/<id> にマクロ引数として渡す', '')
 $outputs[$rel] = $lines + $magicDecls
 
