@@ -4,13 +4,7 @@
 # @context ダメージを受ける対象(1体)
 # @public
 
-function test:damage/
-
-function test:damage/total
-
-tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_attacker,limit=1]"},{text:" の攻撃！ ",color:gray},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:red},{text:"ダメージ！",color:gray}]
-
-execute if entity @s[tag=enemy,scores={test.status.alive=0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
+function test:battle/action/deal {by:"battle_attacker",verb:" の攻撃！ ",verb_color:"gray",color:"red"}
 
 # 攻撃者が「命中時に付与するバフ」を持っていれば対象へ付与する
 function test:battle/action/attack/hit_buff

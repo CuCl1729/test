@@ -12,11 +12,9 @@ function test:status/update {status:"atk"}
 function test:status/update {status:"crit_rate"}
 function test:status/update {status:"crit_damage"}
 
-$scoreboard players set #mp_cost test.job.work $(mp_cost)
+$scoreboard players set #big_x test.temporary $(mp_cost)
+execute store result score #skill_sufficient test.temporary run function test:status/mp/pay
 
-scoreboard players operation #big_x test.temporary = #mp_cost test.job.work
-execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
-execute if score #skill_sufficient test.temporary matches 0 run function test:status/mp/short
 execute if score #skill_sufficient test.temporary matches 0 run return 0
 
 $scoreboard players set #big_p test.temporary $(multiplier)

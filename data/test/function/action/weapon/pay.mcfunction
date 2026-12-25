@@ -8,6 +8,4 @@ scoreboard players set #weapon_mp_cost test.temporary 0
 execute store result score #weapon_mp_cost test.temporary run data get storage test: magic.player.cost
 
 scoreboard players operation #big_x test.temporary = #weapon_mp_cost test.temporary
-execute if function test:status/mp/spend run return 1
-function test:status/mp/short
-return 0
+return run function test:status/mp/pay

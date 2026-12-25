@@ -9,7 +9,7 @@
 #   function test:projectile/move/body
 #   function test:projectile/on/hit_entity/on_land
 
-data modify storage test: magic_buff.src set value []
-execute if data entity @s data.buff[0] run data modify storage test: magic_buff.src set from entity @s data.buff
+data modify storage test: magic_buff.queue set value []
+data modify storage test: magic_buff.queue set from entity @s data.buff
 
 function test:magic/buff/prepare

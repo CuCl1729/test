@@ -36,23 +36,7 @@ execute unless entity @s[type=player] as @a if score @s OhMyDatID = #amount_owne
 function test:magic/cont/scale with storage test: magic.player.continuous
 
 # 行き止まりの範囲で使う値。貫いた敵それぞれでは出さない(magic/beam/ray)
-scoreboard players set #aoe_heal test.temporary 0
-execute if data storage test: magic.player.heal run scoreboard players set #aoe_heal test.temporary 1
-scoreboard players set #aoe_shield test.temporary 0
-execute if data storage test: magic.player.shield run scoreboard players set #aoe_shield test.temporary 1
-scoreboard players set #aoe_revive test.temporary 0
-execute if data storage test: magic.player.revive run scoreboard players set #aoe_revive test.temporary 1
-data modify storage test: magic_revive set value {radius:0,percent:0}
-data modify storage test: magic_revive.radius set from storage test: magic.player.aoe.radius
-data modify storage test: magic_revive.percent set from storage test: magic.player.revive.percent
-
-data modify storage test: magic_buff.src set value []
-execute if data storage test: magic.player.buff[0] run data modify storage test: magic_buff.src set from storage test: magic.player.buff
-function test:magic/buff/prepare
-
-data remove storage test: magic_blast
-execute if data storage test: magic.player.blast run data modify storage test: magic_blast set from storage test: magic.player.blast
-execute if data storage test: magic.player.blast run data modify storage test: magic_blast.radius set from storage test: magic.player.aoe.radius
+function test:magic/effect/load
 
 # 行き止まり/場の円は旧剣AoEの扇形ではないため、呼び出し後のapply側が別の詠唱のconeを
 # 拾わないよう常に0にしておく

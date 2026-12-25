@@ -3,11 +3,10 @@
 # 足りれば払って1、足りなければ何も変えずに0を返す
 # @context 払う人
 # @within
-#   function test:action/**
-#   function test:battle/**
-#   function test:consumable/**
-#   function test:job/**
-#   function test:magic/**
+#   function test:consumable/heal
+#   function test:magic/beam/upkeep
+#   function test:magic/pay
+#   function test:status/mp/pay
 execute if score @s test.job.blood_rate matches 1.. run return run function test:status/mp/spend_blood
 function test:big/from_int
 scoreboard players operation #b test.big.hi = #a test.big.hi

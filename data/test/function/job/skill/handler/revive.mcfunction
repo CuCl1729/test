@@ -9,11 +9,10 @@
 $execute store result score #revive_found test.temporary run function test:status/revive_pick {radius:$(radius)}
 execute if score #revive_found test.temporary matches 0 run return run tellraw @s [{text:"対象がいない",color:gray}]
 
-$scoreboard players set #mp_cost test.job.work $(mp_cost)
-scoreboard players operation #big_x test.temporary = #mp_cost test.job.work
-execute store result score #skill_sufficient test.temporary run function test:status/mp/spend
+$scoreboard players set #big_x test.temporary $(mp_cost)
+execute store result score #skill_sufficient test.temporary run function test:status/mp/pay
 execute if score #skill_sufficient test.temporary matches 0 run tag @a remove revive_target
-execute if score #skill_sufficient test.temporary matches 0 run return run function test:status/mp/short
+execute if score #skill_sufficient test.temporary matches 0 run return 0
 
 $execute as @a[tag=revive_target,limit=1] run function test:status/revive {percent:$(percent)}
 tag @a remove revive_target

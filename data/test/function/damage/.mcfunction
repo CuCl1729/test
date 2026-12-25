@@ -3,9 +3,8 @@
 #   function test:action_ai/hit
 #   function test:action_ai/move/hit
 #   function test:attack/hit_apply
-#   function test:battle/action/attack/hit
+#   function test:battle/action/deal
 #   function test:battle/action/job_skill/hit_one
-#   function test:battle/action/skill_cast/magic_hit
 #   function test:battle/enemy_ai/part/magic_hit
 #   function test:magic/hit
 scoreboard players operation #victim test.fire_damage.hi = #damage test.fire_damage.hi

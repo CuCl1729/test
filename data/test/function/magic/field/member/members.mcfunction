@@ -23,9 +23,7 @@ scoreboard players add #field_secs test.temporary 2
 execute store result storage test: field_work.secs int 1 run scoreboard players get #field_secs test.temporary
 
 # 敵向け(デバフ)と味方向け(バフ)の振り分け
-data modify storage test: magic_buff.src set value []
-execute if data storage test: magic.player.buff[0] run data modify storage test: magic_buff.src set from storage test: magic.player.buff
-function test:magic/buff/prepare
+function test:magic/buff/from_cast
 data modify storage test: field_work.buff set from storage test: magic_buff.buff
 data modify storage test: field_work.debuff set from storage test: magic_buff.debuff
 

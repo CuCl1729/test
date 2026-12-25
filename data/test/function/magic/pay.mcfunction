@@ -4,9 +4,7 @@
 # @context 詠唱者
 # @within
 #   function test:action/cast
-#   function test:battle/action/skill_cast/apply_aoe
-#   function test:battle/action/skill_cast/apply_projectile
-#   function test:battle/action/skill_cast/apply_self
+#   function test:battle/action/skill_cast/pay
 
 execute store result score #pay_cost test.temporary run data get storage test: magic.player.cost
 function test:status/refresh {status:"magic_efficiency"}

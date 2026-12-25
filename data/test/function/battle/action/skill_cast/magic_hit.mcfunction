@@ -10,13 +10,7 @@
 # 魔法のルートは会心が出ない仕様(剣・職業スキルだけ会心がある)。武器の技(武器のルート、#battle_route 1)は
 # 武器の会心率・会心ダメージのまま(test:battle/action/skill_cast/prepare_damage が武器の控えから入れてある)
 execute unless score #battle_route test.temporary matches 1 run scoreboard players set #damage test.status.crit_rate 0
-function test:damage/
-
-function test:damage/total
-
-tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_caster,limit=1]"},{text:" の魔法！ ",color:light_purple},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:light_purple},{text:"ダメージ！",color:gray}]
-
-execute if entity @s[tag=enemy,scores={test.status.alive=0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
+function test:battle/action/deal {by:"battle_caster",verb:" の魔法！ ",verb_color:"light_purple",color:"light_purple"}
 
 # 武器の技は、武器の命中時のバフと防具の attack_hit も通常攻撃と同じく出す(攻撃した人は battle_attacker)
 execute if score #battle_route test.temporary matches 1 run function test:battle/action/attack/hit_buff
