@@ -4,7 +4,7 @@
 # @input
 #   macro {job}
 #       手放す職業
-# @within function test:job/ui/abandon_ask
+# @within function test:job/ui/ask/show
 function #oh_my_dat:please
 $execute store success score #abandon_ok test.temporary run function test:job/abandon/run {job:"$(job)"}
 execute if score #abandon_ok test.temporary matches 1 run data modify storage test: ui_work.notice set value {text:"手放した",color:"green"}

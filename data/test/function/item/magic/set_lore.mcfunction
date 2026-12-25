@@ -19,14 +19,10 @@ execute if data storage test: loot.item.components.minecraft:custom_data.test.co
 execute if data storage test: loot.item.components.minecraft:custom_data.test.combo run data modify storage test: loot.item.components.minecraft:lore[-1][0].text set from storage test: loot.item.components.minecraft:custom_data.test.combo
 
 # 継続(続く秒数)と追尾(探す距離)
-execute if data storage test: loot.item.components.minecraft:custom_data.test.continuous run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"継続:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.continuous run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.continuous.duration"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.continuous run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.continuous run function test:item/magic/set_lore/value {path:"continuous.duration",text:"継続:",color:"gray"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.continuous run data modify storage test: loot.item.components.minecraft:lore[-1] append value {italic:0b,color:gray,text:"秒"}
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.homing run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"追尾:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.homing run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.homing.radius"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.homing run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.homing run function test:item/magic/set_lore/value {path:"homing.radius",text:"追尾:",color:"gray"}
 
 # タイプ名のロアはレジストリを走査して出す(組み合わせた場合は使ったタイプぶん並ぶ)
 data modify storage test: registry_work.lore_type_queue set from storage test: asset.magic.types
@@ -37,32 +33,19 @@ data remove storage test: registry_work.lore_buff_queue
 execute if data storage test: loot.item.components.minecraft:custom_data.test.buff[0] run data modify storage test: registry_work.lore_buff_queue set from storage test: loot.item.components.minecraft:custom_data.test.buff
 function test:item/magic/set_lore/buff_loop
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.aoe.radius run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"効果半径:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.aoe.radius run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.aoe.radius"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.aoe.radius run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.aoe.radius run function test:item/magic/set_lore/value {path:"aoe.radius",text:"効果半径:",color:"gray"}
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"射程:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.projectile.range"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run function test:item/magic/set_lore/value {path:"projectile.range",text:"射程:",color:"gray"}
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"速度:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.projectile.speed"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile run function test:item/magic/set_lore/value {path:"projectile.speed",text:"速度:",color:"gray"}
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"連鎖:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.arc.count"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run function test:item/magic/set_lore/value {path:"arc.count",text:"連鎖:",color:"gray"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append value {italic:0b,color:gray,text:"回 "}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.arc.rate"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run function test:item/magic/set_lore/add {path:"arc.rate"}
 execute if data storage test: loot.item.components.minecraft:custom_data.test.arc run data modify storage test: loot.item.components.minecraft:lore[-1] append value {italic:0b,color:gray,text:"%"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"重力:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.projectile.gravity"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.projectile.gravity run function test:item/magic/set_lore/value {path:"projectile.gravity",text:"重力:",color:"gray"}
 
-execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.base run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:red,text:"炎上ダメージ:"}]
-execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.base run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.data.magic.fire.base"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.base run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.base run function test:item/magic/set_lore/value {path:"data.magic.fire.base",text:"炎上ダメージ:",color:"red"}
 
 # 炎以外の属性ダメージ(水流/樹木/金属/大地)。レジストリを走査し、data.magic.<id>.baseが実在するものだけ1行足す
 data modify storage test: registry_work.lore_element_queue set from storage test: asset.magic.effects
@@ -72,12 +55,9 @@ function test:item/magic/set_lore/element_loop
 data modify storage test: registry_work.lore_atk set value {atk_id:"atk"}
 data modify storage test: registry_work.lore_atk.atk_id set from storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk_id
 execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run function test:item/magic/lore_atk with storage test: registry_work.lore_atk
-execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.data.magic.atk"}
-execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk run function test:item/magic/set_lore/add {path:"data.magic.atk"}
 
-execute unless data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.atk run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gold,text:"威力上昇:"}]
-execute unless data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.atk run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.data.magic.fire.atk"}
-execute unless data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.atk run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+execute unless data storage test: loot.item.components.minecraft:custom_data.test.data.magic.atk if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.fire.atk run function test:item/magic/set_lore/value {path:"data.magic.fire.atk",text:"威力上昇:",color:"gold"}
 
 # 回復量・シールド量(例: 回復: 神秘15%+0 / シールド: 防御力100%+3 10秒)
 execute if data storage test: loot.item.components.minecraft:custom_data.test.heal.ref run function test:item/magic/lore_amount {key:"heal",name:"回復",color:"green"}

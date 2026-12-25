@@ -9,6 +9,4 @@
 #       表示色
 # @within function test:item/magic/set_lore/element_loop
 
-$execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.$(id).base run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:"$(color)",text:"$(label)ダメージ:"}]
-$execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.$(id).base run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.data.magic.$(id).base"}
-$execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.$(id).base run data modify storage test: loot.item.components.minecraft:lore[-1] append from entity @n[tag=text] text
+$execute if data storage test: loot.item.components.minecraft:custom_data.test.data.magic.$(id).base run function test:item/magic/set_lore/value {path:"data.magic.$(id).base",text:"$(label)ダメージ:",color:"$(color)"}

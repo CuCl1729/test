@@ -6,11 +6,11 @@
 #   macro {job}
 #       職業id
 # @within
-#   function test:job/ui/abandon_ask
 #   function test:job/ui/abandon_do
 #   function test:job/ui/acquire
+#   function test:job/ui/ask/open
+#   function test:job/ui/ask/show
 #   function test:job/ui/list/open
-#   function test:job/ui/reset_ask
 #   function test:job/ui/reset_do
 #   function test:job/ui/unlock
 

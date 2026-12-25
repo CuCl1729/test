@@ -4,7 +4,7 @@
 # @input
 #   macro {job}
 #       職業id
-# @within function test:job/ui/reset_ask
+# @within function test:job/ui/ask/show
 
 function #oh_my_dat:please
 $execute store success score #reset_ok test.temporary run function test:job/reset/run {job:"$(job)"}
