@@ -6,7 +6,6 @@
 # @within
 #   function test:craft/custom/eval_place
 #   function test:craft/custom/make
-#   function test:craft/custom/taken
 
 scoreboard players set #cc_ok test.temporary 0
 data remove storage test: craft_work.match

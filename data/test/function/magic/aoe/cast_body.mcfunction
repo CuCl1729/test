@@ -77,7 +77,7 @@ execute if data storage test: magic.player.blast run data modify storage test: m
 execute if data storage test: magic.player.aoe{shape:"cone"} store result score #aoe_half_angle test.temporary run data get storage test: magic.player.aoe.half_angle
 execute if data storage test: magic.player.aoe{shape:"cone"} store result score #aoe_reach test.temporary run data get storage test: magic.player.aoe.radius
 # eye_originは採取点(^方向のサンプリング)だけを目線に上げる。戦闘判定/action_hitの基準位置(anchored feet)は
-# attack/aoeが渡した通りのまま変えない
+# action/weapon/useが渡した通りのまま変えない
 execute if data storage test: magic.player.aoe{shape:"cone",eye_origin:1b} anchored eyes positioned ^ ^ ^ run function test:scan/aoe/collect
 execute if data storage test: magic.player.aoe{shape:"cone"} unless data storage test: magic.player.aoe{eye_origin:1b} run function test:scan/aoe/collect
 execute unless data storage test: magic.player.aoe{shape:"cone"} run function test:magic/aoe/scan

@@ -5,7 +5,6 @@
 # @within
 #   function test:asset/equip/apply
 #   function test:asset/weapon/sword/apply
-#   function test:asset/weapon/wand/wooden_wand
 #   function test:item/weapon/level_up/substatus
 #   function test:loot/set_substatus
 

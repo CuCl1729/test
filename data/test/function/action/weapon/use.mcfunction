@@ -1,12 +1,11 @@
 #> test:action/weapon/use
-# 右クリックで発動する武器アダプタの共通入口(旧 test:attack/aoe の扇状範囲攻撃を含む)。
+# 右クリックで発動する武器アダプタの共通入口(扇状の範囲攻撃を含む)。
 # attack.player/#damage/test.repeat は test:attack/prepare が1回だけ整える(会心150正規化・射程込み)。
 # 武器に凍結済みの magic.player.data.action.status があれば読み込み、無ければ旧コーン限定の互換値を組み立てる
 # @context プレイヤー
 # @within
 #   function test:action/weapon/use_all
 #   function test:action/weapon/use_more
-#   function test:attack/aoe
 
 function #oh_my_dat:please
 function test:attack/prepare
@@ -38,7 +37,7 @@ execute if score #weapon_legacy_cone test.temporary matches 0 if entity @s[tag=d
 execute if score #weapon_legacy_cone test.temporary matches 0 if score @s test.battle.id matches 1.. run function test:ui/bar/say {msg:{text:"戦闘中は使えない",color:"gray"}}
 execute if score #weapon_legacy_cone test.temporary matches 0 if score @s test.battle.id matches 1.. run return 0
 
-# 武器の範囲攻撃倍率(鍛冶で確定済み)を#damageの6属性に一度だけ掛ける。旧attack/aoeと同じ計算
+# 武器の範囲攻撃倍率(鍛冶で確定済み)を#damageの6属性に一度だけ掛ける。
 execute store result score #big_p test.temporary run data get storage test: attack.player.weapon[{type:"aoe_multiplier"}].value
 function test:damage/el_pct {who:"#damage",el:"fire"}
 function test:damage/el_pct {who:"#damage",el:"water"}

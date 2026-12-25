@@ -1,7 +1,5 @@
 #> test:asset/weapon/
-# @within
-#   function test:asset/weapon/sword/apply
-#   function test:asset/weapon/wand/wooden_wand
+# @within function test:asset/weapon/sword/apply
 data modify storage test: loot.item.components.minecraft:piercing_weapon set value {}
 data modify storage test: loot.item.components.minecraft:enchantments merge value {"test:trigger/left_click":1}
 data modify storage test: loot.item.components.minecraft:custom_data.test merge value {left_click:1b}

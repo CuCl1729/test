@@ -5,7 +5,6 @@
 # @within
 #   function test:craft/custom/check_show
 #   function test:craft/custom/main
-#   function test:craft/custom/taken
 
 data modify storage test: loot.item set from storage test: craft_work.now
 data remove block ~ ~ ~ Items[{Slot:16b}]
