@@ -1,0 +1,61 @@
+# B: attack one turn, enemy turn, then defend
+execute in test:turn run forceload add -16 -16 32 32
+WAIT 5
+PLAYER df_a
+execute as @a[tag=df_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=df_a,limit=1]
+execute in test:turn run teleport @a[tag=df_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=df_a,limit=1] test.status.base.hp_max.hi 100
+scoreboard players set @a[tag=df_a,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=df_a,limit=1] test.settings.battle_ui 1
+execute as @a[tag=df_a,limit=1] run function test:equip/rebuild_status
+scoreboard players set @a[tag=df_a,limit=1] test.status.hp.hi 100
+scoreboard players set @a[tag=df_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=df_a,limit=1] run function test:status/hp/sync
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn positioned 1.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=1,y=100,z=0] add df_e
+scoreboard players set @e[tag=df_e] test.status.hp.hi 1000
+scoreboard players set @e[tag=df_e] test.status.hp.lo 0
+execute as @e[tag=df_e] run function test:status/hp/sync
+? if entity @e[tag=df_e]
+execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs set value [{event:"attack_hit",kind:"item",item:"healing_potion",key:"k_hit"},{event:"damaged",kind:"item",item:"healing_potion",key:"k_dmg"}]
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count
+scoreboard players set @a[tag=df_a,limit=1] test.equip.has_procs 1
+execute as @a[tag=df_a,limit=1] at @s run function test:battle/start
+? if score @a[tag=df_a,limit=1] test.battle.id matches 1
+WAIT 5
+execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+? if score @e[tag=battle_marker,limit=1] test.battle.acting matches 1
+? if score @a[tag=df_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+scoreboard players set @a[tag=df_a,limit=1] test.battle.chat_select 1
+execute as @a[tag=df_a,limit=1] at @s run function test:battle/ui/chat_select
+# the attack's own turn_end ran attack_hit once
+execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count{k_hit:1}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count.k_dmg
+? unless entity @a[tag=df_a,tag=equip_proc_queued]
+execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+? unless score @a[tag=df_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+execute as @e[tag=df_e] at @s run function test:battle/action/attack
+execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+? if score @e[tag=battle_marker,limit=1] test.battle.acting matches 1
+? if score @a[tag=df_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+# the enemy turn hit the player: damaged ran at the enemy's turn_end, attack_hit unchanged
+execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count{k_hit:1}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count{k_dmg:1}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs[{key:"k_hit"}]
+scoreboard players set @a[tag=df_a,limit=1] test.battle.chat_select 4
+execute as @a[tag=df_a,limit=1] at @s run function test:battle/ui/chat_select
+? if score @a[tag=df_a,limit=1] test.battle.chat_select matches 0
+execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count{k_hit:1}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count{k_dmg:1}

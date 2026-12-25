@@ -1,0 +1,47 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER lore_player
+execute as @a[tag=lore_player,limit=1] run function test:init/player
+teleport @a[tag=lore_player,limit=1] 0.0 50.0 0.0 0 0
+setblock 0 -64 0 red_shulker_box
+execute unless entity @e[tag=text] run summon text_display 20.0 50.0 0.0 {Tags:["text"],text:{text:""}}
+data modify storage test: magic_recipe set value {build:["projectile","fire","atk"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=lore_player,limit=1] at @s run function test:item/magic/give
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"炎上ダメージ:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+? if items entity @a[tag=lore_player,limit=1] hotbar.* nether_star[custom_data~{test:{effect:["fire"]}}]
+data modify storage test: magic_recipe set value {build:["projectile","water","atk"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=lore_player,limit=1] at @s run function test:item/magic/give
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"水流ダメージ:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+? if items entity @a[tag=lore_player,limit=1] hotbar.* nether_star[custom_data~{test:{effect:["water"]}}]
+data modify storage test: magic_recipe set value {build:["projectile","wood","atk"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=lore_player,limit=1] at @s run function test:item/magic/give
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"樹木ダメージ:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+? if items entity @a[tag=lore_player,limit=1] hotbar.* nether_star[custom_data~{test:{effect:["wood"]}}]
+data modify storage test: magic_recipe set value {build:["projectile","metal","atk"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=lore_player,limit=1] at @s run function test:item/magic/give
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"金属ダメージ:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+? if items entity @a[tag=lore_player,limit=1] hotbar.* nether_star[custom_data~{test:{effect:["metal"]}}]
+data modify storage test: magic_recipe set value {build:["projectile","earth","atk"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=lore_player,limit=1] at @s run function test:item/magic/give
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"大地ダメージ:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+? if items entity @a[tag=lore_player,limit=1] hotbar.* nether_star[custom_data~{test:{effect:["earth"]}}]

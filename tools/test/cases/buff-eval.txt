@@ -1,0 +1,96 @@
+# user formula: hp_max%1000 + atk%2000, flat 10000
+data modify storage test: buff_eval.arg set value {terms:[{stat:"hp_max",percent:1000},{stat:"atk",percent:2000}],flat:10000,refs:{hp_max:12345,atk:6789}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:12592}
+
+# pure constant: no terms, flat 2500
+data modify storage test: buff_eval.arg set value {terms:[],flat:2500,refs:{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:2500}
+
+# zero reference: atk%2000, atk=0, flat 100
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:2000}],flat:100,refs:{atk:0}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:100}
+
+# decimal coefficient: atk%1050, atk=333, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:1050}],flat:0,refs:{atk:333}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:34}
+
+# same-stat precombined: atk%3000, atk=1000, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:3000}],flat:0,refs:{atk:1000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:300}
+
+# fractions accumulate before one floor: atk%5000 + def%5000, atk=1,def=1, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:5000},{stat:"def",percent:5000}],flat:0,refs:{atk:1,def:1}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1}
+
+# negative subtotal clamps to 0: atk%5000, atk=-1, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:5000}],flat:0,refs:{atk:-1}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+
+# negative direction: atk%10000, atk=500, flat 0, sign -1
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,sign:-1,refs:{atk:500}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-500}
+
+# row cap before sign: atk%10000, atk=5000, max 1000, sign -1
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,max:1000,sign:-1,refs:{atk:5000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1000}
+
+# rate cap is not converted: no terms, flat 2000, max 5000, sign -1
+data modify storage test: buff_eval.arg set value {terms:[],flat:2000,max:5000,sign:-1,refs:{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-2000}
+
+# large product fits: atk%10000, atk=2000000000, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,refs:{atk:2000000000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:2000000000}
+
+# uncapped overflow: atk%20000, atk=2000000000, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:20000}],flat:0,refs:{atk:2000000000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_eval.result.value
+
+# same expression capped: atk%20000, atk=2000000000, flat 0, max 1000
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:20000}],flat:0,max:1000,refs:{atk:2000000000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1000}
+
+# INT_MIN: atk%10000, atk=-2147483648, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,refs:{atk:-2147483648}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+
+# INT_MIN with sign -1
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,sign:-1,refs:{atk:-2147483648}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+
+# missing reference: atk%10000, refs only has def
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,refs:{def:100}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:0b,error:"missing_reference"}
+? unless data storage test: buff_eval.result.value
+
+# huge signed cancellation: atk%20000 + def%20000, atk=2000000000, def=-2000000000, flat 0
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:20000},{stat:"def",percent:20000}],flat:0,refs:{atk:2000000000,def:-2000000000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+
+# large negative subtotal with sign -1 clamps to 0: atk%20000, atk=-2000000000, flat 0, sign -1
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:20000}],flat:0,sign:-1,refs:{atk:-2000000000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+
+# positive subtotal 2147483648 with sign -1 is legal INT_MIN: atk%10000 + def%10000, atk=2000000000, def=147483648, flat 0, sign -1
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000},{stat:"def",percent:10000}],flat:0,sign:-1,refs:{atk:2000000000,def:147483648}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-2147483648}

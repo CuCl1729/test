@@ -1,0 +1,76 @@
+forceload add -16 -16 32 32
+execute in test:turn run forceload add -16 -16 48 32
+WAIT 5
+PLAYER wb_owner
+execute as @a[tag=wb_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=wb_owner,limit=1]
+execute in test:turn run teleport @a[tag=wb_owner,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=wb_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.burnout 50
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.base.crit_rate 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.base.crit_damage 15000
+scoreboard players set @a[tag=wb_owner,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=wb_owner,limit=1] test.def.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.fire_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.water_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.wood_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.metal_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.earth_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.physics_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.physics_resist.pene 0
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 999
+scoreboard players set #arena_3 test.arena.occupied 999
+scoreboard players set #arena_4 test.arena.occupied 999
+data modify storage test: debug.rng.aoe_multiplier set value {mode:"value",value:125}
+data modify storage test: debug.rng.crit set value {mode:"min"}
+data modify storage test: loot.context set value "give"
+setblock 0 -64 0 barrel
+setblock 0 49 0 barrel
+summon armor_stand 0.5 49.0 0.5 {Tags:["wb_forge"],Marker:1b,NoGravity:1b}
+data modify storage test: asset.action.recipes.core_cone.build set value ["aoe","water"]
+data modify storage test: asset.action.recipes.core_cone.settings set value [{"stage":{"aoe":{"radius":3}},"cost":20}]
+data modify block 0 49 0 Items set value [{Slot:9b,id:"minecraft:recovery_compass",count:1,components:{"minecraft:custom_data":{test:{material:{kind:"bone"}}}}},{Slot:20b,id:"minecraft:recovery_compass",count:1,components:{"minecraft:custom_data":{test:{material:{kind:"aoe_core"}}}}}]
+execute as @e[tag=wb_forge] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item.components."minecraft:custom_data".test.weapon_action.status
+data modify block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data".weapon set value [{type:"reach",value:5},{type:"aoe_angle",value:90},{type:"aoe_multiplier",value:125},{type:"aoe_mp_cost",value:20}]
+item replace entity @a[tag=wb_owner,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=wb_owner,limit=1] run function test:cache/mainhand
+? if data entity @a[tag=wb_owner,limit=1] SelectedItem.components."minecraft:custom_data".test.weapon_action.status
+execute in test:turn run summon marker 0.0 100.0 2.0 {Tags:["battle_entrance","we_target"]}
+scoreboard players set @e[tag=we_target] test.battle.id 73
+scoreboard players set @e[tag=we_target] test.battle.arena 2
+? if entity @e[tag=we_target]
+data modify storage test: magic.player set from storage test: loot.item.components."minecraft:custom_data".test.weapon_action.status
+data remove storage test: magic.player.data.action
+data modify storage test: magic.player.uid set value 8888805
+execute as @a[tag=wb_owner,limit=1] at @s run function test:magic/
+? unless score @a[tag=wb_owner,limit=1] test.battle.id matches 1..
+? as @a[tag=wb_owner,limit=1] at @s if dimension test:turn
+? if score @e[tag=we_target,limit=1] test.battle.id matches 73
+WAIT 3
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.burnout 50
+execute as @a[tag=wb_owner,limit=1] at @s run function test:trigger/right_click/mainhand
+? if score @a[tag=wb_owner,limit=1] test.battle.id matches 73
+? if score @a[tag=wb_owner,limit=1] test.battle.arena matches 2
+? as @a[tag=wb_owner,limit=1] at @s if dimension test:arena
+? if entity @a[tag=wb_owner,tag=battle_member,limit=1]
+? if score #battle test.battle.next_id matches 0
+? if score @e[tag=we_target,limit=1] test.battle.id matches 73
+? if score #weapon_group_depth test.temporary matches 0
+? unless entity @e[tag=weapon_hit]
+? unless entity @e[tag=hit]
+? if score @a[tag=wb_owner,limit=1] test.status.burnout matches 50

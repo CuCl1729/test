@@ -1,0 +1,69 @@
+# 逃げて戻った所が敵の近くなら、敵から離れた向きへずらす
+execute in test:turn run forceload add -32 -16 48 32
+CHUNK minecraft:overworld 0 0
+WAIT 5
+execute in test:turn run fill -24 99 -8 24 99 8 minecraft:stone
+execute in test:turn run fill -24 100 -8 24 103 8 minecraft:air
+# 真後ろ10ブロック先は1段高い
+execute in test:turn run fill -12 100 -3 -8 100 3 minecraft:stone
+scoreboard players set #log_battle test.debug.enabled 1
+PLAYER fa_a
+execute as @a[tag=fa_a,limit=1] run function test:init/player
+gamemode creative @a
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a test.settings.battle_ui 1
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=100,z=0] add fa_e
+data modify storage test: attack.player set value {test:{}}
+execute in test:turn run tag @e[tag=fa_e] add hit
+execute as @a[tag=fa_a,limit=1] at @s run function test:attack/damage
+? if score @a[tag=fa_a,limit=1] test.battle.id matches 1
+execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+? if score @a[tag=fa_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+# 1人だけなので、逃げると戦闘が終わり、敵も自分も元の場所へ戻る
+execute in test:arena run teleport @a[tag=fa_a,limit=1] 13.5 101.0 6.5
+execute as @a[tag=fa_a,limit=1] at @s run function test:battle/edge/check
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+# 戻った直後は離す処理を待つ印が付き、次の tick で周りが読み込まれていれば離す
+? if entity @a[tag=fa_a,tag=flee_pending]
+# 待つ間は、すぐ横の敵に触れられても戦闘にならない
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 2.5 100.0 1.0
+execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/chase_step
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 0.5 100.0 0.5
+WAIT 20
+function test:tick
+? unless entity @a[tag=fa_a,tag=flee_pending]
+? in test:turn if entity @e[tag=fa_e,x=1.5,y=99.5,z=-0.5,dx=1,dy=1,dz=1]
+# 敵から離れる向き(西)へ10ブロック、1段上がった床の上(ブロックの中央)
+? in test:turn if entity @a[tag=fa_a,x=-10,y=100.5,z=0,dx=0.6,dy=1,dz=0.6]
+? as @a[tag=fa_a] at @s unless entity @e[tag=fa_e,distance=..8]
+# 敵が追いかけて来ず、次の tick にも戦闘は始まらない
+function test:tick
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+# 離した後も猶予(定数 flee_grace 3秒)の間は、敵に触れられても戦闘にならない
+? if entity @a[tag=fa_a,tag=flee_safe]
+# 離した tick に -60(3秒)から数え始め、次の tick で -59
+? if score @a[tag=fa_a,limit=1] test.battle.flee_wait matches -59
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 2.5 100.0 1.0
+execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/chase_step
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+execute in test:turn run teleport @a[tag=fa_a,limit=1] -10.5 101.0 0.5
+# 時間を進める代わりに、残り1 tick にする
+scoreboard players set @a[tag=fa_a,limit=1] test.battle.flee_wait -1
+function test:tick
+? unless entity @a[tag=fa_a,tag=flee_safe]
+# 猶予が切れたら、触れられると戦闘になる
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 2.5 100.0 1.0
+execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/chase_step
+? if score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+# 後片付け: 始まった戦闘を終える(次のテストに残さない)
+execute as @e[tag=battle_marker] at @s run function test:battle/end
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..

@@ -1,0 +1,2814 @@
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 8672
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 8672
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/add
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+function test:big/sub
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 0
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 1
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -1
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 50
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -2147483598
+scoreboard players set #a test.big.lo 1696
+scoreboard players set #big_p test.temporary 100
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483598
+? if score #a test.big.lo matches 1696
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 150
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -150
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 250
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -21477039
+scoreboard players set #a test.big.lo 5936
+scoreboard players set #big_p test.temporary 9999
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 123457
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 200000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1073689
+scoreboard players set #a test.big.lo 5248
+scoreboard players set #big_p test.temporary -200000
+function test:big/mul_pct
+? if score #a test.big.hi matches 2147376950
+? if score #a test.big.lo matches 4000
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 0
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 1
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -1
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -2147483647
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 50
+function test:big/mul_pct
+? if score #a test.big.hi matches -1073741824
+? if score #a test.big.lo matches 5000
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 100
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 150
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -150
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -858993462
+scoreboard players set #a test.big.lo 304
+scoreboard players set #big_p test.temporary 250
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 9999
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 123457
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1073823
+scoreboard players set #a test.big.lo 6304
+scoreboard players set #big_p test.temporary 200000
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -200000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 0
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 1
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -2147483647
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -1
+function test:big/mul_pct
+? if score #a test.big.hi matches 21474836
+? if score #a test.big.lo matches 4700
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 50
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 100
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 150
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1431655818
+scoreboard players set #a test.big.lo 4368
+scoreboard players set #big_p test.temporary -150
+function test:big/mul_pct
+? if score #a test.big.hi matches 2147483647
+? if score #a test.big.lo matches 9999
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 250
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 9999
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1739517
+scoreboard players set #a test.big.lo 9968
+scoreboard players set #big_p test.temporary 123457
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 200000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -200000
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 15147
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi -2607854
+scoreboard players set #a test.big.lo 5456
+scoreboard players set #big_p test.temporary 82344
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147410849
+? if score #a test.big.lo matches 5088
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 178661
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary -113888
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 17289
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1843578
+scoreboard players set #a test.big.lo 6576
+scoreboard players set #big_p test.temporary 116489
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 7327
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 153721
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 109535
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -24064060
+scoreboard players set #a test.big.lo 4976
+scoreboard players set #big_p test.temporary 8924
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147476670
+? if score #a test.big.lo matches 58
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 195393
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 20366
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 90965
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1407043
+scoreboard players set #a test.big.lo 2016
+scoreboard players set #big_p test.temporary 152634
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 49807
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 119050
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 21392
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1279574
+scoreboard players set #a test.big.lo 9136
+scoreboard players set #big_p test.temporary 167831
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 9974
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 51836
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 144942
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -30735349
+scoreboard players set #a test.big.lo 4736
+scoreboard players set #big_p test.temporary 6987
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147478802
+? if score #a test.big.lo matches 4604
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 34763
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 24579
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 196370
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -3053541
+scoreboard players set #a test.big.lo 5184
+scoreboard players set #big_p test.temporary 70328
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 65526
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 192625
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 111193
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -3305660
+scoreboard players set #a test.big.lo 7072
+scoreboard players set #big_p test.temporary 64963
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147455447
+? if score #a test.big.lo matches 6183
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 173937
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 172145
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 12614
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1341526
+scoreboard players set #a test.big.lo 8816
+scoreboard players set #big_p test.temporary 160078
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 8555
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 156562
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 32504
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1332228
+scoreboard players set #a test.big.lo 8272
+scoreboard players set #big_p test.temporary 161195
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483592
+? if score #a test.big.lo matches 8050
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 193726
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 170881
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 100
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1321051
+scoreboard players set #a test.big.lo 8608
+scoreboard players set #big_p test.temporary 162555
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147433054
+? if score #a test.big.lo matches 2234
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 75705
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 133188
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 143181
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -2814900
+scoreboard players set #a test.big.lo 672
+scoreboard players set #big_p test.temporary 76291
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 16737
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 52515
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 45734
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1292690
+scoreboard players set #a test.big.lo 9424
+scoreboard players set #big_p test.temporary 166115
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147350429
+? if score #a test.big.lo matches 9677
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 135652
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 66767
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 68274
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -7919901
+scoreboard players set #a test.big.lo 7472
+scoreboard players set #big_p test.temporary 27115
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147480954
+? if score #a test.big.lo matches 4532
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 198922
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 100850
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 128570
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -44776594
+scoreboard players set #a test.big.lo 7328
+scoreboard players set #big_p test.temporary 4796
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 79663
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 73424
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 178603
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+WAIT 1
+scoreboard players set #a test.big.hi -2384035
+scoreboard players set #a test.big.lo 8048
+scoreboard players set #big_p test.temporary 90079
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 146358
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 89254
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 23526
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -9877208
+scoreboard players set #a test.big.lo 4016
+scoreboard players set #big_p test.temporary 21742
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147483647
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 151077
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 68065
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 175322
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi -1202253
+scoreboard players set #a test.big.lo 936
+scoreboard players set #big_p test.temporary 178610
+function test:big/mul_pct
+? if score #a test.big.hi matches -2147343917
+? if score #a test.big.lo matches 8789
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 13907
+function test:big/mul_pct
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 1
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/cmp
+? if score #c test.temporary matches 0
+scoreboard players set #big_x test.temporary 0
+function test:big/from_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+scoreboard players set #big_x test.temporary 1
+function test:big/from_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 1
+scoreboard players set #big_x test.temporary -1
+function test:big/from_int
+? if score #a test.big.hi matches -1
+? if score #a test.big.lo matches 9999
+scoreboard players set #big_x test.temporary 9999
+function test:big/from_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 9999
+scoreboard players set #big_x test.temporary 10000
+function test:big/from_int
+? if score #a test.big.hi matches 1
+? if score #a test.big.lo matches 0
+scoreboard players set #big_x test.temporary -10000
+function test:big/from_int
+? if score #a test.big.hi matches -1
+? if score #a test.big.lo matches 0
+scoreboard players set #big_x test.temporary -10001
+function test:big/from_int
+? if score #a test.big.hi matches -2
+? if score #a test.big.lo matches 9999
+scoreboard players set #big_x test.temporary 2147483647
+function test:big/from_int
+? if score #a test.big.hi matches 214748
+? if score #a test.big.lo matches 3647
+scoreboard players set #big_x test.temporary -2147483648
+function test:big/from_int
+? if score #a test.big.hi matches -214749
+? if score #a test.big.lo matches 6352
+scoreboard players set #big_x test.temporary 123456789
+function test:big/from_int
+? if score #a test.big.hi matches 12345
+? if score #a test.big.lo matches 6789
+WAIT 1
+scoreboard players set #big_x test.temporary -123456789
+function test:big/from_int
+? if score #a test.big.hi matches -12346
+? if score #a test.big.lo matches 3211
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi -1
+scoreboard players set #a test.big.lo 9999
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches -1
+scoreboard players set #a test.big.hi 214748
+scoreboard players set #a test.big.lo 3647
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 2147483647
+scoreboard players set #a test.big.hi -214749
+scoreboard players set #a test.big.lo 6352
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches -2147483648
+scoreboard players set #a test.big.hi 214748
+scoreboard players set #a test.big.lo 3648
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 2147483647
+scoreboard players set #a test.big.hi -214749
+scoreboard players set #a test.big.lo 6351
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches -2147483648
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #c test.temporary 99
+execute store result score #c test.temporary run function test:big/to_int
+? if score #c test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 5
+function test:big/text
+? if data storage test: big{text:"0.05"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 10
+function test:big/text
+? if data storage test: big{text:"0.1"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 50
+function test:big/text
+? if data storage test: big{text:"0.5"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 99
+function test:big/text
+? if data storage test: big{text:"0.99"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 100
+function test:big/text
+? if data storage test: big{text:"1"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 105
+function test:big/text
+? if data storage test: big{text:"1.05"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 150
+function test:big/text
+? if data storage test: big{text:"1.5"}
+scoreboard players set #a test.big.hi 123
+scoreboard players set #a test.big.lo 4567
+function test:big/text
+? if data storage test: big{text:"12,345.67"}
+scoreboard players set #a test.big.hi 10
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"1,000"}
+scoreboard players set #a test.big.hi 10
+scoreboard players set #a test.big.lo 5
+function test:big/text
+? if data storage test: big{text:"1,000.05"}
+scoreboard players set #a test.big.hi 100
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"10,000"}
+scoreboard players set #a test.big.hi 10010
+scoreboard players set #a test.big.lo 50
+function test:big/text
+? if data storage test: big{text:"1,001,000.5"}
+scoreboard players set #a test.big.hi 2147483647
+scoreboard players set #a test.big.lo 9999
+function test:big/text
+? if data storage test: big{text:"214,748,364,799.99"}
+WAIT 1
+scoreboard players set #a test.big.hi -2147483647
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"-214,748,364,700"}
+scoreboard players set #a test.big.hi -1
+scoreboard players set #a test.big.lo 9999
+function test:big/text
+? if data storage test: big{text:"-0.01"}
+scoreboard players set #a test.big.hi -1
+scoreboard players set #a test.big.lo 9900
+function test:big/text
+? if data storage test: big{text:"-1"}
+scoreboard players set #a test.big.hi -12346
+scoreboard players set #a test.big.lo 3211
+function test:big/text
+? if data storage test: big{text:"-1,234,567.89"}
+scoreboard players set #a test.big.hi 1
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"100"}
+scoreboard players set #a test.big.hi 9999
+scoreboard players set #a test.big.lo 9999
+function test:big/text
+? if data storage test: big{text:"999,999.99"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 1
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 2
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 3
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 20
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 100
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 7
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 9999
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10000
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10001
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 214748
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 241
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 90
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 843
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 788
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 900
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 343
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10495
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10320
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10737
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 215012
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 737
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 530
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 515
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 580
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 236
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 799
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10015
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10856
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10057
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 215468
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 665
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 946
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 795
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 652
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 788
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 783
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10479
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10328
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10505
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 215364
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 529
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 290
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 83
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 796
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 564
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 47
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10487
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10640
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 10833
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+scoreboard players set #big_p test.temporary 214796
+function test:big/div_int
+? if score #a test.big.hi matches 0
+? if score #a test.big.lo matches 0
+? if score #big_r test.temporary matches 0
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 5
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 10
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 50
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 99
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 100
+function test:big/text_int
+? if data storage test: big{text:"1"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 105
+function test:big/text_int
+? if data storage test: big{text:"1"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 150
+function test:big/text_int
+? if data storage test: big{text:"1"}
+scoreboard players set #a test.big.hi 123
+scoreboard players set #a test.big.lo 4567
+function test:big/text_int
+? if data storage test: big{text:"12,345"}
+scoreboard players set #a test.big.hi 10
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"1,000"}
+scoreboard players set #a test.big.hi 10
+scoreboard players set #a test.big.lo 5
+function test:big/text_int
+? if data storage test: big{text:"1,000"}
+scoreboard players set #a test.big.hi 100
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"10,000"}
+scoreboard players set #a test.big.hi 10010
+scoreboard players set #a test.big.lo 50
+function test:big/text_int
+? if data storage test: big{text:"1,001,000"}
+scoreboard players set #a test.big.hi 2147483647
+scoreboard players set #a test.big.lo 9999
+function test:big/text_int
+? if data storage test: big{text:"214,748,364,799"}
+WAIT 1
+scoreboard players set #a test.big.hi -2147483647
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"-214,748,364,700"}
+scoreboard players set #a test.big.hi -1
+scoreboard players set #a test.big.lo 9999
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi -1
+scoreboard players set #a test.big.lo 9900
+function test:big/text_int
+? if data storage test: big{text:"-1"}
+scoreboard players set #a test.big.hi -12346
+scoreboard players set #a test.big.lo 3211
+function test:big/text_int
+? if data storage test: big{text:"-1,234,567"}
+scoreboard players set #a test.big.hi 1
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"100"}
+scoreboard players set #a test.big.hi 9999
+scoreboard players set #a test.big.lo 9999
+function test:big/text_int
+? if data storage test: big{text:"999,999"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+WAIT 1
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}
+scoreboard players set #a test.big.hi 0
+scoreboard players set #a test.big.lo 0
+function test:big/text_int
+? if data storage test: big{text:"0"}

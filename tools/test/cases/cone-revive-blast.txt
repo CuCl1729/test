@@ -1,0 +1,39 @@
+# リアルタイムの扇のスキル(damage_cone)、範囲の蘇生と爆風
+execute in test:action run forceload add -16 -16 32 32
+CHUNK test:action 0 0
+WAIT 5
+PLAYER cs1
+execute as @a[tag=cs1,limit=1] run function test:init/player
+gamemode creative @a[tag=cs1,limit=1]
+execute in test:action run teleport @a[tag=cs1,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=cs1,limit=1] test.status.mp.hi 100
+scoreboard players set @a[tag=cs1,limit=1] test.status.base.atk.lo 5000
+PLAYER cs2
+execute as @a[tag=cs2,limit=1] run function test:init/player
+gamemode creative @a[tag=cs2,limit=1]
+execute in test:action run teleport @a[tag=cs2,limit=1] 2.0 100.0 1.0 0 0
+scoreboard players set @a[tag=cs2,limit=1] test.status.mp.hi 100
+scoreboard players set @a[tag=cs2,limit=1] test.status.base.atk.lo 5000
+data modify storage test: debug.rng.crit set value {mode:"max"}
+execute in test:action positioned 0.0 100.0 2.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:action positioned 1.0 100.0 3.0 run function test:asset/enemy/spawn {id:"golem",level:1}
+execute in test:action positioned 0.0 100.0 -3.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute as @e[tag=enemy] run data merge entity @s {NoGravity:1b,NoAI:1b}
+execute as @a[tag=cs1,limit=1] at @s run function test:job/skill/handler/damage_cone {angle:90,multiplier:150,mp_cost:500,reach:6}
+WAIT 1
+data modify storage test: debug.rng.crit set value {mode:"min"}
+execute as @a[tag=cs1,limit=1] at @s run function test:job/skill/handler/damage_cone {angle:90,multiplier:150,mp_cost:500,reach:6}
+execute as @a[tag=cs1,limit=1] at @s run function test:job/skill/handler/damage_cone {angle:90,multiplier:150,mp_cost:99999999,reach:6}
+WAIT 2
+scoreboard players set @a[tag=cs2,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=cs2,limit=1] test.status.hp.lo 0
+execute as @a[tag=cs2,limit=1] run function test:status/hp/sync
+tag @a[tag=cs2,limit=1] add downed
+data modify storage test: magic_table.build set value ["aoe","revive","blast","fire","poison","atk_up"]
+setblock 0 50 0 barrel
+function test:magic/table/calc
+? if data storage test: magic.loot.status
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=cs1,limit=1] at @s run function test:action/cast
+WAIT 3
+? if score @a[tag=cs2,limit=1] test.status.alive matches 1

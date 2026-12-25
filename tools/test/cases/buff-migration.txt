@@ -1,0 +1,76 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 100.0 0.5 {Tags:["bm_t"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bm_t,limit=1] run function #oh_my_dat:please
+scoreboard players set @e[tag=bm_t,limit=1] test.status.base.atk.hi 1
+scoreboard players set @e[tag=bm_t,limit=1] test.status.base.atk.lo 0
+scoreboard players set @e[tag=bm_t,limit=1] test.status.base.def.hi 0
+scoreboard players set @e[tag=bm_t,limit=1] test.status.base.def.lo 0
+scoreboard players set @e[tag=bm_t,limit=1] test.status.base.hp_max.hi 10
+scoreboard players set @e[tag=bm_t,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=bm_t,limit=1] test.status.hp.hi 10
+scoreboard players set @e[tag=bm_t,limit=1] test.status.hp.lo 0
+execute as @e[tag=bm_t,limit=1] run function test:status/hp/sync
+# 攻撃力上昇: 1段 +5(内部500)、上限3段
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply {id:"atk_up",stacks:2}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 1000
+? if entity @e[tag=bm_t,tag=buffed,limit=1]
+execute as @e[tag=bm_t,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[{id:"atk_up",stacks:2}]
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply {id:"atk_up",stacks:2}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 1500
+# 時間切れ(30秒)で全部外れる
+scoreboard players set #buff_step test.buff.work 30
+execute as @e[tag=bm_t,limit=1] run function test:buff/step
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 0
+? unless entity @e[tag=bm_t,tag=buffed,limit=1]
+# 防御は1段まで
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply {id:"guard",stacks:1}
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply {id:"guard",stacks:1}
+? if score @e[tag=bm_t,limit=1] test.status.def.hi matches 0 if score @e[tag=bm_t,limit=1] test.status.def.lo matches 1000
+execute as @e[tag=bm_t,limit=1] run function test:buff/clear {reason:"reset"}
+? if score @e[tag=bm_t,limit=1] test.status.def.hi matches 0 if score @e[tag=bm_t,limit=1] test.status.def.lo matches 0
+# 毒: 5秒ごとに1段200(防御無視)。ターン制の10秒の進行でも1回だけ
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply {id:"poison",stacks:2}
+scoreboard players set #buff_step test.buff.work 5
+execute as @e[tag=bm_t,limit=1] run function test:buff/step
+? if score @e[tag=bm_t,limit=1] test.status.hp.hi matches 9 if score @e[tag=bm_t,limit=1] test.status.hp.lo matches 7800
+scoreboard players set #buff_step test.buff.work 10
+execute as @e[tag=bm_t,limit=1] run function test:buff/step
+? if score @e[tag=bm_t,limit=1] test.status.hp.hi matches 9 if score @e[tag=bm_t,limit=1] test.status.hp.lo matches 5600
+execute as @e[tag=bm_t,limit=1] run function test:buff/clear {reason:"reset"}
+# 場: その場のぶんだけを外せる。居続けている間の維持では段は増えない
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply_source {id:"atk_up",stacks:1,key:"f1",duration:10,initial:1b}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 500
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply_source {id:"atk_up",stacks:1,key:"f1",duration:10,initial:0b}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 500
+execute as @e[tag=bm_t,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 1000
+execute as @e[tag=bm_t,limit=1] run function test:buff/remove_source {id:"atk_up",key:"f1"}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 500
+execute as @e[tag=bm_t,limit=1] run function test:buff/clear {reason:"reset"}
+? if score @e[tag=bm_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_t,limit=1] test.status.atk.lo matches 0
+# 古い形式の一覧からの移し替え(残り時間と場のキーを保つ)
+summon armor_stand 2.5 100.0 0.5 {Tags:["bm_old"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bm_old,limit=1] run function #oh_my_dat:please
+scoreboard players set @e[tag=bm_old,limit=1] test.status.base.atk.hi 1
+scoreboard players set @e[tag=bm_old,limit=1] test.status.base.atk.lo 0
+scoreboard players set @e[tag=bm_old,limit=1] test.buff.atk.hi 0
+scoreboard players set @e[tag=bm_old,limit=1] test.buff.atk.lo 1500
+scoreboard players set @e[tag=bm_old,limit=1] test.status.atk.hi 1
+scoreboard players set @e[tag=bm_old,limit=1] test.status.atk.lo 1500
+tag @e[tag=bm_old,limit=1] add buffed
+execute as @e[tag=bm_old,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff set value [{id:"atk_up",stacks:3,remaining:12,elapsed:18,src:[{k:"-",stacks:2,remaining:12},{k:"f9",stacks:1,remaining:8}]}]
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=bm_old,limit=1] run function test:buff/step
+execute as @e[tag=bm_old,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[{id:"atk_up",stacks:3,remaining:11}]
+? if score @e[tag=bm_old,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_old,limit=1] test.status.atk.lo matches 1500
+execute as @e[tag=bm_old,limit=1] run function test:buff/remove_source {id:"atk_up",key:"f9"}
+? if score @e[tag=bm_old,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_old,limit=1] test.status.atk.lo matches 1000
+scoreboard players set #buff_step test.buff.work 11
+execute as @e[tag=bm_old,limit=1] run function test:buff/step
+? if score @e[tag=bm_old,limit=1] test.status.atk.hi matches 1 if score @e[tag=bm_old,limit=1] test.status.atk.lo matches 0
+? unless entity @e[tag=bm_old,tag=buffed,limit=1]

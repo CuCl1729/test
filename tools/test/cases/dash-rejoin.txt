@@ -1,0 +1,20 @@
+forceload add -16 -16 32 32
+WAIT 5
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER dash_rejoin
+execute as @a[tag=dash_rejoin] run function test:init/player
+teleport @a[tag=dash_rejoin] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_rejoin] test.battle.id 0
+execute as @a[tag=dash_rejoin] at @s run function test:magic/dash/start {distance:3}
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? unless entity @a[tag=magic_dash_owner]
+LOGOUT dash_rejoin
+LOGIN dash_rejoin
+execute as @a[tag=dash_rejoin] run function test:init/player
+teleport @a[tag=dash_rejoin] 0.0 100.0 0.0 0 0
+execute as @a[tag=dash_rejoin] at @s run function test:magic/owner/rejoin
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+WAIT 1
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_rejoin,x=0,y=100,z=0,distance=..0.02]

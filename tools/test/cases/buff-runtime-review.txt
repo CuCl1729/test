@@ -1,0 +1,132 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 80.0 0.5 {Tags:["rt_review_a"],Marker:1b,NoGravity:1b}
+summon armor_stand 1.5 80.0 0.5 {Tags:["rt_review_b"],Marker:1b,NoGravity:1b}
+summon armor_stand 2.5 80.0 0.5 {Tags:["rt_review_source"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=rt_review_a] test.status.base.atk.hi 1
+scoreboard players set @e[tag=rt_review_a] test.status.base.atk.lo 0
+scoreboard players set @e[tag=rt_review_b] test.status.base.atk.hi 1
+scoreboard players set @e[tag=rt_review_b] test.status.base.atk.lo 0
+scoreboard players set @e[tag=rt_review_source] test.status.base.atk.hi 2
+scoreboard players set @e[tag=rt_review_source] test.status.base.atk.lo 0
+scoreboard players set @e[tag=rt_review_a] test.status.base.hp_max.hi 5
+scoreboard players set @e[tag=rt_review_a] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=rt_review_a] test.status.base.mp_max.hi 0
+scoreboard players set @e[tag=rt_review_a] test.status.base.mp_max.lo 1000
+scoreboard players set @e[tag=rt_review_a] test.status.hp.hi 1
+scoreboard players set @e[tag=rt_review_a] test.status.hp.lo 2345
+execute as @e[tag=rt_review_a] run function test:status/hp/sync
+scoreboard players set @e[tag=rt_review_a] test.status.mp.hi 0
+scoreboard players set @e[tag=rt_review_a] test.status.mp.lo 500
+execute as @e[tag=rt_review_source,limit=1] run function #oh_my_dat:please
+execute as @e[tag=rt_review_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.runtime_marker set value 333
+data modify storage test: buff_work set value {marker:"outer",pending:[{id:"guard",stacks:1}]}
+data modify storage test: buff_event set value {marker:"outer_event",count:55}
+data modify storage test: asset.buff.types append value {id:"rt_foo",duration:20,max_stacks:3,stack_lifetime:"independent",interval:5,timers:[2,9],params:{frozen:45},effects:[{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[{stat:"atk",percent:1000}],flat:100,reference_flat:0b},{kind:"stat",stat:"atk",mode:"m",sign:1,terms:[],flat:2000,reference_flat:0b}]}
+data modify storage test: asset.buff.types append value {id:"rt_bar",duration:20,max_stacks:1,stack_lifetime:"independent",params:{},effects:[{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[],flat:100,reference_flat:1b}]}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_foo",count:1,src:"alpha",caster:0,last_refs:{atk:1}}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=rt_review_source,limit=1] OhMyDatID
+execute as @e[tag=rt_review_a,limit=1] store result score #rt_review_return test.buff.work run function test:buff/runtime/operate
+? if score #rt_review_return test.buff.work matches 1
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=rt_review_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_review_a,limit=1] test.status.atk.lo matches 4520
+? if score @e[tag=rt_review_a,limit=1] test.buff.atk.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.buff.atk.lo matches 2100
+? if score @e[tag=rt_review_a,limit=1] test.buff.m.atk matches 2000
+? if score @e[tag=rt_review_a,limit=1] test.buff.flat.atk.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.buff.flat.atk.lo matches 0
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{runtime_marker:333,buff_state:{version:5,next_seq:2}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:1,src:"alpha",eff:{refs:{atk:{hi:2,lo:0}},params:{frozen:45}}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[{id:"rt_foo",stacks:1,remaining:20}]
+execute store result score #rt_event_target test.buff.work run data get storage test: buff_runtime.result.events[0].target
+? if score #rt_event_target test.buff.work = @e[tag=rt_review_a,limit=1] OhMyDatID
+? if entity @e[tag=rt_review_a,tag=buffed]
+scoreboard players set @e[tag=rt_review_source] test.status.base.atk.hi 4
+scoreboard players set @e[tag=rt_review_source] test.status.base.atk.lo 0
+data modify storage test: buff_runtime.arg.src set value "beta"
+execute as @e[tag=rt_review_a,limit=1] run function test:buff/runtime/operate
+? if score @e[tag=rt_review_a,limit=1] test.status.atk.hi matches 2 if score @e[tag=rt_review_a,limit=1] test.status.atk.lo matches 2680
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:1,eff:{effects:[{row:0,value:{hi:0,lo:2100}}]}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:2,eff:{effects:[{row:0,value:{hi:0,lo:4100}}]}}]
+data modify storage test: buff_runtime.arg set value {op:"advance",step:2}
+execute as @e[tag=rt_review_a,limit=1] run function test:buff/runtime/operate
+? if data storage test: buff_runtime.result.events[{id:"rt_foo",event:"timer",count:2,n:2}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:1,remaining:18,elapsed:2,next_interval:5,timers:[9]}]
+data modify storage test: asset.buff.types[{id:"rt_foo"}].effects[0].flat set value 9999
+data modify storage test: asset.buff.types[{id:"rt_foo"}].params.frozen set value 9999
+data modify storage test: buff_runtime.arg set value {op:"maintain",id:"rt_foo",count:1,src:"alpha",duration:30,caster:-1,last_refs:{}}
+execute as @e[tag=rt_review_a,limit=1] store result score #rt_review_return test.buff.work run function test:buff/runtime/operate
+? if score #rt_review_return test.buff.work matches 1
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:1,remaining:30,elapsed:2,next_interval:5,timers:[9],eff:{params:{frozen:45},effects:[{row:0,value:{hi:0,lo:2100}}]}}]
+execute store result score #rt_held_caster test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:1}].caster
+? if score #rt_held_caster test.buff.work = @e[tag=rt_review_source,limit=1] OhMyDatID
+? unless data storage test: buff_runtime.result.events[0]
+? if score @e[tag=rt_review_a,limit=1] test.status.atk.hi matches 2 if score @e[tag=rt_review_a,limit=1] test.status.atk.lo matches 2680
+data modify storage test: buff_runtime.arg.count set value 0
+execute as @e[tag=rt_review_a,limit=1] run function test:buff/runtime/operate
+? if data storage test: buff_runtime.result.events[{event:"expire",count:1}]
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{src:"alpha"}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{src:"beta"}]
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_bar",count:1,caster:-1}
+execute as @e[tag=rt_review_a,limit=1] run function test:buff/runtime/operate
+? if score @e[tag=rt_review_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_review_a,limit=1] test.status.atk.lo matches 7040
+? if score @e[tag=rt_review_a,limit=1] test.buff.flat.atk.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.buff.flat.atk.lo matches 100
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[0]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_bar"}].units[0]
+execute as @e[tag=rt_review_b,limit=1] run function test:buff/runtime/operate
+? if score @e[tag=rt_review_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_review_b,limit=1] test.status.atk.lo matches 100
+data modify storage test: buff_runtime.arg set value {op:"clear"}
+execute as @e[tag=rt_review_a,limit=1] run function test:buff/runtime/operate
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5,next_seq:4,ledger:[]}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[0]
+? unless entity @e[tag=rt_review_a,tag=buffed]
+? if score @e[tag=rt_review_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_review_a,limit=1] test.status.atk.lo matches 0
+? if score @e[tag=rt_review_a,limit=1] test.buff.atk.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.buff.atk.lo matches 0
+? if score @e[tag=rt_review_a,limit=1] test.buff.m.atk matches 0
+? if score @e[tag=rt_review_a,limit=1] test.buff.flat.atk.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.buff.flat.atk.lo matches 0
+? if score @e[tag=rt_review_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_review_b,limit=1] test.status.atk.lo matches 100
+? if score @e[tag=rt_review_a,limit=1] test.status.hp.hi matches 1 if score @e[tag=rt_review_a,limit=1] test.status.hp.lo matches 2345
+? if score @e[tag=rt_review_a,limit=1] test.status.mp.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.status.mp.lo matches 500
+data modify storage test: buff_runtime.arg set value {op:"clear"}
+execute as @e[tag=rt_review_a,limit=1] run function test:buff/runtime/operate
+? unless data storage test: buff_runtime.result.events[0]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{next_seq:4,ledger:[]}
+data modify storage test: asset.buff.types append value {id:"rt_overflow",duration:20,max_stacks:1,stack_lifetime:"independent",params:{},effects:[{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[],flat:2147483647,reference_flat:1b}]}
+scoreboard players set @e[tag=rt_review_a] test.status.base.atk.hi 2147483647
+scoreboard players set @e[tag=rt_review_a] test.status.base.atk.lo 9999
+data modify storage test: probe_rt_state set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_overflow",count:1,caster:-1}
+execute as @e[tag=rt_review_a,limit=1] store result score #rt_review_return test.buff.work run function test:buff/runtime/operate
+? if score #rt_review_return test.buff.work matches 0
+? if data storage test: buff_runtime.result{ok:0b,error:"out_of_range",events:[]}
+execute store success score #rt_changed test.buff.work run data modify storage test: probe_rt_state set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+? if score #rt_changed test.buff.work matches 0
+? if score @e[tag=rt_review_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_review_a,limit=1] test.status.atk.lo matches 0
+? if score @e[tag=rt_review_a,limit=1] test.buff.atk.hi matches 0 if score @e[tag=rt_review_a,limit=1] test.buff.atk.lo matches 0
+? if data storage test: buff_work{marker:"outer",pending:[{id:"guard",stacks:1}]}
+? if data storage test: buff_event{marker:"outer_event",count:55}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{runtime_marker:333}
+summon armor_stand 3.5 80.0 0.5 {Tags:["rt_review_d"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=rt_review_d] test.status.base.atk.hi 1
+scoreboard players set @e[tag=rt_review_d] test.status.base.atk.lo 0
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_foo",count:1,src:"alpha",caster:0}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=rt_review_source,limit=1] OhMyDatID
+execute as @e[tag=rt_review_d,limit=1] run function test:buff/runtime/operate
+scoreboard players set @e[tag=rt_review_source] test.status.base.atk.hi 6
+scoreboard players set @e[tag=rt_review_source] test.status.base.atk.lo 0
+data modify storage test: buff_runtime.arg.op set value "maintain"
+data modify storage test: buff_runtime.arg.count set value 2
+data modify storage test: buff_runtime.arg.initial set value 0b
+execute as @e[tag=rt_review_d,limit=1] run function test:buff/runtime/operate
+? if data storage test: buff_runtime.result{ok:1b,events:[]}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:1,eff:{effects:[{row:0,value:{hi:1,lo:3999}}]}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_foo"}].units[{seq:2,eff:{effects:[{row:0,value:{hi:1,lo:5999}}]}}]
+? if score @e[tag=rt_review_d,limit=1] test.status.atk.hi matches 5 if score @e[tag=rt_review_d,limit=1] test.status.atk.lo matches 5997
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{next_seq:3}
+kill @e[tag=rt_review_d]
+data remove storage test: asset.buff.types[{id:"rt_foo"}]
+data remove storage test: asset.buff.types[{id:"rt_bar"}]
+data remove storage test: asset.buff.types[{id:"rt_overflow"}]
+data remove storage test: probe_rt_state
+kill @e[tag=rt_review_a]
+kill @e[tag=rt_review_b]
+kill @e[tag=rt_review_source]

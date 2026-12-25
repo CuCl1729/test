@@ -1,0 +1,45 @@
+# 狂戦士: 戦士Lv5で解放、聖騎士と競合。捨て身で防御0、捨てた防御の200%を攻撃力へ
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER K
+WAIT 1
+execute as @a[tag=K,limit=1] run function test:init/player
+teleport @a[tag=K,limit=1] 0.0 100.0 0.0 0 0
+execute as @a[tag=K,limit=1] run function test:job/unlock {id:"warrior"}
+execute as @a[tag=K,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior merge value {level:5,skill_point:10}
+execute as @a[tag=K,limit=1] run function test:job/requires_check {id:"berserker"}
+? if score #job_requires_ok test.job.work matches 1
+execute as @a[tag=K,limit=1] run function test:job/ui/unlock {id:"berserker"}
+execute as @a[tag=K,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.berserker
+# conflict both ways
+execute as @a[tag=K,limit=1] run function test:job/requires_check {id:"paladin"}
+? if score #job_requires_ok test.job.work matches 0
+? if score #job_conflict test.job.work matches 1
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.berserker merge value {level:10,skill_point:20}
+execute as @a[tag=K,limit=1] run function test:job/refresh_bonus
+# before: def > 0; remember atk + 2 x def
+? if score @a[tag=K,limit=1] test.status.def.lo matches 1..
+? if score @a[tag=K,limit=1] test.status.def.hi matches 0
+? if score @a[tag=K,limit=1] test.status.atk.hi matches 0
+scoreboard players operation #want test.temporary = @a[tag=K,limit=1] test.status.def.lo
+scoreboard players operation #want test.temporary += #want test.temporary
+scoreboard players operation #want test.temporary += @a[tag=K,limit=1] test.status.atk.lo
+execute as @a[tag=K,limit=1] run function test:job/skill/unlock {job:"berserker",node:"reckless"}
+? if score @a[tag=K,limit=1] test.status.def.hi matches 0
+? if score @a[tag=K,limit=1] test.status.def.lo matches 0
+? if score @a[tag=K,limit=1] test.status.atk.hi matches 0
+? if score @a[tag=K,limit=1] test.status.atk.lo = #want test.temporary
+# reckless is not an action
+execute store result score #t test.temporary run function test:job/skill/is_active {job:"berserker",node:"reckless"}
+? if score #t test.temporary matches 0
+# the active skill is listed
+execute store result score #t test.temporary run function test:job/skill/is_active {job:"berserker",node:"rampage"}
+? if score #t test.temporary matches 1
+# abandon: def back
+execute as @a[tag=K,limit=1] run function test:job/abandon/run {job:"berserker"}
+? if score @a[tag=K,limit=1] test.status.def.lo matches 1..
+? if entity @a[tag=K,limit=1,tag=!job_zero.def]

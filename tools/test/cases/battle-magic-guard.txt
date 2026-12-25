@@ -1,0 +1,39 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER mobility_battle_user
+execute as @a[tag=mobility_battle_user] run function test:init/player
+teleport @a[tag=mobility_battle_user] 0.0 100.0 0.0
+attribute @a[tag=mobility_battle_user,limit=1] minecraft:movement_speed base set 0.1
+scoreboard players set @a[tag=mobility_battle_user] test.battle.id 7
+scoreboard players set @a[tag=mobility_battle_user] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user] test.status.burnout 0
+data modify storage test: equip_work.proc_queue set value [{magic:{magic_type:"self",cost:120,buff:[{id:"speed_up",stacks:1}]}}]
+execute as @a[tag=mobility_battle_user] at @s run function test:equip/proc/cast_battle
+execute store result score #speed test.temporary run attribute @a[tag=mobility_battle_user,limit=1] minecraft:movement_speed get 10000
+? if score #speed test.temporary matches 999..1001
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic.player set value {"magic_type":"self","cost":20,"heal":100}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 1
+data modify storage test: magic.player set value {"magic_type":"projectile","cost":50,"effect":["fire"]}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 1
+data modify storage test: magic.player set value {"magic_type":"place"}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 0
+data modify storage test: magic.player set value {"type_flags":{"continuous":1b}}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 0
+data modify storage test: magic.player set value {"buff":[{"id":"speed_up","stacks":1}]}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 0
+data modify storage test: magic.player set value {"buff":[{"id":"jump_up","stacks":1}]}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 0
+data modify storage test: magic.player set value {"effect":["speed_up"]}
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 0
+data remove storage test: magic.player
+execute store result score #allowed test.temporary run function test:magic/battle_allowed
+? if score #allowed test.temporary matches 0

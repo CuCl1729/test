@@ -1,0 +1,76 @@
+# 立ち位置・端まで歩いて逃げる・落ちたら戻す・途中参加・逃げるボタンなし
+execute in test:turn run forceload add -16 -16 48 32
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER bp_a
+PLAYER bp_b
+PLAYER bp_c
+execute as @a[tag=bp_a,limit=1] run function test:init/player
+execute as @a[tag=bp_b,limit=1] run function test:init/player
+execute as @a[tag=bp_c,limit=1] run function test:init/player
+gamemode creative @a
+execute in test:turn run teleport @a[tag=bp_a,limit=1] 0.0 100.0 0.0 0 0
+execute in test:turn run teleport @a[tag=bp_b,limit=1] 1.0 100.0 1.0 0 0
+execute in test:turn run teleport @a[tag=bp_c,limit=1] 30.0 100.0 0.0 0 0
+scoreboard players set @a test.settings.battle_ui 1
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=100,z=0] add bp_e1
+execute in test:turn positioned 3.0 100.0 3.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!bp_e1,sort=nearest,limit=1,x=3,y=100,z=3] add bp_e2
+data modify storage test: attack.player set value {test:{}}
+execute in test:turn run tag @e[tag=bp_e1] add hit
+execute as @a[tag=bp_a,limit=1] at @s run function test:attack/damage
+? if score @a[tag=bp_a,limit=1] test.battle.id matches 1
+? if score @a[tag=bp_b,limit=1] test.battle.id matches 1
+# players on the z+4 row, 2 apart, facing south; enemies on the z+10 row, 3 apart, facing north
+? in test:arena if entity @a[tag=bp_a,x=2.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2,y_rotation=-1..1]
+? in test:arena if entity @a[tag=bp_b,x=4.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2]
+? in test:arena if entity @e[tag=bp_e1,x=2.4,y=100.9,z=10.4,dx=0.2,dy=0.2,dz=0.2,y_rotation=179..181]
+? in test:arena if entity @e[tag=bp_e2,x=5.4,y=100.9,z=10.4,dx=0.2,dy=0.2,dz=0.2]
+execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+? if score @a[tag=bp_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+# the chat menu no longer has 逃げる: 5 does nothing
+scoreboard players set @a[tag=bp_a,limit=1] test.battle.chat_select 5
+execute as @a[tag=bp_a,limit=1] at @s run function test:battle/ui/chat_select
+? if score @a[tag=bp_a,limit=1] test.battle.id matches 1
+? if score @a[tag=bp_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+# B walks to the edge on A's turn: sent back to its spot, still in the battle
+execute in test:arena run teleport @a[tag=bp_b,limit=1] 4.5 101.0 0.5
+execute as @a[tag=bp_b,limit=1] at @s run function test:battle/edge/check
+? if score @a[tag=bp_b,limit=1] test.battle.id matches 1
+? in test:arena if entity @a[tag=bp_b,x=4.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2]
+# B falls below the floor: back to its spot
+execute in test:arena run teleport @a[tag=bp_b,limit=1] 7.5 90.0 7.5
+execute as @a[tag=bp_b,limit=1] at @s run function test:battle/edge/check
+? in test:arena if entity @a[tag=bp_b,x=4.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2]
+# walking inside the floor does nothing
+execute in test:arena run teleport @a[tag=bp_b,limit=1] 7.5 101.0 7.5
+execute as @a[tag=bp_b,limit=1] at @s run function test:battle/edge/check
+? in test:arena if entity @a[tag=bp_b,x=7.4,y=100.9,z=7.4,dx=0.2,dy=0.2,dz=0.2]
+# A walks to the east edge on its own turn: flees (B stays, the turn moves on)
+execute in test:arena run teleport @a[tag=bp_a,limit=1] 13.5 101.0 6.5
+execute as @a[tag=bp_a,limit=1] at @s run function test:battle/edge/check
+? unless score @a[tag=bp_a,limit=1] test.battle.id matches 1..
+? in test:turn if entity @a[tag=bp_a]
+? if score @a[tag=bp_b,limit=1] test.battle.id matches 1
+# C joins mid-battle at the entrance: takes the free spot 0
+execute in test:turn run teleport @a[tag=bp_c,limit=1] 0.0 100.0 0.0
+execute in test:turn as @a[tag=bp_c,limit=1] at @s positioned 0.0 100.0 0.0 run function test:battle/join
+? if score @a[tag=bp_c,limit=1] test.battle.id matches 1
+? if score @a[tag=bp_c,limit=1] test.battle.slot matches 0
+? in test:arena if entity @a[tag=bp_c,x=2.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2]
+# with a living boss, walking to the edge on your own turn is refused and you go back
+tag @e[tag=bp_e2] add boss
+execute as @e[tag=battle_marker] at @s run scoreboard players operation @s test.battle.current_turn = @a[tag=bp_b,limit=1] test.battle.turn_order
+? if score @a[tag=bp_b,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+execute in test:arena run teleport @a[tag=bp_b,limit=1] 0.5 101.0 6.5
+execute as @a[tag=bp_b,limit=1] at @s run function test:battle/edge/check
+? if score @a[tag=bp_b,limit=1] test.battle.id matches 1
+? in test:arena if entity @a[tag=bp_b,x=4.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2]

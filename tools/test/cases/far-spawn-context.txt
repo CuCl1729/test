@@ -1,0 +1,107 @@
+forceload add -16 -16 32 32
+execute in test:turn run forceload add -16 -16 32 32
+execute in test:turn run forceload add 496 -16 528 32
+WAIT 5
+PLAYER bt_a
+execute as @a[tag=bt_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=bt_a,limit=1]
+execute in test:turn run teleport @a[tag=bt_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.hp_max.hi 10
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.mp_max.hi 10
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.mp_max.lo 0
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.magic_efficiency 100
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=bt_a,limit=1] test.status.base.crit_rate 10000
+scoreboard players set @a[tag=bt_a,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=bt_a,limit=1] test.settings.battle_ui 1
+PLAYER bt_b
+execute as @a[tag=bt_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=bt_b,limit=1]
+execute in test:turn run teleport @a[tag=bt_b,limit=1] 500.0 100.0 0.0 0 0
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.hp_max.hi 10
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.mp_max.hi 10
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.mp_max.lo 0
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.magic_efficiency 100
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=bt_b,limit=1] test.status.base.crit_rate 10000
+scoreboard players set @a[tag=bt_b,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=bt_b,limit=1] test.settings.battle_ui 1
+CHUNK test:turn 0 0
+CHUNK test:turn 500 0
+CHUNK test:arena 0 0
+CHUNK test:arena 500 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn positioned 1.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!bt_indexed,sort=nearest,limit=1,x=1,y=100,z=0] add bt_a1
+tag @e[tag=bt_a1] add bt_indexed
+data merge entity @e[tag=bt_a1,limit=1] {NoGravity:1b,NoAI:1b,Invulnerable:1b}
+scoreboard players set @e[tag=bt_a1] test.status.hp.hi 1
+scoreboard players set @e[tag=bt_a1] test.status.hp.lo 0
+execute as @e[tag=bt_a1] run function test:status/hp/sync
+scoreboard players set @e[tag=bt_a1] test.status.def.hi 0
+scoreboard players set @e[tag=bt_a1] test.status.def.lo 0
+scoreboard players set @e[tag=bt_a1] test.def.coefficient 100
+scoreboard players set @e[tag=bt_a1] test.def.debuff 0
+scoreboard players set @e[tag=bt_a1] test.fire_resist 0
+scoreboard players set @e[tag=bt_a1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bt_a1] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a1] test.water_resist 0
+scoreboard players set @e[tag=bt_a1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bt_a1] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a1] test.wood_resist 0
+scoreboard players set @e[tag=bt_a1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bt_a1] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a1] test.metal_resist 0
+scoreboard players set @e[tag=bt_a1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bt_a1] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a1] test.earth_resist 0
+scoreboard players set @e[tag=bt_a1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bt_a1] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a1] test.physics_resist 0
+scoreboard players set @e[tag=bt_a1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bt_a1] test.physics_damage_inc.bonus 100
+? if entity @e[tag=bt_a1]
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!bt_indexed,sort=nearest,limit=1,x=2,y=100,z=0] add bt_a2
+tag @e[tag=bt_a2] add bt_indexed
+data merge entity @e[tag=bt_a2,limit=1] {NoGravity:1b,NoAI:1b,Invulnerable:1b}
+scoreboard players set @e[tag=bt_a2] test.status.hp.hi 1
+scoreboard players set @e[tag=bt_a2] test.status.hp.lo 0
+execute as @e[tag=bt_a2] run function test:status/hp/sync
+scoreboard players set @e[tag=bt_a2] test.status.def.hi 0
+scoreboard players set @e[tag=bt_a2] test.status.def.lo 0
+scoreboard players set @e[tag=bt_a2] test.def.coefficient 100
+scoreboard players set @e[tag=bt_a2] test.def.debuff 0
+scoreboard players set @e[tag=bt_a2] test.fire_resist 0
+scoreboard players set @e[tag=bt_a2] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bt_a2] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a2] test.water_resist 0
+scoreboard players set @e[tag=bt_a2] test.water_resist.debuff 0
+scoreboard players set @e[tag=bt_a2] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a2] test.wood_resist 0
+scoreboard players set @e[tag=bt_a2] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bt_a2] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a2] test.metal_resist 0
+scoreboard players set @e[tag=bt_a2] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bt_a2] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a2] test.earth_resist 0
+scoreboard players set @e[tag=bt_a2] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bt_a2] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=bt_a2] test.physics_resist 0
+scoreboard players set @e[tag=bt_a2] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bt_a2] test.physics_damage_inc.bonus 100
+? if entity @e[tag=bt_a2]
+execute in test:turn positioned 501.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+? in test:turn if loaded 501 100 0
+? in test:turn positioned 501.0 100.0 0.0 if entity @e[tag=enemy,distance=..0.2]
+execute in test:turn as @e[type=armor_stand] run data get entity @s Pos
+execute in test:turn as @e[type=armor_stand] run data get entity @s Tags
+execute in test:turn positioned 503.0 100.0 0.0 run summon armor_stand ~ ~ ~ {Tags:["big_bare"],NoGravity:1b}
+? in test:turn if entity @e[tag=big_bare]

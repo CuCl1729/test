@@ -1,0 +1,104 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER source_rejoin
+execute as @a[tag=source_rejoin,limit=1] run function test:init/player
+gamemode spectator @a[tag=source_rejoin,limit=1]
+teleport @a[tag=source_rejoin,limit=1] 0 50 0
+scoreboard players set @a[tag=source_rejoin,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=source_rejoin,limit=1] test.status.hp.lo 0
+execute as @a[tag=source_rejoin,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=source_rejoin,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=source_rejoin,limit=1] test.status.base.atk.hi 1
+scoreboard players set @a[tag=source_rejoin,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=source_rejoin,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[tag=source_rejoin,limit=1] test.buff.atk.lo 0
+execute as @a[tag=source_rejoin,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+scoreboard players operation #rejoin_owner_before test.temporary = @a[tag=source_rejoin,limit=1] OhMyDatID
+function test:magic/root/begin {id:600,max_alive:3}
+data modify storage test: magic.player set value {"uid":600,"cast":600,"root":{"id":600,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"speed":100,"range":100,"gravity":0},"continuous":{"duration":10,"period":20},"aoe":{"radius":3},"data":{},"types":["projectile"],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"count":5},"stage":{"type_flags":{"self":1b},"types":["self"],"effect":[],"data":{}}}],"buff":[{"id":"atk_up","stacks":1}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=source_rejoin,limit=1] at @s run function test:magic/field/spawn
+tag @e[tag=magic_field,sort=nearest,limit=1,x=0,y=50,z=0] add rejoin_field
+scoreboard players set @e[tag=rejoin_field] test.device.timer 100
+? if entity @e[tag=rejoin_field,tag=magic_root_member]
+function test:magic/root/begin {id:601,max_alive:3}
+data modify storage test: magic.player set value {"uid":601,"cast":601,"root":{"id":601,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"speed":100,"range":100,"gravity":0},"continuous":{"duration":10,"period":20},"aoe":{"radius":3},"data":{},"types":["projectile"],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"count":5},"stage":{"type_flags":{"self":1b},"types":["self"],"effect":[],"data":{}}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=source_rejoin,limit=1] at @s run function test:magic/beam/spawn
+tag @e[tag=magic_beam,sort=nearest,limit=1,x=0,y=50,z=0] add rejoin_beam
+scoreboard players set @e[tag=rejoin_beam] test.device.timer 100
+? if entity @e[tag=rejoin_beam,tag=magic_root_member]
+function test:magic/root/begin {id:602,max_alive:3}
+data modify storage test: magic.player set value {"uid":602,"cast":602,"root":{"id":602,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"speed":100,"range":100,"gravity":0},"continuous":{"duration":10,"period":20},"aoe":{"radius":3},"data":{},"types":["projectile"],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"count":5},"stage":{"type_flags":{"self":1b},"types":["self"],"effect":[],"data":{}}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=source_rejoin,limit=1] at @s run function test:magic/cont/self_spawn
+tag @e[tag=magic_sustain,sort=nearest,limit=1,x=0,y=50,z=0] add rejoin_sustain
+scoreboard players set @e[tag=rejoin_sustain] test.device.timer 100
+? if entity @e[tag=rejoin_sustain,tag=magic_root_member]
+function test:magic/root/begin {id:603,max_alive:3}
+data modify storage test: magic.player set value {"uid":603,"cast":603,"root":{"id":603,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"speed":100,"range":100,"gravity":0},"continuous":{"duration":10,"period":20},"aoe":{"radius":3},"data":{},"types":["projectile"],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"count":5},"stage":{"type_flags":{"self":1b},"types":["self"],"effect":[],"data":{}}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=source_rejoin,limit=1] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,sort=nearest,limit=1,x=0,y=50,z=0] add rejoin_self
+scoreboard players set @e[tag=rejoin_self] test.device.timer 100
+? if entity @e[tag=rejoin_self,tag=magic_root_member]
+function test:magic/root/begin {id:604,max_alive:3}
+data modify storage test: magic.player set value {"uid":604,"cast":604,"root":{"id":604,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"speed":100,"range":100,"gravity":0},"continuous":{"duration":10,"period":20},"aoe":{"radius":3},"data":{},"types":["projectile"],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"count":5},"stage":{"type_flags":{"self":1b},"types":["self"],"effect":[],"data":{}}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=source_rejoin,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,sort=nearest,limit=1,x=0,y=50,z=0] add rejoin_projectile
+scoreboard players set @e[tag=rejoin_projectile] test.device.timer 100
+? if entity @e[tag=rejoin_projectile,tag=magic_root_member]
+function test:magic/root/begin {id:605,max_alive:3}
+data modify storage test: magic.player set value {"uid":605,"cast":605,"root":{"id":605,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"speed":100,"range":100,"gravity":0},"continuous":{"duration":10,"period":20},"aoe":{"radius":3},"data":{},"types":["projectile"],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"count":5},"stage":{"type_flags":{"self":1b},"types":["self"],"effect":[],"data":{}}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=source_rejoin,limit=1] at @s run function test:magic/place/put
+tag @e[tag=magic_device,sort=nearest,limit=1,x=0,y=50,z=0] add rejoin_place
+scoreboard players set @e[tag=rejoin_place] test.device.timer 100
+? if entity @e[tag=rejoin_place,tag=magic_root_member]
+execute as @e[tag=rejoin_field] at @s run function test:magic/field/tick
+? if score @a[tag=source_rejoin,limit=1] test.status.atk.hi matches 1 if score @a[tag=source_rejoin,limit=1] test.status.atk.lo matches 1000
+scoreboard players set @a[tag=source_rejoin,limit=1] test.leave_game 1
+PLAYER rejoin_other
+execute as @a[tag=rejoin_other,limit=1] run function test:init/player
+gamemode spectator @a[tag=rejoin_other,limit=1]
+teleport @a[tag=rejoin_other,limit=1] 20 50 0
+scoreboard players set @a[tag=rejoin_other,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=rejoin_other,limit=1] test.status.hp.lo 0
+execute as @a[tag=rejoin_other,limit=1] run function test:status/hp/sync
+summon armor_stand 20 50 0 {Tags:["magic_sustain","rejoin_other_source"],Marker:1b,NoGravity:1b}
+scoreboard players operation @e[tag=rejoin_other_source] test.owner = @a[tag=rejoin_other,limit=1] OhMyDatID
+scoreboard players set @e[tag=rejoin_other_source] test.device.life 100
+scoreboard players set @e[tag=rejoin_other_source] test.device.timer 100
+summon armor_stand 0 50 0 {Tags:["projectile","rejoin_normal_arrow"],Marker:1b,NoGravity:1b}
+scoreboard players operation @e[tag=rejoin_normal_arrow] test.owner = @a[tag=source_rejoin,limit=1] OhMyDatID
+scoreboard players set @e[tag=rejoin_normal_arrow] test.range 100
+scoreboard players set @e[tag=rejoin_normal_arrow] test.time 0
+LOGOUT source_rejoin
+LOGIN source_rejoin
+gamemode spectator @a[tag=source_rejoin,limit=1]
+teleport @a[tag=source_rejoin,limit=1] 0 50 0
+? if score @a[tag=source_rejoin,limit=1] OhMyDatID = #rejoin_owner_before test.temporary
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=rejoin_field]
+? unless data storage test: magic_roots[{id:600}]
+? unless entity @e[tag=rejoin_beam]
+? unless data storage test: magic_roots[{id:601}]
+? unless entity @e[tag=rejoin_sustain]
+? unless data storage test: magic_roots[{id:602}]
+? unless entity @e[tag=rejoin_self]
+? unless data storage test: magic_roots[{id:603}]
+? unless entity @e[tag=rejoin_projectile]
+? unless data storage test: magic_roots[{id:604}]
+? if entity @e[tag=rejoin_place,tag=!kill]
+? if score @e[tag=rejoin_place,limit=1] test.device.life matches 1199
+? if score @e[tag=rejoin_place,limit=1] test.device.timer matches 99
+? if score @e[tag=rejoin_place,limit=1] test.periodic.count matches 5
+? if data storage test: magic_roots[{id:605,refs:1,alive:1}]
+? if score @a[tag=source_rejoin,limit=1] test.status.atk.hi matches 1 if score @a[tag=source_rejoin,limit=1] test.status.atk.lo matches 500
+execute as @a[tag=source_rejoin,limit=1] run function test:buff/load
+? if data storage test: buff_work.list[{id:"atk_up",stacks:1}].src[{k:"-",remaining:30}]
+? if entity @e[tag=rejoin_other_source,tag=!kill]
+? if score @e[tag=rejoin_other_source,limit=1] test.device.life matches 99
+? if entity @e[tag=rejoin_normal_arrow,tag=!kill]

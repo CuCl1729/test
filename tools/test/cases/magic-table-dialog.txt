@@ -1,0 +1,371 @@
+# The magic table opens a Dialog from an interaction over its barrel; the build is per player
+CHUNK minecraft:overworld 0 0
+CHUNK test:factory 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER P
+WAIT 1
+teleport @a[tag=P] 3.5 -60 6.5
+execute as @a[tag=P,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {projectile:1b,fire:1b}
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table
+execute positioned 3 -60 3 run function test:debug/spawn_station {id:"magic"}
+WAIT 3
+function test:tick
+function test:tick
+? if entity @e[type=interaction,tag=magic_table_i]
+? if entity @e[tag=station,nbt={data:{station:{id:"magic",main:"magic/table/tick"}}}]
+# right click: the interaction records the clicker, test:gather/interact opens the table
+data modify storage test: tcase.click set value {timestamp:0L}
+data modify storage test: tcase.click.player set from entity @a[tag=P,limit=1] UUID
+data modify entity @e[type=interaction,tag=magic_table_i,limit=1] interaction set from storage test: tcase.click
+execute as @a[tag=P,limit=1] at @s run function test:gather/interact
+? if data storage test: ui_work.dlg{title:"魔法台",pause:false,columns:4}
+# buttons: craft / remove / clear (dim when unusable). In the body: the filter line ([すべて] and one [icon] per kind),
+# then the known elements as clickable plates (kind-shaped frame + icon), a new row per kind
+? if data storage test: ui_work.dlg.actions[0].label{text:"作成する",color:"dark_gray"}
+? if data storage test: ui_work.dlg.actions[1].label{text:"外す",color:"dark_gray"}
+? if data storage test: ui_work.dlg.actions[2].label{text:"全て消去",color:"dark_gray"}
+? unless data storage test: ui_work.dlg.actions[3]
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: ui_work.dlg.actions[2]
+? if data storage test: tcase{x:{width:110}}
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"[すべて]",color:"yellow"}]}}]
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:" [\uE090]",color:"white"}]}}]
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:" [\uE093]",hover_event:{action:"show_text"}}]}}]
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"[すべて]",click_event:{action:"run_command"}}]}}]
+# 投射: gray frame from the generated table, gold icon, hover = name / desc / kind
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: ui_work.dlg.body[{width:200}].contents.extra[0]
+data modify storage test: tcase.y set from storage test: asset.magic.plate.projectile
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: tcase.x.extra[0]
+? if data storage test: tcase.q{color:"gray"}
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: tcase.x.extra[1]
+? if data storage test: tcase.q{color:"gold"}
+execute store success score #t test.temporary run data modify storage test: tcase.y.frame set from storage test: tcase.x.extra[0].text
+? if score #t test.temporary matches 0
+execute store success score #t test.temporary run data modify storage test: tcase.y.icon set from storage test: tcase.x.extra[1].text
+? if score #t test.temporary matches 0
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: tcase.x.hover_event.value.extra[0]
+? if data storage test: tcase.q{text:"投射",color:"gold"}
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: tcase.x.hover_event.value.extra[2]
+? if data storage test: tcase.q{text:"弾を飛ばす"}
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: tcase.x.hover_event.value.extra[4]
+? if data storage test: tcase.q{text:"形"}
+? if data storage test: tcase.x.click_event{action:"run_command"}
+# 火炎 is another kind, so it starts a new row after the break
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: ui_work.dlg.body[{width:200}].contents.extra[1]
+data modify storage test: tcase.y set from storage test: asset.magic.plate_break
+execute store success score #t test.temporary run data modify storage test: tcase.y set from storage test: tcase.x
+? if score #t test.temporary matches 0
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: ui_work.dlg.body[{width:200}].contents.extra[2].extra[1]
+? if data storage test: tcase.q{color:"red"}
+? unless data storage test: ui_work.dlg.body[{width:200}].contents.extra[3]
+? if data storage test: ui_work.dlg.body[{contents:{text:"要素を追加してください"}}]
+? unless data storage test: ui_work.dlg.body[{type:"minecraft:item"}]
+# 投射 then 火炎
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 6
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{build:["projectile"]}
+? if data storage test: ui_work.dlg.actions[0].label{text:"作成する",color:"green"}
+? if data storage test: ui_work.dlg.actions[1].label{text:"外す",color:"white"}
+? if data storage test: ui_work.dlg.actions[2].label{text:"全て消去",color:"red"}
+? if data storage test: ui_work.dlg.body[{type:"minecraft:item"}]
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 7
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{build:["projectile","fire"]}
+? if data storage test: ui_work.dlg.actions[0].label{text:"作成する",color:"green"}
+? if data storage test: ui_work.dlg.body[{contents:{text:"クラフトできます"}}]
+# one stage = one column: 投射 on row 1, 火炎 on row 2 padded to the column width (10 - 8 = 2 dots)
+? if data storage test: magic_table.line{extra:[{text:"\uE095",color:"gold",hover_event:{value:{text:"投射"}}},{text:"\n"},{text:"\uE021",color:"red"},{text:"\uE0F1"}]}
+? unless data storage test: magic_table.line.extra[4]
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"\uE095"},{text:"\n"},{text:"\uE021"}]}}]
+? if data storage test: ui_work.dlg.body[{type:"minecraft:item"}].item{id:"minecraft:nether_star"}
+? if data storage test: ui_work.dlg.body[{type:"minecraft:item"}].item.components."minecraft:lore"[0]
+data get storage test: ui_work.dlg.body
+# 作成する gives the item at the player's feet and empties the build
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 8
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+WAIT 2
+function test:tick
+function test:tick
+? as @a[tag=P,limit=1] at @s if entity @e[type=item,distance=..1.5,nbt={Item:{id:"minecraft:nether_star",components:{"minecraft:custom_data":{test:{magic:1b}}}}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{build:[]}
+? if data storage test: ui_work.dlg.body[0].contents{text:"作った: "}
+# 外す: build three, open the list, drop the 2nd
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","fire","fire"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/drop_list
+? if data storage test: ui_work.dlg{title:"外す要素",exit_action:{label:"戻る"}}
+? if data storage test: ui_work.dlg.actions[1].label{text:"× \uE021 火炎"}
+? if data storage test: ui_work.dlg{columns:4}
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 2
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{build:["projectile","fire"]}
+? if data storage test: ui_work.dlg{title:"外す要素"}
+# 27 elements at most
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire","fire"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/add {id:"fire"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build[27]
+? if data storage test: ui_work.dlg.body[0].contents{text:"これ以上追加できません"}
+# 全て消去
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["fire"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 10
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{build:[]}
+# filter: 効果 shows only effects, すべて shows everything again
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 5
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{filter:"effect"}
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:" [\uE093]",color:"yellow"}]}}]
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"[すべて]",color:"white"}]}}]
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: ui_work.dlg.body[{width:200}].contents.extra[0].extra[1]
+? if data storage test: tcase.q{color:"red"}
+? unless data storage test: ui_work.dlg.body[{width:200}].contents.extra[1]
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 1
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.filter
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: ui_work.dlg.body[{width:200}].contents.extra[0].extra[1]
+? if data storage test: tcase.q{color:"gold"}
+data remove storage test: tcase.q
+data modify storage test: tcase.q set from storage test: ui_work.dlg.body[{width:200}].contents.extra[2].extra[1]
+? if data storage test: tcase.q{color:"red"}
+# rows wrap at 192 dots: with every element known
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {self:1b,projectile:1b,aoe:1b,place:1b,continuous:1b,homing:1b,on_land:1b,on_recast:1b,on_touch:1b,on_timer:1b,periodic:1b,fire:1b,water:1b,wood:1b,metal:1b,earth:1b,atk:1b,gravity:1b,heal:1b,revive:1b,blast:1b,range:1b,atk_up:1b,poison:1b,speed_up:1b,jump_up:1b,dash:1b}
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+# 4 forms, 2 mods, 5 links, then 16 effects in rows of 12 (16 dots each, 192 max) = 27 plates + 4 breaks
+? if data storage test: ui_work.dlg.body[{width:200}].contents.extra[30]
+? unless data storage test: ui_work.dlg.body[{width:200}].contents.extra[31]
+? if data storage test: ui_work.dlg.body[{width:200}].contents.extra[14].extra
+? if data storage test: ui_work.dlg.body[{width:200}].contents.extra[25].extra
+data modify storage test: tcase.y set from storage test: asset.magic.plate_break
+execute store success score #t test.temporary run data modify storage test: tcase.y set from storage test: ui_work.dlg.body[{width:200}].contents.extra[26]
+? if score #t test.temporary matches 0
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {projectile:1b,fire:1b}
+# stages are columns side by side with the link icon between them on row 1; duplicates count as ×n; every row is padded to the same width (46 dots)
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","fire","fire","on_land","aoe","water"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[0]
+? if data storage test: tcase{x:{text:"\uE095",color:"gold"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[1]
+? if data storage test: tcase{x:{text:"\uE0F3\uE0F1"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[2]
+? if data storage test: tcase{x:{text:"\uE0F1\uE0F0"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[3]
+? if data storage test: tcase{x:{text:"\uE09A"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[4]
+? if data storage test: tcase{x:{text:"\uE0F1\uE0F0"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[5]
+? if data storage test: tcase{x:{text:"\uE096"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[6]
+? if data storage test: tcase{x:{text:"\n"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[7]
+? if data storage test: tcase{x:{text:"\uE021",color:"red"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[8]
+? if data storage test: tcase{x:{text:"×2",color:"gray"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[9]
+? if data storage test: tcase{x:{text:"\uE0F4"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[10]
+? if data storage test: tcase{x:{text:"\uE022"}}
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: magic_table.line.extra[11]
+? if data storage test: tcase{x:{text:"\uE0F1"}}
+? unless data storage test: magic_table.line.extra[12]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value []
+# elements that can't attach now are dark gray (still clickable): a link whose "after" misses the last stage's form
+# (continuous makes it beam / field / self_sustain), and a 2nd delivery in the same stage
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {self:1b,projectile:1b,aoe:1b,place:1b,continuous:1b,homing:1b,on_land:1b,on_recast:1b,on_touch:1b,on_timer:1b,periodic:1b,fire:1b}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value []
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"範囲"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"範囲"}]}}}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"再使用で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"再使用で"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"自己"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"自己"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"設置"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"設置"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"範囲"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"範囲"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"火炎"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"火炎"}]}}}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["self"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}}}]
+# C: why it can't be made, as "<stage>段: <reason>"; the first problem wins
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["fire"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"1段: 不完全な魔法です",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","self"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"1段: 不正な組み合わせです",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","blast"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"1段: 不正な組み合わせです",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","on_land"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"2段: 不完全な魔法です",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","on_land","place"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"2段: 不完全な魔法です",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["self","on_land","aoe"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"1段: 不正な段とつなぎの組み合わせです",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","on_land","aoe","homing"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"2段: 不正な組み合わせです",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["fire","on_land","self","projectile"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"1段: 不完全な魔法です",color:"red"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","on_land","aoe"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.state{text:"クラフトできます",color:"green"}
+? unless data storage test: registry_work.invalid_reason
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","continuous"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"再使用で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"再使用で"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}}}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["aoe"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}}}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["aoe","continuous"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"一定間隔"}]}}}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"時間で"}]}}}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","on_land"]
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/open
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"着弾で"}]}}}]
+? unless data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}},extra:[{color:"dark_gray"}]}]
+? if data storage test: magic_table.els_line.extra[{hover_event:{value:{extra:[{text:"投射"}]}}}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value []
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {projectile:1b,fire:1b}
+# far from any table, a button does nothing
+teleport @a[tag=P] 30.5 -60 30.5
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/add {id:"fire"}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table{build:[]}
+teleport @a[tag=P] 3.5 -60 6.5
+# left click outside the factory by someone not in creative keeps the table
+# (the harness player always counts as creative, so call the handler without the attacker tag)
+data modify storage test: tcase.click set value {timestamp:0L}
+data modify storage test: tcase.click.player set from entity @a[tag=P,limit=1] UUID
+data modify entity @e[type=interaction,tag=magic_table_i,limit=1] attack set from storage test: tcase.click
+data modify storage test: gather_work.uuid set from entity @a[tag=P,limit=1] UUID
+execute as @a[tag=P,limit=1] at @s as @e[type=interaction,tag=magic_table_i,limit=1] run function test:magic/table/hit
+? unless data entity @e[type=interaction,tag=magic_table_i,limit=1] attack
+WAIT 2
+function test:tick
+function test:tick
+? if block 3 -60 3 minecraft:barrel
+? if entity @e[type=interaction,tag=magic_table_i]
+# a table from the barrel days: old mode, per-table build, a book in the name slot
+execute as @e[tag=station,nbt={data:{station:{id:"magic"}}}] run data modify entity @s data merge value {station:{main:"magic/crafter/main",keep:{s23:1b}},crafter_ui:{build:["fire"]}}
+data modify block 3 -60 3 Items set value [{Slot:23b,id:"minecraft:writable_book",count:1,components:{"minecraft:writable_book_content":{pages:[{raw:"名前"}]}}}]
+WAIT 2
+function test:tick
+function test:tick
+? if entity @e[tag=station,nbt={data:{station:{id:"magic",main:"magic/table/tick"}}}]
+? unless entity @e[tag=station,nbt={data:{crafter_ui:{}}}]
+? if entity @e[type=item,nbt={Item:{id:"minecraft:writable_book"}}]
+? unless data block 3 -60 3 Items[{id:"minecraft:writable_book"}]
+# a creative player breaks it anywhere, and the egg comes back
+data modify storage test: tcase.click set value {timestamp:0L}
+data modify storage test: tcase.click.player set from entity @a[tag=P,limit=1] UUID
+data modify entity @e[type=interaction,tag=magic_table_i,limit=1] attack set from storage test: tcase.click
+execute as @a[tag=P,limit=1] at @s run function test:farm/attacked
+WAIT 2
+function test:tick
+function test:tick
+? unless block 3 -60 3 minecraft:barrel
+? unless entity @e[type=interaction,tag=magic_table_i]
+? unless entity @e[tag=station,nbt={data:{station:{id:"magic"}}}]
+? unless entity @a[tag=P,tag=magic_table_hitter]
+# in the factory a left click breaks it and the egg comes back
+execute in test:factory run fill 0 64 0 8 64 9 minecraft:stone
+execute in test:factory run teleport @a[tag=P] 3.5 65 7.5
+execute in test:factory positioned 3 65 3 run function test:debug/spawn_station {id:"magic"}
+WAIT 3
+function test:tick
+function test:tick
+? in test:factory if block 3 65 3 minecraft:barrel
+? in test:factory if entity @e[type=interaction,tag=magic_table_i,distance=..1,x=3.5,y=65,z=3.5]
+data modify storage test: tcase.click set value {timestamp:0L}
+data modify storage test: tcase.click.player set from entity @a[tag=P,limit=1] UUID
+execute in test:factory as @e[type=interaction,tag=magic_table_i,x=3.5,y=65,z=3.5,distance=..1] run data modify entity @s attack set from storage test: tcase.click
+execute as @a[tag=P,limit=1] at @s run function test:farm/attacked
+WAIT 3
+function test:tick
+function test:tick
+? in test:factory unless block 3 65 3 minecraft:barrel
+? in test:factory unless entity @e[type=interaction,tag=magic_table_i,x=3.5,y=65,z=3.5,distance=..2]
+? in test:factory unless entity @e[tag=station,x=3.5,y=65,z=3.5,distance=..2]
+? in test:factory if entity @e[type=item,x=3.5,y=65,z=3.5,distance=..3,nbt={Item:{components:{"minecraft:custom_data":{test:{egg:"station:magic"}}}}}]
+? in test:factory unless entity @e[type=item,x=3.5,y=65,z=3.5,distance=..3,nbt={Item:{id:"minecraft:barrel"}}]

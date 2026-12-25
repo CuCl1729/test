@@ -1,0 +1,214 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 100.0 0.5 {Tags:["br_target"],Marker:1b,NoGravity:1b}
+execute as @e[tag=br_target,limit=1] run function #oh_my_dat:please
+summon armor_stand 1.5 100.0 0.5 {Tags:["br_a"],Marker:1b,NoGravity:1b}
+execute as @e[tag=br_a,limit=1] run function #oh_my_dat:please
+summon armor_stand 2.5 100.0 0.5 {Tags:["br_b"],Marker:1b,NoGravity:1b}
+execute as @e[tag=br_b,limit=1] run function #oh_my_dat:please
+scoreboard players set @e[tag=br_target,limit=1] test.status.base.hp_max.hi 1
+scoreboard players set @e[tag=br_target,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.base.mp_max.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.base.mp_max.lo 1000
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.lo 1000
+execute as @e[tag=br_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=br_target,limit=1] test.status.mp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.mp.lo 100
+data modify storage test: asset.buff.types append value {"id":"br_heal","duration":20,"max_stacks":3,"stack_lifetime":"independent","interval":1,"effects":[{"kind":"heal","resource":"hp","terms":[],"flat":250,"event":"apply"},{"kind":"heal","resource":"mp","terms":[],"flat":50,"event":"apply"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_heal","count":2}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=br_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.hp.lo matches 1500
+? if score @e[tag=br_target,limit=1] test.status.mp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.mp.lo matches 200
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=br_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.hp.lo matches 1500
+? if score @e[tag=br_target,limit=1] test.status.mp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.mp.lo matches 200
+data modify storage test: asset.buff.types append value {"id":"br_cap","duration":20,"max_stacks":3,"stack_lifetime":"independent","interval":1,"effects":[{"kind":"heal","resource":"hp","terms":[],"flat":2000000000,"event":"apply"},{"kind":"heal","resource":"mp","terms":[],"flat":2000000000,"event":"apply"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_cap","count":3}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=br_target,limit=1] test.status.hp.hi matches 1 if score @e[tag=br_target,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=br_target,limit=1] test.status.mp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.mp.lo matches 1000
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: asset.buff.types append value {"id":"br_drain","duration":20,"max_stacks":3,"stack_lifetime":"independent","interval":1,"effects":[{"kind":"damage","resource":"mp","terms":[],"flat":2000000000,"event":"apply","type":"true"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_drain","count":3}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=br_target,limit=1] test.status.mp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.mp.lo matches 0
+? if score @e[tag=br_target,limit=1] test.status.hp.hi matches 1 if score @e[tag=br_target,limit=1] test.status.hp.lo matches 0
+? unless entity @e[tag=br_target,tag=kill,limit=1]
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set @e[tag=br_a] test.status.base.atk.hi 0
+scoreboard players set @e[tag=br_a] test.status.base.atk.lo 3000
+scoreboard players set @e[tag=br_b] test.status.base.atk.hi 0
+scoreboard players set @e[tag=br_b] test.status.base.atk.lo 5000
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.lo 1000
+execute as @e[tag=br_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=br_target,limit=1] test.status.base.def.hi 8
+scoreboard players set @e[tag=br_target,limit=1] test.status.base.def.lo 0
+scoreboard players set @e[tag=br_target,limit=1] test.fire_resist 100
+data modify storage test: asset.buff.types append value {"id":"br_formula","duration":20,"max_stacks":3,"stack_lifetime":"independent","interval":1,"effects":[{"kind":"damage","resource":"hp","type":"true","event":"interval","terms":[{"stat":"atk","percent":1000}],"flat":0}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":2,"src":"br_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_b,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+? if data storage test: buff_queue.jobs[{id:"br_formula",count:3,row:{kind:"damage",resource:"hp",event:"interval"}}]
+execute store result score #br_jobs test.buff.work run data get storage test: buff_queue.jobs
+? if score #br_jobs test.buff.work matches 1
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/end
+? if score @e[tag=br_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.hp.lo matches 0
+? if entity @e[tag=br_target,tag=kill,limit=1]
+execute as @e[tag=br_target,limit=1] at @s run function #oh_my_dat:please
+execute store result score #br_killer test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster
+? if score #br_killer test.buff.work = @e[tag=br_a,limit=1] OhMyDatID
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer{damage:600}
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run tag @s remove kill
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.lo 100
+execute as @e[tag=br_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=br_b] test.status.base.atk.hi 0
+scoreboard players set @e[tag=br_b] test.status.base.atk.lo 3000
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_b,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run function #oh_my_dat:please
+execute store result score #br_killer test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster
+? if score #br_killer test.buff.work = @e[tag=br_b,limit=1] OhMyDatID
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer{damage:300}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster_uuid
+data modify storage probe: br_uuid set from entity @e[tag=br_b,limit=1] UUID
+execute store success score #br_uuid_changed test.buff.work run data modify storage probe: br_uuid set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster_uuid
+? if score #br_uuid_changed test.buff.work matches 0
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run tag @s remove kill
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.lo 1000
+execute as @e[tag=br_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=br_a] test.status.base.atk.hi 150000
+scoreboard players set @e[tag=br_a] test.status.base.atk.lo 0
+scoreboard players set @e[tag=br_b] test.status.base.atk.hi 200000
+scoreboard players set @e[tag=br_b] test.status.base.atk.lo 0
+data modify storage test: asset.buff.types[{id:"br_formula"}].effects[0].terms[0].percent set value 10000
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":2,"src":"br_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_b,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run function #oh_my_dat:please
+? if score @e[tag=br_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=br_target,limit=1] test.status.hp.lo matches 0
+execute store result score #br_killer test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster
+? if score #br_killer test.buff.work = @e[tag=br_a,limit=1] OhMyDatID
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.damage_parts
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.damage
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run tag @s remove kill
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.lo 1000
+execute as @e[tag=br_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=br_a] test.status.base.atk.hi 0
+scoreboard players set @e[tag=br_a] test.status.base.atk.lo 3000
+scoreboard players set @e[tag=br_b] test.status.base.atk.hi 0
+scoreboard players set @e[tag=br_b] test.status.base.atk.lo 5000
+data modify storage test: asset.buff.types[{id:"br_formula"}].effects[0].terms[0].percent set value 1000
+data modify storage test: asset.buff.types[{id:"br_formula"}].params set value {unrelated:1}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":2,"src":"br_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: asset.buff.types[{id:"br_formula"}].params.unrelated set value 2
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_b,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+? if data storage test: buff_queue.jobs[{id:"br_formula",count:3}]
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/end
+execute as @e[tag=br_target,limit=1] at @s run function #oh_my_dat:please
+execute store result score #br_killer test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster
+? if score #br_killer test.buff.work = @e[tag=br_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run tag @s remove kill
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=br_target,limit=1] test.status.hp.lo 1000
+execute as @e[tag=br_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=br_b] test.status.base.atk.hi 0
+scoreboard players set @e[tag=br_b] test.status.base.atk.lo 7000
+? unless entity @e[scores={OhMyDatID=1}]
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"br_formula",count:1,src:"historic_a",caster:1,last_refs:{atk:5000}}
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute store result score #br_historic_seq test.buff.work run data get storage test: buff_runtime.result.events[0].units[0].seq
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"br_formula","count":1,"src":"br_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=br_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=br_b,limit=1] UUID
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=br_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @e[tag=br_target,limit=1] at @s run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer{caster:1,damage:800}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster_uuid
+data modify storage probe: br_uuid set from entity @e[tag=br_a,limit=1] UUID
+execute store success score #br_uuid_changed test.buff.work run data modify storage probe: br_uuid set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster_uuid
+? if score #br_uuid_changed test.buff.work matches 0
+execute store result score #br_final_seq test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.seq
+? if score #br_final_seq test.buff.work = #br_historic_seq test.buff.work
+? unless data storage test: buff_queue.jobs[0]
+? unless data storage test: buff_frames.stack[0]

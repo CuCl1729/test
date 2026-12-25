@@ -1,0 +1,118 @@
+# HUD(ゲージと数字の部品・隠す条件・変わったときだけ作り直す)と、アクションバーのメッセージ(固める・50tick)
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER hd_a
+execute as @a[tag=hd_a,limit=1] run function test:init/player
+scoreboard players set @a[tag=hd_a] test.pid 41
+scoreboard players set @a[tag=hd_a] test.job.blood_rate 0
+# HP 50/100(内部 5000 / 10000)、MP 20/40、反動 12
+scoreboard players set @a[tag=hd_a] test.status.hp.hi 0
+scoreboard players set @a[tag=hd_a] test.status.hp.lo 5000
+scoreboard players set @a[tag=hd_a] test.status.hp_max.hi 1
+scoreboard players set @a[tag=hd_a] test.status.hp_max.lo 0
+scoreboard players set @a[tag=hd_a] test.status.mp.hi 0
+scoreboard players set @a[tag=hd_a] test.status.mp.lo 2000
+scoreboard players set @a[tag=hd_a] test.status.mp_max.hi 0
+scoreboard players set @a[tag=hd_a] test.status.mp_max.lo 4000
+scoreboard players set @a[tag=hd_a] test.status.burnout 12
+execute as @a[tag=hd_a] run function test:ui/bar/
+execute as @a[tag=hd_a] run function oh_my_dat:please
+# HP: 50% → 79段の39、今 50 は斜線の左へ右詰め(0, 5)、最大 100 は右へ(1, 0, 0)
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[0]
+? if data storage test: chk{text:"\uE027\uF001",color:"#E02527"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[1]
+? if data storage test: chk{text:"\uE800\uF002",color:"#E14725"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[2]
+? if data storage test: chk{text:"\uE805\uF002",color:"#E14325"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[3]
+? if data storage test: chk{text:"\uE80C\uF002",color:"#E14B25"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[4]
+? if data storage test: chk{text:"\uE801\uF002",color:"#E14F25"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[6]
+? if data storage test: chk{text:"\uE800\uF002",color:"#E15725"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[7]
+# MP 20/40 → 50% は青のゲージの39。反動 12 はアイコンと 1, 2
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.mp[0]
+? if data storage test: chk{text:"\uE127\uF001",color:"#E08A27"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.burnout[0]
+? if data storage test: chk{text:"\uE900\uF003",color:"#E28A31"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.burnout[1]
+? if data storage test: chk{text:"\uE801\uF002",color:"#E19430"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.burnout[2]
+? if data storage test: chk{text:"\uE802\uF002"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.burnout[3]
+# 1本の行: 空の部品 + HP 7 + MP 6 + 反動 3
+execute store result score #n test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.line
+? if score #n test.temporary matches 17
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.line[0]
+? if data storage test: chk{text:""}
+# 値が変わらなければ作り直さない
+execute as @a[tag=hd_a] run function test:ui/bar/
+? if score #hud_chg test.temporary matches 0
+# HP がわずか(0.5)でも1ドットは塗る。変わったので作り直す
+scoreboard players set @a[tag=hd_a] test.status.hp.lo 50
+execute as @a[tag=hd_a] run function test:ui/bar/
+? if score #hud_chg test.temporary matches 1
+execute as @a[tag=hd_a] run function oh_my_dat:please
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[0]
+? if data storage test: chk{text:"\uE001\uF001"}
+# 0 は塗らない。今の値は「0」
+scoreboard players set @a[tag=hd_a] test.status.hp.lo 0
+execute as @a[tag=hd_a] run function test:ui/bar/
+execute as @a[tag=hd_a] run function oh_my_dat:please
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[0]
+? if data storage test: chk{text:"\uE000\uF001"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[1]
+? if data storage test: chk{text:"\uE800\uF002"}
+# 大きな値はカンマ付き(1,234,567 / 2,000,000)。最大が1億以上なので割合は上の桁どうし(12345 ÷ 200 = 61%)→ 48段
+scoreboard players set @a[tag=hd_a] test.status.hp.hi 12345
+scoreboard players set @a[tag=hd_a] test.status.hp.lo 6700
+scoreboard players set @a[tag=hd_a] test.status.hp_max.hi 20000
+scoreboard players set @a[tag=hd_a] test.status.hp_max.lo 0
+execute as @a[tag=hd_a] run function test:ui/bar/
+execute as @a[tag=hd_a] run function oh_my_dat:please
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[0]
+? if data storage test: chk{text:"\uE030\uF001"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[1]
+? if data storage test: chk{text:"\uE807\uF002"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[4]
+? if data storage test: chk{text:"\uE80A\uF002"}
+data remove storage test: chk
+data modify storage test: chk set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[9]
+? if data storage test: chk{text:"\uE801\uF002"}
+data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp
+# 血の契約: MP と反動を隠す。HP は残る
+scoreboard players set @a[tag=hd_a] test.job.blood_rate 50
+execute as @a[tag=hd_a] run function test:ui/bar/
+execute as @a[tag=hd_a] run function oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part{mp:[],burnout:[]}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[0]
+execute store result score #n test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.line
+? if score #n test.temporary matches 21
+scoreboard players set @a[tag=hd_a] test.job.blood_rate 0
+# メッセージ: 呼んだ時点のスコアで固め、50tick 出す。oh_my_dat の指し先は変えない
+scoreboard players set #bar_t test.temporary 7
+execute as @a[tag=hd_a] run function test:ui/bar/say {msg:[{text:"あと ",color:"gray"},{score:{name:"#bar_t",objective:"test.temporary"},color:"aqua"}]}
+scoreboard players set #bar_t test.temporary 9
+data get storage test: bar_msg.p41
+? if score @a[tag=hd_a,limit=1] test.ui.bar_hold matches 50
+? if data storage test: bar_msg.p41
+execute as @a[tag=hd_a] run function test:ui/bar/
+? if score @a[tag=hd_a,limit=1] test.ui.bar_hold matches 49

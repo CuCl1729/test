@@ -1,0 +1,177 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER power_main
+execute as @a[tag=power_main,limit=1] run function test:init/player
+scoreboard players set @a[tag=power_main,limit=1] test.status.base.atk.hi 1
+scoreboard players set @a[tag=power_main,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=power_main,limit=1] test.status.base.effect_damage 10000
+summon armor_stand 0.0 50.0 0.0 {Tags:["power_craft"],Marker:1b,NoGravity:1b}
+data modify storage test: magic.player set value {"effect":[],"data":{"magic":{"fire":{"atk":100,"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":[],"data":{"magic":{"water":{"atk":100,"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":[],"data":{"magic":{"wood":{"atk":100,"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":[],"data":{"magic":{"metal":{"atk":100,"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":[],"data":{"magic":{"earth":{"atk":100,"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 1000
+data modify storage test: magic.player set value {"effect":["fire"],"data":{"magic":{"atk":100,"fire":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["water"],"data":{"magic":{"atk":100,"water":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["wood"],"data":{"magic":{"atk":100,"wood":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["metal"],"data":{"magic":{"atk":100,"metal":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["earth"],"data":{"magic":{"atk":100,"earth":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 1000
+data modify storage test: magic.player set value {"effect":["fire","water"],"data":{"magic":{"atk":100,"fire":{"base":1000},"water":{"base":2000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 2000
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["atk_up"],"data":{"magic":{"atk":100}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["water"],"data":{"magic":{"atk":100,"water":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic.player set value {"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+data modify storage test: magic_table.build set value ["projectile","fire","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 10 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","atk","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 10 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","fire","atk","atk","atk","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 30 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 400
+scoreboard players set @a[tag=power_main,limit=1] test.status.base.effect_damage 15000
+data modify storage test: magic.player set value {"effect":["water"],"magic_damage_bonus":20,"data":{"magic":{"atk":100,"water":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 9800
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+scoreboard players set @a[tag=power_main,limit=1] test.status.base.effect_damage 10000
+PLAYER power_other
+execute as @a[tag=power_other,limit=1] run function test:init/player
+scoreboard players set @a[tag=power_other,limit=1] test.status.base.atk.hi 2
+scoreboard players set @a[tag=power_other,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=power_other,limit=1] test.status.base.effect_damage 10000
+data modify storage test: magic.player set value {"effect":["water"],"data":{"magic":{"atk":100,"water":{"base":1000}}}}
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+execute as @a[tag=power_other,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_other,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_other,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_other,limit=1] test.water_damage.hi matches 2 if score @a[tag=power_other,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=power_other,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_other,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_other,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_other,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_other,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_other,limit=1] test.earth_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 1000
+execute as @a[tag=power_main,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{fire:1,atk:1}}
+execute as @a[tag=power_main,limit=1] run function test:battle/action/skill_cast/build
+execute as @a[tag=power_main,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=power_main,limit=1] test.fire_damage.hi matches 10 if score @a[tag=power_main,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=power_main,limit=1] test.water_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.metal_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=power_main,limit=1] test.earth_damage.hi matches 0 if score @a[tag=power_main,limit=1] test.earth_damage.lo matches 0
+? if score #skill_cost test.temporary matches 200

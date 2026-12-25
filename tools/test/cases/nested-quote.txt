@@ -1,0 +1,121 @@
+summon armor_stand 0 50 0 {Tags:["nested_quote"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["place","periodic","projectile","periodic","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"place"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"periodic"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: magic.loot.status.chain[0]
+? if data storage test: assert_path_probe{link:"periodic",link_behavior:"emit"}
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: magic.loot.status.chain[1]
+? if data storage test: assert_path_probe{link:"periodic",link_behavior:"emit"}
+data modify storage test: quote_saved.periodic set from storage test: asset.magic.types[{id:"periodic"}].cost
+data modify storage test: asset.magic.types[{id:"periodic"}].cost set value 9999
+data modify storage test: magic_table.build set value ["place","periodic","projectile","periodic","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"place"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"periodic"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data modify storage test: asset.magic.types[{id:"periodic"}].cost set from storage test: quote_saved.periodic
+data modify storage test: quote_saved.on_land set from storage test: asset.magic.types[{id:"on_land"}].cost
+data modify storage test: asset.magic.types[{id:"on_land"}].cost set value 99999
+data modify storage test: magic_table.build set value ["place","periodic","projectile","on_land","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"place"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"periodic"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data modify storage test: asset.magic.types[{id:"on_land"}].cost set from storage test: quote_saved.on_land
+data modify storage test: magic_table.build set value ["projectile","fire","on_land","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"projectile"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.effects[{id:"fire"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"on_land"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"aoe"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.effects[{id:"fire"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data modify storage test: magic_table.build set value ["projectile","continuous","fire","on_land","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+? if score #cost test.temporary = #quote_expected test.temporary
+? if data storage test: magic.loot.status.upkeep
+data modify storage test: magic_table.build set value ["projectile","continuous","fire","periodic","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+? if score #cost test.temporary = #quote_expected test.temporary
+? if data storage test: magic.loot.status.upkeep
+data modify storage test: magic_table.build set value ["self","continuous","heal","periodic","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"self"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"continuous"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.effects[{id:"heal"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"periodic"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data modify storage test: magic_table.build set value ["projectile","fire","on_land","projectile","continuous","fire","on_land","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"projectile"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.effects[{id:"fire"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"on_land"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"projectile"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"continuous"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.effects[{id:"fire"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data modify storage test: magic_table.build set value ["aoe","fire","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 1
+data modify storage test: magic_table.build set value ["aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"aoe"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.effects[{id:"fire"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data modify storage test: magic_table.build set value ["place","periodic","self","periodic","projectile","periodic","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+scoreboard players set #quote_expected test.temporary 0
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"place"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+execute store result score #quote_part test.temporary run data get storage test: asset.magic.types[{id:"periodic"}].cost
+scoreboard players operation #quote_expected test.temporary += #quote_part test.temporary
+? if score #cost test.temporary = #quote_expected test.temporary
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: magic.loot.status.chain[2]
+? if data storage test: assert_path_probe{link:"periodic",link_behavior:"emit"}

@@ -1,0 +1,75 @@
+# Codex adversarial checks independent of implementation-provided fixtures.
+# Separate sheet definitions must not share their cap, even for identical stat effects.
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"probe_a",count:2,src:"a",caster:1,seq:1,duration:20,max_stacks:2,eff:{atk_add:100}}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {id:"probe_b",count:2,src:"a",caster:1,seq:3,duration:20,max_stacks:2,eff:{atk_add:100}}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+execute store result score #lg_review test.buff.work run data get storage test: buff_ledger.ledger[{id:"probe_a"}].units
+? if score #lg_review test.buff.work matches 2
+execute store result score #lg_review test.buff.work run data get storage test: buff_ledger.ledger[{id:"probe_b"}].units
+? if score #lg_review test.buff.work matches 2
+data modify storage test: buff_ledger.arg set value {id:"probe_b",count:1,src:"b",caster:2,seq:5,duration:10,max_stacks:2,eff:{atk_add:200}}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+? if data storage test: buff_ledger.ledger[{id:"probe_a"}].units[{seq:1}]
+? if data storage test: buff_ledger.ledger[{id:"probe_a"}].units[{seq:2}]
+? unless data storage test: buff_ledger.ledger[{id:"probe_b"}].units[{seq:3}]
+? if data storage test: buff_ledger.ledger[{id:"probe_b"}].units[{seq:5}]
+
+# Sequence identifiers must never wrap into negative values.
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"probe",count:2,src:"a",caster:1,seq:2147483647,duration:20,max_stacks:3,policy:"independent",eff:{value:100}}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+? unless data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:-2147483648}]
+? if data storage test: buff_ledger{status:"seq_exhausted"}
+? unless data storage test: buff_ledger.ledger[0]
+? unless data storage test: buff_ledger.events[0]
+
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"field-a",caster:1,remaining:10,elapsed:5,eff:{value:100}}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:2,src:"field-a",caster:1,seq:2147483647,duration:20,max_stacks:3,eff:{value:150},initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+? if data storage test: buff_ledger{status:"seq_exhausted"}
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:1,remaining:10,elapsed:5,eff:{value:100}}]
+? unless data storage test: buff_ledger.events[0]
+
+# Simultaneous interval work is one batch even when stack ages differ.
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"a",caster:1,remaining:20,elapsed:0,interval:1,next_interval:1,eff:{value:100}},{seq:2,src:"b",caster:2,remaining:20,elapsed:5,interval:1,next_interval:6,eff:{value:200}}]}]
+data modify storage test: buff_ledger.arg set value {step:1}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+execute store result score #lg_review test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_review test.buff.work matches 1
+? if data storage test: buff_ledger.events[{id:"probe",event:"interval",count:2}]
+
+# Timer occasions follow elapsed-time offsets within the same step, not crossing ordinal.
+# A: old age0 -> timers3,7 fire at step offsets3,7.
+# B: old age2 -> timers5,7 fire at step offsets3,5.
+# Only the first pair is simultaneous; expected batch sizes2,1,1.
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"a",caster:1,remaining:20,elapsed:0,timers:[3,7],eff:{value:100}},{seq:2,src:"b",caster:2,remaining:20,elapsed:2,timers:[5,7],eff:{value:200}}]}]
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+execute store result score #lg_review test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_review test.buff.work matches 3
+? if data storage test: buff_ledger.events[{event:"timer",count:2}]
+? if data storage test: buff_ledger.events[{event:"timer",count:1}]
+data modify storage test: buff_ledger.review_event set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.review_event{event:"timer",n:3,count:2}
+data modify storage test: buff_ledger.review_event set from storage test: buff_ledger.events[1]
+? if data storage test: buff_ledger.review_event{event:"timer",n:5,count:1}
+data modify storage test: buff_ledger.review_event set from storage test: buff_ledger.events[2]
+? if data storage test: buff_ledger.review_event{event:"timer",n:7,count:1}
+
+# Restoration while staying inside the same source is maintenance, not first entry.
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"field-a",caster:1,remaining:10,elapsed:5,eff:{value:100}}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:2,src:"field-a",caster:1,seq:3,duration:20,max_stacks:3,policy:"independent",eff:{value:150},initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+? unless data storage test: buff_ledger.events[{event:"apply"}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:1,remaining:20,elapsed:5,eff:{value:150}}]
+
+# Confirmed reduction: end excess units immediately, retaining newest ones.
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"field-a",caster:1,remaining:10,elapsed:5,eff:{value:100}},{seq:2,src:"field-a",caster:1,remaining:12,elapsed:3,eff:{value:120}},{seq:3,src:"field-b",caster:2,remaining:18,elapsed:2,eff:{value:200}}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:1,src:"field-a",caster:1,seq:4,duration:20,max_stacks:3,policy:"independent",eff:{value:150},initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+? if data storage test: buff_ledger.events[{event:"expire",count:1}]
+? unless data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:1}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:2,remaining:20,elapsed:3}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:3,remaining:18,elapsed:2,eff:{value:200}}]

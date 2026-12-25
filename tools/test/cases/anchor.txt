@@ -1,0 +1,24 @@
+PLAYER anchor_owner
+execute as @a[tag=anchor_owner] run function #oh_my_dat:please
+scoreboard players set @a[tag=anchor_owner] test.status.hp.hi 0
+scoreboard players set @a[tag=anchor_owner] test.status.hp.lo 100
+execute as @a[tag=anchor_owner] run function test:status/hp/sync
+scoreboard players set @a[tag=anchor_owner] test.battle.id 0
+summon armor_stand 0 50 0 {Tags:["chain_carrier","parent_probe"],Marker:1b,NoGravity:1b}
+data modify storage test: magic.player set value {uid:7,continuous:{duration:10,period:20},aoe:{radius:3}}
+execute as @a[tag=anchor_owner] positioned 0 50 0 run function test:magic/field/spawn
+scoreboard players set @e[tag=magic_field] test.device.timer 100
+? if entity @e[tag=magic_field,tag=field_parented]
+teleport @e[tag=parent_probe] 8 50 0
+WAIT 2
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? positioned 8 50 0 if entity @e[tag=magic_field,distance=..0.1]
+tag @e[tag=parent_probe] add kill
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? if entity @e[tag=magic_field,tag=!field_parented]
+kill @e[tag=parent_probe]
+? positioned 8 50 0 if entity @e[tag=magic_field,distance=..0.1]
+? if score @e[tag=magic_field,limit=1] test.device.life matches 198
+scoreboard players set @a[tag=anchor_owner] test.battle.id 1
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? unless entity @e[tag=magic_field]

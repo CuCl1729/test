@@ -1,0 +1,313 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER end_owner
+execute as @a[tag=end_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=end_owner,limit=1]
+teleport @a[tag=end_owner,limit=1] 0 50 0
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=end_owner,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=end_owner,limit=1] test.battle.id 0
+data modify storage test: asset.config.magic_root_limit set value 3
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:300,max_alive:3}
+data modify storage test: magic.player set value {"uid":1300,"cast":300,"root":{"id":300,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=projectile] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!end_seen] add end_301_projectile
+? if entity @e[tag=end_301_projectile,tag=magic_root_member]
+execute as @e[tag=end_301_projectile] run scoreboard players operation @s test.time = @s test.range
+execute as @e[tag=end_301_projectile] at @s run function test:projectile/move
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_301_projectile]
+? unless data storage test: magic_roots[{id:300}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:301,max_alive:3}
+data modify storage test: magic.player set value {"uid":1301,"cast":301,"root":{"id":301,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_device] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!end_seen] add end_302_place
+? if entity @e[tag=end_302_place,tag=magic_root_member]
+scoreboard players set @e[tag=end_302_place] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_302_place]
+? unless data storage test: magic_roots[{id:301}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:302,max_alive:3}
+data modify storage test: magic.player set value {"uid":1302,"cast":302,"root":{"id":302,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_emitter] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!end_seen] add end_303_self
+? if entity @e[tag=end_303_self,tag=magic_root_member]
+scoreboard players set @e[tag=end_303_self] test.periodic.count 1
+scoreboard players set @e[tag=end_303_self] test.device.timer 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_303_self]
+? unless data storage test: magic_roots[{id:302}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:303,max_alive:3}
+data modify storage test: magic.player set value {"uid":1303,"cast":303,"root":{"id":303,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_field] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!end_seen] add end_304_field
+? if entity @e[tag=end_304_field,tag=magic_root_member]
+scoreboard players set @e[tag=end_304_field] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_304_field]
+? unless data storage test: magic_roots[{id:303}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:304,max_alive:3}
+data modify storage test: magic.player set value {"uid":1304,"cast":304,"root":{"id":304,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_beam] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!end_seen] add end_305_beam
+? if entity @e[tag=end_305_beam,tag=magic_root_member]
+scoreboard players set @e[tag=end_305_beam] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_305_beam]
+? unless data storage test: magic_roots[{id:304}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:305,max_alive:3}
+data modify storage test: magic.player set value {"uid":1305,"cast":305,"root":{"id":305,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_sustain] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/cont/self_spawn
+tag @e[tag=magic_sustain,tag=!end_seen] add end_306_sustain
+? if entity @e[tag=end_306_sustain,tag=magic_root_member]
+scoreboard players set @e[tag=end_306_sustain] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_306_sustain]
+? unless data storage test: magic_roots[{id:305}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:306,max_alive:3}
+data modify storage test: magic.player set value {"uid":1306,"cast":306,"root":{"id":306,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_field] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!end_seen] add end_307_field
+? if entity @e[tag=end_307_field,tag=magic_root_member]
+# 倒れたままにするには、同じディメンションに起きている人がいる(D16: 全員倒れたらセーフエリアへ戻る)
+PLAYER end_ally
+teleport @a[tag=end_ally,limit=1] 0 50 3
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_307_field]
+? unless data storage test: magic_roots[{id:306}]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:307,max_alive:3}
+data modify storage test: magic.player set value {"uid":1307,"cast":307,"root":{"id":307,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_beam] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!end_seen] add end_308_beam
+? if entity @e[tag=end_308_beam,tag=magic_root_member]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_308_beam]
+? unless data storage test: magic_roots[{id:307}]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:308,max_alive:3}
+data modify storage test: magic.player set value {"uid":1308,"cast":308,"root":{"id":308,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_sustain] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/cont/self_spawn
+tag @e[tag=magic_sustain,tag=!end_seen] add end_309_sustain
+? if entity @e[tag=end_309_sustain,tag=magic_root_member]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_309_sustain]
+? unless data storage test: magic_roots[{id:308}]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:309,max_alive:3}
+data modify storage test: magic.player set value {"uid":1309,"cast":309,"root":{"id":309,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_emitter] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!end_seen] add end_310_self
+? if entity @e[tag=end_310_self,tag=magic_root_member]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_310_self]
+? unless data storage test: magic_roots[{id:309}]
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:310,max_alive:3}
+data modify storage test: magic.player set value {"uid":1310,"cast":310,"root":{"id":310,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"on_timer","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_device] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!end_seen] add end_old_place
+? if entity @e[tag=end_old_place,tag=magic_root_member]
+execute at @e[tag=end_old_place,limit=1] run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy] add end_victim
+scoreboard players set @e[tag=end_victim] test.status.hp.hi 100
+scoreboard players set @e[tag=end_victim] test.status.hp.lo 0
+execute as @e[tag=end_victim] run function test:status/hp/sync
+execute as @e[tag=end_old_place] at @s run function test:magic/place/fire
+? unless entity @e[tag=end_old_place]
+? unless data storage test: magic_roots[{id:310}]
+scoreboard players operation #pv44 test.temporary = @e[tag=end_victim,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=end_victim,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..999999
+kill @e[tag=end_victim]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:900,max_alive:3}
+data modify storage test: magic.player set value {"uid":700,"cast":900,"root":{"id":900,"child":0,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_device] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!end_seen] add end_old_place
+? if entity @e[tag=end_old_place,tag=magic_root_member]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:901,max_alive:3}
+data modify storage test: magic.player set value {"uid":700,"cast":901,"root":{"id":901,"child":0,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_device] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!end_seen] add end_new_place
+? if entity @e[tag=end_new_place,tag=magic_root_member]
+? unless entity @e[tag=end_old_place]
+? unless data storage test: magic_roots[{id:900}]
+? if data storage test: magic_roots[{id:901,refs:1,alive:0}]
+scoreboard players set @e[tag=end_new_place] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_new_place]
+? unless data storage test: magic_roots[{id:901}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:311,max_alive:3}
+data modify storage test: magic.player set value {"uid":1311,"cast":311,"root":{"id":311,"child":0,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_emitter] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!end_seen] add end_312_self
+? if entity @e[tag=end_312_self,tag=magic_root_member]
+tag @e[tag=end_312_self] add chain_carrier
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:311,max_alive:3}
+data modify storage test: magic.player set value {"uid":1311,"cast":311,"root":{"id":311,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_beam] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!end_seen] add end_312_beam
+? if entity @e[tag=end_312_beam,tag=magic_root_member]
+tag @e remove chain_carrier
+? if data storage test: magic_roots[{id:311,refs:2,alive:1}]
+tag @e[tag=end_312_self] add kill
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_312_self]
+? unless data storage test: magic_roots[{id:311}]
+? unless entity @e[tag=end_312_beam]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:312,max_alive:3}
+data modify storage test: magic.player set value {"uid":1312,"cast":312,"root":{"id":312,"child":0,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_emitter] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!end_seen] add end_313_self
+? if entity @e[tag=end_313_self,tag=magic_root_member]
+tag @e[tag=end_313_self] add chain_carrier
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:312,max_alive:3}
+data modify storage test: magic.player set value {"uid":1312,"cast":312,"root":{"id":312,"child":1,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_field] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!end_seen] add end_313_field
+? if entity @e[tag=end_313_field,tag=magic_root_member]
+tag @e remove chain_carrier
+tag @e[tag=end_313_self] add kill
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_313_self]
+? if entity @e[tag=end_313_field,tag=!field_parented,tag=!kill]
+? if data storage test: magic_roots[{id:312,remaining:2,refs:1,alive:1}]
+scoreboard players set @e[tag=end_313_field] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_313_field]
+? unless data storage test: magic_roots[{id:312}]
+data modify storage test: asset.config.magic_root_limit set value 3
+function test:magic/root/begin {id:313,max_alive:3}
+data modify storage test: magic.player set value {"uid":1313,"cast":313,"root":{"id":313,"child":0,"counted":0b},"place":{"life":60},"projectile":{"behavior":[],"range":100,"speed":100,"gravity":0},"continuous":{"period":20,"duration":10},"aoe":{"radius":3},"data":{},"types":["projectile"],"effect":[],"chain":[{"link":"periodic","link_behavior":"emit","link_params":{"interval":2,"seconds":3,"count":5,"max_alive":3},"stage":{"magic_type":"aoe","type_flags":{"aoe":1b,"fire":1b},"types":["aoe"],"effect":["fire"],"data":{"magic":{"fire":{"base":1000}}},"aoe":{"radius":2},"cost":0}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+tag @e[tag=magic_device] add end_seen
+execute as @a[tag=end_owner,limit=1] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!end_seen] add end_314_place
+? if entity @e[tag=end_314_place,tag=magic_root_member]
+data modify storage test: magic_roots[{id:313}].remaining set value 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=end_owner,limit=1] test.status.downed_timer 1000
+tag @a[tag=end_owner,limit=1] add downed
+scoreboard players set #clock test.time 5
+function test:tick
+? if score @e[tag=end_314_place,limit=1] test.device.life matches 1200
+? if score @e[tag=end_314_place,limit=1] test.device.timer matches 40
+? if score @e[tag=end_314_place,limit=1] test.periodic.count matches 5
+? if data storage test: magic_roots[{id:313,remaining:1,refs:1,alive:0}]
+tag @a[tag=end_owner,limit=1] remove downed
+LOGOUT end_ally
+LOGOUT end_owner
+scoreboard players set #clock test.time 5
+function test:tick
+? if score @e[tag=end_314_place,limit=1] test.device.life matches 1200
+? if data storage test: magic_roots[{id:313,remaining:1,refs:1,alive:0}]
+data modify storage test: asset.config.magic_root_limit set value 256
+LOGIN end_owner
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=end_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=end_owner,limit=1] run function test:status/hp/sync
+gamemode spectator @a[tag=end_owner,limit=1]
+teleport @a[tag=end_owner,limit=1] 0 50 0
+scoreboard players set @a[tag=end_owner,limit=1] test.periodic.reduce 90
+scoreboard players set #clock test.time 5
+function test:tick
+? if score @e[tag=end_314_place,limit=1] test.device.life matches 1199
+? if score @e[tag=end_314_place,limit=1] test.device.timer matches 39
+? if score @e[tag=end_314_place,limit=1] test.periodic.count matches 5
+? if data storage test: magic_roots[{id:313,remaining:1,refs:1,alive:0}]
+scoreboard players set @e[tag=end_314_place] test.device.life 1
+scoreboard players set #clock test.time 5
+function test:tick
+? unless entity @e[tag=end_314_place]
+? unless data storage test: magic_roots[{id:313}]
+? unless data storage test: magic_roots[0]

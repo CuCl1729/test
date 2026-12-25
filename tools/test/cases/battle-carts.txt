@@ -1,0 +1,126 @@
+# 戦闘のトロッコ画面: 取る、選び直す、決定、何もしない tick。スキルの一覧 → 魔法の形 → 効果 → 相手 と、アイテム
+execute in test:turn run forceload add -16 -16 48 32
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER ct1
+PLAYER ct2
+execute as @a run function test:init/player
+gamemode creative @a
+execute in test:turn run teleport @a[tag=ct1,limit=1] 0.0 100.0 0.0 0 0
+execute in test:turn run teleport @a[tag=ct2,limit=1] 1.0 100.0 1.0 0 0
+scoreboard players set @a test.settings.battle_ui 0
+scoreboard players set @a test.status.base.hp_max.hi 1000
+scoreboard players set @a test.status.base.mp_max.hi 1000
+execute as @a run function test:status/update {status:"hp_max"}
+execute as @a run function test:status/update {status:"mp_max"}
+scoreboard players set @a test.status.hp.hi 900
+scoreboard players set @a test.status.mp.hi 900
+execute as @a run function test:status/hp/sync
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+data modify storage test: debug.rng.crit set value {mode:"max"}
+data modify storage test: debug.rng.enemy_target set value {mode:"min"}
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn positioned 2.0 100.0 0.0 run tag @e[tag=enemy,tag=!cte,sort=nearest,limit=1] add cte1
+tag @e[tag=cte1] add cte
+data merge entity @e[tag=cte1,limit=1] {NoGravity:1b,NoAI:1b}
+execute in test:turn positioned 3.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn positioned 3.0 100.0 0.0 run tag @e[tag=enemy,tag=!cte,sort=nearest,limit=1] add cte2
+tag @e[tag=cte2] add cte
+data merge entity @e[tag=cte2,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=cte] test.status.hp_max.hi 1000
+scoreboard players set @e[tag=cte] test.status.hp.hi 900
+execute as @e[tag=cte] run function test:status/hp/sync
+execute as @a[tag=ct1,limit=1] at @s run function test:battle/start
+? if score @a[tag=ct1,limit=1] test.battle.id matches 1
+? if score @a[tag=ct2,limit=1] test.battle.id matches 1
+WAIT 2
+item replace entity @a[tag=ct1,limit=1] hotbar.0 with air
+execute as @a[tag=ct1,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {projectile:1b,aoe:1b,self:1b,fire:1b,poison:1b,heal:1b,atk:1b}
+scoreboard players set @a[tag=ct1,limit=1] test.battle.turn_order 0
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players set @s test.battle.current_turn -1
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players set @s test.battle.acting 1
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players operation @s test.battle.current_turn = @a[tag=ct1,limit=1] test.battle.turn_order
+execute as @a[tag=ct1,limit=1] at @s store result score #actor test.temporary run function test:battle/ui/current_actor
+? if score #actor test.temporary matches 1
+# 魔法: 何も取っていない tick
+execute as @a[tag=ct1,limit=1] at @s run function test:battle/ui/skill_hover_summon
+? if entity @e[tag=skill_minecart]
+COUNT execute as @e[tag=skill_minecart] at @s run function test:battle/ui/skill_type_cart_tick
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.0
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @s container.0 with air
+execute as @e[tag=skill_minecart,limit=1] at @s run function test:battle/ui/skill_type_cart_tick
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.0
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @s container.0 with air
+execute as @e[tag=skill_minecart,limit=1] at @s run function test:battle/ui/skill_type_cart_tick
+# 何も選ばずに決定 → 断られる
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.26
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @s container.26 with air
+execute as @e[tag=skill_minecart,limit=1] at @s run function test:battle/ui/skill_type_cart_tick
+? if entity @e[tag=skill_minecart,tag=!skill_effect_minecart]
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.1
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @s container.1 with air
+execute as @e[tag=skill_minecart,limit=1] at @s run function test:battle/ui/skill_type_cart_tick
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.26
+execute as @e[tag=skill_minecart,limit=1] at @s run item replace entity @s container.26 with air
+execute as @e[tag=skill_minecart,limit=1] at @s run function test:battle/ui/skill_type_cart_tick
+? if entity @e[tag=skill_effect_minecart]
+COUNT execute as @e[tag=skill_effect_minecart] at @s run function test:battle/ui/skill_effect_cart_tick
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.0
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @s container.0 with air
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run function test:battle/ui/skill_effect_cart_tick
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.1
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @s container.1 with air
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run function test:battle/ui/skill_effect_cart_tick
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.1
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @s container.1 with air
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run function test:battle/ui/skill_effect_cart_tick
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.26
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run item replace entity @s container.26 with air
+execute as @e[tag=skill_effect_minecart,limit=1] at @s run function test:battle/ui/skill_effect_cart_tick
+? if entity @e[tag=target_minecart]
+COUNT execute as @e[tag=target_minecart] at @s run function test:battle/ui/target_cart_tick
+execute as @e[tag=target_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.0
+execute as @e[tag=target_minecart,limit=1] at @s run item replace entity @s container.0 with air
+execute as @e[tag=target_minecart,limit=1] at @s run function test:battle/ui/target_cart_tick
+execute as @e[tag=target_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.1
+execute as @e[tag=target_minecart,limit=1] at @s run item replace entity @s container.1 with air
+execute as @e[tag=target_minecart,limit=1] at @s run function test:battle/ui/target_cart_tick
+execute as @e[tag=target_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.8
+execute as @e[tag=target_minecart,limit=1] at @s run item replace entity @s container.8 with air
+execute as @e[tag=target_minecart,limit=1] at @s run function test:battle/ui/target_cart_tick
+? unless entity @e[tag=target_minecart]
+WAIT 1
+# スキルの一覧(武器の技と魔法)。取った人が手番でなければ、戻すだけ
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players set @s test.battle.acting 1
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players operation @s test.battle.current_turn = @a[tag=ct1,limit=1] test.battle.turn_order
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run data modify entity @s data.turn.active_skill_slot set value [{kind:"magic"},{kind:"magic"},{kind:"magic"}]
+kill @e[type=chest_minecart]
+WAIT 1
+execute as @a[tag=ct1,limit=1] at @s run summon chest_minecart ~ ~1 ~ {Tags:[skill_minecart],NoGravity:1b,Invulnerable:1b}
+execute as @a[tag=ct1,limit=1] at @s run function test:battle/ui/active_skill_minecart_populate {page:0}
+COUNT execute as @e[tag=active_skill_minecart] at @s run function test:battle/ui/active_skill_cart_tick
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players set @s test.battle.acting 0
+execute as @e[tag=active_skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.1
+execute as @e[tag=active_skill_minecart,limit=1] at @s run item replace entity @s container.1 with air
+execute as @e[tag=active_skill_minecart,limit=1] at @s run function test:battle/ui/active_skill_cart_tick
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run scoreboard players set @s test.battle.acting 1
+execute as @e[tag=active_skill_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.2
+execute as @e[tag=active_skill_minecart,limit=1] at @s run item replace entity @s container.2 with air
+execute as @e[tag=active_skill_minecart,limit=1] at @s run function test:battle/ui/active_skill_cart_tick
+kill @e[type=chest_minecart]
+WAIT 1
+# アイテム
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=ct1,limit=1] at @s run function test:debug/give_consumable {id:"healing_potion"}
+WAIT 3
+execute as @a[tag=ct1,limit=1] at @s run function test:battle/ui/item_hover_summon
+? if entity @e[tag=item_minecart]
+COUNT execute as @e[tag=item_minecart] at @s run function test:battle/ui/item_cart_tick
+execute as @e[tag=item_minecart,limit=1] at @s run item replace entity @a[tag=ct1,limit=1] player.cursor from entity @s container.0
+execute as @e[tag=item_minecart,limit=1] at @s run item replace entity @s container.0 with air
+execute as @e[tag=item_minecart,limit=1] at @s run function test:battle/ui/item_cart_tick
+WAIT 2

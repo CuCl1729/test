@@ -1,0 +1,156 @@
+# 連鎖(arc): 投射の弾が当たると、まだ当たっていない近くの敵へ跳ねる。跳ねるたびにダメージ rate%
+forceload add -16 -16 64 48
+WAIT 5
+PLAYER ar
+execute as @a[tag=ar,limit=1] run function test:init/player
+gamemode spectator @a[tag=ar,limit=1]
+teleport @a[tag=ar,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=ar,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=ar,limit=1] test.status.crit_rate 0
+scoreboard players set @a[tag=ar,limit=1] test.def.pene 0
+scoreboard players set @a[tag=ar,limit=1] test.fire_resist.pene 0
+scoreboard players set @a[tag=ar,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=ar,limit=1] test.job.split 0
+execute positioned 20 100 10 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ar_indexed,sort=nearest,limit=1,x=20,y=100,z=10] add ar_a
+tag @e[tag=ar_a] add ar_indexed
+data merge entity @e[tag=ar_a,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=ar_a] test.status.hp.hi 1
+scoreboard players set @e[tag=ar_a] test.status.hp.lo 0
+execute as @e[tag=ar_a] run function test:status/hp/sync
+scoreboard players set @e[tag=ar_a] test.status.def.hi 0
+scoreboard players set @e[tag=ar_a] test.status.def.lo 0
+scoreboard players set @e[tag=ar_a] test.def.coefficient 100
+scoreboard players set @e[tag=ar_a] test.def.debuff 0
+scoreboard players set @e[tag=ar_a] test.fire_resist 0
+scoreboard players set @e[tag=ar_a] test.fire_resist.debuff 0
+scoreboard players set @e[tag=ar_a] test.fire_damage_inc.bonus 100
+execute positioned 24 100 10 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ar_indexed,sort=nearest,limit=1,x=24,y=100,z=10] add ar_b
+tag @e[tag=ar_b] add ar_indexed
+data merge entity @e[tag=ar_b,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=ar_b] test.status.hp.hi 1
+scoreboard players set @e[tag=ar_b] test.status.hp.lo 0
+execute as @e[tag=ar_b] run function test:status/hp/sync
+scoreboard players set @e[tag=ar_b] test.status.def.hi 0
+scoreboard players set @e[tag=ar_b] test.status.def.lo 0
+scoreboard players set @e[tag=ar_b] test.def.coefficient 100
+scoreboard players set @e[tag=ar_b] test.def.debuff 0
+scoreboard players set @e[tag=ar_b] test.fire_resist 0
+scoreboard players set @e[tag=ar_b] test.fire_resist.debuff 0
+scoreboard players set @e[tag=ar_b] test.fire_damage_inc.bonus 100
+execute positioned 27 100 10 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ar_indexed,sort=nearest,limit=1,x=27,y=100,z=10] add ar_c
+tag @e[tag=ar_c] add ar_indexed
+data merge entity @e[tag=ar_c,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=ar_c] test.status.hp.hi 1
+scoreboard players set @e[tag=ar_c] test.status.hp.lo 0
+execute as @e[tag=ar_c] run function test:status/hp/sync
+scoreboard players set @e[tag=ar_c] test.status.def.hi 0
+scoreboard players set @e[tag=ar_c] test.status.def.lo 0
+scoreboard players set @e[tag=ar_c] test.def.coefficient 100
+scoreboard players set @e[tag=ar_c] test.def.debuff 0
+scoreboard players set @e[tag=ar_c] test.fire_resist 0
+scoreboard players set @e[tag=ar_c] test.fire_resist.debuff 0
+scoreboard players set @e[tag=ar_c] test.fire_damage_inc.bonus 100
+# crafting: projectile + arc + fire is valid and carries the params; arc needs a projectile; beams refuse it
+summon armor_stand 20 100 7 {Tags:["ar_craft"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["projectile","arc","fire"]
+function test:magic/table/calc
+? unless data storage test: magic.loot{invalid:1b}
+? if data storage test: magic.loot.status.arc{count:2,radius:8,rate:70}
+data modify storage test: magic_table.build set value ["aoe","arc","fire"]
+function test:magic/table/calc
+? if data storage test: magic.loot{invalid:1b}
+data modify storage test: magic_table.build set value ["projectile","continuous","arc","fire"]
+function test:magic/table/calc
+? if data storage test: magic.loot{invalid:1b}
+# A: hit A (1000), jump to the nearest unhit (B), damage 70%
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}},arc:{count:2,radius:8,rate:70}}
+execute as @a[tag=ar,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=ar,limit=1] positioned 20.0 101.0 7.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add ar_p
+? if data entity @e[tag=ar_p,limit=1] data.arc{count:2}
+execute as @e[tag=ar_p] at @e[tag=ar_a,limit=1] run teleport @s ~ ~1 ~
+scoreboard players set @e[tag=ar_p] test.time 5
+execute as @e[tag=ar_p] at @s run function test:projectile/move
+? if score @e[tag=ar_a,limit=1] test.status.hp.lo matches 9000
+? unless entity @e[tag=ar_p,tag=kill]
+? if data entity @e[tag=ar_p,limit=1] data.arc{count:1}
+? if score @e[tag=ar_p,limit=1] test.magic.skip = @e[tag=ar_a,limit=1] test.magic.eid
+? if score @e[tag=ar_p,limit=1] test.fire_damage.lo matches 700
+? if score @e[tag=ar_p,limit=1] test.time matches 0..1
+execute store result score #y test.temporary run data get entity @e[tag=ar_p,limit=1] Rotation[0] 1
+? if score #y test.temporary matches -95..-85
+? unless entity @e[tag=arc_hit]
+? unless entity @e[tag=homing_skip]
+# still inside A: it does not hit A again
+execute as @e[tag=ar_p] at @s run function test:projectile/move
+? if score @e[tag=ar_a,limit=1] test.status.hp.lo matches 9000
+# B (700), then on to C (not back to A)
+execute as @e[tag=ar_p] at @e[tag=ar_b,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=ar_p] at @s run function test:projectile/move
+? if score @e[tag=ar_b,limit=1] test.status.hp.lo matches 9300
+? if data entity @e[tag=ar_p,limit=1] data.arc{count:0}
+? if score @e[tag=ar_p,limit=1] test.fire_damage.lo matches 490
+execute store result score #y test.temporary run data get entity @e[tag=ar_p,limit=1] Rotation[0] 1
+? if score #y test.temporary matches -95..-85
+# C (490): no jumps left; the shot goes on like a plain one (pierces) and is not scaled again
+execute as @e[tag=ar_p] at @e[tag=ar_c,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=ar_p] at @s run function test:projectile/move
+? if score @e[tag=ar_c,limit=1] test.status.hp.lo matches 9510
+? if score @e[tag=ar_p,limit=1] test.fire_damage.lo matches 490
+kill @e[tag=projectile]
+# B2: nobody else within the radius: no jump, no count used, no scaling
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}},arc:{count:2,radius:2,rate:70}}
+execute as @a[tag=ar,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=ar,limit=1] positioned 20.0 101.0 7.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add ar_q
+execute as @e[tag=ar_q] at @e[tag=ar_a,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=ar_q] at @s run function test:projectile/move
+? if score @e[tag=ar_a,limit=1] test.status.hp.lo matches 8000
+? if data entity @e[tag=ar_q,limit=1] data.arc{count:2}
+? if score @e[tag=ar_q,limit=1] test.fire_damage.lo matches 1000
+? unless entity @e[tag=arc_hit]
+kill @e[tag=projectile]
+# turn-based: A is the target; jumps go to the nearest unhit of the same battle (B, then C), 70% each
+tag @e[tag=ar_indexed] add battle_member
+scoreboard players set @e[tag=ar_indexed] test.battle.id 5
+scoreboard players set @e[tag=ar_c] test.battle.id 6
+scoreboard players set #target_battle test.battle.id 5
+tag @e[tag=ar_a] add battle_target
+scoreboard players set @e[tag=ar_b] test.status.hp.lo 0
+scoreboard players set @e[tag=ar_b] test.status.hp.hi 1
+execute as @e[tag=ar_b] run function test:status/hp/sync
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}},arc:{count:2,radius:8,rate:70}}
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.fire_damage.lo 1000
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #battle_route test.temporary 0
+data modify storage test: magic_buff set value {debuff:[]}
+execute as @a[tag=ar,limit=1] run function test:battle/action/skill_cast/arc_hits
+? if score @e[tag=ar_b,limit=1] test.status.hp.lo matches 9300
+# C is in another battle: untouched, and no third enemy to jump to
+? if score @e[tag=ar_c,limit=1] test.status.hp.lo matches 9510
+? if score #damage test.fire_damage.lo matches 700
+? unless entity @e[tag=arc_done]
+tag @e remove battle_target
+tag @e[tag=ar_indexed] remove battle_member

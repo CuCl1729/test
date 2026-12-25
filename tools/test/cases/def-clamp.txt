@@ -1,0 +1,79 @@
+execute in test:action run forceload add -16 -16 16 16
+WAIT 2
+CHUNK test:action 0 0
+WAIT 2
+execute in test:action run summon armor_stand 0.5 100 0.5 {Tags:["dc"],Marker:1b,NoGravity:1b,Invisible:1b}
+? if entity @e[tag=dc]
+scoreboard players set @e[tag=dc] test.def.debuff 0
+# def -1000 coef 100 pene 0 -> 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 100
+scoreboard players set @e[tag=dc] test.status.def.hi -1
+scoreboard players set @e[tag=dc] test.status.def.lo 9000
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+# def -50000 coef 1000 pene 0 -> 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 1000
+scoreboard players set @e[tag=dc] test.status.def.hi -5
+scoreboard players set @e[tag=dc] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+# def -1000 coef 100 pene -5000 -> 100
+scoreboard players set #damage test.def.pene -5000
+scoreboard players set @e[tag=dc] test.def.coefficient 100
+scoreboard players set @e[tag=dc] test.status.def.hi -1
+scoreboard players set @e[tag=dc] test.status.def.lo 9000
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+# def 1000 coef 1000 pene 0 -> 50
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 1000
+scoreboard players set @e[tag=dc] test.status.def.hi 0
+scoreboard players set @e[tag=dc] test.status.def.lo 1000
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 50
+# def 0 coef 0 pene 0 -> 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 0
+scoreboard players set @e[tag=dc] test.status.def.hi 0
+scoreboard players set @e[tag=dc] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+# def -100 coef 0 pene 0 -> 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 0
+scoreboard players set @e[tag=dc] test.status.def.hi -1
+scoreboard players set @e[tag=dc] test.status.def.lo 9900
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+# def 123456 coef 100000 pene 50 -> 44
+scoreboard players set #damage test.def.pene 50
+scoreboard players set @e[tag=dc] test.def.coefficient 100000
+scoreboard players set @e[tag=dc] test.status.def.hi 12
+scoreboard players set @e[tag=dc] test.status.def.lo 3456
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 44
+# def 0 coef 1000 pene 0 -> 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 1000
+scoreboard players set @e[tag=dc] test.status.def.hi 0
+scoreboard players set @e[tag=dc] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+# def -2147483648 coef 1000 pene 0 -> 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=dc] test.def.coefficient 1000
+scoreboard players set @e[tag=dc] test.status.def.hi -214749
+scoreboard players set @e[tag=dc] test.status.def.lo 6352
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=dc,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100

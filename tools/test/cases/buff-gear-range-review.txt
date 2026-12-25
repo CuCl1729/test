@@ -1,0 +1,25 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER GearRangeReview
+execute as @a[name=GearRangeReview,limit=1] at @s run function test:init/player
+scoreboard players set @a[name=GearRangeReview] test.status.base.atk.hi 2147483647
+scoreboard players set @a[name=GearRangeReview] test.status.base.atk.lo 9999
+scoreboard players set @a[name=GearRangeReview] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=GearRangeReview] test.job_bonus.atk.lo 0
+scoreboard players set @a[name=GearRangeReview] test.level_bonus.atk.hi 0
+scoreboard players set @a[name=GearRangeReview] test.level_bonus.atk.lo 0
+scoreboard players set @a[name=GearRangeReview] test.buff.atk.hi 0
+scoreboard players set @a[name=GearRangeReview] test.buff.atk.lo 0
+scoreboard players set @a[name=GearRangeReview] test.buff.m.atk 0
+scoreboard players set @a[name=GearRangeReview] test.buff.flat.atk.hi 0
+scoreboard players set @a[name=GearRangeReview] test.buff.flat.atk.lo 0
+scoreboard players set @a[name=GearRangeReview] test.status.atk.hi 0
+scoreboard players set @a[name=GearRangeReview] test.status.atk.lo 777
+execute as @a[name=GearRangeReview,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {components:{"minecraft:custom_data":{base_status:{type:"atk_add",value:1}}}}
+execute as @a[name=GearRangeReview,limit=1] run function test:status/update {status:"atk"}
+? if score @a[name=GearRangeReview,limit=1] test.status.atk.hi matches 0 if score @a[name=GearRangeReview,limit=1] test.status.atk.lo matches 777
+execute as @a[name=GearRangeReview,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_actor.result.refs
+LOGOUT GearRangeReview

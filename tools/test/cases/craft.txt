@@ -1,0 +1,21 @@
+data modify storage test: craft_original_combos set from storage test: asset.magic.combos
+summon armor_stand 0 10 0 {Tags:["craft_probe"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+execute store result score #expected test.temporary run data get storage test: asset.magic.types[{id:"place"}].cost
+execute store result score #link_cost test.temporary run data get storage test: asset.magic.types[{id:"periodic"}].cost
+scoreboard players operation #expected test.temporary += #link_cost test.temporary
+? if score #cost test.temporary = #expected test.temporary
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: magic.loot.status.chain[0]
+? if data storage test: assert_path_probe{link:"periodic"}
+data modify storage test: asset.magic.combos set value [{id:"effect_probe",apply:"stage",require:["aoe","fire"],forbid:[],emitter:"any",behavior:"nova",params:{},desc:"Effect rule"}]
+data modify storage test: magic_table.build set value ["aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic_table.build set value ["aoe"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 1
+data modify storage test: asset.magic.combos set from storage test: craft_original_combos
+

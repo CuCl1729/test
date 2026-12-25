@@ -1,0 +1,72 @@
+execute in test:action run forceload add -16 -16 16 16
+execute in test:turn run forceload add -16 -16 16 16
+WAIT 5
+PLAYER ps_a
+execute as @a[tag=ps_a,limit=1] run function test:init/player
+CHUNK test:action 0 0
+CHUNK test:turn 0 0
+WAIT 5
+data remove storage test: spawn_world
+data remove storage test: spawn_state
+execute in test:action run fill -4 99 -4 8 99 4 minecraft:stone
+execute in test:turn run fill -4 99 -4 8 99 4 minecraft:stone
+execute in test:action run teleport @a[tag=ps_a,limit=1] 4.5 100.0 40.5
+execute in test:action run summon armor_stand 4.5 100.0 0.5 {Tags:["spawn_egg","summoned"],Marker:1b,Invisible:1b,data:{egg:"goblin",level:1}}
+execute in test:action as @a[tag=ps_a,limit=1] at @n[type=armor_stand,tag=summoned,tag=spawn_egg] run function test:spawn/egg/place with entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data
+? if data storage test: spawn_world.point.s1{enemy:"goblin",x:4,y:100,z:0}
+? if data storage test: spawn_state.action.s1{ready_at:0}
+function test:spawn/tick_second
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_action,tag=enemy]
+? if score #ps_n test.temporary matches 1
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_turn,tag=enemy]
+? if score #ps_n test.temporary matches 1
+? in test:action positioned 4.5 100.0 0.5 if entity @e[type=minecraft:zombie,tag=goblin,tag=spawn_action,distance=..0.1]
+? if score @e[tag=spawn_action,limit=1] test.spawn.point matches 1
+function test:spawn/tick_second
+function test:spawn/tick_second
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_action,tag=enemy]
+? if score #ps_n test.temporary matches 1
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_turn,tag=enemy]
+? if score #ps_n test.temporary matches 1
+execute in test:action run summon armor_stand 4.5 100.0 0.5 {Tags:["spawn_egg","summoned"],Marker:1b,Invisible:1b,data:{egg:"goblin",level:1}}
+execute in test:action as @a[tag=ps_a,limit=1] at @n[type=armor_stand,tag=summoned,tag=spawn_egg] run function test:spawn/egg/place with entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data
+? unless data storage test: spawn_world.point.s2
+kill @e[type=armor_stand,tag=spawn_egg]
+WAIT 1
+scoreboard players set @e[tag=spawn_action] test.status.hp.hi 0
+scoreboard players set @e[tag=spawn_action] test.status.hp.lo 0
+execute as @e[tag=spawn_action] run function test:status/hp/sync
+execute as @e[tag=spawn_action] at @s run function test:damage/kill
+scoreboard players set #clock test.time 10
+function test:tick
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_action,tag=enemy]
+? if score #ps_n test.temporary matches 0
+function test:spawn/tick_second
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_action,tag=enemy]
+? if score #ps_n test.temporary matches 0
+execute store result score #ps_wait test.temporary run data get storage test: spawn_state.action.s1.ready_at
+execute store result score #ps_now test.temporary run time query gametime
+scoreboard players operation #ps_wait test.temporary -= #ps_now test.temporary
+? if score #ps_wait test.temporary matches 390..400
+data modify storage test: spawn_state.action.s1.ready_at set value 0
+execute in test:action run teleport @a[tag=ps_a,limit=1] 4.5 100.0 10.5
+function test:spawn/tick_second
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_action,tag=enemy]
+? if score #ps_n test.temporary matches 0
+execute in test:action run teleport @a[tag=ps_a,limit=1] 4.5 100.0 40.5
+function test:spawn/tick_second
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_action,tag=enemy]
+? if score #ps_n test.temporary matches 1
+execute in test:arena run forceload add 0 0
+execute in test:arena run teleport @e[tag=spawn_turn] 0.5 100.0 0.5
+function test:spawn/tick_second
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_turn,tag=enemy]
+? if score #ps_n test.temporary matches 1
+WAIT 1
+execute in test:action run teleport @a[tag=ps_a,limit=1] 5.5 100.0 1.5
+execute as @a[tag=ps_a,limit=1] at @s run function test:debug/remove_spawn
+? unless data storage test: spawn_world.point.s1
+? unless data storage test: spawn_world.ids[0]
+? unless data storage test: spawn_state.action.s1
+execute store result score #ps_n test.temporary if entity @e[tag=spawn_tagged,tag=enemy]
+? if score #ps_n test.temporary matches 0

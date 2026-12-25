@@ -1,0 +1,21 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER presentation_owner
+execute as @a[tag=presentation_owner,limit=1] run function test:init/player
+teleport @a[tag=presentation_owner,limit=1] 0.0 100.0 0.0 0 0
+data modify storage test: magic.player set value {types:["aoe"],aoe:{shape:"cone",radius:1,half_angle:45},data:{action:{kind:"weapon"}}}
+execute as @a[tag=presentation_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score #aoe_weapon_cone test.temporary matches 1
+data remove storage test: magic.player.data.action
+execute as @a[tag=presentation_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score #aoe_weapon_cone test.temporary matches 0
+data modify storage test: magic.player.data.action set value {kind:"weapon"}
+scoreboard players set #aoe_weapon_cone test.temporary 1
+execute as @a[tag=presentation_owner,limit=1] at @s run function test:magic/beam/prepare
+? if score #aoe_weapon_cone test.temporary matches 0
+summon armor_stand 0.0 100.0 0.0 {Tags:["presentation_projectile"],NoGravity:1b,Marker:1b}
+scoreboard players set @e[tag=presentation_projectile] test.aoe_radius 1
+scoreboard players set #aoe_weapon_cone test.temporary 1
+execute as @e[tag=presentation_projectile] at @s run function test:projectile/burst
+? if score #aoe_weapon_cone test.temporary matches 0
+? if data storage test: magic.player.aoe{shape:"cone"}

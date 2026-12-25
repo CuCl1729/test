@@ -1,0 +1,130 @@
+forceload add -16 -16 32 32
+execute in test:turn run forceload add -16 -16 32 32
+execute in test:action run forceload add -16 -16 80 32
+WAIT 5
+PLAYER bs_a
+execute as @a[tag=bs_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=bs_a,limit=1]
+execute in test:turn run teleport @a[tag=bs_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=bs_a,limit=1] test.status.base.hp_max.hi 100
+scoreboard players set @a[tag=bs_a,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=bs_a,limit=1] test.settings.battle_ui 1
+CHUNK test:turn 0 0
+CHUNK test:arena 0 0
+CHUNK test:action 0 0
+CHUNK test:action 64 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+# the sheet's boss: 大蛇 (elder guardian) with ボス 1 and 行動回数 2
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"serpent",level:1}
+? if entity @e[tag=serpent,tag=boss,tag=enemy,type=minecraft:elder_guardian,limit=1]
+? if data entity @e[tag=serpent,limit=1] data{boss:1b,actions:2}
+# outside battle in test:turn nobody sees the bar
+execute as @e[tag=serpent] at @s run function test:boss/bar
+execute store result score #bb test.temporary run bossbar get test:boss_1 max
+? if score #bb test.temporary matches 100
+execute store result score #bb test.temporary run bossbar get test:boss_1 players
+? if score #bb test.temporary matches 0
+? if data storage test: boss_world.bars[{n:1}]
+# battle: the player sees the bar
+execute as @a[tag=bs_a,limit=1] at @s run function test:battle/start
+? if score @a[tag=bs_a,limit=1] test.battle.id matches 1
+tag @e[tag=battle_marker,scores={test.battle.id=1}] add bs_m
+scoreboard players set @a[tag=bs_a,limit=1] test.status.hp.hi 100
+scoreboard players set @a[tag=bs_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=bs_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=bs_a,limit=1] test.status.def.hi 0
+scoreboard players set @a[tag=bs_a,limit=1] test.status.def.lo 0
+execute as @e[tag=serpent] at @s run function test:boss/bar
+execute store result score #bb test.temporary run bossbar get test:boss_1 players
+? if score #bb test.temporary matches 1
+execute store result score #bb test.temporary run bossbar get test:boss_1 value
+? if score #bb test.temporary matches 100
+# make it the player's turn
+execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+scoreboard players operation #bs_turn test.temporary = @e[tag=bs_m,limit=1] test.battle.current_turn
+? if score @a[tag=bs_a,limit=1] test.battle.turn_order = #bs_turn test.temporary
+# flee is refused: still in battle, the turn is not used
+execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/flee
+? if score @a[tag=bs_a,limit=1] test.battle.id matches 1
+? if score @e[tag=bs_m,limit=1] test.battle.current_turn = #bs_turn test.temporary
+? if score @e[tag=bs_m,limit=1] test.battle.acting matches 1
+# the player defends; the boss's turn starts with one extra action
+execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/defend
+execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+? if score @e[tag=serpent,limit=1] test.ai.actions matches 1
+? if score @e[tag=bs_m,limit=1] test.battle.enemy_delay matches 1..
+scoreboard players operation #bs_turn test.temporary = @e[tag=bs_m,limit=1] test.battle.current_turn
+# action 1: the turn stays, the delay is set again
+execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+? if score @e[tag=bs_m,limit=1] test.battle.current_turn = #bs_turn test.temporary
+? if score @e[tag=bs_m,limit=1] test.battle.acting matches 1
+? if score @e[tag=bs_m,limit=1] test.battle.enemy_delay matches 1..
+? if score @e[tag=serpent,limit=1] test.ai.actions matches 0
+? unless score @a[tag=bs_a,limit=1] test.status.hp.hi matches 100
+execute store result score #bs_hp1 test.temporary run scoreboard players get @a[tag=bs_a,limit=1] test.status.hp.hi
+execute store result score #bs_lo1 test.temporary run scoreboard players get @a[tag=bs_a,limit=1] test.status.hp.lo
+# action 2: hits again, then the turn ends once
+execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+? unless score @e[tag=bs_m,limit=1] test.battle.current_turn = #bs_turn test.temporary
+? if score @e[tag=bs_m,limit=1] test.battle.acting matches 0
+execute store result score #bs_lo2 test.temporary run scoreboard players get @a[tag=bs_a,limit=1] test.status.hp.lo
+? unless score #bs_lo2 test.temporary = #bs_lo1 test.temporary
+# pattern: heal (a gimmick of this enemy) then defend, in that order, ignoring weights
+data modify entity @e[tag=serpent,limit=1] data.ai set value {pattern:["heal","defend"],gimmicks:[{id:"heal",weight:1,hp_below:100,params:{percent:10}}]}
+scoreboard players set @e[tag=serpent,limit=1] test.status.hp.hi 10
+scoreboard players set @e[tag=serpent,limit=1] test.status.hp.lo 0
+execute as @e[tag=serpent] run function test:status/hp/sync
+execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/defend
+execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+? if score @e[tag=serpent,limit=1] test.status.hp.hi matches 11
+? if score @e[tag=serpent,limit=1] test.ai.step matches 1
+execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+? if score @e[tag=serpent,limit=1] test.ai.step matches 2
+? if score @e[tag=serpent,limit=1] test.status.hp.hi matches 11
+execute as @e[tag=serpent,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}]
+# party wiped by action 1: no second action, the battle ends in defeat
+data modify entity @e[tag=serpent,limit=1] data.ai set value {pattern:["attack"]}
+execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/defend
+scoreboard players set @a[tag=bs_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=bs_a,limit=1] test.status.hp.lo 1
+execute as @a[tag=bs_a,limit=1] run function test:status/hp/sync
+execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+? unless score @a[tag=bs_a,limit=1] test.battle.id matches 1..
+? unless entity @e[tag=bs_m]
+# the boss is gone: the bar is removed within a second
+kill @e[tag=serpent]
+function test:boss/bar_gc
+execute store success score #bb test.temporary run bossbar get test:boss_1 max
+? if score #bb test.temporary matches 0
+? unless data storage test: boss_world.bars[{n:1}]
+# test:action: players within 32 blocks see it
+gamemode adventure @a[tag=bs_a,limit=1]
+execute in test:action run teleport @a[tag=bs_a,limit=1] 0.0 100.0 0.0 0 0
+execute in test:action positioned 10.0 100.0 0.0 run function test:asset/enemy/spawn {id:"serpent",level:1}
+execute in test:action as @e[tag=serpent,distance=0..] at @s run function test:boss/bar
+execute store result score #bb test.temporary run bossbar get test:boss_2 players
+? if score #bb test.temporary matches 1
+execute in test:action run teleport @a[tag=bs_a,limit=1] 60.0 100.0 0.0 0 0
+execute in test:action as @e[tag=serpent,distance=0..] at @s run function test:boss/bar
+execute store result score #bb test.temporary run bossbar get test:boss_2 players
+? if score #bb test.temporary matches 0
+# no guardian thorns on a melee hit (player_attack is in #avoids_guardian_thorns), other direct hits still get it.
+# a NoAI zombie stands in for the attacker (the test player can't take damage)
+execute in test:action run summon zombie 8.0 100.0 0.0 {NoAI:1b,Tags:["bs_z"],PersistenceRequired:1b}
+execute store result score #bs_h0 test.temporary run data get entity @e[tag=bs_z,limit=1] Health 100
+execute in test:action run damage @e[tag=serpent,limit=1] 1 minecraft:player_attack by @e[tag=bs_z,limit=1]
+execute store result score #bs_h1 test.temporary run data get entity @e[tag=bs_z,limit=1] Health 100
+? if score #bs_h1 test.temporary = #bs_h0 test.temporary
+execute in test:action run damage @e[tag=serpent,limit=1] 1 minecraft:mob_attack by @e[tag=bs_z,limit=1]
+execute store result score #bs_h2 test.temporary run data get entity @e[tag=bs_z,limit=1] Health 100
+? if score #bs_h2 test.temporary < #bs_h0 test.temporary

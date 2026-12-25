@@ -1,0 +1,116 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER mobility_battle_user
+execute as @a[tag=mobility_battle_user] run function test:init/player
+teleport @a[tag=mobility_battle_user] 0.0 100.0 0.0
+attribute @a[tag=mobility_battle_user,limit=1] minecraft:movement_speed base set 0.1
+scoreboard players set @a[tag=mobility_battle_user] test.battle.id 7
+scoreboard players set @a[tag=mobility_battle_user] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user] test.status.burnout 0
+data modify storage test: equip_work.proc_queue set value [{magic:{magic_type:"self",cost:120,buff:[{id:"speed_up",stacks:1}]}}]
+execute as @a[tag=mobility_battle_user] at @s run function test:equip/proc/cast_battle
+execute store result score #speed test.temporary run attribute @a[tag=mobility_battle_user,limit=1] minecraft:movement_speed get 10000
+? if score #speed test.temporary matches 999..1001
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+execute as @a[tag=mobility_battle_user] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{self:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user] run function test:battle/action/skill_cast/build
+? unless data storage test: magic.player.buff[{id:"jump_up"}]
+summon armor_stand 0.0 100.0 0.0 {Tags:["battle_marker","selection_marker"],Marker:1b,NoGravity:1b,data:{turn:{probe:1b}}}
+scoreboard players set @e[tag=selection_marker] test.battle.id 7
+scoreboard players set @e[tag=selection_marker] test.battle.current_turn 2
+scoreboard players set @e[tag=selection_marker] test.battle.member_count 5
+summon armor_stand 3.0 100.0 0.0 {Tags:["selection_other"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=selection_other] test.battle.id 8
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.settings.battle_ui 1
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action 2
+scoreboard players set @e[tag=selection_marker] test.battle.awaiting_target 1
+tag @e[tag=selection_other] add battle_target
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{self:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/action/skill_cast/self
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=selection_marker,limit=1] test.battle.current_turn matches 2
+? if score @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action matches 0
+? if entity @e[tag=selection_other,tag=battle_target]
+? if data entity @e[tag=selection_marker,limit=1] data.turn{probe:1b}
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.settings.battle_ui 1
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action 2
+scoreboard players set @e[tag=selection_marker] test.battle.awaiting_target 1
+tag @e[tag=selection_other] add battle_target
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{aoe:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/action/skill_cast/aoe
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=selection_marker,limit=1] test.battle.current_turn matches 2
+? if score @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action matches 0
+? if entity @e[tag=selection_other,tag=battle_target]
+? if data entity @e[tag=selection_marker,limit=1] data.turn{probe:1b}
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.settings.battle_ui 1
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action 2
+scoreboard players set @e[tag=selection_marker] test.battle.awaiting_target 1
+tag @e[tag=selection_other] add battle_target
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/action/skill_cast/projectile_resolve
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=selection_marker,limit=1] test.battle.current_turn matches 2
+? if score @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action matches 0
+? if entity @e[tag=selection_other,tag=battle_target]
+? if data entity @e[tag=selection_marker,limit=1] data.turn{probe:1b}
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.settings.battle_ui 2
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action 2
+scoreboard players set @e[tag=selection_marker] test.battle.awaiting_target 1
+tag @e[tag=selection_other] add battle_target
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{self:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/action/skill_cast/self
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=selection_marker,limit=1] test.battle.current_turn matches 2
+? if score @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action matches 0
+? if entity @e[tag=selection_other,tag=battle_target]
+? if data entity @e[tag=selection_marker,limit=1] data.turn{probe:1b}
+? if items entity @a[tag=mobility_battle_user,limit=1] hotbar.* *[custom_data~{test:{battle_action:"attack"}}]
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.settings.battle_ui 2
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action 2
+scoreboard players set @e[tag=selection_marker] test.battle.awaiting_target 1
+tag @e[tag=selection_other] add battle_target
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{aoe:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/action/skill_cast/aoe
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=selection_marker,limit=1] test.battle.current_turn matches 2
+? if score @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action matches 0
+? if entity @e[tag=selection_other,tag=battle_target]
+? if data entity @e[tag=selection_marker,limit=1] data.turn{probe:1b}
+? if items entity @a[tag=mobility_battle_user,limit=1] hotbar.* *[custom_data~{test:{battle_action:"attack"}}]
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.settings.battle_ui 2
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action 2
+scoreboard players set @e[tag=selection_marker] test.battle.awaiting_target 1
+tag @e[tag=selection_other] add battle_target
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{jump_up:1}}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/action/skill_cast/projectile_resolve
+? if score @a[tag=mobility_battle_user,limit=1] test.status.mp.hi matches 0 if score @a[tag=mobility_battle_user,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=selection_marker,limit=1] test.battle.current_turn matches 2
+? if score @a[tag=mobility_battle_user,limit=1] test.battle.pending_target_action matches 0
+? if entity @e[tag=selection_other,tag=battle_target]
+? if data entity @e[tag=selection_marker,limit=1] data.turn{probe:1b}
+? if items entity @a[tag=mobility_battle_user,limit=1] hotbar.* *[custom_data~{test:{battle_action:"attack"}}]
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect set value {}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/ui/skill_effect_toggle {id:"jump_up",max:4}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect.jump_up

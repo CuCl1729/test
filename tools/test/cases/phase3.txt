@@ -1,0 +1,51 @@
+PLAYER owner_probe
+execute as @a[tag=owner_probe] run function #oh_my_dat:please
+scoreboard players set @a[tag=owner_probe] test.battle.id 0
+scoreboard players set @a[tag=owner_probe] test.status.hp.hi 0
+scoreboard players set @a[tag=owner_probe] test.status.hp.lo 0
+execute as @a[tag=owner_probe] run function test:status/hp/sync
+tag @a[tag=owner_probe] add downed
+summon armor_stand 0 20 0 {Tags:["device_probe","device_periodic"],Marker:1b,NoGravity:1b}
+scoreboard players operation @e[tag=device_probe,limit=1] test.owner = @a[tag=owner_probe,limit=1] OhMyDatID
+scoreboard players set @e[tag=device_probe] test.device.life 100
+scoreboard players set @e[tag=device_probe] test.device.timer 50
+scoreboard players set @e[tag=device_probe] test.periodic.count 5
+execute as @e[tag=device_probe] at @s run function test:magic/place/tick
+? if score @e[tag=device_probe,limit=1] test.device.life matches 100
+? if score @e[tag=device_probe,limit=1] test.device.timer matches 50
+? if score @e[tag=device_probe,limit=1] test.periodic.count matches 5
+scoreboard players set @a[tag=owner_probe] test.status.hp.hi 0
+scoreboard players set @a[tag=owner_probe] test.status.hp.lo 100
+execute as @a[tag=owner_probe] run function test:status/hp/sync
+tag @a[tag=owner_probe] remove downed
+execute as @e[tag=device_probe] at @s run function test:magic/place/tick
+? if score @e[tag=device_probe,limit=1] test.device.life matches 99
+? if score @e[tag=device_probe,limit=1] test.device.timer matches 49
+? if score @e[tag=device_probe,limit=1] test.periodic.count matches 5
+scoreboard players set @a[tag=owner_probe] test.multi_shot 1
+scoreboard players set @a[tag=owner_probe] test.status.mp.hi 0
+scoreboard players set @a[tag=owner_probe] test.status.mp.lo 0
+scoreboard players set @a[tag=owner_probe] test.magic.mp_frac 0
+data modify storage test: magic.player set value {continuous:{mp_per_second:1,period:1}}
+execute as @a[tag=owner_probe] store result score #upkeep test.temporary run function test:magic/beam/upkeep
+? if score #upkeep test.temporary matches 0
+scoreboard players set @a[tag=owner_probe] test.status.mp.hi 0
+scoreboard players set @a[tag=owner_probe] test.status.mp.lo 1000
+scoreboard players set @a[tag=owner_probe] test.magic.mp_frac 0
+data modify storage test: magic.player set value {continuous:{mp_per_second:40,period:20}}
+execute as @a[tag=owner_probe] store result score #upkeep test.temporary run function test:magic/beam/upkeep
+? if score @a[tag=owner_probe,limit=1] test.status.mp.hi matches 0 if score @a[tag=owner_probe,limit=1] test.status.mp.lo matches 998
+data modify storage test: magic.player set value {uid:1,continuous:{duration:10,period:20},projectile:{range:5}}
+execute as @a[tag=owner_probe] positioned 10 30 10 rotated 90 0 run function test:magic/beam/spawn
+execute store result score #yaw test.temporary run data get entity @e[tag=magic_beam,limit=1] Rotation[0]
+? if score #yaw test.temporary matches 90
+summon armor_stand 0 30 0 {Tags:["buff_probe"],Marker:1b,NoGravity:1b}
+data modify storage test: asset.buff.types append value {id:"probe_buff",name:"Probe",duration:100,max_stacks:1,refresh:"refresh",events:[]}
+data modify storage test: field_work set value {one:{e:123},members:[],keep:[],pending:[{id:"probe_buff",stacks:1}]}
+execute as @e[tag=buff_probe] run function test:magic/field/enter_check {e:123}
+execute as @e[tag=buff_probe] run function test:buff/apply {id:"probe_buff",stacks:1}
+data modify storage test: field_work.rm set from storage test: field_work.keep[0].buff
+execute as @e[tag=buff_probe] run function test:magic/field/leave_remove_loop
+execute as @e[tag=buff_probe] run function test:buff/load
+? if data storage test: buff_work.list[{id:"probe_buff"}]
+

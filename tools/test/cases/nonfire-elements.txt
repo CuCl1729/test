@@ -1,0 +1,764 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER color_owner
+execute as @a[tag=color_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=color_owner,limit=1]
+teleport @a[tag=color_owner,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=color_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=color_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=color_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=color_owner,limit=1] test.status.base.atk.hi 1
+scoreboard players set @a[tag=color_owner,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=color_owner,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=color_owner,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=color_owner,limit=1] test.status.skill_point 20
+scoreboard players set @a[tag=color_owner,limit=1] test.status.crit_rate 10000
+summon armor_stand 12.0 50.0 0.0 {Tags:["color_craft"],Marker:1b,NoGravity:1b}
+execute positioned 0.0 50.0 2.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=2] add color_target
+scoreboard players set @e[tag=color_target] test.status.def.hi 0
+scoreboard players set @e[tag=color_target] test.status.def.lo 0
+scoreboard players set @e[tag=color_target] test.def.coefficient 100
+scoreboard players set @e[tag=color_target] test.def.debuff 0
+scoreboard players set @e[tag=color_target] test.fire_resist 0
+scoreboard players set @e[tag=color_target] test.fire_resist.debuff 0
+scoreboard players set @e[tag=color_target] test.fire_damage_inc.bonus 100
+scoreboard players set @a[tag=color_owner,limit=1] test.fire_resist.pene 0
+scoreboard players set @e[tag=color_target] test.water_resist 0
+scoreboard players set @e[tag=color_target] test.water_resist.debuff 0
+scoreboard players set @e[tag=color_target] test.water_damage_inc.bonus 100
+scoreboard players set @a[tag=color_owner,limit=1] test.water_resist.pene 0
+scoreboard players set @e[tag=color_target] test.wood_resist 0
+scoreboard players set @e[tag=color_target] test.wood_resist.debuff 0
+scoreboard players set @e[tag=color_target] test.wood_damage_inc.bonus 100
+scoreboard players set @a[tag=color_owner,limit=1] test.wood_resist.pene 0
+scoreboard players set @e[tag=color_target] test.metal_resist 0
+scoreboard players set @e[tag=color_target] test.metal_resist.debuff 0
+scoreboard players set @e[tag=color_target] test.metal_damage_inc.bonus 100
+scoreboard players set @a[tag=color_owner,limit=1] test.metal_resist.pene 0
+scoreboard players set @e[tag=color_target] test.earth_resist 0
+scoreboard players set @e[tag=color_target] test.earth_resist.debuff 0
+scoreboard players set @e[tag=color_target] test.earth_damage_inc.bonus 100
+scoreboard players set @a[tag=color_owner,limit=1] test.earth_resist.pene 0
+scoreboard players set @e[tag=color_target] test.physics_resist 0
+scoreboard players set @e[tag=color_target] test.physics_resist.debuff 0
+scoreboard players set @e[tag=color_target] test.physics_damage_inc.bonus 100
+scoreboard players set @a[tag=color_owner,limit=1] test.physics_resist.pene 0
+scoreboard players set @a[tag=color_owner,limit=1] test.def.pene 0
+? if data storage test: asset.magic.effects[{id:"fire",category:"attack",cost:50,params:{base:1000}}]
+function test:magic/registry/queue_effects
+? if data storage test: registry_work.effect_queue[{id:"fire"}]
+data modify storage test: magic_table.build set value ["aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if data storage test: magic.loot.name[{text:"Fire"}]
+? if score #cost test.temporary matches 130
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+scoreboard players set @e[tag=color_target] test.fire_resist 50
+scoreboard players set @e[tag=color_target] test.water_resist 100
+scoreboard players set @e[tag=color_target] test.wood_resist 100
+scoreboard players set @e[tag=color_target] test.metal_resist 100
+scoreboard players set @e[tag=color_target] test.earth_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9500
+scoreboard players set @e[tag=color_target] test.fire_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 100 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 0
+scoreboard players set @e[tag=color_target] test.fire_resist 0
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9000
+data modify storage test: magic_table.build set value ["projectile","fire","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","atk","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+data modify storage test: magic.player.cast set value 200
+data modify storage test: magic.player.uid set value 300
+execute as @a[tag=color_owner,limit=1] run function test:magic/root/open
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 run function test:magic/place/put
+tag @e[tag=magic_device,tag=!color_done] add color_device
+execute as @e[tag=color_device] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+? if data storage test: magic_roots[{id:200,remaining:255,refs:2,alive:1}]
+tag @e[tag=color_temp] add color_done
+tag @e[tag=color_device] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+execute as @e[tag=color_device] run function test:magic/root/kill
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{fire:1,atk:1}}
+execute as @a[tag=color_owner,limit=1] run function test:battle/action/skill_cast/build
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #skill_cost test.temporary matches 200
+? if data storage test: asset.magic.effects[{id:"water",category:"attack",cost:50,params:{base:1000}}]
+function test:magic/registry/queue_effects
+? if data storage test: registry_work.effect_queue[{id:"water"}]
+execute as @a[tag=color_owner,limit=1] run function test:research/try {id:"magic_water"}
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{water:1b}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done{magic_water:1b}
+data modify storage test: magic_table.build set value ["aoe","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if data storage test: magic.loot.name[{text:"Water"}]
+? if score #cost test.temporary matches 130
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+scoreboard players set @e[tag=color_target] test.fire_resist 100
+scoreboard players set @e[tag=color_target] test.water_resist 50
+scoreboard players set @e[tag=color_target] test.wood_resist 100
+scoreboard players set @e[tag=color_target] test.metal_resist 100
+scoreboard players set @e[tag=color_target] test.earth_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9500
+scoreboard players set @e[tag=color_target] test.water_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 100 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 0
+scoreboard players set @e[tag=color_target] test.water_resist 0
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9000
+data modify storage test: magic_table.build set value ["projectile","water","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","atk","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","aoe","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","projectile","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["place","periodic","projectile","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+data modify storage test: magic.player.cast set value 201
+data modify storage test: magic.player.uid set value 301
+execute as @a[tag=color_owner,limit=1] run function test:magic/root/open
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 run function test:magic/place/put
+tag @e[tag=magic_device,tag=!color_done] add color_device
+execute as @e[tag=color_device] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+? if data storage test: magic_roots[{id:201,remaining:255,refs:2,alive:1}]
+tag @e[tag=color_temp] add color_done
+tag @e[tag=color_device] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+execute as @e[tag=color_device] run function test:magic/root/kill
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{water:1,atk:1}}
+execute as @a[tag=color_owner,limit=1] run function test:battle/action/skill_cast/build
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #skill_cost test.temporary matches 200
+? if data storage test: asset.magic.effects[{id:"wood",category:"attack",cost:50,params:{base:1000}}]
+function test:magic/registry/queue_effects
+? if data storage test: registry_work.effect_queue[{id:"wood"}]
+execute as @a[tag=color_owner,limit=1] run function test:research/try {id:"magic_wood"}
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{wood:1b}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done{magic_wood:1b}
+data modify storage test: magic_table.build set value ["aoe","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if data storage test: magic.loot.name[{text:"Wood"}]
+? if score #cost test.temporary matches 130
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+scoreboard players set @e[tag=color_target] test.fire_resist 100
+scoreboard players set @e[tag=color_target] test.water_resist 100
+scoreboard players set @e[tag=color_target] test.wood_resist 50
+scoreboard players set @e[tag=color_target] test.metal_resist 100
+scoreboard players set @e[tag=color_target] test.earth_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9500
+scoreboard players set @e[tag=color_target] test.wood_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 100 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 0
+scoreboard players set @e[tag=color_target] test.wood_resist 0
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9000
+data modify storage test: magic_table.build set value ["projectile","wood","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","atk","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","aoe","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","projectile","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["place","periodic","projectile","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+data modify storage test: magic.player.cast set value 202
+data modify storage test: magic.player.uid set value 302
+execute as @a[tag=color_owner,limit=1] run function test:magic/root/open
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 run function test:magic/place/put
+tag @e[tag=magic_device,tag=!color_done] add color_device
+execute as @e[tag=color_device] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+? if data storage test: magic_roots[{id:202,remaining:255,refs:2,alive:1}]
+tag @e[tag=color_temp] add color_done
+tag @e[tag=color_device] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+execute as @e[tag=color_device] run function test:magic/root/kill
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{wood:1,atk:1}}
+execute as @a[tag=color_owner,limit=1] run function test:battle/action/skill_cast/build
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #skill_cost test.temporary matches 200
+? if data storage test: asset.magic.effects[{id:"metal",category:"attack",cost:50,params:{base:1000}}]
+function test:magic/registry/queue_effects
+? if data storage test: registry_work.effect_queue[{id:"metal"}]
+execute as @a[tag=color_owner,limit=1] run function test:research/try {id:"magic_metal"}
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{metal:1b}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done{magic_metal:1b}
+data modify storage test: magic_table.build set value ["aoe","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if data storage test: magic.loot.name[{text:"Metal"}]
+? if score #cost test.temporary matches 130
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+scoreboard players set @e[tag=color_target] test.fire_resist 100
+scoreboard players set @e[tag=color_target] test.water_resist 100
+scoreboard players set @e[tag=color_target] test.wood_resist 100
+scoreboard players set @e[tag=color_target] test.metal_resist 50
+scoreboard players set @e[tag=color_target] test.earth_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9500
+scoreboard players set @e[tag=color_target] test.metal_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 100 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 0
+scoreboard players set @e[tag=color_target] test.metal_resist 0
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9000
+data modify storage test: magic_table.build set value ["projectile","metal","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","atk","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","aoe","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","projectile","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["place","periodic","projectile","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+data modify storage test: magic.player.cast set value 203
+data modify storage test: magic.player.uid set value 303
+execute as @a[tag=color_owner,limit=1] run function test:magic/root/open
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 run function test:magic/place/put
+tag @e[tag=magic_device,tag=!color_done] add color_device
+execute as @e[tag=color_device] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 1000
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 0
+? if data storage test: magic_roots[{id:203,remaining:255,refs:2,alive:1}]
+tag @e[tag=color_temp] add color_done
+tag @e[tag=color_device] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+execute as @e[tag=color_device] run function test:magic/root/kill
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{metal:1,atk:1}}
+execute as @a[tag=color_owner,limit=1] run function test:battle/action/skill_cast/build
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 0
+? if score #skill_cost test.temporary matches 200
+? if data storage test: asset.magic.effects[{id:"earth",category:"attack",cost:50,params:{base:1000}}]
+function test:magic/registry/queue_effects
+? if data storage test: registry_work.effect_queue[{id:"earth"}]
+execute as @a[tag=color_owner,limit=1] run function test:research/try {id:"magic_earth"}
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{earth:1b}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done{magic_earth:1b}
+data modify storage test: magic_table.build set value ["aoe","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if data storage test: magic.loot.name[{text:"Earth"}]
+? if score #cost test.temporary matches 130
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 1000
+scoreboard players set @e[tag=color_target] test.fire_resist 100
+scoreboard players set @e[tag=color_target] test.water_resist 100
+scoreboard players set @e[tag=color_target] test.wood_resist 100
+scoreboard players set @e[tag=color_target] test.metal_resist 100
+scoreboard players set @e[tag=color_target] test.earth_resist 50
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9500
+scoreboard players set @e[tag=color_target] test.earth_resist 100
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 100 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 0
+scoreboard players set @e[tag=color_target] test.earth_resist 0
+scoreboard players set @e[tag=color_target] test.status.hp.hi 100
+scoreboard players set @e[tag=color_target] test.status.hp.lo 0
+execute as @e[tag=color_target] run function test:status/hp/sync
+execute as @a[tag=color_owner,limit=1] at @s run function test:magic/aoe/cast
+? if score @e[tag=color_target,limit=1] test.status.hp.hi matches 99 if score @e[tag=color_target,limit=1] test.status.hp.lo matches 9000
+data modify storage test: magic_table.build set value ["projectile","earth","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 1000
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","atk","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 1000
+? if score #cost test.temporary matches 200
+data modify storage test: magic_table.build set value ["projectile","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 1000
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","aoe","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/field/spawn
+tag @e[tag=magic_field,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 1000
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["continuous","projectile","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 rotated 0 0 run function test:magic/beam/spawn
+tag @e[tag=magic_beam,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 1000
+tag @e[tag=color_temp] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+data modify storage test: magic_table.build set value ["place","periodic","projectile","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+data modify storage test: magic.player.cast set value 204
+data modify storage test: magic.player.uid set value 304
+execute as @a[tag=color_owner,limit=1] run function test:magic/root/open
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=color_owner,limit=1] positioned 0.0 60.0 0.0 run function test:magic/place/put
+tag @e[tag=magic_device,tag=!color_done] add color_device
+execute as @e[tag=color_device] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!color_done] add color_temp
+? if entity @e[tag=color_temp]
+? if score @e[tag=color_temp,limit=1] test.fire_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.fire_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.water_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.water_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.wood_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.wood_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.metal_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.metal_damage.lo matches 0
+? if score @e[tag=color_temp,limit=1] test.earth_damage.hi matches 0 if score @e[tag=color_temp,limit=1] test.earth_damage.lo matches 1000
+? if data storage test: magic_roots[{id:204,remaining:255,refs:2,alive:1}]
+tag @e[tag=color_temp] add color_done
+tag @e[tag=color_device] add color_done
+execute as @e[tag=color_temp] run function test:magic/root/kill
+execute as @e[tag=color_device] run function test:magic/root/kill
+execute as @a[tag=color_owner,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select set value {type:{projectile:1b},effect:{earth:1,atk:1}}
+execute as @a[tag=color_owner,limit=1] run function test:battle/action/skill_cast/build
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 1000
+? if score #skill_cost test.temporary matches 200
+? if score @a[tag=color_owner,limit=1] test.status.skill_point matches 16
+data modify storage test: magic_table.build set value ["projectile","water","earth","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=color_owner,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=color_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.water_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=color_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.wood_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.metal_damage.hi matches 0 if score @a[tag=color_owner,limit=1] test.metal_damage.lo matches 0
+? if score @a[tag=color_owner,limit=1] test.earth_damage.hi matches 10 if score @a[tag=color_owner,limit=1] test.earth_damage.lo matches 1000

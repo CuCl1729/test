@@ -1,0 +1,8 @@
+PLAYER beam_owner
+execute as @a[tag=beam_owner] run function #oh_my_dat:please
+scoreboard players set @a[tag=beam_owner] test.multi_shot 1
+data modify storage test: magic.player set value {uid:1,continuous:{duration:10,period:20},projectile:{range:5}}
+execute as @a[tag=beam_owner] positioned 10 30 10 rotated 90 0 run function test:magic/beam/spawn
+execute store result score #yaw test.temporary run data get entity @e[tag=magic_beam,limit=1] Rotation[0] 100
+? if score #yaw test.temporary matches 8999..9001
+

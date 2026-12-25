@@ -1,0 +1,87 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 70.0 0.5 {Tags:["bp_provider_target"],Marker:1b,NoGravity:1b}
+# --- test:buff/prepare : caster-fixed snapshot of compiled effect rows ---
+# Runs as the recipient. caster:-1 never resolves live, so refs come from last_refs.
+
+# snapshot of a registry buff: fields, metadata and the single stat row
+data modify storage test: buff_prepare.arg set value {id:"atk_up",caster:-1,last_refs:{}}
+execute as @e[tag=bp_provider_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result{ok:1b,id:"atk_up",caster:-1}
+? if data storage test: buff_prepare.result{duration:30,max_stacks:3,policy:"refresh_all"}
+? if data storage test: buff_prepare.result.params{per_stack:500}
+? if data storage test: buff_prepare.result.refs
+? if data storage test: buff_prepare.result.eff.effects[{row:0,kind:"stat",stat:"atk",mode:"add",sign:1,flat:500,reference_flat:1b}]
+? if data storage test: buff_prepare.result.eff.effects[{row:0,value:{hi:0,lo:500}}]
+? unless data storage test: buff_prepare.result.eff.effects[1]
+? unless data storage test: buff_prepare.work
+
+# function rows are copied unchanged, in order, with no value and no execution
+data modify storage test: buff_prepare.arg set value {id:"speed_up",caster:-1,last_refs:{}}
+execute as @e[tag=bp_provider_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result.eff.effects[{row:0,kind:"function",path:"test:buff/on/apply/speed_up",event:"apply",row:0}]
+? if data storage test: buff_prepare.result.eff.effects[{row:1,kind:"function",path:"test:buff/on/expire/speed_up",event:"expire",row:1}]
+? unless data storage test: buff_prepare.result.eff.effects[0].value
+? unless data storage test: buff_prepare.result.eff.effects[1].value
+
+# --- mixed kinds, duplicate stat rows, optional metadata ---
+data modify storage test: asset.buff.types append value {id:"zz_mixed"}
+data modify storage test: asset.buff.types[{id:"zz_mixed"}] merge value {duration:12,max_stacks:2,interval:3,timers:[5,9],params:{}}
+data modify storage test: asset.buff.types[{id:"zz_mixed"}] merge value {effects:[{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[{stat:"atk",percent:5000}],flat:0,reference_flat:0b},{kind:"stat",stat:"atk",mode:"add",sign:-1,terms:[],flat:100,reference_flat:1b},{kind:"function",path:"test:buff/on/apply/atk_up",tag:0b,event:"apply"},{kind:"damage",resource:"hp",terms:[],flat:200,type:"true",event:"interval"}]}
+
+data modify storage test: buff_prepare.arg set value {id:"zz_mixed",caster:-1,last_refs:{atk:400}}
+execute as @e[tag=bp_provider_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result{ok:1b,id:"zz_mixed"}
+? if data storage test: buff_prepare.result.refs{atk:400}
+? if data storage test: buff_prepare.result{interval:3,timers:[5,9]}
+# no stack_lifetime in the registry entry -> the default policy
+? if data storage test: buff_prepare.result{policy:"independent"}
+# two separately declared atk/add rows stay separate, each with its own descriptor and value
+? if data storage test: buff_prepare.result.eff.effects[{row:0,value:{hi:0,lo:200},reference_flat:0b,sign:1}]
+? if data storage test: buff_prepare.result.eff.effects[{row:0}].terms[{stat:"atk",percent:5000}]
+? if data storage test: buff_prepare.result.eff.effects[{row:1,value:{hi:-1,lo:9900},reference_flat:1b,sign:-1,flat:100}]
+? if data storage test: buff_prepare.result.eff.effects[{row:2,kind:"function",path:"test:buff/on/apply/atk_up",tag:0b,event:"apply"}]
+? unless data storage test: buff_prepare.result.eff.effects[2].value
+? if data storage test: buff_prepare.result.eff.effects[{row:3,kind:"damage",resource:"hp",type:"true",event:"interval",value:{hi:0,lo:200}}]
+? unless data storage test: buff_prepare.result.eff.effects[4]
+? unless data storage test: buff_prepare.work
+
+# --- unknown buff: refused before any live caster lookup, nothing else written ---
+data modify storage test: buff_prepare.arg set value {id:"zz_nope",caster:-1,last_refs:{}}
+execute as @e[tag=bp_provider_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result{ok:0b,error:"unknown_buff"}
+? unless data storage test: buff_prepare.result.refs
+? unless data storage test: buff_prepare.result.eff
+? unless data storage test: buff_prepare.result.duration
+? unless data storage test: buff_prepare.result.policy
+? unless data storage test: buff_prepare.result.params
+? unless data storage test: buff_prepare.work
+
+# --- an expression error fails the whole prepare, with no partially accepted rows ---
+data modify storage test: asset.buff.types append value {id:"zz_badref"}
+data modify storage test: asset.buff.types[{id:"zz_badref"}] merge value {duration:5,max_stacks:1,params:{}}
+data modify storage test: asset.buff.types[{id:"zz_badref"}] merge value {effects:[{kind:"function",path:"test:buff/on/apply/atk_up",tag:0b,event:"apply"},{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[{stat:"never_captured",percent:10000}],flat:0,reference_flat:0b}]}
+
+data modify storage test: buff_prepare.arg set value {id:"zz_badref",caster:-1,last_refs:{atk:400}}
+execute as @e[tag=bp_provider_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result{ok:0b,error:"missing_reference"}
+? unless data storage test: buff_prepare.result.eff
+? unless data storage test: buff_prepare.result.refs
+? unless data storage test: buff_prepare.result.duration
+? unless data storage test: buff_prepare.work
+
+# a row whose evaluation leaves signed-32 reports out_of_range the same way
+data modify storage test: asset.buff.types[{id:"zz_badref"}] merge value {effects:[{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[{stat:"atk",percent:20000}],flat:0,reference_flat:0b}]}
+data modify storage test: buff_prepare.arg set value {id:"zz_badref",caster:-1,last_refs:{atk:{hi:2000000000,lo:0}}}
+execute as @e[tag=bp_provider_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_prepare.result.eff
+? unless data storage test: buff_prepare.work
+
+# cleanup: the two fixture-only registry entries
+data remove storage test: asset.buff.types[{id:"zz_mixed"}]
+data remove storage test: asset.buff.types[{id:"zz_badref"}]
+? unless data storage test: asset.buff.types[{id:"zz_mixed"}]
+? unless data storage test: asset.buff.types[{id:"zz_badref"}]
+
+kill @e[tag=bp_provider_target]

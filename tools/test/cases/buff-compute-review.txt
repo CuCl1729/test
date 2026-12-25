@@ -1,0 +1,52 @@
+data modify storage test: buff_math.arg set value {a:2147483647,b:1,c:-1}
+function test:buff/math/add3 with storage test: buff_math.arg
+? if score #math_ok test.buff.work matches 1
+? if score #math_sum test.buff.work matches 2147483647
+data modify storage test: buff_math.arg set value {a:0,b:0,c:0}
+function test:buff/math/add3 with storage test: buff_math.arg
+? if score #math_ok test.buff.work matches 1
+? if score #math_sum test.buff.work matches 0
+data modify storage test: buff_math.arg set value {a:-2147483648,b:-1,c:1}
+function test:buff/math/add3 with storage test: buff_math.arg
+? if score #math_ok test.buff.work matches 1
+? if score #math_sum test.buff.work matches -2147483648
+data modify storage test: buff_math.arg set value {a:2147483647,b:1,c:0}
+function test:buff/math/add3 with storage test: buff_math.arg
+? if score #math_ok test.buff.work matches 0
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 3.5 70.0 0.5 {Tags:["compute_actor_review"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.hi 214748
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.lo 3647
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.hi 0
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.lo 100
+scoreboard players set @e[tag=compute_actor_review] test.buff.m.atk -10000
+execute as @e[tag=compute_actor_review,limit=1] run function test:status/compose {status:"atk"}
+? if score @e[tag=compute_actor_review,limit=1] test.status.atk.hi matches 0 if score @e[tag=compute_actor_review,limit=1] test.status.atk.lo matches 0
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.hi 0
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.lo 100
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.hi 0
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.lo 50
+scoreboard players set @e[tag=compute_actor_review] test.buff.m.atk -20000
+execute as @e[tag=compute_actor_review,limit=1] run function test:status/compose {status:"atk"}
+? if score @e[tag=compute_actor_review,limit=1] test.status.atk.hi matches -1 if score @e[tag=compute_actor_review,limit=1] test.status.atk.lo matches 9850
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.hi -1
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.lo 9800
+scoreboard players set @e[tag=compute_actor_review] test.buff.m.atk 0
+execute as @e[tag=compute_actor_review,limit=1] run function test:status/compose {status:"atk"}
+? if score @e[tag=compute_actor_review,limit=1] test.status.atk.hi matches -1 if score @e[tag=compute_actor_review,limit=1] test.status.atk.lo matches 9900
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.hi 2147483647
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.lo 9999
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.hi 0
+scoreboard players set @e[tag=compute_actor_review] test.buff.atk.lo 1
+scoreboard players set @e[tag=compute_actor_review] test.status.atk.hi 0
+scoreboard players set @e[tag=compute_actor_review] test.status.atk.lo 777
+execute as @e[tag=compute_actor_review,limit=1] run function test:status/compose {status:"atk"}
+? if score @e[tag=compute_actor_review,limit=1] test.status.atk.hi matches 2147483647 if score @e[tag=compute_actor_review,limit=1] test.status.atk.lo matches 9999
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.hi 0
+scoreboard players set @e[tag=compute_actor_review] test.status.base.atk.lo 100
+scoreboard players set @e[tag=compute_actor_review] test.buff.flat.atk.hi -1
+scoreboard players set @e[tag=compute_actor_review] test.buff.flat.atk.lo 9900
+execute as @e[tag=compute_actor_review,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:1b,refs:{atk:{hi:0,lo:0}}}
+kill @e[tag=compute_actor_review]

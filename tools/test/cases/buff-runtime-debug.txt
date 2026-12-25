@@ -1,0 +1,95 @@
+# buff/runtime: internal new-format per-entity transaction. Synthetic recipients only,
+# no live client, no legacy public buff caller.
+CHUNK minecraft:overworld 0 0
+WAIT 2
+data modify storage test: asset.buff.types append value {id:"rt_flat",label:"RtFlat",color:"white",icon:{text:""},kind:"buff",duration:10,max_stacks:2,refresh:"stack",stack_lifetime:"independent",events:{},params:{per_stack:1000},effects:[{kind:"stat",stat:"atk",mode:"add",terms:[],flat:1000,reference_flat:1b}]}
+data modify storage test: asset.buff.types append value {id:"rt_flat2",label:"RtFlat2",color:"white",icon:{text:""},kind:"buff",duration:10,max_stacks:1,refresh:"stack",events:{},params:{},effects:[{kind:"stat",stat:"atk",mode:"add",terms:[],flat:500,reference_flat:1b}]}
+data modify storage test: asset.buff.types append value {id:"rt_ref",label:"RtRef",color:"white",icon:{text:""},kind:"buff",duration:20,max_stacks:1,refresh:"stack",events:{},params:{},effects:[{kind:"stat",stat:"def",mode:"add",terms:[{stat:"atk",percent:5000}],flat:0,reference_flat:0b}]}
+data modify storage test: asset.buff.types append value {id:"rt_zero",label:"RtZero",color:"white",icon:{text:""},kind:"buff",duration:10,max_stacks:1,refresh:"stack",events:{},params:{},effects:[{kind:"stat",stat:"crit_rate",mode:"add",terms:[],flat:0,reference_flat:1b}]}
+data modify storage test: asset.buff.types append value {id:"rt_gone",label:"RtGone",color:"white",icon:{text:""},kind:"buff",duration:10,max_stacks:1,refresh:"stack",events:{},params:{},effects:[]}
+data modify storage test: asset.buff.types append value {id:"rt_nodur",label:"RtNoDur",color:"white",icon:{text:""},kind:"buff",max_stacks:1,refresh:"stack",events:{},params:{},effects:[]}
+summon armor_stand 0.5 50.0 0.5 {Tags:["rt_a"],Marker:1b,NoGravity:1b}
+summon armor_stand 1.5 50.0 0.5 {Tags:["rt_b"],Marker:1b,NoGravity:1b}
+summon armor_stand 2.5 50.0 0.5 {Tags:["rt_c"],Marker:1b,NoGravity:1b}
+summon armor_stand 3.5 50.0 0.5 {Tags:["rt_legacy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=rt_a] test.status.base.atk.hi 1
+scoreboard players set @e[tag=rt_a] test.status.base.atk.lo 0
+scoreboard players set @e[tag=rt_a] test.status.base.hp_max.hi 2
+scoreboard players set @e[tag=rt_a] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=rt_a] test.status.hp.hi 0
+scoreboard players set @e[tag=rt_a] test.status.hp.lo 7777
+execute as @e[tag=rt_a] run function test:status/hp/sync
+scoreboard players set @e[tag=rt_a] test.status.mp.hi 0
+scoreboard players set @e[tag=rt_a] test.status.mp.lo 333
+scoreboard players set @e[tag=rt_b] test.status.base.atk.hi 0
+scoreboard players set @e[tag=rt_b] test.status.base.atk.lo 1000
+scoreboard players set @e[tag=rt_c] test.status.base.atk.hi 2
+scoreboard players set @e[tag=rt_c] test.status.base.atk.lo 0
+execute as @e[tag=rt_c,limit=1] run function #oh_my_dat:please
+
+# A new entity with neither canonical state nor legacy rows starts empty and persists chronology.
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_flat",count:1}
+execute as @e[tag=rt_a,limit=1] run function test:buff/runtime/operate with storage test: buff_runtime.arg
+TRACE data get storage test: buff_runtime.result
+? if data storage test: buff_runtime.result{ok:1b}
+? if data storage test: buff_runtime.result.events[{id:"rt_flat",event:"apply",reason:"grant",count:1}]
+? if data storage test: buff_runtime.result.events[{id:"rt_flat"}].units[{seq:1,src:"-",caster:-1,remaining:10,elapsed:0}]
+? if data storage test: buff_runtime.result.events[{id:"rt_flat"}].units[{seq:1}].eff.effects[{row:0,value:{hi:0,lo:1000}}]
+? if data storage test: buff_runtime.result.events[0].target
+? if data storage test: buff_runtime.arg{op:"grant",id:"rt_flat",count:1}
+? if score @e[tag=rt_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_a,limit=1] test.status.atk.lo matches 1000
+? if score @e[tag=rt_a,limit=1] test.buff.atk.hi matches 0 if score @e[tag=rt_a,limit=1] test.buff.atk.lo matches 1000
+? if score @e[tag=rt_a,limit=1] test.buff.flat.atk.hi matches 0 if score @e[tag=rt_a,limit=1] test.buff.flat.atk.lo matches 1000
+? if score @e[tag=rt_a,limit=1] test.buff.m.atk matches 0
+? if score @e[tag=rt_a,limit=1] test.status.hp.hi matches 0 if score @e[tag=rt_a,limit=1] test.status.hp.lo matches 7777
+? if score @e[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @e[tag=rt_a,limit=1] test.status.mp.lo matches 333
+? if entity @e[tag=rt_a,tag=buffed,limit=1]
+execute as @e[tag=rt_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5,next_seq:2}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_flat"}].units[{seq:1}].eff.effects[{row:0,value:{hi:0,lo:1000}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_flat"}].units[{seq:1}].eff.params{per_stack:1000}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"rt_flat"}].units[{seq:1}].eff.refs
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[{id:"rt_flat",stacks:1,remaining:10,elapsed:0}]
+
+# Two definitions on the same stat keep independent caps and both add up.
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_flat2",count:3}
+execute as @e[tag=rt_a,limit=1] run function test:buff/runtime/operate with storage test: buff_runtime.arg
+? if data storage test: buff_runtime.result.events[{id:"rt_flat2",event:"apply",reason:"grant",count:1}]
+? unless data storage test: buff_runtime.result.events[{event:"expire"}]
+? if score @e[tag=rt_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_a,limit=1] test.status.atk.lo matches 1500
+? if score @e[tag=rt_a,limit=1] test.buff.atk.hi matches 0 if score @e[tag=rt_a,limit=1] test.buff.atk.lo matches 1500
+
+# A second recipient cannot see or disturb the first one's state.
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_flat",count:2}
+execute as @e[tag=rt_b,limit=1] run function test:buff/runtime/operate with storage test: buff_runtime.arg
+? if score @e[tag=rt_b,limit=1] test.status.atk.hi matches 0 if score @e[tag=rt_b,limit=1] test.status.atk.lo matches 3000
+? if score @e[tag=rt_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=rt_a,limit=1] test.status.atk.lo matches 1500
+
+# The caster snapshot is frozen per accepted grant; a continuing maintain must not re-evaluate it.
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"rt_ref",count:1,src:"fa",caster:0}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=rt_c,limit=1] OhMyDatID
+execute as @e[tag=rt_a,limit=1] run function test:buff/runtime/operate with storage test: buff_runtime.arg
+TRACE data get storage test: buff_runtime.result
+TRACE data get storage test: buff_ledger.arg
+TRACE data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=rt_a,limit=1] test.buff.def.hi matches 1 if score @e[tag=rt_a,limit=1] test.buff.def.lo matches 0
+? if score @e[tag=rt_a,limit=1] test.buff.flat.def.hi matches 0 if score @e[tag=rt_a,limit=1] test.buff.flat.def.lo matches 0
+scoreboard players set @e[tag=rt_c] test.status.base.atk.hi 4
+scoreboard players set @e[tag=rt_c] test.status.base.atk.lo 0
+data modify storage test: buff_runtime.arg set value {op:"maintain",id:"rt_ref",count:1,src:"fa",initial:0b}
+execute as @e[tag=rt_a,limit=1] run function test:buff/runtime/operate with storage test: buff_runtime.arg
+TRACE data get storage test: buff_runtime.result
+TRACE data get storage test: buff_ledger.arg
+TRACE data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+? if data storage test: buff_runtime.result{ok:1b}
+? unless data storage test: buff_runtime.result.events[0]
+? if score @e[tag=rt_a,limit=1] test.buff.def.hi matches 1 if score @e[tag=rt_a,limit=1] test.buff.def.lo matches 0
+# Pure duration maintenance needs no caster at all: the same pulse works with the caster gone.
+kill @e[tag=rt_c]
+execute as @e[tag=rt_a,limit=1] run function test:buff/runtime/operate with storage test: buff_runtime.arg
+TRACE data get storage test: buff_runtime.result
+TRACE data get storage test: buff_ledger.arg
+TRACE data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+? if data storage test: buff_runtime.result{ok:1b}
+? if score @e[tag=rt_a,limit=1] test.buff.def.hi matches 1 if score @e[tag=rt_a,limit=1] test.buff.def.lo matches 0

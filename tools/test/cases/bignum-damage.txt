@@ -1,0 +1,1753 @@
+forceload add -16 -16 16 16
+WAIT 5
+kill @e[tag=bd_v]
+summon armor_stand 0.0 50.0 0.0 {Tags:["bd_v"],Marker:1b,NoGravity:1b,Invisible:1b}
+WAIT 1
+? if entity @e[tag=bd_v,limit=1]
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 2263
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1172
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 24
+scoreboard players set #damage test.def.pene 226
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 151
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist -42
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 92
+scoreboard players set #damage test.fire_resist.pene 27
+scoreboard players set #damage test.fire_damage.hi 52
+scoreboard players set #damage test.fire_damage.lo 1409
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 113
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 188
+scoreboard players set #damage test.water_resist.pene 27
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -5
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 1
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 140
+scoreboard players set #damage test.wood_resist.pene 24
+scoreboard players set #damage test.wood_damage.hi 26
+scoreboard players set #damage test.wood_damage.lo 4705
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -37
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 159
+scoreboard players set #damage test.metal_resist.pene 15
+scoreboard players set #damage test.metal_damage.hi 44
+scoreboard players set #damage test.metal_damage.lo 9281
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 103
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 162
+scoreboard players set #damage test.earth_resist.pene 1
+scoreboard players set #damage test.earth_damage.hi 82
+scoreboard players set #damage test.earth_damage.lo 9249
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 56
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 146
+scoreboard players set #damage test.physics_resist.pene 18
+scoreboard players set #damage test.physics_damage.hi 53
+scoreboard players set #damage test.physics_damage.lo 689
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 53 if score #victim test.fire_damage.lo matches 1086
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 28 if score #victim test.wood_damage.lo matches 3709
+? if score #victim test.metal_damage.hi matches 66 if score #victim test.metal_damage.lo matches 4681
+? if score #victim test.earth_damage.hi matches 7 if score #victim test.earth_damage.lo matches 1199
+? if score #victim test.physics_damage.hi matches 34 if score #victim test.physics_damage.lo matches 2212
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199810 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 7113
+? if score #def_pass test.temporary matches 39
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 5621
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 998
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 13
+scoreboard players set #damage test.def.pene 261
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 288
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 69
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 114
+scoreboard players set #damage test.fire_resist.pene 27
+scoreboard players set #damage test.fire_damage.hi 83
+scoreboard players set #damage test.fire_damage.lo 785
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 71
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 69
+scoreboard players set #damage test.water_resist.pene 13
+scoreboard players set #damage test.water_damage.hi 61
+scoreboard players set #damage test.water_damage.lo 6321
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 101
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 14
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 73
+scoreboard players set #damage test.wood_resist.pene 10
+scoreboard players set #damage test.wood_damage.hi 83
+scoreboard players set #damage test.wood_damage.lo 7313
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 84
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 152
+scoreboard players set #damage test.metal_resist.pene 21
+scoreboard players set #damage test.metal_damage.hi 92
+scoreboard players set #damage test.metal_damage.lo 577
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist -38
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 108
+scoreboard players set #damage test.earth_resist.pene 29
+scoreboard players set #damage test.earth_damage.hi 95
+scoreboard players set #damage test.earth_damage.lo 529
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -32
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 51
+scoreboard players set #damage test.physics_resist.pene 6
+scoreboard players set #damage test.physics_damage.hi 74
+scoreboard players set #damage test.physics_damage.lo 25
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 4 if score #victim test.fire_damage.lo matches 7070
+? if score #victim test.water_damage.hi matches 1 if score #victim test.water_damage.lo matches 7860
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 9840
+? if score #victim test.metal_damage.hi matches 4 if score #victim test.metal_damage.lo matches 2118
+? if score #victim test.earth_damage.hi matches 12 if score #victim test.earth_damage.lo matches 7910
+? if score #victim test.physics_damage.hi matches 3 if score #victim test.physics_damage.lo matches 7778
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199971 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 7424
+? if score #def_pass test.temporary matches 7
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 6979
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1291
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 40
+scoreboard players set #damage test.def.pene 249
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 175
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 24
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 64
+scoreboard players set #damage test.fire_resist.pene 26
+scoreboard players set #damage test.fire_damage.hi 68
+scoreboard players set #damage test.fire_damage.lo 961
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 89
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 196
+scoreboard players set #damage test.water_resist.pene 29
+scoreboard players set #damage test.water_damage.hi 72
+scoreboard players set #damage test.water_damage.lo 9729
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 81
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 102
+scoreboard players set #damage test.wood_resist.pene 4
+scoreboard players set #damage test.wood_damage.hi 18
+scoreboard players set #damage test.wood_damage.lo 2145
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 95
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 8
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 174
+scoreboard players set #damage test.metal_resist.pene 21
+scoreboard players set #damage test.metal_damage.hi 87
+scoreboard players set #damage test.metal_damage.lo 1425
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 80
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 117
+scoreboard players set #damage test.earth_resist.pene 16
+scoreboard players set #damage test.earth_damage.hi 61
+scoreboard players set #damage test.earth_damage.lo 8945
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 49
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 80
+scoreboard players set #damage test.physics_resist.pene 18
+scoreboard players set #damage test.physics_damage.hi 94
+scoreboard players set #damage test.physics_damage.lo 9313
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 6 if score #victim test.fire_damage.lo matches 4064
+? if score #victim test.water_damage.hi matches 9 if score #victim test.water_damage.lo matches 2109
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 8843
+? if score #victim test.metal_damage.hi matches 7 if score #victim test.metal_damage.lo matches 2174
+? if score #victim test.earth_damage.hi matches 5 if score #victim test.earth_damage.lo matches 4746
+? if score #victim test.physics_damage.hi matches 7 if score #victim test.physics_damage.lo matches 7615
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199963 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 449
+? if score #def_pass test.temporary matches 8
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 2450
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1139
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 1
+scoreboard players set #damage test.def.pene 287
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 274
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 64
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 54
+scoreboard players set #damage test.fire_resist.pene 21
+scoreboard players set #damage test.fire_damage.hi 65
+scoreboard players set #damage test.fire_damage.lo 5873
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 118
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 178
+scoreboard players set #damage test.water_resist.pene 26
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 38
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 54
+scoreboard players set #damage test.wood_resist.pene 14
+scoreboard players set #damage test.wood_damage.hi 64
+scoreboard players set #damage test.wood_damage.lo 6849
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 53
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 171
+scoreboard players set #damage test.metal_resist.pene 24
+scoreboard players set #damage test.metal_damage.hi 22
+scoreboard players set #damage test.metal_damage.lo 7585
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 39
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 95
+scoreboard players set #damage test.earth_resist.pene 7
+scoreboard players set #damage test.earth_damage.hi 10
+scoreboard players set #damage test.earth_damage.lo 1697
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 109
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 86
+scoreboard players set #damage test.physics_resist.pene 20
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 1537
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 7 if score #victim test.fire_damage.lo matches 7315
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 10 if score #victim test.wood_damage.lo matches 5976
+? if score #victim test.metal_damage.hi matches 12 if score #victim test.metal_damage.lo matches 5273
+? if score #victim test.earth_damage.hi matches 2 if score #victim test.earth_damage.lo matches 6452
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 126
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199966 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 4858
+? if score #def_pass test.temporary matches 37
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 6297
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 873
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 50
+scoreboard players set #damage test.def.pene 165
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 214
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 40
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 118
+scoreboard players set #damage test.fire_resist.pene 26
+scoreboard players set #damage test.fire_damage.hi 34
+scoreboard players set #damage test.fire_damage.lo 2593
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 64
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 132
+scoreboard players set #damage test.water_resist.pene 6
+scoreboard players set #damage test.water_damage.hi 65
+scoreboard players set #damage test.water_damage.lo 9201
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 116
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 118
+scoreboard players set #damage test.wood_resist.pene 4
+scoreboard players set #damage test.wood_damage.hi 94
+scoreboard players set #damage test.wood_damage.lo 4705
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 117
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 109
+scoreboard players set #damage test.metal_resist.pene 1
+scoreboard players set #damage test.metal_damage.hi 22
+scoreboard players set #damage test.metal_damage.lo 6169
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 104
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 10
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 81
+scoreboard players set #damage test.earth_resist.pene 7
+scoreboard players set #damage test.earth_damage.hi 24
+scoreboard players set #damage test.earth_damage.lo 1
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 79
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 8
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 179
+scoreboard players set #damage test.physics_resist.pene 7
+scoreboard players set #damage test.physics_damage.hi 56
+scoreboard players set #damage test.physics_damage.lo 65
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 12 if score #victim test.fire_damage.lo matches 8469
+? if score #victim test.water_damage.hi matches 16 if score #victim test.water_damage.lo matches 2003
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 3578
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 2373
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 8112
+? if score #victim test.physics_damage.hi matches 11 if score #victim test.physics_damage.lo matches 5850
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199957 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 9615
+? if score #def_pass test.temporary matches 15
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 8691
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1060
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 13
+scoreboard players set #damage test.def.pene 24
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 100
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 29
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 133
+scoreboard players set #damage test.fire_resist.pene 30
+scoreboard players set #damage test.fire_damage.hi 66
+scoreboard players set #damage test.fire_damage.lo 3745
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 66
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 130
+scoreboard players set #damage test.water_resist.pene 9
+scoreboard players set #damage test.water_damage.hi 71
+scoreboard players set #damage test.water_damage.lo 2833
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -18
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 53
+scoreboard players set #damage test.wood_resist.pene 26
+scoreboard players set #damage test.wood_damage.hi 57
+scoreboard players set #damage test.wood_damage.lo 9329
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 68
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 20
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 121
+scoreboard players set #damage test.metal_resist.pene 12
+scoreboard players set #damage test.metal_damage.hi 61
+scoreboard players set #damage test.metal_damage.lo 3569
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 120
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 7
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 131
+scoreboard players set #damage test.earth_resist.pene 5
+scoreboard players set #damage test.earth_damage.hi 94
+scoreboard players set #damage test.earth_damage.lo 7009
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 10
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 8
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 86
+scoreboard players set #damage test.physics_resist.pene 4
+scoreboard players set #damage test.physics_damage.hi 9
+scoreboard players set #damage test.physics_damage.lo 433
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 5 if score #victim test.fire_damage.lo matches 318
+? if score #victim test.water_damage.hi matches 2 if score #victim test.water_damage.lo matches 2240
+? if score #victim test.wood_damage.hi matches 2 if score #victim test.wood_damage.lo matches 4563
+? if score #victim test.metal_damage.hi matches 2 if score #victim test.metal_damage.lo matches 3757
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 3966
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199987 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 5156
+? if score #def_pass test.temporary matches 5
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 544
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 716
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 25
+scoreboard players set #damage test.def.pene 64
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 108
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 58
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 51
+scoreboard players set #damage test.fire_resist.pene 20
+scoreboard players set #damage test.fire_damage.hi 31
+scoreboard players set #damage test.fire_damage.lo 6353
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist -3
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 197
+scoreboard players set #damage test.water_resist.pene 25
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -17
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 17
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 105
+scoreboard players set #damage test.wood_resist.pene 18
+scoreboard players set #damage test.wood_damage.hi 16
+scoreboard players set #damage test.wood_damage.lo 2241
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -20
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 81
+scoreboard players set #damage test.metal_resist.pene 6
+scoreboard players set #damage test.metal_damage.hi 96
+scoreboard players set #damage test.metal_damage.lo 7553
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 70
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 14
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 140
+scoreboard players set #damage test.earth_resist.pene 26
+scoreboard players set #damage test.earth_damage.hi 14
+scoreboard players set #damage test.earth_damage.lo 3041
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 98
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 14
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 91
+scoreboard players set #damage test.physics_resist.pene 25
+scoreboard players set #damage test.physics_damage.hi 28
+scoreboard players set #damage test.physics_damage.lo 1857
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 7 if score #victim test.fire_damage.lo matches 5048
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 16 if score #victim test.wood_damage.lo matches 4993
+? if score #victim test.metal_damage.hi matches 69 if score #victim test.metal_damage.lo matches 4144
+? if score #victim test.earth_damage.hi matches 8 if score #victim test.earth_damage.lo matches 9321
+? if score #victim test.physics_damage.hi matches 6 if score #victim test.physics_damage.lo matches 7008
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199890 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 9486
+? if score #def_pass test.temporary matches 59
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 8943
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 920
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 44
+scoreboard players set #damage test.def.pene 92
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 164
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 106
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 7
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 115
+scoreboard players set #damage test.fire_resist.pene 25
+scoreboard players set #damage test.fire_damage.hi 80
+scoreboard players set #damage test.fire_damage.lo 9793
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 80
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 135
+scoreboard players set #damage test.water_resist.pene 23
+scoreboard players set #damage test.water_damage.hi 4
+scoreboard players set #damage test.water_damage.lo 3649
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 12
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 17
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 66
+scoreboard players set #damage test.wood_resist.pene 22
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 9025
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 97
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 1
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 98
+scoreboard players set #damage test.metal_resist.pene 5
+scoreboard players set #damage test.metal_damage.hi 9
+scoreboard players set #damage test.metal_damage.lo 4849
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 61
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 189
+scoreboard players set #damage test.earth_resist.pene 7
+scoreboard players set #damage test.earth_damage.hi 17
+scoreboard players set #damage test.earth_damage.lo 3185
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -44
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 13
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 125
+scoreboard players set #damage test.physics_resist.pene 21
+scoreboard players set #damage test.physics_damage.hi 95
+scoreboard players set #damage test.physics_damage.lo 4625
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 2 if score #victim test.fire_damage.lo matches 4212
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 2769
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 756
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 836
+? if score #victim test.earth_damage.hi matches 1 if score #victim test.earth_damage.lo matches 6693
+? if score #victim test.physics_damage.hi matches 21 if score #victim test.physics_damage.lo matches 2404
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199974 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 2330
+? if score #def_pass test.temporary matches 10
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 6004
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 384
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 19
+scoreboard players set #damage test.def.pene 187
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 118
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist -18
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 132
+scoreboard players set #damage test.fire_resist.pene 22
+scoreboard players set #damage test.fire_damage.hi 30
+scoreboard players set #damage test.fire_damage.lo 1505
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 48
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 107
+scoreboard players set #damage test.water_resist.pene 17
+scoreboard players set #damage test.water_damage.hi 13
+scoreboard players set #damage test.water_damage.lo 8625
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 41
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 20
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 69
+scoreboard players set #damage test.wood_resist.pene 23
+scoreboard players set #damage test.wood_damage.hi 86
+scoreboard players set #damage test.wood_damage.lo 2401
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 93
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 1
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 145
+scoreboard players set #damage test.metal_resist.pene 2
+scoreboard players set #damage test.metal_damage.hi 64
+scoreboard players set #damage test.metal_damage.lo 4481
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 30
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 14
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 103
+scoreboard players set #damage test.earth_resist.pene 23
+scoreboard players set #damage test.earth_damage.hi 99
+scoreboard players set #damage test.earth_damage.lo 785
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 57
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 20
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 111
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 4289
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 6 if score #victim test.fire_damage.lo matches 6780
+? if score #victim test.water_damage.hi matches 1 if score #victim test.water_damage.lo matches 3231
+? if score #victim test.wood_damage.hi matches 6 if score #victim test.wood_damage.lo matches 4458
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 9924
+? if score #victim test.earth_damage.hi matches 11 if score #victim test.earth_damage.lo matches 5964
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 318
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199972 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 9325
+? if score #def_pass test.temporary matches 9
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 6602
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1929
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 36
+scoreboard players set #damage test.def.pene 5
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 207
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 92
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 98
+scoreboard players set #damage test.fire_resist.pene 10
+scoreboard players set #damage test.fire_damage.hi 10
+scoreboard players set #damage test.fire_damage.lo 4353
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 26
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 1
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 56
+scoreboard players set #damage test.water_resist.pene 17
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 61
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 129
+scoreboard players set #damage test.wood_resist.pene 9
+scoreboard players set #damage test.wood_damage.hi 25
+scoreboard players set #damage test.wood_damage.lo 7153
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 61
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 111
+scoreboard players set #damage test.metal_resist.pene 13
+scoreboard players set #damage test.metal_damage.hi 7
+scoreboard players set #damage test.metal_damage.lo 9553
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 103
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 93
+scoreboard players set #damage test.earth_resist.pene 2
+scoreboard players set #damage test.earth_damage.hi 52
+scoreboard players set #damage test.earth_damage.lo 8897
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -38
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 197
+scoreboard players set #damage test.physics_resist.pene 1
+scoreboard players set #damage test.physics_damage.hi 38
+scoreboard players set #damage test.physics_damage.lo 3169
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 2147
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 2 if score #victim test.wood_damage.lo matches 898
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 5121
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 7378
+? if score #victim test.physics_damage.hi matches 11 if score #victim test.physics_damage.lo matches 3226
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199985 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 1230
+? if score #def_pass test.temporary matches 10
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 5793
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1712
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 39
+scoreboard players set #damage test.def.pene 206
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 164
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 62
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 55
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 75
+scoreboard players set #damage test.fire_damage.lo 3793
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 115
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 172
+scoreboard players set #damage test.water_resist.pene 13
+scoreboard players set #damage test.water_damage.hi 42
+scoreboard players set #damage test.water_damage.lo 5281
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -29
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 99
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 88
+scoreboard players set #damage test.wood_damage.lo 9089
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -7
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 168
+scoreboard players set #damage test.metal_resist.pene 3
+scoreboard players set #damage test.metal_damage.hi 33
+scoreboard players set #damage test.metal_damage.lo 3249
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 1
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 126
+scoreboard players set #damage test.earth_resist.pene 18
+scoreboard players set #damage test.earth_damage.hi 2
+scoreboard players set #damage test.earth_damage.lo 7073
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 70
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 10
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 58
+scoreboard players set #damage test.physics_resist.pene 12
+scoreboard players set #damage test.physics_damage.hi 41
+scoreboard players set #damage test.physics_damage.lo 9201
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 3 if score #victim test.fire_damage.lo matches 664
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 2639
+? if score #victim test.wood_damage.hi matches 23 if score #victim test.wood_damage.lo matches 241
+? if score #victim test.metal_damage.hi matches 11 if score #victim test.metal_damage.lo matches 5137
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 7938
+? if score #victim test.physics_damage.hi matches 2 if score #victim test.physics_damage.lo matches 2808
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199959 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 573
+? if score #def_pass test.temporary matches 11
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 976
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 806
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 5
+scoreboard players set #damage test.def.pene 219
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 271
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 76
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 56
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 53
+scoreboard players set #damage test.fire_damage.lo 9201
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 2
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 197
+scoreboard players set #damage test.water_resist.pene 16
+scoreboard players set #damage test.water_damage.hi 36
+scoreboard players set #damage test.water_damage.lo 7553
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -8
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 20
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 179
+scoreboard players set #damage test.wood_resist.pene 12
+scoreboard players set #damage test.wood_damage.hi 43
+scoreboard players set #damage test.wood_damage.lo 2001
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 15
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 109
+scoreboard players set #damage test.metal_resist.pene 25
+scoreboard players set #damage test.metal_damage.hi 2
+scoreboard players set #damage test.metal_damage.lo 865
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 32
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 106
+scoreboard players set #damage test.earth_resist.pene 10
+scoreboard players set #damage test.earth_damage.hi 98
+scoreboard players set #damage test.earth_damage.lo 4193
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -11
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 64
+scoreboard players set #damage test.physics_resist.pene 14
+scoreboard players set #damage test.physics_damage.hi 78
+scoreboard players set #damage test.physics_damage.lo 8289
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 4 if score #victim test.fire_damage.lo matches 823
+? if score #victim test.water_damage.hi matches 44 if score #victim test.water_damage.lo matches 4294
+? if score #victim test.wood_damage.hi matches 56 if score #victim test.wood_damage.lo matches 2948
+? if score #victim test.metal_damage.hi matches 1 if score #victim test.metal_damage.lo matches 4782
+? if score #victim test.earth_damage.hi matches 45 if score #victim test.earth_damage.lo matches 263
+? if score #victim test.physics_damage.hi matches 37 if score #victim test.physics_damage.lo matches 5149
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199811 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 1741
+? if score #def_pass test.temporary matches 52
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9320
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 605
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 33
+scoreboard players set #damage test.def.pene 55
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 165
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 3
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 17
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 185
+scoreboard players set #damage test.fire_resist.pene 20
+scoreboard players set #damage test.fire_damage.hi 90
+scoreboard players set #damage test.fire_damage.lo 5473
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 15
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 8
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 179
+scoreboard players set #damage test.water_resist.pene 15
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -14
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 184
+scoreboard players set #damage test.wood_resist.pene 10
+scoreboard players set #damage test.wood_damage.hi 71
+scoreboard players set #damage test.wood_damage.lo 5393
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 54
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 14
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 160
+scoreboard players set #damage test.metal_resist.pene 26
+scoreboard players set #damage test.metal_damage.hi 58
+scoreboard players set #damage test.metal_damage.lo 8801
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 11
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 9
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 128
+scoreboard players set #damage test.earth_resist.pene 24
+scoreboard players set #damage test.earth_damage.hi 21
+scoreboard players set #damage test.earth_damage.lo 561
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 61
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 131
+scoreboard players set #damage test.physics_resist.pene 9
+scoreboard players set #damage test.physics_damage.hi 41
+scoreboard players set #damage test.physics_damage.lo 4465
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 11 if score #victim test.fire_damage.lo matches 1111
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 8 if score #victim test.wood_damage.lo matches 4705
+? if score #victim test.metal_damage.hi matches 4 if score #victim test.metal_damage.lo matches 104
+? if score #victim test.earth_damage.hi matches 1 if score #victim test.earth_damage.lo matches 6276
+? if score #victim test.physics_damage.hi matches 1 if score #victim test.physics_damage.lo matches 2900
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199973 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 4904
+? if score #def_pass test.temporary matches 3
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 963
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1536
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 45
+scoreboard players set #damage test.def.pene 270
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 277
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 13
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 132
+scoreboard players set #damage test.fire_resist.pene 14
+scoreboard players set #damage test.fire_damage.hi 5
+scoreboard players set #damage test.fire_damage.lo 4721
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 16
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 122
+scoreboard players set #damage test.water_resist.pene 24
+scoreboard players set #damage test.water_damage.hi 97
+scoreboard players set #damage test.water_damage.lo 2225
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 105
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 7
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 168
+scoreboard players set #damage test.wood_resist.pene 11
+scoreboard players set #damage test.wood_damage.hi 55
+scoreboard players set #damage test.wood_damage.lo 4369
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 33
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 126
+scoreboard players set #damage test.metal_resist.pene 15
+scoreboard players set #damage test.metal_damage.hi 35
+scoreboard players set #damage test.metal_damage.lo 9425
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 96
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 194
+scoreboard players set #damage test.earth_resist.pene 20
+scoreboard players set #damage test.earth_damage.hi 16
+scoreboard players set #damage test.earth_damage.lo 7617
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 36
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 152
+scoreboard players set #damage test.physics_resist.pene 28
+scoreboard players set #damage test.physics_damage.hi 32
+scoreboard players set #damage test.physics_damage.lo 6593
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 5 if score #victim test.fire_damage.lo matches 7206
+? if score #victim test.water_damage.hi matches 93 if score #victim test.water_damage.lo matches 1573
+? if score #victim test.wood_damage.hi matches 7 if score #victim test.wood_damage.lo matches 9907
+? if score #victim test.metal_damage.hi matches 29 if score #victim test.metal_damage.lo matches 2919
+? if score #victim test.earth_damage.hi matches 7 if score #victim test.earth_damage.lo matches 7261
+? if score #victim test.physics_damage.hi matches 36 if score #victim test.physics_damage.lo matches 401
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199820 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 733
+? if score #def_pass test.temporary matches 66
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9200
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 949
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 16
+scoreboard players set #damage test.def.pene 212
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 195
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist -45
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 56
+scoreboard players set #damage test.fire_resist.pene 7
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 8577
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 19
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 139
+scoreboard players set #damage test.water_resist.pene 24
+scoreboard players set #damage test.water_damage.hi 24
+scoreboard players set #damage test.water_damage.lo 1985
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 68
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 124
+scoreboard players set #damage test.wood_resist.pene 26
+scoreboard players set #damage test.wood_damage.hi 97
+scoreboard players set #damage test.wood_damage.lo 7465
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 119
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 174
+scoreboard players set #damage test.metal_resist.pene 7
+scoreboard players set #damage test.metal_damage.hi 66
+scoreboard players set #damage test.metal_damage.lo 1057
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 79
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 14
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 84
+scoreboard players set #damage test.earth_resist.pene 30
+scoreboard players set #damage test.earth_damage.hi 55
+scoreboard players set #damage test.earth_damage.lo 4369
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -39
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 56
+scoreboard players set #damage test.physics_resist.pene 26
+scoreboard players set #damage test.physics_damage.hi 39
+scoreboard players set #damage test.physics_damage.lo 8593
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 1607
+? if score #victim test.water_damage.hi matches 8 if score #victim test.water_damage.lo matches 9464
+? if score #victim test.wood_damage.hi matches 18 if score #victim test.wood_damage.lo matches 9789
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 0
+? if score #victim test.earth_damage.hi matches 6 if score #victim test.earth_damage.lo matches 4925
+? if score #victim test.physics_damage.hi matches 8 if score #victim test.physics_damage.lo matches 4266
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199956 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 9949
+? if score #def_pass test.temporary matches 11
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9025
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1548
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 8
+scoreboard players set #damage test.def.pene 4
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 286
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 114
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 81
+scoreboard players set #damage test.fire_resist.pene 1
+scoreboard players set #damage test.fire_damage.hi 94
+scoreboard players set #damage test.fire_damage.lo 2145
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 17
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 92
+scoreboard players set #damage test.water_resist.pene 24
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -9
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 9
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 60
+scoreboard players set #damage test.wood_resist.pene 20
+scoreboard players set #damage test.wood_damage.hi 31
+scoreboard players set #damage test.wood_damage.lo 7505
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -31
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 68
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 26
+scoreboard players set #damage test.metal_damage.lo 3809
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 109
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 102
+scoreboard players set #damage test.earth_resist.pene 25
+scoreboard players set #damage test.earth_damage.hi 93
+scoreboard players set #damage test.earth_damage.lo 4401
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 107
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 168
+scoreboard players set #damage test.physics_resist.pene 23
+scoreboard players set #damage test.physics_damage.hi 95
+scoreboard players set #damage test.physics_damage.lo 4753
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 5341
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 3 if score #victim test.wood_damage.lo matches 6805
+? if score #victim test.metal_damage.hi matches 3 if score #victim test.metal_damage.lo matches 2900
+? if score #victim test.earth_damage.hi matches 2 if score #victim test.earth_damage.lo matches 5352
+? if score #victim test.physics_damage.hi matches 7 if score #victim test.physics_damage.lo matches 6349
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199982 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 3253
+? if score #def_pass test.temporary matches 14
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 1927
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 664
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 7
+scoreboard players set #damage test.def.pene 155
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 249
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 116
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 102
+scoreboard players set #damage test.fire_resist.pene 18
+scoreboard players set #damage test.fire_damage.hi 21
+scoreboard players set #damage test.fire_damage.lo 1393
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist -36
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 113
+scoreboard players set #damage test.water_resist.pene 22
+scoreboard players set #damage test.water_damage.hi 92
+scoreboard players set #damage test.water_damage.lo 3905
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist -33
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 69
+scoreboard players set #damage test.wood_resist.pene 25
+scoreboard players set #damage test.wood_damage.hi 85
+scoreboard players set #damage test.wood_damage.lo 2993
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 65
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 103
+scoreboard players set #damage test.metal_resist.pene 30
+scoreboard players set #damage test.metal_damage.hi 62
+scoreboard players set #damage test.metal_damage.lo 9121
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 2
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 95
+scoreboard players set #damage test.earth_resist.pene 13
+scoreboard players set #damage test.earth_damage.hi 4
+scoreboard players set #damage test.earth_damage.lo 577
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -19
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 155
+scoreboard players set #damage test.physics_resist.pene 11
+scoreboard players set #damage test.physics_damage.hi 89
+scoreboard players set #damage test.physics_damage.lo 9073
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 4509
+? if score #victim test.water_damage.hi matches 26 if score #victim test.water_damage.lo matches 9837
+? if score #victim test.wood_damage.hi matches 14 if score #victim test.wood_damage.lo matches 4207
+? if score #victim test.metal_damage.hi matches 6 if score #victim test.metal_damage.lo matches 4862
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 6680
+? if score #victim test.physics_damage.hi matches 31 if score #victim test.physics_damage.lo matches 215
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199919 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 9690
+? if score #def_pass test.temporary matches 6
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9920
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 911
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 35
+scoreboard players set #damage test.def.pene 100
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 279
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 69
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 145
+scoreboard players set #damage test.fire_resist.pene 27
+scoreboard players set #damage test.fire_damage.hi 96
+scoreboard players set #damage test.fire_damage.lo 5057
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 107
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 115
+scoreboard players set #damage test.water_resist.pene 10
+scoreboard players set #damage test.water_damage.hi 53
+scoreboard players set #damage test.water_damage.lo 2417
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 119
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 164
+scoreboard players set #damage test.wood_resist.pene 5
+scoreboard players set #damage test.wood_damage.hi 70
+scoreboard players set #damage test.wood_damage.lo 225
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -2
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 10
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 107
+scoreboard players set #damage test.metal_resist.pene 29
+scoreboard players set #damage test.metal_damage.hi 3
+scoreboard players set #damage test.metal_damage.lo 3793
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 21
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 9
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 182
+scoreboard players set #damage test.earth_resist.pene 29
+scoreboard players set #damage test.earth_damage.hi 10
+scoreboard players set #damage test.earth_damage.lo 2401
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 99
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 194
+scoreboard players set #damage test.physics_resist.pene 23
+scoreboard players set #damage test.physics_damage.hi 27
+scoreboard players set #damage test.physics_damage.lo 2449
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 3 if score #victim test.fire_damage.lo matches 4143
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 3673
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 0
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 2039
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 8722
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 8879
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199994 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 2544
+? if score #def_pass test.temporary matches 4
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 1776
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 121
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 32
+scoreboard players set #damage test.def.pene 145
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 296
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 98
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 121
+scoreboard players set #damage test.fire_resist.pene 11
+scoreboard players set #damage test.fire_damage.hi 65
+scoreboard players set #damage test.fire_damage.lo 6897
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 101
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 179
+scoreboard players set #damage test.water_resist.pene 10
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 48
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 7
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 96
+scoreboard players set #damage test.wood_resist.pene 2
+scoreboard players set #damage test.wood_damage.hi 75
+scoreboard players set #damage test.wood_damage.lo 4113
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -30
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 123
+scoreboard players set #damage test.metal_resist.pene 10
+scoreboard players set #damage test.metal_damage.hi 70
+scoreboard players set #damage test.metal_damage.lo 9313
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 51
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 7
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 75
+scoreboard players set #damage test.earth_resist.pene 29
+scoreboard players set #damage test.earth_damage.hi 94
+scoreboard players set #damage test.earth_damage.lo 3937
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 52
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 128
+scoreboard players set #damage test.physics_resist.pene 26
+scoreboard players set #damage test.physics_damage.hi 54
+scoreboard players set #damage test.physics_damage.lo 9313
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 8 if score #victim test.fire_damage.lo matches 8227
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 32 if score #victim test.wood_damage.lo matches 6790
+? if score #victim test.metal_damage.hi matches 91 if score #victim test.metal_damage.lo matches 6775
+? if score #victim test.earth_damage.hi matches 44 if score #victim test.earth_damage.lo matches 5302
+? if score #victim test.physics_damage.hi matches 39 if score #victim test.physics_damage.lo matches 5434
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199782 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 7472
+? if score #def_pass test.temporary matches 25
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9431
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1910
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 32
+scoreboard players set #damage test.def.pene 132
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 276
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist -40
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 17
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 143
+scoreboard players set #damage test.fire_resist.pene 22
+scoreboard players set #damage test.fire_damage.hi 9
+scoreboard players set #damage test.fire_damage.lo 8177
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 78
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 9
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 119
+scoreboard players set #damage test.water_resist.pene 12
+scoreboard players set #damage test.water_damage.hi 3
+scoreboard players set #damage test.water_damage.lo 657
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 101
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 19
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 170
+scoreboard players set #damage test.wood_resist.pene 11
+scoreboard players set #damage test.wood_damage.hi 89
+scoreboard players set #damage test.wood_damage.lo 1073
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 27
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 157
+scoreboard players set #damage test.metal_resist.pene 30
+scoreboard players set #damage test.metal_damage.hi 57
+scoreboard players set #damage test.metal_damage.lo 8625
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 73
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 110
+scoreboard players set #damage test.earth_resist.pene 1
+scoreboard players set #damage test.earth_damage.hi 99
+scoreboard players set #damage test.earth_damage.lo 273
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 41
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 102
+scoreboard players set #damage test.physics_resist.pene 19
+scoreboard players set #damage test.physics_damage.hi 73
+scoreboard players set #damage test.physics_damage.lo 8049
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 2 if score #victim test.fire_damage.lo matches 2617
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 1411
+? if score #victim test.wood_damage.hi matches 3 if score #victim test.wood_damage.lo matches 9536
+? if score #victim test.metal_damage.hi matches 8 if score #victim test.metal_damage.lo matches 8300
+? if score #victim test.earth_damage.hi matches 3 if score #victim test.earth_damage.lo matches 391
+? if score #victim test.physics_damage.hi matches 5 if score #victim test.physics_damage.lo matches 6234
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199976 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 1511
+? if score #def_pass test.temporary matches 9
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9974
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1215
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 5
+scoreboard players set #damage test.def.pene 274
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 102
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist -7
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 9
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 142
+scoreboard players set #damage test.fire_resist.pene 18
+scoreboard players set #damage test.fire_damage.hi 41
+scoreboard players set #damage test.fire_damage.lo 497
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist -18
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 20
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 155
+scoreboard players set #damage test.water_resist.pene 30
+scoreboard players set #damage test.water_damage.hi 27
+scoreboard players set #damage test.water_damage.lo 2321
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 21
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 5
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 124
+scoreboard players set #damage test.wood_resist.pene 11
+scoreboard players set #damage test.wood_damage.hi 8
+scoreboard players set #damage test.wood_damage.lo 7041
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -28
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 4
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 119
+scoreboard players set #damage test.metal_resist.pene 29
+scoreboard players set #damage test.metal_damage.hi 45
+scoreboard players set #damage test.metal_damage.lo 9073
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 7
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 153
+scoreboard players set #damage test.earth_resist.pene 2
+scoreboard players set #damage test.earth_damage.hi 28
+scoreboard players set #damage test.earth_damage.lo 2369
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -42
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 184
+scoreboard players set #damage test.physics_resist.pene 3
+scoreboard players set #damage test.physics_damage.hi 13
+scoreboard players set #damage test.physics_damage.lo 9713
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 10 if score #victim test.fire_damage.lo matches 3572
+? if score #victim test.water_damage.hi matches 9 if score #victim test.water_damage.lo matches 4029
+? if score #victim test.wood_damage.hi matches 1 if score #victim test.wood_damage.lo matches 3595
+? if score #victim test.metal_damage.hi matches 11 if score #victim test.metal_damage.lo matches 6626
+? if score #victim test.earth_damage.hi matches 5 if score #victim test.earth_damage.lo matches 5567
+? if score #victim test.physics_damage.hi matches 5 if score #victim test.physics_damage.lo matches 3176
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199956 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 3435
+? if score #def_pass test.temporary matches 13
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 1959
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 446
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 25
+scoreboard players set #damage test.def.pene 195
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 162
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 82
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 75
+scoreboard players set #damage test.fire_resist.pene 23
+scoreboard players set #damage test.fire_damage.hi 62
+scoreboard players set #damage test.fire_damage.lo 2145
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 2
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 6
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 192
+scoreboard players set #damage test.water_resist.pene 30
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 92
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 113
+scoreboard players set #damage test.wood_resist.pene 10
+scoreboard players set #damage test.wood_damage.hi 60
+scoreboard players set #damage test.wood_damage.lo 1345
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 94
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 25
+scoreboard players set #damage test.metal_damage.hi 49
+scoreboard players set #damage test.metal_damage.lo 9769
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 82
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 16
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 120
+scoreboard players set #damage test.earth_resist.pene 7
+scoreboard players set #damage test.earth_damage.hi 66
+scoreboard players set #damage test.earth_damage.lo 1825
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -49
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 12
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 180
+scoreboard players set #damage test.physics_resist.pene 27
+scoreboard players set #damage test.physics_damage.hi 88
+scoreboard players set #damage test.physics_damage.lo 4609
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 5 if score #victim test.fire_damage.lo matches 5432
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 5 if score #victim test.wood_damage.lo matches 3206
+? if score #victim test.metal_damage.hi matches 6 if score #victim test.metal_damage.lo matches 6119
+? if score #victim test.earth_damage.hi matches 8 if score #victim test.earth_damage.lo matches 7916
+? if score #victim test.physics_damage.hi matches 80 if score #victim test.physics_damage.lo matches 8249
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199892 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 9078
+? if score #def_pass test.temporary matches 27
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 6054
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1266
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 36
+scoreboard players set #damage test.def.pene 135
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 153
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 4
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 8
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 170
+scoreboard players set #damage test.fire_resist.pene 9
+scoreboard players set #damage test.fire_damage.hi 39
+scoreboard players set #damage test.fire_damage.lo 2641
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 89
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 3
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 200
+scoreboard players set #damage test.water_resist.pene 28
+scoreboard players set #damage test.water_damage.hi 82
+scoreboard players set #damage test.water_damage.lo 6241
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 112
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 18
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 119
+scoreboard players set #damage test.wood_resist.pene 23
+scoreboard players set #damage test.wood_damage.hi 98
+scoreboard players set #damage test.wood_damage.lo 6369
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist -5
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 15
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 162
+scoreboard players set #damage test.metal_resist.pene 14
+scoreboard players set #damage test.metal_damage.hi 64
+scoreboard players set #damage test.metal_damage.lo 9409
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist -48
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 20
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 85
+scoreboard players set #damage test.earth_resist.pene 6
+scoreboard players set #damage test.earth_damage.hi 5
+scoreboard players set #damage test.earth_damage.lo 9777
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 91
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 7
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 80
+scoreboard players set #damage test.physics_resist.pene 30
+scoreboard players set #damage test.physics_damage.hi 4
+scoreboard players set #damage test.physics_damage.lo 5185
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 9 if score #victim test.fire_damage.lo matches 2321
+? if score #victim test.water_damage.hi matches 8 if score #victim test.water_damage.lo matches 4950
+? if score #victim test.wood_damage.hi matches 4 if score #victim test.wood_damage.lo matches 1664
+? if score #victim test.metal_damage.hi matches 17 if score #victim test.metal_damage.lo matches 2551
+? if score #victim test.earth_damage.hi matches 1 if score #victim test.earth_damage.lo matches 821
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 2035
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199959 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 5658
+? if score #def_pass test.temporary matches 8
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 9209
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1516
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 33
+scoreboard players set #damage test.def.pene 146
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 162
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist -42
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 2
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 165
+scoreboard players set #damage test.fire_resist.pene 29
+scoreboard players set #damage test.fire_damage.hi 83
+scoreboard players set #damage test.fire_damage.lo 4561
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist -18
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 11
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 143
+scoreboard players set #damage test.water_resist.pene 16
+scoreboard players set #damage test.water_damage.hi 9
+scoreboard players set #damage test.water_damage.lo 3121
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 78
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 9
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 135
+scoreboard players set #damage test.wood_resist.pene 9
+scoreboard players set #damage test.wood_damage.hi 29
+scoreboard players set #damage test.wood_damage.lo 2993
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 15
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 8
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 122
+scoreboard players set #damage test.metal_resist.pene 11
+scoreboard players set #damage test.metal_damage.hi 35
+scoreboard players set #damage test.metal_damage.lo 3089
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 15
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 67
+scoreboard players set #damage test.earth_resist.pene 3
+scoreboard players set #damage test.earth_damage.hi 1
+scoreboard players set #damage test.earth_damage.lo 6129
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist -18
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 10
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 112
+scoreboard players set #damage test.physics_resist.pene 26
+scoreboard players set #damage test.physics_damage.hi 21
+scoreboard players set #damage test.physics_damage.lo 9265
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 35 if score #victim test.fire_damage.lo matches 7337
+? if score #victim test.water_damage.hi matches 2 if score #victim test.water_damage.lo matches 8962
+? if score #victim test.wood_damage.hi matches 2 if score #victim test.wood_damage.lo matches 3732
+? if score #victim test.metal_damage.hi matches 6 if score #victim test.metal_damage.lo matches 7199
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 1426
+? if score #victim test.physics_damage.hi matches 5 if score #victim test.physics_damage.lo matches 6728
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 199946 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 4616
+? if score #def_pass test.temporary matches 15
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 1234567890
+scoreboard players set #damage test.fire_damage.lo 1234
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 500000
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 1234567890 if score #victim test.fire_damage.lo matches 1234
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 0
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 0
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 500000 if score #victim test.physics_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 0 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 0
+? if score #def_pass test.temporary matches 100
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 1000000000
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 214748
+scoreboard players set #damage test.water_damage.lo 3647
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 1500000000 if score #victim test.fire_damage.lo matches 0
+? if score #victim test.water_damage.hi matches 322122 if score #victim test.water_damage.lo matches 5470
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 0
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 0
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 0 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 0
+? if score #def_pass test.temporary matches 100
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 5000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 20000000
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 300
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 300000000
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 0
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 0
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 0
+? if score #victim test.earth_damage.hi matches 252000000 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 0 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 0
+? if score #def_pass test.temporary matches 28
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 214748
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 3647
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 99999999
+scoreboard players set #damage test.fire_damage.lo 9999
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 100
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 0
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 0
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 0
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 200000 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 0
+? if score #def_pass test.temporary matches 0
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 200000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 100000
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 0
+scoreboard players set #damage test.def.pene 30000000
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 7777777
+scoreboard players set #damage test.metal_damage.lo 7777
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 0 if score #victim test.fire_damage.lo matches 0
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 0 if score #victim test.wood_damage.lo matches 0
+? if score #victim test.metal_damage.hi matches 7777777 if score #victim test.metal_damage.lo matches 7777
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 0 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 0
+? if score #def_pass test.temporary matches 100
+WAIT 1
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.hp.lo 100
+execute as @e[tag=bd_v,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bd_v,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bd_v,limit=1] test.def.debuff 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 2147483647
+scoreboard players set #damage test.fire_damage.lo 9999
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.wood_damage_inc.bonus 200
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 2147483647
+scoreboard players set #damage test.wood_damage.lo 9994
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=bd_v,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=bd_v,limit=1] run function test:damage/
+? if score #victim test.fire_damage.hi matches 2147483647 if score #victim test.fire_damage.lo matches 9999
+? if score #victim test.water_damage.hi matches 0 if score #victim test.water_damage.lo matches 0
+? if score #victim test.wood_damage.hi matches 2147483647 if score #victim test.wood_damage.lo matches 9999
+? if score #victim test.metal_damage.hi matches 0 if score #victim test.metal_damage.lo matches 0
+? if score #victim test.earth_damage.hi matches 0 if score #victim test.earth_damage.lo matches 0
+? if score #victim test.physics_damage.hi matches 0 if score #victim test.physics_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.status.hp.hi matches 0 if score @e[tag=bd_v,limit=1] test.status.hp.lo matches 0
+? if score #def_pass test.temporary matches 100
+WAIT 1
+PLAYER bd_p
+execute as @a[tag=bd_p,limit=1] run function test:init/player
+scoreboard players set @a[tag=bd_p,limit=1] test.status.base.atk.hi 100
+scoreboard players set @a[tag=bd_p,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=bd_p,limit=1] test.status.base.effect_damage 10000
+WAIT 1
+data modify storage test: attack.player set value {damage:{fire:{atk:200000,base:2000000000},physics:{base:1234}}}
+execute as @a[tag=bd_p,limit=1] run function test:attack/prepare_damage
+? if score #damage test.fire_damage.hi matches 400000 if score #damage test.fire_damage.lo matches 0
+? if score @a[tag=bd_p,limit=1] test.fire_damage.hi matches 400000 if score @a[tag=bd_p,limit=1] test.fire_damage.lo matches 0
+? if score #damage test.physics_damage.hi matches 0 if score #damage test.physics_damage.lo matches 1234
+? if score #damage test.water_damage.hi matches 0 if score #damage test.water_damage.lo matches 0
+data modify storage test: magic.player set value {effect:[],data:{magic:{fire:{atk:200000,base:2000000000}}}}
+execute as @a[tag=bd_p,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=bd_p,limit=1] test.fire_damage.hi matches 400000 if score @a[tag=bd_p,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=bd_p,limit=1] test.water_damage.hi matches 0 if score @a[tag=bd_p,limit=1] test.water_damage.lo matches 0
+data modify storage test: magic.player set value {effect:["water"],data:{magic:{atk:200000,water:{base:2000000000}}}}
+execute as @a[tag=bd_p,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=bd_p,limit=1] test.water_damage.hi matches 400000 if score @a[tag=bd_p,limit=1] test.water_damage.lo matches 0
+WAIT 1
+scoreboard players set #damage test.fire_damage.hi 123456
+scoreboard players set #damage test.fire_damage.lo 7890
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 42
+data modify storage test: magic.player set value {data:{}}
+data modify storage test: attack.player set value {}
+execute as @a[tag=bd_p,limit=1] run function test:action/weapon/snapshot
+? if data storage test: magic.player.data.action.damage{fire:{hi:123456,lo:7890},physics:{hi:0,lo:42}}
+execute as @a[tag=bd_p,limit=1] run function test:action/weapon/prepare
+? if score @a[tag=bd_p,limit=1] test.fire_damage.hi matches 123456 if score @a[tag=bd_p,limit=1] test.fire_damage.lo matches 7890
+? if score @a[tag=bd_p,limit=1] test.physics_damage.hi matches 0 if score @a[tag=bd_p,limit=1] test.physics_damage.lo matches 42
+WAIT 1
+data remove storage test: action_hit
+data modify storage test: magic.player set value {continuous:{period:1},heal:{power:1}}
+scoreboard players set @e[tag=bd_v,limit=1] test.magic.frac.fire 0
+scoreboard players set #damage test.fire_damage.hi 400000
+scoreboard players set #damage test.fire_damage.lo 7
+execute as @e[tag=bd_v,limit=1] run function test:magic/cont/scale {period:1}
+? if score #damage test.fire_damage.hi matches 20000 if score #damage test.fire_damage.lo matches 0
+? if score @e[tag=bd_v,limit=1] test.magic.frac.fire matches 7
+data modify storage test: magic.player set value {continuous:{period:1},heal:{power:1}}
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 13
+execute as @e[tag=bd_v,limit=1] run function test:magic/cont/scale {period:1}
+? if score #damage test.fire_damage.hi matches 0 if score #damage test.fire_damage.lo matches 1
+? if score @e[tag=bd_v,limit=1] test.magic.frac.fire matches 0
+WAIT 1
+scoreboard players set #victim test.fire_damage.hi 1234567890
+scoreboard players set #victim test.fire_damage.lo 1234
+scoreboard players set #victim test.water_damage.hi 0
+scoreboard players set #victim test.water_damage.lo 1
+scoreboard players set #victim test.wood_damage.hi 0
+scoreboard players set #victim test.wood_damage.lo 99
+scoreboard players set #victim test.metal_damage.hi 0
+scoreboard players set #victim test.metal_damage.lo 0
+scoreboard players set #victim test.earth_damage.hi 0
+scoreboard players set #victim test.earth_damage.lo 0
+scoreboard players set #victim test.physics_damage.hi 500000
+scoreboard players set #victim test.physics_damage.lo 0
+function test:damage/total
+? if data storage test: big{text:"123,506,789,013"}
+? if score #total_damage test.big.hi matches 1235067890 if score #total_damage test.big.lo matches 1334
+summon text_display 0.0 52.0 0.0 {Tags:["bd_pop"],text:{text:""}}
+scoreboard players set @e[tag=bd_pop,limit=1] test.damage_pop.hi 12345678
+scoreboard players set @e[tag=bd_pop,limit=1] test.damage_pop.lo 9012
+execute as @e[tag=bd_pop,limit=1] run function test:damage/pop_text
+? if data entity @e[tag=bd_pop,limit=1] text.extra[{text:"1,234,567,890"}]

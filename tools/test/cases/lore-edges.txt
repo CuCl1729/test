@@ -1,0 +1,26 @@
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{cost:0,data:{magic:{fire:{base:1000,atk:777},atk:1234}}}}}}
+function test:item/magic/set_lore
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"炎上ダメージ:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+execute store result score #lore_lines test.temporary run data get storage test: loot.item.components."minecraft:lore"
+? if score #lore_lines test.temporary matches 3
+data get storage test: loot.item.components."minecraft:lore"
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{cost:0,data:{magic:{fire:{base:1000,atk:777}}}}}}}
+function test:item/magic/set_lore
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+data get storage test: loot.item.components."minecraft:lore"
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{cost:0,heal:{ref:"effect_damage",percent:20,flat:0}}}}}
+function test:item/magic/set_lore
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"回復:"}]
+? unless data storage test: loot.item.components."minecraft:lore"[][{text:"水流ダメージ:"}]
+? unless data storage test: loot.item.components."minecraft:lore"[][{text:"炎上ダメージ:"}]
+? unless data storage test: loot.item.components."minecraft:lore"[][{text:"威力上昇:"}]
+setblock 0 50 0 barrel
+data modify storage test: magic_table.build set value ["projectile","water","atk"]
+function test:magic/table/calc
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+? if data storage test: ui_work.dlg.body[-1].item.components."minecraft:lore"[][{text:"水流ダメージ:"}]
+? if data storage test: ui_work.dlg.body[-1].item.components."minecraft:lore"[][{text:"威力上昇:"}]
+? if data storage test: ui_work.dlg.body[-1].item.components."minecraft:custom_data".test{data:{magic:{water:{base:1000},atk:1000}}}
+data get storage test: ui_work.dlg.body[-1].item.components."minecraft:lore"

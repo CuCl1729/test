@@ -1,0 +1,37 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER scoped_beam
+execute as @a[tag=scoped_beam,limit=1] run function test:init/player
+scoreboard players set @a[tag=scoped_beam,limit=1] test.multi_shot 3
+function test:magic/root/begin {id:820,max_alive:3}
+summon armor_stand 0.0 50.0 0.0 {Tags:["scoped_beam_a"],Marker:1b,NoGravity:1b}
+summon armor_stand 5.0 50.0 0.0 {Tags:["scoped_beam_b"],Marker:1b,NoGravity:1b}
+execute as @e[tag=scoped_beam_a] run function test:magic/root/retain {id:820,child:1,source:0}
+execute as @e[tag=scoped_beam_b] run function test:magic/root/retain {id:820,child:1,source:0}
+scoreboard players operation @e[tag=scoped_beam_a,limit=1] test.owner = @a[tag=scoped_beam,limit=1] OhMyDatID
+scoreboard players operation @e[tag=scoped_beam_b,limit=1] test.owner = @a[tag=scoped_beam,limit=1] OhMyDatID
+data modify storage test: magic.player set value {uid:771,cast:820,root:{id:820,child:1,source:0,counted:1b},beam_link:{interval_ticks:40,count:5},chain:[{link:"periodic",link_params:{interval:2,count:5},stage:{types:["projectile"],type_flags:{projectile:1b},projectile:{range:20,speed:100},data:{}}}]}
+execute as @e[tag=scoped_beam_a] at @s run function test:magic/beam/link/frame
+data modify storage test: scoped_beam_a_meta set from storage test: link_work.meta
+execute store result score #beam_scope_a test.temporary run data get storage test: link_work.meta.root.source
+? if score #beam_scope_a test.temporary matches 1..
+execute as @e[tag=scoped_beam_b] at @s run function test:magic/beam/link/frame
+data modify storage test: scoped_beam_b_meta set from storage test: link_work.meta
+execute store result score #beam_scope_b test.temporary run data get storage test: link_work.meta.root.source
+? unless score #beam_scope_b test.temporary = #beam_scope_a test.temporary
+execute as @e[tag=scoped_beam_a] at @s run function test:magic/beam/link/frame
+execute store result score #beam_scope_again test.temporary run data get storage test: link_work.meta.root.source
+? if score #beam_scope_again test.temporary = #beam_scope_a test.temporary
+data modify storage test: beam_event_work set from storage test: scoped_beam_a_meta
+data modify storage test: beam_event_work merge value {x:20.0,y:50.0,z:20.0,yaw:0.0,pitch:0.0}
+function test:magic/beam/link/dispatch with storage test: beam_event_work
+? if data storage test: magic_roots[{id:820,alive:5,refs:5,remaining:255}]
+data modify storage test: beam_event_work set from storage test: scoped_beam_b_meta
+data modify storage test: beam_event_work merge value {x:25.0,y:50.0,z:20.0,yaw:0.0,pitch:0.0}
+function test:magic/beam/link/dispatch with storage test: beam_event_work
+? if data storage test: magic_roots[{id:820,alive:8,refs:8,remaining:254}]
+data modify storage test: magic.player.root set value {id:820,child:0,source:0}
+execute as @a[tag=scoped_beam,limit=1] at @s run function test:magic/beam/link/frame
+? if data storage test: link_work.meta.root{source:0}
+execute as @e[tag=magic_root_member] run function test:magic/root/kill
+? unless data storage test: magic_roots[{id:820}]

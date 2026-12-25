@@ -1,0 +1,75 @@
+# HP/MP/防御威力上昇: the same stacking as 威力上昇, one kind per stage, damage from that stat
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER P
+WAIT 1
+execute as @a[tag=P,limit=1] run function test:init/player
+# crafting: two stacks of HP威力上昇 -> atk 2000 with atk_id
+data modify storage test: magic_table.build set value ["projectile","fire","atk_hp","atk_hp"]
+function test:magic/table/calc
+? if data storage test: magic.loot.status.data.magic{atk:2000,atk_id:"atk_hp"}
+? unless data storage test: magic.loot.invalid
+# plain 威力上昇 has no atk_id
+data modify storage test: magic_table.build set value ["projectile","fire","atk"]
+function test:magic/table/calc
+? if data storage test: magic.loot.status.data.magic{atk:1000}
+? unless data storage test: magic.loot.status.data.magic.atk_id
+? unless data storage test: magic.loot.invalid
+# two kinds in one stage: refused with the usual reason
+data modify storage test: magic_table.build set value ["projectile","fire","atk","atk_hp"]
+function test:magic/table/calc
+? if data storage test: magic.loot.invalid
+? if data storage test: registry_work{invalid_reason:"1段: 不正な組み合わせです"}
+data modify storage test: magic_table.build set value ["projectile","atk_def","fire","atk_mp"]
+function test:magic/table/calc
+? if data storage test: magic.loot.invalid
+# different kinds in different stages are fine
+data modify storage test: magic_table.build set value ["projectile","fire","atk","on_land","aoe","fire","atk_mp"]
+function test:magic/table/calc
+? unless data storage test: magic.loot.invalid
+? if data storage test: magic.loot.status.chain[0].stage.data.magic{atk_id:"atk_mp"}
+# damage: base 0, ×10 of the chosen stat, multiplier 1 (神秘 10000, no bonus)
+scoreboard players set @a[tag=P,limit=1] test.status.base.hp_max.hi 5
+scoreboard players set @a[tag=P,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=P,limit=1] test.status.base.mp_max.hi 1
+scoreboard players set @a[tag=P,limit=1] test.status.base.mp_max.lo 0
+scoreboard players set @a[tag=P,limit=1] test.status.base.def.hi 0
+scoreboard players set @a[tag=P,limit=1] test.status.base.def.lo 300
+scoreboard players set @a[tag=P,limit=1] test.status.base.atk.hi 0
+scoreboard players set @a[tag=P,limit=1] test.status.base.atk.lo 700
+scoreboard players set @a[tag=P,limit=1] test.status.base.effect_damage 10000
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],magic_damage_bonus:0,data:{magic:{fire:{base:0},atk:1000,atk_id:"atk_hp"}}}
+execute as @a[tag=P,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=P,limit=1] test.fire_damage.hi matches 50 if score @a[tag=P,limit=1] test.fire_damage.lo matches 0
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],magic_damage_bonus:0,data:{magic:{fire:{base:0},atk:1000,atk_id:"atk_mp"}}}
+execute as @a[tag=P,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=P,limit=1] test.fire_damage.hi matches 10 if score @a[tag=P,limit=1] test.fire_damage.lo matches 0
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],magic_damage_bonus:0,data:{magic:{fire:{base:0},atk:1000,atk_id:"atk_def"}}}
+execute as @a[tag=P,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=P,limit=1] test.fire_damage.hi matches 0 if score @a[tag=P,limit=1] test.fire_damage.lo matches 3000
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],magic_damage_bonus:0,data:{magic:{fire:{base:0},atk:1000}}}
+execute as @a[tag=P,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=P,limit=1] test.fire_damage.hi matches 0 if score @a[tag=P,limit=1] test.fire_damage.lo matches 7000
+# lore head is the kind's name
+data modify storage test: loot.item.components.minecraft:lore set value []
+function test:item/magic/lore_atk {atk_id:"atk_mp"}
+? if data storage test: loot.item.components.minecraft:lore[0][{text:"MP威力上昇:"}]
+# turn-based selection: choosing one kind of the group clears the others
+execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect_toggle {id:"atk",max:4}
+execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect_toggle {id:"atk",max:4}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect{atk:2}
+execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect_toggle {id:"atk_hp",max:4}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect{atk:0,atk_hp:1}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect{atk_mp:0,atk_def:0}
+# the table dims another kind of the group in the last stage, not the same kind
+data modify storage test: magic_table.cur set value {flags:{},conflict:{power:"atk"}}
+data modify storage test: magic_table.c set value {extra:[{color:"gray"},{color:"red"}]}
+function test:magic/table/el_conflict {id:"atk_hp",conflict:"power"}
+? if data storage test: magic_table.c.extra[{color:"dark_gray"}]
+data modify storage test: magic_table.c set value {extra:[{color:"gray"},{color:"gold"}]}
+function test:magic/table/el_conflict {id:"atk",conflict:"power"}
+? unless data storage test: magic_table.c.extra[{color:"dark_gray"}]

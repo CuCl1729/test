@@ -1,0 +1,64 @@
+PLAYER bill_a
+execute as @a[tag=bill_a] run function test:init/player
+scoreboard players set @a[tag=bill_a] test.multi_shot 3
+scoreboard players set @a[tag=bill_a] test.status.mp.hi 0
+scoreboard players set @a[tag=bill_a] test.status.mp.lo 1000
+scoreboard players reset @a[tag=bill_a] test.magic.mp_frac
+scoreboard players set #beam_owed test.temporary 1
+data modify storage test: magic.player set value {continuous:{mp_per_second:40,period:20}}
+execute as @a[tag=bill_a] store result score #bill_ok test.temporary run function test:magic/beam/upkeep
+? if score @a[tag=bill_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bill_a,limit=1] test.status.mp.lo matches 994
+? if score #bill_ok test.temporary matches 1
+scoreboard players set @a[tag=bill_a] test.multi_shot 1
+scoreboard players set @a[tag=bill_a] test.status.mp.hi 0
+scoreboard players set @a[tag=bill_a] test.status.mp.lo 0
+data modify storage test: magic.player set value {continuous:{mp_per_second:1,period:1}}
+execute as @a[tag=bill_a] store result score #bill_ok test.temporary run function test:magic/beam/upkeep
+? if score #bill_ok test.temporary matches 0
+scoreboard players set @a[tag=bill_a] test.status.mp.hi 0
+scoreboard players set @a[tag=bill_a] test.status.mp.lo 1
+scoreboard players set @a[tag=bill_a] test.magic.mp_frac 0
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+? if score @a[tag=bill_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bill_a,limit=1] test.status.mp.lo matches 1
+? if score @a[tag=bill_a,limit=1] test.magic.mp_frac matches 19
+PLAYER bill_b
+execute as @a[tag=bill_b] run function test:init/player
+scoreboard players set @a[tag=bill_b] test.status.mp.hi 0
+scoreboard players set @a[tag=bill_b] test.status.mp.lo 1
+scoreboard players set @a[tag=bill_b] test.multi_shot 1
+scoreboard players reset @a[tag=bill_b] test.magic.mp_frac
+execute as @a[tag=bill_b] run function test:magic/beam/upkeep
+? if score @a[tag=bill_b,limit=1] test.magic.mp_frac matches 1
+? if score @a[tag=bill_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=bill_b,limit=1] test.status.mp.lo matches 1
+? if score @a[tag=bill_a,limit=1] test.magic.mp_frac matches 19
+execute as @a[tag=bill_a] run function test:magic/beam/upkeep
+? if score @a[tag=bill_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bill_a,limit=1] test.status.mp.lo matches 0
+execute as @a[tag=bill_a] store result score #bill_ok test.temporary run function test:magic/beam/upkeep
+? if score #bill_ok test.temporary matches 0
+data modify storage test: magic.player set value {continuous:{mp_per_second:0,period:1}}
+execute as @a[tag=bill_a] store result score #bill_ok test.temporary run function test:magic/beam/upkeep
+? if score #bill_ok test.temporary matches 1
+scoreboard players set @a[tag=bill_b] test.status.mp.hi 0
+scoreboard players set @a[tag=bill_b] test.status.mp.lo 1000
+scoreboard players set @a[tag=bill_b] test.status.burnout 50
+data modify storage test: magic.player set value {cost:100,type_flags:{self:1b},types:["self"],magic_type:"self"}
+execute as @a[tag=bill_b] run function test:magic/pay
+? if score @a[tag=bill_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=bill_b,limit=1] test.status.mp.lo matches 850

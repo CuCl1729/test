@@ -1,0 +1,375 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER action_a
+execute as @a[tag=action_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=action_a,limit=1]
+teleport @a[tag=action_a,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=action_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=action_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=action_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=action_a,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=action_a,limit=1] test.status.crit_rate 10000
+scoreboard players set @a[tag=action_a,limit=1] test.status.crit_damage 15000
+scoreboard players set @a[tag=action_a,limit=1] test.def.pene 0
+scoreboard players set @a[tag=action_a,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=action_a,limit=1] test.fire_resist.pene 0
+scoreboard players set @a[tag=action_a,limit=1] test.water_resist.pene 0
+scoreboard players set @a[tag=action_a,limit=1] test.wood_resist.pene 0
+scoreboard players set @a[tag=action_a,limit=1] test.metal_resist.pene 0
+scoreboard players set @a[tag=action_a,limit=1] test.earth_resist.pene 0
+scoreboard players set @a[tag=action_a,limit=1] test.physics_resist.pene 0
+PLAYER action_b
+execute as @a[tag=action_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=action_b,limit=1]
+teleport @a[tag=action_b,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=action_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=action_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=action_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=action_b,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=action_b,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=action_b,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=action_b,limit=1] test.status.crit_rate 10000
+scoreboard players set @a[tag=action_b,limit=1] test.status.crit_damage 15000
+scoreboard players set @a[tag=action_b,limit=1] test.def.pene 0
+scoreboard players set @a[tag=action_b,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=action_b,limit=1] test.fire_resist.pene 0
+scoreboard players set @a[tag=action_b,limit=1] test.water_resist.pene 0
+scoreboard players set @a[tag=action_b,limit=1] test.wood_resist.pene 0
+scoreboard players set @a[tag=action_b,limit=1] test.metal_resist.pene 0
+scoreboard players set @a[tag=action_b,limit=1] test.earth_resist.pene 0
+scoreboard players set @a[tag=action_b,limit=1] test.physics_resist.pene 0
+data modify storage test: debug.rng.crit set value {mode:"min"}
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+data modify storage test: magic.player set value {types:["projectile"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{}}
+data modify storage test: attack.player set value {test:{buff_on_hit:[{id:"poison",stacks:1,chance:30}]},original:1b}
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 1000
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set #damage test.def.pene 0
+execute as @a[tag=action_a,limit=1] run function test:action/weapon/snapshot
+data modify storage test: action_original set from storage test: magic.player.data.action
+execute as @a[tag=action_a,limit=1] run function test:magic/prepare_damage
+? if score @a[tag=action_a,limit=1] test.physics_damage.hi matches 0 if score @a[tag=action_a,limit=1] test.physics_damage.lo matches 1000
+? if score @a[tag=action_a,limit=1] test.status.crit_damage matches 15000
+execute as @a[tag=action_a,limit=1] positioned 20.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add action_weapon_shot
+WAIT 2
+item replace entity @a[tag=action_a,limit=1] weapon.mainhand with wooden_sword[custom_data={damage:{physics:{base:9000}},test:{buff_on_hit:[]}}]
+execute as @a[tag=action_a,limit=1] run function test:cache/mainhand
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=action_b,limit=1] run function test:magic/prepare_damage
+execute positioned 20.0 60.0 5.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!action_indexed,sort=nearest,limit=1,x=20,y=60,z=5] add action_weapon_target
+tag @e[tag=action_weapon_target] add action_indexed
+data merge entity @e[tag=action_weapon_target,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=action_weapon_target] test.status.hp.hi 1
+scoreboard players set @e[tag=action_weapon_target] test.status.hp.lo 0
+execute as @e[tag=action_weapon_target] run function test:status/hp/sync
+scoreboard players set @e[tag=action_weapon_target] test.status.def.hi 0
+scoreboard players set @e[tag=action_weapon_target] test.status.def.lo 0
+scoreboard players set @e[tag=action_weapon_target] test.def.coefficient 100
+scoreboard players set @e[tag=action_weapon_target] test.def.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.fire_resist 0
+scoreboard players set @e[tag=action_weapon_target] test.fire_resist.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=action_weapon_target] test.water_resist 0
+scoreboard players set @e[tag=action_weapon_target] test.water_resist.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=action_weapon_target] test.wood_resist 0
+scoreboard players set @e[tag=action_weapon_target] test.wood_resist.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=action_weapon_target] test.metal_resist 0
+scoreboard players set @e[tag=action_weapon_target] test.metal_resist.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=action_weapon_target] test.earth_resist 0
+scoreboard players set @e[tag=action_weapon_target] test.earth_resist.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=action_weapon_target] test.physics_resist 0
+scoreboard players set @e[tag=action_weapon_target] test.physics_resist.debuff 0
+scoreboard players set @e[tag=action_weapon_target] test.physics_damage_inc.bonus 100
+teleport @e[tag=action_weapon_shot] @e[tag=action_weapon_target,limit=1]
+execute as @e[tag=action_weapon_shot] at @s run function test:projectile/move
+? if score @e[tag=action_weapon_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=action_weapon_target,limit=1] test.status.hp.lo matches 8500
+execute as @e[tag=action_weapon_target] run function test:buff/load
+? if data storage test: buff_work.list[{id:"poison",stacks:1}]
+? if score #damage test.status.crit_damage matches 150
+? if score @a[tag=action_a,limit=1] test.status.crit_damage matches 15000
+? if score @a[tag=action_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=action_a,limit=1] test.status.mp.lo matches 1000
+? if data storage test: attack.player{original:1b}
+scoreboard players set @e[tag=action_weapon_target] test.status.hp.hi 1
+scoreboard players set @e[tag=action_weapon_target] test.status.hp.lo 0
+execute as @e[tag=action_weapon_target] run function test:status/hp/sync
+execute as @e[tag=action_weapon_target] run function test:buff/clear {reason:"fixture"}
+tag @e[tag=action_weapon_target] add battle_member
+execute as @e[tag=action_weapon_shot] at @s run function test:projectile/move
+? if score @e[tag=action_weapon_target,limit=1] test.status.hp.hi matches 1 if score @e[tag=action_weapon_target,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=action_weapon_target] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"poison"}]
+tag @e[tag=action_weapon_target] remove battle_member
+execute as @e[tag=action_weapon_shot] run function test:magic/root/kill
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=action_b,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=action_b,limit=1] positioned 20.0 60.0 9.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add action_spell_shot
+execute positioned 20.0 60.0 10.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!action_indexed,sort=nearest,limit=1,x=20,y=60,z=10] add action_spell_target
+tag @e[tag=action_spell_target] add action_indexed
+data merge entity @e[tag=action_spell_target,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=action_spell_target] test.status.hp.hi 1
+scoreboard players set @e[tag=action_spell_target] test.status.hp.lo 0
+execute as @e[tag=action_spell_target] run function test:status/hp/sync
+scoreboard players set @e[tag=action_spell_target] test.status.def.hi 0
+scoreboard players set @e[tag=action_spell_target] test.status.def.lo 0
+scoreboard players set @e[tag=action_spell_target] test.def.coefficient 100
+scoreboard players set @e[tag=action_spell_target] test.def.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.fire_resist 0
+scoreboard players set @e[tag=action_spell_target] test.fire_resist.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=action_spell_target] test.water_resist 0
+scoreboard players set @e[tag=action_spell_target] test.water_resist.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=action_spell_target] test.wood_resist 0
+scoreboard players set @e[tag=action_spell_target] test.wood_resist.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=action_spell_target] test.metal_resist 0
+scoreboard players set @e[tag=action_spell_target] test.metal_resist.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=action_spell_target] test.earth_resist 0
+scoreboard players set @e[tag=action_spell_target] test.earth_resist.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=action_spell_target] test.physics_resist 0
+scoreboard players set @e[tag=action_spell_target] test.physics_resist.debuff 0
+scoreboard players set @e[tag=action_spell_target] test.physics_damage_inc.bonus 100
+data modify storage test: action_hit set from storage test: action_original
+teleport @e[tag=action_spell_shot] @e[tag=action_spell_target,limit=1]
+execute as @e[tag=action_spell_shot] at @s run function test:projectile/move
+? if score @e[tag=action_spell_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=action_spell_target,limit=1] test.status.hp.lo matches 9000
+execute as @e[tag=action_spell_target] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"poison"}]
+? if score #damage test.status.crit_rate matches 0
+? unless data storage test: action_hit
+execute as @e[tag=action_spell_shot] run function test:magic/root/kill
+data modify storage test: magic.player set value {effect:["fire"],aoe:{radius:3},data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=action_b,limit=1] run function test:magic/prepare_damage
+data modify storage test: action_hit set from storage test: action_original
+scoreboard players set @e[tag=action_spell_target] test.status.hp.hi 1
+scoreboard players set @e[tag=action_spell_target] test.status.hp.lo 0
+execute as @e[tag=action_spell_target] run function test:status/hp/sync
+execute as @a[tag=action_b,limit=1] positioned 20.0 60.0 10.0 run function test:magic/aoe/cast
+? if score @e[tag=action_spell_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=action_spell_target,limit=1] test.status.hp.lo matches 9000
+execute as @e[tag=action_spell_target] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"poison"}]
+? unless data storage test: action_hit
+data modify storage test: magic.player set value {effect:["fire"],continuous:{period:20,duration:10},projectile:{range:4},endpoint_aoe:0,data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=action_b,limit=1] run function test:magic/prepare_damage
+data modify storage test: action_hit set from storage test: action_original
+execute as @a[tag=action_b,limit=1] run function test:magic/beam/prepare
+? unless data storage test: action_hit
+scoreboard players set @e[tag=action_spell_target] test.status.hp.hi 1
+scoreboard players set @e[tag=action_spell_target] test.status.hp.lo 0
+execute as @e[tag=action_spell_target] run function test:status/hp/sync
+scoreboard players set #beam_apply test.temporary 1
+execute as @a[tag=action_b,limit=1] positioned 20.0 60.5 8.0 rotated 0 0 run function test:magic/beam/ray
+? if score @e[tag=action_spell_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=action_spell_target,limit=1] test.status.hp.lo matches 9000
+execute as @e[tag=action_spell_target] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"poison"}]
+? if score @a[tag=action_b,limit=1] test.status.crit_damage matches 15000
+execute positioned 20.0 60.0 20.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!action_indexed,sort=nearest,limit=1,x=20,y=60,z=20] add action_burst_a
+tag @e[tag=action_burst_a] add action_indexed
+data merge entity @e[tag=action_burst_a,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=action_burst_a] test.status.hp.hi 1
+scoreboard players set @e[tag=action_burst_a] test.status.hp.lo 0
+execute as @e[tag=action_burst_a] run function test:status/hp/sync
+scoreboard players set @e[tag=action_burst_a] test.status.def.hi 0
+scoreboard players set @e[tag=action_burst_a] test.status.def.lo 0
+scoreboard players set @e[tag=action_burst_a] test.def.coefficient 100
+scoreboard players set @e[tag=action_burst_a] test.def.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.fire_resist 0
+scoreboard players set @e[tag=action_burst_a] test.fire_resist.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_a] test.water_resist 0
+scoreboard players set @e[tag=action_burst_a] test.water_resist.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_a] test.wood_resist 0
+scoreboard players set @e[tag=action_burst_a] test.wood_resist.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_a] test.metal_resist 0
+scoreboard players set @e[tag=action_burst_a] test.metal_resist.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_a] test.earth_resist 0
+scoreboard players set @e[tag=action_burst_a] test.earth_resist.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_a] test.physics_resist 0
+scoreboard players set @e[tag=action_burst_a] test.physics_resist.debuff 0
+scoreboard players set @e[tag=action_burst_a] test.physics_damage_inc.bonus 100
+execute positioned 20.0 60.0 22.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!action_indexed,sort=nearest,limit=1,x=20,y=60,z=22] add action_burst_b
+tag @e[tag=action_burst_b] add action_indexed
+data merge entity @e[tag=action_burst_b,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=action_burst_b] test.status.hp.hi 1
+scoreboard players set @e[tag=action_burst_b] test.status.hp.lo 0
+execute as @e[tag=action_burst_b] run function test:status/hp/sync
+scoreboard players set @e[tag=action_burst_b] test.status.def.hi 0
+scoreboard players set @e[tag=action_burst_b] test.status.def.lo 0
+scoreboard players set @e[tag=action_burst_b] test.def.coefficient 100
+scoreboard players set @e[tag=action_burst_b] test.def.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.fire_resist 0
+scoreboard players set @e[tag=action_burst_b] test.fire_resist.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_b] test.water_resist 0
+scoreboard players set @e[tag=action_burst_b] test.water_resist.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_b] test.wood_resist 0
+scoreboard players set @e[tag=action_burst_b] test.wood_resist.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_b] test.metal_resist 0
+scoreboard players set @e[tag=action_burst_b] test.metal_resist.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_b] test.earth_resist 0
+scoreboard players set @e[tag=action_burst_b] test.earth_resist.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=action_burst_b] test.physics_resist 0
+scoreboard players set @e[tag=action_burst_b] test.physics_resist.debuff 0
+scoreboard players set @e[tag=action_burst_b] test.physics_damage_inc.bonus 100
+data modify storage test: magic.player set value {types:["projectile","aoe"],aoe:{radius:3},buff:[{id:"poison",stacks:1}],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{}}
+data modify storage test: magic.player.data.action set from storage test: action_original
+execute as @a[tag=action_a,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=action_a,limit=1] positioned 20.0 60.0 18.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add action_burst_shot
+teleport @e[tag=action_burst_shot] @e[tag=action_burst_a,limit=1]
+execute as @e[tag=action_burst_shot] at @s run function test:projectile/move
+? if score @e[tag=action_burst_a,limit=1] test.status.hp.hi matches 0 if score @e[tag=action_burst_a,limit=1] test.status.hp.lo matches 8500
+? if score @e[tag=action_burst_b,limit=1] test.status.hp.hi matches 0 if score @e[tag=action_burst_b,limit=1] test.status.hp.lo matches 8500
+execute as @e[tag=action_burst_a] run function test:buff/load
+? if data storage test: buff_work.list[{id:"poison",stacks:2}]
+execute as @e[tag=action_burst_b] run function test:buff/load
+? if data storage test: buff_work.list[{id:"poison",stacks:2}]
+? if entity @e[tag=action_burst_shot,tag=kill]
+? if score @a[tag=action_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=action_a,limit=1] test.status.mp.lo matches 1000
+execute as @e[tag=projectile] run function test:magic/root/kill
+execute positioned 0.0 50.0 1.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!action_indexed,sort=nearest,limit=1,x=0,y=50,z=1] add cast_target
+data merge entity @e[tag=cast_target,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=cast_target] test.status.hp.hi 1
+scoreboard players set @e[tag=cast_target] test.status.hp.lo 0
+execute as @e[tag=cast_target] run function test:status/hp/sync
+scoreboard players set @e[tag=cast_target] test.status.def.hi 0
+scoreboard players set @e[tag=cast_target] test.status.def.lo 0
+scoreboard players set @e[tag=cast_target] test.def.coefficient 100
+scoreboard players set @e[tag=cast_target] test.def.debuff 0
+scoreboard players set @e[tag=cast_target] test.fire_resist 0
+scoreboard players set @e[tag=cast_target] test.fire_resist.debuff 0
+scoreboard players set @e[tag=cast_target] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=cast_target] test.water_resist 0
+scoreboard players set @e[tag=cast_target] test.water_resist.debuff 0
+scoreboard players set @e[tag=cast_target] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=cast_target] test.wood_resist 0
+scoreboard players set @e[tag=cast_target] test.wood_resist.debuff 0
+scoreboard players set @e[tag=cast_target] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=cast_target] test.metal_resist 0
+scoreboard players set @e[tag=cast_target] test.metal_resist.debuff 0
+scoreboard players set @e[tag=cast_target] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=cast_target] test.earth_resist 0
+scoreboard players set @e[tag=cast_target] test.earth_resist.debuff 0
+scoreboard players set @e[tag=cast_target] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=cast_target] test.physics_resist 0
+scoreboard players set @e[tag=cast_target] test.physics_resist.debuff 0
+scoreboard players set @e[tag=cast_target] test.physics_damage_inc.bonus 100
+execute as @a[tag=action_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.effects set value [{event:"magic_cast",kind:"magic_damage_up",params:{type:"aoe",percent:100},desc:"fixture"}]
+scoreboard players set @a[tag=action_a,limit=1] test.equip.has_effects 1
+data modify storage test: cast_action set from storage test: action_original
+data modify storage test: cast_action.damage.fire set value {hi:0,lo:1000}
+scoreboard players set @a[tag=action_a,limit=1] test.status.burnout 50
+data modify storage test: magic_recipe set value {}
+data modify storage test: magic_recipe.build set value ["aoe"]
+data modify storage test: magic_recipe.settings set value [{"stage":{"aoe":{"radius":2}},"cost":20}]
+execute as @a[tag=action_a,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute store result storage test: magic.player.cost int 1 run scoreboard players get #cost test.temporary
+data modify storage test: magic.player.data.action set from storage test: cast_action
+execute as @a[tag=action_a,limit=1] run function #oh_my_dat:please
+execute as @a[tag=action_a,limit=1] at @s run function test:action/cast
+? if score @a[tag=action_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=action_a,limit=1] test.status.mp.lo matches 980
+? if score @a[tag=action_a,limit=1] test.status.burnout matches 50
+? if score @e[tag=cast_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=cast_target,limit=1] test.status.hp.lo matches 7000
+? if score @a[tag=action_a,limit=1] test.fire_damage.hi matches 0 if score @a[tag=action_a,limit=1] test.fire_damage.lo matches 1000
+? if score @a[tag=action_a,limit=1] test.status.crit_damage matches 15000
+execute as @e[tag=cast_target] run function test:buff/load
+? if data storage test: buff_work.list[{id:"poison",stacks:1}]
+scoreboard players set @e[tag=cast_target] test.status.hp.hi 1
+scoreboard players set @e[tag=cast_target] test.status.hp.lo 0
+execute as @e[tag=cast_target] run function test:status/hp/sync
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.lo 19
+data modify storage test: magic_recipe set value {}
+data modify storage test: magic_recipe.build set value ["aoe"]
+data modify storage test: magic_recipe.settings set value [{"stage":{"aoe":{"radius":2}},"cost":20}]
+execute as @a[tag=action_a,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute store result storage test: magic.player.cost int 1 run scoreboard players get #cost test.temporary
+data modify storage test: magic.player.data.action set from storage test: cast_action
+execute as @a[tag=action_a,limit=1] run function #oh_my_dat:please
+execute as @a[tag=action_a,limit=1] at @s run function test:action/cast
+? if score @a[tag=action_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=action_a,limit=1] test.status.mp.lo matches 19
+? if score @a[tag=action_a,limit=1] test.status.burnout matches 50
+? if score @e[tag=cast_target,limit=1] test.status.hp.hi matches 1 if score @e[tag=cast_target,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=cast_target] run function test:buff/clear {reason:"fixture"}
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=action_a,limit=1] test.status.burnout 0
+data modify storage test: magic_recipe set value {}
+data modify storage test: magic_recipe.build set value ["aoe","fire"]
+data modify storage test: magic_recipe.settings set value [{"stage":{"aoe":{"radius":2}},"cost":20}]
+execute as @a[tag=action_a,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute store result storage test: magic.player.cost int 1 run scoreboard players get #cost test.temporary
+execute as @a[tag=action_a,limit=1] at @s run function test:magic/
+? if score @a[tag=action_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=action_a,limit=1] test.status.mp.lo matches 980
+? if score @a[tag=action_a,limit=1] test.status.burnout matches 1..
+? if score @e[tag=cast_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=cast_target,limit=1] test.status.hp.lo matches 8000
+? if score #damage test.status.crit_rate matches 0
+? unless data storage test: action_hit
+execute as @e[tag=cast_target] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"poison"}]
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=action_a,limit=1] test.status.mp.lo 5
+scoreboard players set @a[tag=action_a,limit=1] test.status.burnout 50
+data modify storage test: magic_recipe set value {}
+data modify storage test: magic_recipe.build set value ["continuous","projectile"]
+data modify storage test: magic_recipe.settings set value [{"stage":{"continuous":{"period":20,"duration":10,"mp_per_second":20},"projectile":{"range":4}},"cost":9999}]
+execute as @a[tag=action_a,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute store result storage test: magic.player.cost int 1 run scoreboard players get #cost test.temporary
+data modify storage test: magic.player.data.action set from storage test: cast_action
+data modify storage test: magic.player.uid set value 9001
+execute as @a[tag=action_a,limit=1] run function #oh_my_dat:please
+execute as @a[tag=action_a,limit=1] at @s run function test:action/cast
+? if score @a[tag=action_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=action_a,limit=1] test.status.mp.lo matches 5
+? if score @a[tag=action_a,limit=1] test.status.burnout matches 50
+? if score @a[tag=action_a,limit=1] test.magic.beam matches 1
+execute as @a[tag=action_a,limit=1] run function test:magic/beam/stop

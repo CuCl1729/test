@@ -1,0 +1,76 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER periodic_lifecycle
+execute as @a[tag=periodic_lifecycle,limit=1] run function test:init/player
+gamemode spectator @a[tag=periodic_lifecycle,limit=1]
+teleport @a[tag=periodic_lifecycle,limit=1] 0 50 0
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.status.hp.lo 0
+execute as @a[tag=periodic_lifecycle,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.battle.id 0
+tag @e[tag=projectile] add lifecycle_old
+data modify storage test: magic.player set value {uid:888,cast:1,projectile:{behavior:[],range:100,speed:100,gravity:0},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3},stage:{type_flags:{self:1b},effect:[],data:{},cost:0}}]}
+execute as @a[tag=periodic_lifecycle,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!lifecycle_old] add life_downed
+scoreboard players set @e[tag=life_downed] test.device.timer 1
+tag @a[tag=periodic_lifecycle,limit=1] add downed
+execute as @e[tag=life_downed] at @s run function test:projectile/move
+? unless entity @e[tag=life_downed,tag=!kill]
+? if score @e[tag=life_downed,limit=1] test.periodic.count matches 5
+tag @a[tag=periodic_lifecycle,limit=1] remove downed
+tag @e[tag=projectile] add lifecycle_old
+data modify storage test: magic.player set value {uid:888,cast:1,projectile:{behavior:[],range:100,speed:100,gravity:0},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3},stage:{type_flags:{self:1b},effect:[],data:{},cost:0}}]}
+execute as @a[tag=periodic_lifecycle,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!lifecycle_old] add life_dead
+scoreboard players set @e[tag=life_dead] test.device.timer 1
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.status.hp.lo 0
+execute as @a[tag=periodic_lifecycle,limit=1] run function test:status/hp/sync
+execute as @e[tag=life_dead] at @s run function test:projectile/move
+? unless entity @e[tag=life_dead,tag=!kill]
+? if score @e[tag=life_dead,limit=1] test.periodic.count matches 5
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.status.hp.lo 0
+execute as @a[tag=periodic_lifecycle,limit=1] run function test:status/hp/sync
+tag @e[tag=projectile] add lifecycle_old
+data modify storage test: magic.player set value {uid:888,cast:1,projectile:{behavior:[],range:100,speed:100,gravity:0},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3},stage:{type_flags:{self:1b},effect:[],data:{},cost:0}}]}
+execute as @a[tag=periodic_lifecycle,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!lifecycle_old] add life_battle
+scoreboard players set @e[tag=life_battle] test.device.timer 1
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.battle.id 1
+execute as @e[tag=life_battle] at @s run function test:projectile/move
+? unless entity @e[tag=life_battle,tag=!kill]
+? if score @e[tag=life_battle,limit=1] test.periodic.count matches 5
+scoreboard players set @a[tag=periodic_lifecycle,limit=1] test.battle.id 0
+tag @e[tag=projectile] add lifecycle_old
+data modify storage test: magic.player set value {uid:888,cast:1,projectile:{behavior:[],range:100,speed:100,gravity:0},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3},stage:{type_flags:{self:1b},effect:[],data:{},cost:0}}]}
+execute as @a[tag=periodic_lifecycle,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!lifecycle_old] add life_dimension
+scoreboard players set @e[tag=life_dimension] test.device.timer 1
+execute as @a[tag=periodic_lifecycle,limit=1] in minecraft:the_nether run teleport @s 0 50 0
+execute as @e[tag=life_dimension] at @s run function test:projectile/move
+? unless entity @e[tag=life_dimension,tag=!kill]
+? if score @e[tag=life_dimension,limit=1] test.periodic.count matches 5
+execute as @a[tag=periodic_lifecycle,limit=1] in minecraft:overworld run teleport @s 0 50 0
+tag @e[tag=projectile] add lifecycle_old
+data modify storage test: magic.player set value {uid:888,cast:1,projectile:{behavior:[],range:100,speed:100,gravity:0},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3},stage:{type_flags:{self:1b},effect:[],data:{},cost:0}}]}
+execute as @a[tag=periodic_lifecycle,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!lifecycle_old] add life_offline
+scoreboard players set @e[tag=life_offline] test.device.timer 1
+LOGOUT periodic_lifecycle
+? unless entity @a[tag=periodic_lifecycle,limit=1]
+execute as @e[tag=life_offline] at @s run function test:projectile/move
+? unless entity @e[tag=life_offline,tag=!kill]
+? if score @e[tag=life_offline,limit=1] test.periodic.count matches 5
+LOGIN periodic_lifecycle
+gamemode spectator @a[tag=periodic_lifecycle,limit=1]
+teleport @a[tag=periodic_lifecycle,limit=1] 0 50 0
+tag @e[tag=projectile] add lifecycle_old
+data modify storage test: magic.player set value {uid:888,cast:1,projectile:{behavior:[],range:100,speed:100,gravity:0},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3},stage:{type_flags:{self:1b},effect:[],data:{},cost:0}}]}
+execute as @a[tag=periodic_lifecycle,limit=1] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!lifecycle_old] add life_alive
+scoreboard players set @e[tag=life_alive] test.device.timer 1
+execute as @e[tag=life_alive] at @s run function test:projectile/move
+? if entity @e[tag=life_alive,tag=!kill]
+? if score @e[tag=life_alive,limit=1] test.periodic.count matches 4

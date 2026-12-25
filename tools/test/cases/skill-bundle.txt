@@ -1,0 +1,20 @@
+# スキルバンドル: debug/give_skill_bundle で、解放済みの職業スキル入りのバンドルが手元に届く
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER A
+WAIT 1
+clear @a[tag=A]
+execute as @a[tag=A,limit=1] run function test:init/player
+teleport @a[tag=A,limit=1] 0.0 100.0 0.0 0 0
+execute as @a[tag=A,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage merge value {level:10,skill_point:20}
+execute as @a[tag=A,limit=1] run function test:job/skill/unlock {job:"mage",node:"wellspring"}
+execute as @a[tag=A,limit=1] at @s run function test:debug/give_skill_bundle
+# the bundle is spawned and moved to A, with the skill inside
+? as @a[tag=A,limit=1] at @s if entity @e[type=item,distance=..2,nbt={Item:{components:{"minecraft:custom_data":{test:{skill_bundle:1b}}}}}]
+? as @a[tag=A,limit=1] at @s if entity @e[type=item,distance=..2,nbt={Item:{components:{"minecraft:bundle_contents":[{components:{"minecraft:custom_data":{test:{job:"mage",node:"wellspring"}}}}]}}}]
+# the given empty bundle was replaced, not kept beside it
+? unless items entity @a[tag=A,limit=1] container.* *[custom_data~{test:{skill_bundle:1b}}]

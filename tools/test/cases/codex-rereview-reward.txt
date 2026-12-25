@@ -1,0 +1,47 @@
+CHUNK test:arena 0 0
+WAIT 2
+PLAYER expiry_ra
+execute as @a[tag=expiry_ra] run function test:init/player
+execute as @a[tag=expiry_ra] in test:arena run teleport @s 1.5 100.0 0.5
+tag @a[tag=expiry_ra] add battle_member
+scoreboard players set @a[tag=expiry_ra] test.battle.id 900
+scoreboard players set @a[tag=expiry_ra] test.status.exp 0
+PLAYER expiry_rb
+execute as @a[tag=expiry_rb] run function test:init/player
+execute as @a[tag=expiry_rb] in test:arena run teleport @s 2.5 100.0 0.5
+tag @a[tag=expiry_rb] add battle_member
+scoreboard players set @a[tag=expiry_rb] test.battle.id 900
+scoreboard players set @a[tag=expiry_rb] test.status.exp 0
+PLAYER expiry_other
+execute as @a[tag=expiry_other] run function test:init/player
+execute as @a[tag=expiry_other] in test:arena run teleport @s 3.5 100.0 0.5
+tag @a[tag=expiry_other] add battle_member
+scoreboard players set @a[tag=expiry_other] test.battle.id 901
+scoreboard players set @a[tag=expiry_other] test.status.exp 0
+execute in test:arena run summon armor_stand 0.5 100.0 0.5 {Tags:["expiry_enemy","enemy","battle_member"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=expiry_enemy] test.battle.id 900
+scoreboard players set @e[tag=expiry_enemy] test.status.base.hp_max.hi 0
+scoreboard players set @e[tag=expiry_enemy] test.status.base.hp_max.lo 1000
+scoreboard players set @e[tag=expiry_enemy] test.status.hp.hi 0
+scoreboard players set @e[tag=expiry_enemy] test.status.hp.lo 1000
+execute as @e[tag=expiry_enemy] run function test:status/hp/sync
+scoreboard players set @e[tag=expiry_enemy] test.status.exp 100
+data modify storage test: asset.buff.types append value {id:"expiry_lethal",duration:20,max_stacks:1,stack_lifetime:"independent",effects:[{kind:"damage",resource:"hp",type:"true",event:"expire",terms:[],flat:2000}]}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"expiry_lethal",count:1,src:"field_late"}
+execute as @e[tag=expiry_enemy,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+CHUNK test:turn 0 0
+scoreboard players set @e[tag=expiry_enemy] test.battle.return_y 100
+scoreboard players set @a[tag=battle_member,scores={test.battle.id=900}] test.battle.return_y 100
+execute in test:arena run summon marker 0.5 100.0 0.5 {Tags:["cr_end"]}
+scoreboard players set @e[tag=cr_end] test.battle.id 900
+scoreboard players set @e[tag=cr_end] test.battle.arena 1
+execute as @e[tag=cr_end,limit=1] at @s run function test:battle/end
+WAIT 2
+function test:tick
+? unless entity @e[tag=expiry_enemy]
+? if score @a[tag=expiry_ra,limit=1] test.status.exp matches 100
+? if score @a[tag=expiry_rb,limit=1] test.status.exp matches 100
+? if score @a[tag=expiry_other,limit=1] test.status.exp matches 0
+
+

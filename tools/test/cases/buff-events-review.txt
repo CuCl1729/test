@@ -1,0 +1,171 @@
+CHUNK minecraft:overworld 0 0
+CHUNK minecraft:the_nether 0 0
+CHUNK test:action 0 0
+WAIT 2
+execute in test:action run summon armor_stand 0.5 100.0 0.5 {Tags:["bq_review_action"],Marker:1b,NoGravity:1b}
+summon armor_stand 0.5 100.0 0.5 {Tags:["bq_review_a"],Marker:1b,NoGravity:1b}
+summon armor_stand 1.5 100.0 0.5 {Tags:["bq_review_b"],Marker:1b,NoGravity:1b}
+execute in minecraft:the_nether run summon armor_stand 0.5 100.0 0.5 {Tags:["bq_review_cross"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=bq_review_a] test.status.base.atk.hi 1
+scoreboard players set @e[tag=bq_review_a] test.status.base.atk.lo 0
+execute as @e[tag=bq_review_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.callback_marker set value 101
+execute as @e[tag=bq_review_b,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.callback_marker set value 202
+execute as @e[tag=bq_review_a,limit=1] run function #oh_my_dat:please
+scoreboard players set #bq_order test.buff.work 0
+scoreboard players set #bq_parent_calls test.buff.work 0
+scoreboard players set #bq_parent_count test.buff.work 0
+scoreboard players set #bq_parent_macro test.buff.work 0
+scoreboard players set #bq_parent_power test.buff.work 0
+scoreboard players set #bq_sibling_calls test.buff.work 0
+scoreboard players set #bq_child_calls test.buff.work 0
+scoreboard players set #bq_checks test.buff.work 0
+scoreboard players set #bq_child_target test.buff.work 0
+scoreboard players set #bq_child_pointer test.buff.work 0
+scoreboard players set #bq_action test.buff.work 0
+scoreboard players set #bq_count_calls test.buff.work 0
+scoreboard players set #bq_count_total test.buff.work 0
+scoreboard players set #bq_param_calls test.buff.work 0
+scoreboard players set #bq_extra_seen test.buff.work 0
+scoreboard players set #bq_versions test.buff.work 0
+scoreboard players set #bq_cross test.buff.work 0
+scoreboard players set #bq_ten test.buff.work 10
+scoreboard players set #buff_stacks test.buff.work 99
+scoreboard players set #buff_at test.buff.work 88
+data modify storage test: buff_work set value {marker:"root",pending:[{id:"original_input",stacks:3}]}
+data modify storage test: buff_context set value {owner:77}
+data modify storage test: buff_event set value {marker:"root_event"}
+data modify storage test: asset.buff.types append value {"id":"bq_parent","duration":20,"max_stacks":3,"stack_lifetime":"independent","interval":1,"params":{"power":11},"effects":[{"kind":"function","path":"probe:buff_events_review/parent","tag":false,"event":"apply"},{"kind":"function","path":"probe:buff_events_review/sibling","tag":false,"event":"apply"},{"kind":"stat","stat":"atk","mode":"add","terms":[],"flat":500,"sign":1,"reference_flat":true}]}
+data modify storage test: asset.buff.types append value {"id":"bq_child","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/child","tag":false,"event":"apply"}]}
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_parent","count":2,"caster":-1}
+execute as @e[tag=bq_review_a,limit=1] at @s run function test:buff/events/submit
+? if score @e[tag=bq_review_a,limit=1] test.status.atk.hi matches 1 if score @e[tag=bq_review_a,limit=1] test.status.atk.lo matches 1000
+? if score #bq_parent_calls test.buff.work matches 0
+? if data storage test: buff_runtime.result.events[{id:"bq_parent",count:2}]
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/end
+? if score #bq_parent_calls test.buff.work matches 1
+? if score #bq_parent_count test.buff.work matches 2
+? if score #bq_parent_macro test.buff.work matches 2
+? if score #bq_parent_power test.buff.work matches 11
+? if score #bq_sibling_calls test.buff.work matches 1
+? if score #bq_child_calls test.buff.work matches 1
+? if score #bq_child_target test.buff.work matches 1
+? if score #bq_child_pointer test.buff.work matches 1
+? if score #bq_order test.buff.work matches 1234
+? if score #bq_checks test.buff.work matches 7
+? if score #buff_stacks test.buff.work matches 99
+? if score #buff_at test.buff.work matches 88
+? if data storage test: buff_work{marker:"root",pending:[{id:"original_input",stacks:3}]}
+? if data storage test: buff_context{owner:77}
+? if data storage test: buff_event{marker:"root_event"}
+? if data storage test: buff_runtime.arg{op:"grant",id:"bq_parent",count:2}
+? if data storage test: buff_runtime.result.events[{id:"bq_parent",count:2}]
+? unless data storage test: buff_runtime.result.events[{id:"bq_child"}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{callback_marker:101}
+data modify storage test: asset.buff.types append value {"id":"bq_tag","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/tagged","tag":true,"event":"apply"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_tag","count":1}
+execute as @e[tag=bq_review_a,limit=1] at @s run function test:buff/events/submit
+? if score #bq_order test.buff.work matches 123456
+data modify storage test: asset.buff.types append value {"id":"bq_cap","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/cap_apply","tag":false,"event":"apply"},{"kind":"function","path":"probe:buff_events_review/cap_expire","tag":false,"event":"expire"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_cap","count":1}
+execute as @e[tag=bq_review_a,limit=1] at @s run function test:buff/events/submit
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_cap","count":1}
+execute as @e[tag=bq_review_a,limit=1] at @s run function test:buff/events/submit
+? if score #bq_order test.buff.work matches 123456787
+data modify storage test: asset.buff.types append value {"id":"bq_duplicate","duration":20,"max_stacks":2,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/count","tag":false,"event":"apply"},{"kind":"function","path":"probe:buff_events_review/count","tag":false,"event":"apply"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_duplicate","count":2}
+execute as @e[tag=bq_review_a,limit=1] at @s run function test:buff/events/submit
+? if score #bq_count_calls test.buff.work matches 2
+? if score #bq_count_total test.buff.work matches 4
+data modify storage test: asset.buff.types append value {"id":"bq_params","duration":20,"max_stacks":2,"stack_lifetime":"independent","interval":1,"params":{"power":1},"effects":[{"kind":"function","path":"probe:buff_events_review/params","tag":false,"event":"interval"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_params","count":1}
+execute as @e[tag=bq_review_b,limit=1] at @s run function test:buff/events/submit
+data modify storage test: asset.buff.types[{id:"bq_params"}].params.extra set value 2
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_params","count":1}
+execute as @e[tag=bq_review_b,limit=1] at @s run function test:buff/events/submit
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=bq_review_b,limit=1] at @s run function test:buff/events/submit
+? if score #bq_param_calls test.buff.work matches 2
+? if score #bq_extra_seen test.buff.work matches 1
+data modify storage test: asset.buff.types append value {"id":"bq_versions","duration":20,"max_stacks":2,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/old_path","tag":false,"event":"interval"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_versions","count":1}
+execute as @e[tag=bq_review_b,limit=1] at @s run function test:buff/events/submit
+data modify storage test: asset.buff.types[{id:"bq_versions"}].effects[0].path set value "probe:buff_events_review/new_path"
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_versions","count":1}
+execute as @e[tag=bq_review_b,limit=1] at @s run function test:buff/events/submit
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=bq_review_b,limit=1] at @s run function test:buff/events/submit
+? if score #bq_versions test.buff.work matches 12
+data modify storage test: asset.buff.types append value {"id":"bq_cross","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/cross","tag":false,"event":"apply"}]}
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bq_cross","count":1}
+execute in minecraft:the_nether as @e[tag=bq_review_cross,limit=1] at @s run function test:buff/events/submit
+? if score #bq_cross test.buff.work matches 0
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/end
+? if score #bq_cross test.buff.work matches 1
+scoreboard players set #bq_count_calls test.buff.work 0
+scoreboard players set #bq_count_total test.buff.work 0
+data modify storage test: asset.buff.types append value {"id":"bq_id_a","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/count","tag":false,"event":"interval"}]}
+data modify storage test: asset.buff.types append value {"id":"bq_id_b","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/count","tag":false,"event":"interval"}]}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"bq_id_a",count:1}
+execute as @e[tag=bq_review_b,limit=1] run function test:buff/events/submit
+data modify storage test: buff_runtime.arg.id set value "bq_id_b"
+execute as @e[tag=bq_review_b,limit=1] run function test:buff/events/submit
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bq_review_b,limit=1] run function test:buff/events/submit
+? if score #bq_count_calls test.buff.work matches 2
+? if score #bq_count_total test.buff.work matches 2
+data modify storage test: asset.buff.types append value {"id":"bq_action","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/action","tag":false,"event":"apply"}]}
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"bq_action",count:1}
+execute in test:action as @e[tag=bq_review_action,limit=1] at @s run function test:buff/events/submit
+? if score #bq_action test.buff.work matches 0
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/end
+? if score #bq_action test.buff.work matches 1
+scoreboard players reset #buff_stacks test.buff.work
+scoreboard players reset #buff_at test.buff.work
+data remove storage test: buff_event
+data remove storage test: buff_work
+data remove storage test: buff_context
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"bq_duplicate",count:1}
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/submit
+? unless score #buff_stacks test.buff.work matches -2147483648..2147483647
+? unless score #buff_at test.buff.work matches -2147483648..2147483647
+? unless data storage test: buff_event
+? unless data storage test: buff_work
+? unless data storage test: buff_context
+? unless data storage test: buff_queue.jobs[0]
+? unless data storage test: buff_frames.stack[0]
+? if score #bq_draining test.buff.work matches 0
+data modify storage test: asset.buff.types append value {"id":"bq_gone","duration":20,"max_stacks":1,"stack_lifetime":"independent","interval":1,"params":{},"effects":[{"kind":"function","path":"probe:buff_events_review/count","tag":false,"event":"apply"}]}
+summon armor_stand 3.5 100.0 0.5 {Tags:["bq_review_gone"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"bq_gone",count:1}
+execute as @e[tag=bq_review_gone,limit=1] run function test:buff/events/submit
+scoreboard players reset @e[tag=bq_review_gone]
+kill @e[tag=bq_review_gone]
+execute as @e[tag=bq_review_a,limit=1] run function test:buff/events/end
+? if score #bq_count_calls test.buff.work matches 4
+? unless data storage test: buff_queue.jobs[0]
+execute in test:action run scoreboard players reset @e[tag=bq_review_action]
+execute in test:action run kill @e[tag=bq_review_action]
+data remove storage test: asset.buff.types[{id:"bq_id_a"}]
+data remove storage test: asset.buff.types[{id:"bq_id_b"}]
+data remove storage test: asset.buff.types[{id:"bq_action"}]
+data remove storage test: asset.buff.types[{id:"bq_gone"}]
+data remove storage test: asset.buff.types[{id:"bq_parent"}]
+data remove storage test: asset.buff.types[{id:"bq_child"}]
+data remove storage test: asset.buff.types[{id:"bq_tag"}]
+data remove storage test: asset.buff.types[{id:"bq_cap"}]
+data remove storage test: asset.buff.types[{id:"bq_duplicate"}]
+data remove storage test: asset.buff.types[{id:"bq_params"}]
+data remove storage test: asset.buff.types[{id:"bq_versions"}]
+data remove storage test: asset.buff.types[{id:"bq_cross"}]
+scoreboard players reset @e[tag=bq_review_a]
+kill @e[tag=bq_review_a]
+scoreboard players reset @e[tag=bq_review_b]
+kill @e[tag=bq_review_b]
+execute in minecraft:the_nether run scoreboard players reset @e[tag=bq_review_cross]
+execute in minecraft:the_nether run kill @e[tag=bq_review_cross]

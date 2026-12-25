@@ -1,0 +1,20 @@
+# MP costs in lore are shown like the MP display (value / 100, commas, trailing zeros dropped)
+CHUNK minecraft:overworld 0 0
+WAIT 2
+data modify storage test: loot.item set value {id:"minecraft:nether_star",count:1,components:{"minecraft:custom_data":{test:{cost:50,upkeep:1234567}},"minecraft:lore":[]}}
+function test:item/magic/set_lore
+data get storage test: loot.item.components."minecraft:lore"
+# magic item: cost 50 shows 0.5, upkeep 1234567 shows 12,345.67
+? if data storage test: loot.item.components."minecraft:lore"[0][{text:"0.5"}]
+? if data storage test: loot.item.components."minecraft:lore"[1][{text:"12,345.67"}]
+? unless data storage test: loot.item.components."minecraft:lore"[0][{text:"50"}]
+data modify storage test: lore_work.line set value []
+data modify storage test: lore_work.n set value 1000
+function test:item/weapon/lore/num_mp
+data get storage test: lore_work.line
+# weapon lore: 1000 shows 10
+? if data storage test: lore_work.line[{text:"10"}]
+data modify storage test: lore_work.line set value []
+data modify storage test: lore_work.n set value 15
+function test:item/weapon/lore/num_mp
+? if data storage test: lore_work.line[{text:"0.15"}]

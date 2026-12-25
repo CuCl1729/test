@@ -1,0 +1,82 @@
+# 敵が狙う相手を乱数で選ぶ・バニラのダメージを切るゲームルール
+# 単位4: test:load がゲームルールを切っている
+execute store result score #g test.temporary run gamerule fall_damage
+? if score #g test.temporary matches 0
+execute store result score #g test.temporary run gamerule fire_damage
+? if score #g test.temporary matches 0
+execute store result score #g test.temporary run gamerule drowning_damage
+? if score #g test.temporary matches 0
+execute store result score #g test.temporary run gamerule freeze_damage
+? if score #g test.temporary matches 0
+execute in test:turn run forceload add -16 -16 48 32
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER et_a
+PLAYER et_b
+execute as @a[tag=et_a,limit=1] run function test:init/player
+execute as @a[tag=et_b,limit=1] run function test:init/player
+gamemode creative @a
+execute in test:turn run teleport @a[tag=et_a,limit=1] 0.0 100.0 0.0 0 0
+execute in test:turn run teleport @a[tag=et_b,limit=1] 1.0 100.0 1.0 0 0
+scoreboard players set @a test.settings.battle_ui 1
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=100,z=0] add et_e
+data modify storage test: attack.player set value {test:{}}
+execute in test:turn run tag @e[tag=et_e] add hit
+execute as @a[tag=et_a,limit=1] at @s run function test:attack/damage
+? if score @a[tag=et_a,limit=1] test.battle.id matches 1
+? if score @a[tag=et_b,limit=1] test.battle.id matches 1
+# 固定値 0 と 1 で、別々のプレイヤーを1人ずつ選ぶ
+data modify storage test: debug.rng.enemy_target set value {mode:"value",value:0}
+execute as @e[tag=et_e,limit=1] run function test:battle/target/random_player
+execute store result score #n test.temporary if entity @a[tag=rp_pick]
+? if score #n test.temporary matches 1
+tag @a[tag=rp_pick] add et_t0
+data modify storage test: debug.rng.enemy_target set value {mode:"value",value:1}
+execute as @e[tag=et_e,limit=1] run function test:battle/target/random_player
+execute store result score #n test.temporary if entity @a[tag=rp_pick]
+? if score #n test.temporary matches 1
+tag @a[tag=rp_pick] add et_t1
+? if entity @a[tag=et_t0]
+? if entity @a[tag=et_t1]
+? unless entity @a[tag=et_t0,tag=et_t1]
+# 固定値が人数を超えても誰かを選ぶ
+data modify storage test: debug.rng.enemy_target set value {mode:"value",value:9}
+execute as @e[tag=et_e,limit=1] run function test:battle/target/random_player
+execute store result score #n test.temporary if entity @a[tag=rp_pick]
+? if score #n test.temporary matches 1
+# 倒れている人は選ばない(et_t1 を倒れたことにして、値 0 でも 1 でも et_t0)
+scoreboard players set @a[tag=et_t1] test.status.alive 0
+data modify storage test: debug.rng.enemy_target set value {mode:"value",value:0}
+execute as @e[tag=et_e,limit=1] run function test:battle/target/random_player
+? if entity @a[tag=rp_pick,tag=et_t0]
+data modify storage test: debug.rng.enemy_target set value {mode:"value",value:1}
+execute as @e[tag=et_e,limit=1] run function test:battle/target/random_player
+? if entity @a[tag=rp_pick,tag=et_t0]
+# 敵の通常攻撃は選んだ人に当たる
+scoreboard players set @a[tag=et_t1] test.status.alive 1
+data modify storage test: debug.rng.enemy_target set value {mode:"value",value:1}
+scoreboard players set #c10000 test.temporary 10000
+execute as @a[tag=et_t0] store result score #t0b test.temporary run scoreboard players get @s test.status.hp.hi
+scoreboard players operation #t0b test.temporary *= #c10000 test.temporary
+execute as @a[tag=et_t0] run scoreboard players operation #t0b test.temporary += @s test.status.hp.lo
+execute as @a[tag=et_t1] store result score #t1b test.temporary run scoreboard players get @s test.status.hp.hi
+scoreboard players operation #t1b test.temporary *= #c10000 test.temporary
+execute as @a[tag=et_t1] run scoreboard players operation #t1b test.temporary += @s test.status.hp.lo
+execute as @e[tag=et_e,limit=1] at @s run function test:battle/action/attack
+execute as @a[tag=et_t0] store result score #t0a test.temporary run scoreboard players get @s test.status.hp.hi
+scoreboard players operation #t0a test.temporary *= #c10000 test.temporary
+execute as @a[tag=et_t0] run scoreboard players operation #t0a test.temporary += @s test.status.hp.lo
+execute as @a[tag=et_t1] store result score #t1a test.temporary run scoreboard players get @s test.status.hp.hi
+scoreboard players operation #t1a test.temporary *= #c10000 test.temporary
+execute as @a[tag=et_t1] run scoreboard players operation #t1a test.temporary += @s test.status.hp.lo
+? if score #t0a test.temporary = #t0b test.temporary
+? if score #t1a test.temporary < #t1b test.temporary
+data remove storage test: debug.rng.enemy_target

@@ -1,0 +1,36 @@
+# Resource-pack icons are stored as the private-use characters (U+E0xx), also from macro lines
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+function test:item/pickaxe/build {id:"novice_pickaxe"}
+data get storage test: loot.item.components."minecraft:lore"
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: loot.item.components."minecraft:lore"[0][0]
+? if data storage test: tcase{x:{text:"\uE076 ランク "}}
+function test:item/consumable/build {id:"power_dust"}
+data get storage test: loot.item.components."minecraft:lore"
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"\uE078 "}]
+function test:item/consumable/build {id:"healing_potion"}
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"\uE077 "}]
+? if data storage test: asset.buff.types[{id:"poison"}].icon{text:" \uE050"}
+? if data storage test: loot.table.element_display[{elem:"fire",icon:"\uE021"}]
+? if data storage test: loot.table.stat_display[{type:"atk_add",icon:"\uE000"}]
+? if data storage test: asset.magic.effects[{id:"heal",icon:"\uE077",kind:"effect",desc:"HPを回復する"}]
+? if data storage test: asset.magic.types[{id:"aoe",icon:"\uE096",kind:"form"}]
+# a chained magic's flow line has the element icons, with arrows around the link
+data modify storage test: magic_table.build set value ["projectile","fire","on_land","aoe","water"]
+function test:magic/table/calc
+data modify storage test: ui_work.dlg.body set value []
+function test:magic/table/preview
+data get storage test: ui_work.dlg.body[0].item.components."minecraft:lore"
+? if data storage test: ui_work.dlg.body[0].item.components."minecraft:lore"[][{text:"\uE095"}]
+? if data storage test: ui_work.dlg.body[0].item.components."minecraft:lore"[][{text:"\uE09A"}]
+? if data storage test: ui_work.dlg.body[0].item.components."minecraft:lore"[][{text:"\uE022"}]
+# research list: the knowledge line starts with the knowledge icon
+PLAYER P
+WAIT 1
+execute as @a[tag=P,limit=1] at @s run function test:research/ui/list
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from storage test: ui_work.dlg.body[0].contents.extra[0]
+? if data storage test: tcase{x:{text:"\uE085 "}}

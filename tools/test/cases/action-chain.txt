@@ -1,0 +1,87 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER chain_a
+execute as @a[tag=chain_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=chain_a,limit=1]
+teleport @a[tag=chain_a,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=chain_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=chain_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=chain_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=chain_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=chain_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=chain_a,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=chain_a,limit=1] test.status.base.effect_damage 10000
+PLAYER chain_b
+execute as @a[tag=chain_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=chain_b,limit=1]
+teleport @a[tag=chain_b,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=chain_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=chain_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=chain_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=chain_b,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=chain_b,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=chain_b,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=chain_b,limit=1] test.status.base.effect_damage 10000
+data modify storage test: magic.player set value {"uid":801,"cast":1,"place":{"life":30},"chain":[{"link":"periodic","link_behavior":"projectile_source","link_params":{"interval":1,"count":3},"stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}],"data":{"action":{"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}}}
+data modify storage test: chain_work.peek set value {"link":"periodic","link_behavior":"projectile_source","link_params":{"interval":1,"count":3},"stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}
+execute as @a[tag=chain_a,limit=1] positioned 20.0 60.0 0.0 run function test:magic/place/put
+? if data entity @e[tag=magic_device,limit=1] data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+data modify storage test: magic.player set value {"data":{"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":2222}}}}}
+data modify storage test: chain_work.action set value {"kind":"weapon","damage":{"physics":{"hi":0,"lo":3333}}}
+execute as @e[tag=magic_device,limit=1] at @s run function test:magic/chain/next
+? if data storage test: magic.player.data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+? if data entity @e[tag=projectile,limit=1] data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+? if score @e[tag=projectile,limit=1] test.physics_damage.hi matches 0 if score @e[tag=projectile,limit=1] test.physics_damage.lo matches 777
+? if score @a[tag=chain_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=chain_a,limit=1] test.status.mp.lo matches 1000
+execute as @e[tag=projectile] run function test:magic/root/kill
+execute as @e[tag=magic_device] run function test:magic/root/kill
+data modify storage test: magic.player set value {"uid":801,"cast":1,"place":{"life":30},"chain":[{"link":"periodic","link_behavior":"projectile_source","link_params":{"interval":1,"count":3},"stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}],"data":{"action":{"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}}}
+data modify storage test: chain_work.peek set value {"link":"periodic","link_behavior":"projectile_source","link_params":{"interval":1,"count":3},"stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}
+execute as @a[tag=chain_a,limit=1] positioned 20.0 60.0 0.0 run function test:magic/periodic/self_spawn
+? if data entity @e[tag=magic_emitter,limit=1] data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+data modify storage test: magic.player set value {"data":{"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":2222}}}}}
+data modify storage test: chain_work.action set value {"kind":"weapon","damage":{"physics":{"hi":0,"lo":3333}}}
+execute as @e[tag=magic_emitter,limit=1] at @s run function test:magic/chain/next
+? if data storage test: magic.player.data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+? if data entity @e[tag=projectile,limit=1] data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+? if score @e[tag=projectile,limit=1] test.physics_damage.hi matches 0 if score @e[tag=projectile,limit=1] test.physics_damage.lo matches 777
+? if score @a[tag=chain_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=chain_a,limit=1] test.status.mp.lo matches 1000
+execute as @e[tag=projectile] run function test:magic/root/kill
+execute as @e[tag=magic_emitter] run function test:magic/root/kill
+data modify storage test: magic.player set value {"uid":802,"cast":1,"place":{"life":30},"chain":[{"link":"periodic","link_behavior":"projectile_source","link_params":{"interval":1,"count":3},"stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}],"data":{}}
+execute as @a[tag=chain_a,limit=1] positioned 20.0 60.0 0.0 run function test:magic/place/put
+? unless data entity @e[tag=magic_device,limit=1] data.action
+data modify storage test: chain_work.action set value {"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}
+execute as @e[tag=magic_device,limit=1] at @s run function test:magic/chain/next
+? unless data storage test: chain_work.action
+? unless data storage test: magic.player.data.action
+? unless data entity @e[tag=projectile,limit=1] data.action
+? if score @e[tag=projectile,limit=1] test.fire_damage.hi matches 0 if score @e[tag=projectile,limit=1] test.fire_damage.lo matches 1000
+execute as @e[tag=projectile] run function test:magic/root/kill
+execute as @e[tag=magic_device] run function test:magic/root/kill
+data modify storage test: magic.player set value {"uid":803,"cast":1,"chain":[{"link":"periodic","link_behavior":"projectile_source","link_params":{"interval":1,"count":3},"stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}],"data":{"action":{"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}}}
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=chain_a,limit=1] run function test:magic/beam/link/frame
+? if data storage test: link_work.meta.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+data remove storage test: magic.player.data.action
+execute as @a[tag=chain_b,limit=1] run function test:magic/beam/link/frame
+? unless data storage test: link_work.meta.action
+data modify storage test: beam_event_work set value {"owner":0,"dimension":"minecraft:overworld","x":20,"y":60,"z":0,"yaw":0,"pitch":0,"uid":804,"cast":1,"chain":[{"link":"on_land","stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}],"action":{"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}}
+execute store result storage test: beam_event_work.owner int 1 run scoreboard players get @a[tag=chain_a,limit=1] OhMyDatID
+data modify storage test: chain_work.action set value {"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}
+function test:magic/beam/link/dispatch with storage test: beam_event_work
+? if data entity @e[tag=projectile,limit=1] data.action{kind:"weapon",damage:{physics:{hi:0,lo:777},fire:{hi:0,lo:111}},combat:{crit_damage:150,def_pene:12},weapon:{original:1}}
+? if score @e[tag=projectile,limit=1] test.physics_damage.hi matches 0 if score @e[tag=projectile,limit=1] test.physics_damage.lo matches 777
+? positioned 20.0 60.0 0.0 if entity @e[tag=projectile,distance=..0.02]
+execute as @e[tag=projectile] run function test:magic/root/kill
+data modify storage test: beam_event_work set value {"owner":0,"dimension":"minecraft:overworld","x":30,"y":60,"z":0,"yaw":0,"pitch":0,"uid":804,"cast":1,"chain":[{"link":"on_land","stage":{"types":["projectile"],"type_flags":{"projectile":1b},"effect":["fire"],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{"magic":{"fire":{"base":1000}},"action":{"kind":"weapon","damage":{"physics":{"hi":0,"lo":9999}}}}}}]}
+execute store result storage test: beam_event_work.owner int 1 run scoreboard players get @a[tag=chain_b,limit=1] OhMyDatID
+data modify storage test: chain_work.action set value {"kind":"weapon","damage":{"fire":{"hi":0,"lo":111},"water":{"hi":0,"lo":0},"wood":{"hi":0,"lo":0},"metal":{"hi":0,"lo":0},"earth":{"hi":0,"lo":0},"physics":{"hi":0,"lo":777}},"combat":{"crit_rate":10000,"crit_damage":150,"def_pene":12,"resist_pene":{"fire":1,"water":2,"wood":3,"metal":4,"earth":5,"physics":6}},"weapon":{"original":1,"test":{"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}}
+function test:magic/beam/link/dispatch with storage test: beam_event_work
+? unless data storage test: chain_work.action
+? unless data entity @e[tag=projectile,limit=1] data.action
+? if score @e[tag=projectile,limit=1] test.fire_damage.hi matches 0 if score @e[tag=projectile,limit=1] test.fire_damage.lo matches 1000
+? positioned 30.0 60.0 0.0 if entity @e[tag=projectile,distance=..0.02]
+execute as @e[tag=projectile] run function test:magic/root/kill
+? if score @a[tag=chain_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=chain_a,limit=1] test.status.mp.lo matches 1000
+? if score @a[tag=chain_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=chain_b,limit=1] test.status.mp.lo matches 1000

@@ -1,0 +1,34 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 100.0 0.5 {Tags:["cr_t"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=cr_t] test.status.base.atk.hi 1
+scoreboard players set @e[tag=cr_t] test.status.base.atk.lo 0
+scoreboard players set @e[tag=cr_t] test.status.base.hp_max.hi 10000
+scoreboard players set @e[tag=cr_t] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=cr_t] test.status.hp.hi 0
+scoreboard players set @e[tag=cr_t] test.status.hp.lo 1000
+execute as @e[tag=cr_t] run function test:status/hp/sync
+scoreboard players set @e[tag=cr_t] test.def.coefficient 1000
+scoreboard players set @e[tag=cr_t] test.def.debuff 0
+scoreboard players set @e[tag=cr_t] test.fire_resist 0
+scoreboard players set @e[tag=cr_t] test.fire_resist.debuff 0
+scoreboard players set @e[tag=cr_t] test.fire_damage_inc.bonus 100
+data modify storage test: asset.buff.types append value {id:"cr_formula",duration:20,max_stacks:1,stack_lifetime:"independent",effects:[{kind:"stat",stat:"atk",mode:"add",terms:[{stat:"atk",percent:1000}],flat:0,sign:1,reference_flat:0b}]}
+execute as @e[tag=cr_t,limit=1] run function test:buff/apply {id:"cr_formula",stacks:1}
+? if score @e[tag=cr_t,limit=1] test.status.atk.hi matches 1 if score @e[tag=cr_t,limit=1] test.status.atk.lo matches 1000
+? if data storage test: buff_runtime.result{error:"missing_reference"}
+data modify storage test: asset.buff.types append value {id:"cr_heal",duration:20,max_stacks:1,stack_lifetime:"independent",effects:[{kind:"heal",resource:"hp",event:"apply",terms:[],flat:250}]}
+execute as @e[tag=cr_t,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff set value [{id:"cr_heal",stacks:1,remaining:10,elapsed:5}]
+execute as @e[tag=cr_t,limit=1] run function test:buff/migrate
+? if score @e[tag=cr_t,limit=1] test.status.hp.hi matches 0 if score @e[tag=cr_t,limit=1] test.status.hp.lo matches 1000
+? if score @e[tag=cr_t,limit=1] test.status.hp.hi matches 0 if score @e[tag=cr_t,limit=1] test.status.hp.lo matches 1250
+execute as @e[tag=cr_t,limit=1] run function test:buff/clear {reason:"reset"}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state set value {version:2,next_seq:1,ledger:[]}
+data modify storage test: asset.buff.types append value {id:"cr_large",duration:20,max_stacks:1,stack_lifetime:"independent",effects:[{kind:"damage",resource:"hp",type:"fire",event:"apply",terms:[],flat:30000000}]}
+scoreboard players set @e[tag=cr_t] test.status.hp.hi 10000
+scoreboard players set @e[tag=cr_t] test.status.hp.lo 0
+execute as @e[tag=cr_t] run function test:status/hp/sync
+execute as @e[tag=cr_t,limit=1] run function test:buff/apply {id:"cr_large",stacks:1}
+? if score @e[tag=cr_t,limit=1] test.status.hp.hi matches 7000 if score @e[tag=cr_t,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=cr_t,limit=1] test.status.hp.hi matches 0 if score @e[tag=cr_t,limit=1] test.status.hp.lo matches 0

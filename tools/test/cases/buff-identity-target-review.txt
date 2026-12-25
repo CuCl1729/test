@@ -1,0 +1,666 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 110.0 0.5 {Tags:["uid_target_caller"],Marker:1b,NoGravity:1b}
+summon armor_stand 1.5 110.0 0.5 {Tags:["uid_target_original"],Marker:1b,NoGravity:1b}
+execute as @e[tag=uid_target_caller,limit=1] run function #oh_my_dat:please
+data modify storage test: asset.buff.types append value {id:"uid_target",duration:20,max_stacks:1,params:{},effects:[{kind:"function",event:"apply",path:"probe:identity_review/target",tag:0b}]}
+scoreboard players set #uid_target_calls test.buff.work 0
+scoreboard players set #uid_wrong_target test.buff.work 0
+execute as @e[tag=uid_target_caller,limit=1] run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"uid_target",count:1}
+execute as @e[tag=uid_target_original,limit=1] run function test:buff/events/submit
+scoreboard players operation #uid_victim_id test.buff.work = @e[tag=uid_target_original,limit=1] OhMyDatID
+scoreboard players reset @e[tag=uid_target_original]
+kill @e[tag=uid_target_original]
+scoreboard players set #uid_target_reuse test.buff.work 0
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run summon armor_stand 2.5 110.0 0.5 {Tags:["uid_target_new"],Marker:1b,NoGravity:1b}
+execute unless score #uid_target_reuse test.buff.work matches 1 as @e[tag=uid_target_new,limit=1] run function #oh_my_dat:please
+execute unless score #uid_target_reuse test.buff.work matches 1 if score @e[tag=uid_target_new,limit=1] OhMyDatID = #uid_victim_id test.buff.work run scoreboard players set #uid_target_reuse test.buff.work 1
+execute unless score #uid_target_reuse test.buff.work matches 1 run scoreboard players reset @e[tag=uid_target_new]
+execute unless score #uid_target_reuse test.buff.work matches 1 run kill @e[tag=uid_target_new]
+? if score #uid_target_reuse test.buff.work matches 1
+execute as @e[tag=uid_target_caller,limit=1] run function test:buff/events/end
+TRACE scoreboard players get #uid_wrong_target test.buff.work
+? if score #uid_target_calls test.buff.work matches 0
+? if score #uid_wrong_target test.buff.work matches 0
+? unless data storage test: buff_queue.jobs[0]
+scoreboard players reset @e[tag=uid_target_new]
+kill @e[tag=uid_target_new]
+scoreboard players reset @e[tag=uid_target_caller]
+kill @e[tag=uid_target_caller]
+data remove storage test: asset.buff.types[{id:"uid_target"}]

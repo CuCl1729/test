@@ -1,0 +1,60 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER tree_player
+PLAYER other_tree_player
+execute as @a run function test:init/player
+teleport @a[tag=tree_player] 0.0 100.0 0.0
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job set value {unlocked:{},data:{warrior:{level:10,skill_point:10,skills:{}},paladin:{level:10,skill_point:10,skills:{}}},skill_order:[]}
+execute as @a[tag=tree_player] run function test:job/advancement/sync
+VISIBILITY tree_player test:job_tree/warrior/root
+? if data storage probe:visibility {"test:job_tree/warrior/root":1b,"done/test:job_tree/warrior/root":0b,"test:job_tree/warrior/skills/endurance":1b,"done/test:job_tree/warrior/skills/endurance":0b}
+advancement grant @a[tag=tree_player] only test:job_tree/warrior/skills/cleave
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:10,skills:{}}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.cleave
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.warrior
+execute as @a[tag=tree_player] run function test:job/advancement/sync
+? unless entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/cleave=true}]
+execute as @a[tag=tree_player] run function test:job/unlock {id:"warrior"}
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/root=true}]
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior merge value {level:10,skill_point:10}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.paladin set value 1b
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills.vigor set value 1b
+execute as @a[tag=tree_player] run function test:job/skill/unlock {job:"warrior",node:"might"}
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/might=true,test:job_tree/paladin/skills/vigor=true}]
+execute as @a[tag=tree_player] run function test:job/skill/unlock {job:"warrior",node:"cleave"}
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/cleave=true}]
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:8,skills:{might:1b,cleave:1b}}
+execute as @a[tag=other_tree_player] run function test:job/advancement/sync
+? unless entity @a[tag=other_tree_player,advancements={test:job_tree/warrior/root=true}]
+? unless entity @a[tag=other_tree_player,advancements={test:job_tree/warrior/skills/might=true}]
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/might=true}]
+summon armor_stand 1.0 100.0 0.0 {Tags:["station","tree_station"],NoGravity:1b,Marker:1b}
+data modify storage test: tree_reset set value {job:"warrior"}
+data modify storage test: tree_reset.station set from entity @e[tag=tree_station,limit=1] UUID
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+execute as @a[tag=tree_player] at @s run function test:job/reset/run with storage test: tree_reset
+? unless entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/might=true}]
+? unless entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/cleave=true}]
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/root=true,test:job_tree/paladin/skills/vigor=true}]
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{level:10,skill_point:9,skills:{}}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.might
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.endurance set value 1b
+execute as @a[tag=tree_player] run function test:init/player
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/endurance=true}]
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.endurance
+function test:load
+? unless entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/endurance=true}]
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.endurance set value 1b
+scoreboard players set @a[tag=tree_player] test.leave_game 1
+function test:tick
+? if entity @a[tag=tree_player,advancements={test:job_tree/warrior/skills/endurance=true}]
+? unless score @a[tag=tree_player,limit=1] test.leave_game matches 1..
+execute as @a[tag=tree_player] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:9}
+? if entity @a[tag=tree_player,advancements={test:job_tree/paladin/skills/vigor=true}]

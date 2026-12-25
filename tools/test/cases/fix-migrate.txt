@@ -1,0 +1,44 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+# 移行で付与時イベント(付与時回復)が出ない
+summon armor_stand 0.5 100.0 0.5 {Tags:["fm_h"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=fm_h] test.status.base.hp_max.hi 10
+scoreboard players set @e[tag=fm_h] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=fm_h] test.status.hp.hi 0
+scoreboard players set @e[tag=fm_h] test.status.hp.lo 1000
+execute as @e[tag=fm_h] run function test:status/hp/sync
+data modify storage test: asset.buff.types append value {id:"fm_heal",duration:20,max_stacks:1,stack_lifetime:"independent",effects:[{kind:"heal",resource:"hp",event:"apply",terms:[],flat:250}]}
+execute as @e[tag=fm_h,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff set value [{id:"fm_heal",stacks:1,remaining:10,elapsed:5}]
+execute as @e[tag=fm_h,limit=1] run function test:buff/migrate
+? if score @e[tag=fm_h,limit=1] test.status.hp.hi matches 0 if score @e[tag=fm_h,limit=1] test.status.hp.lo matches 1000
+execute as @e[tag=fm_h,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"fm_heal"}].units[{remaining:10,elapsed:5}]
+# 次の発動まで1秒だった毒は、移行後の1秒目に発動する
+summon armor_stand 3.5 100.0 0.5 {Tags:["fm_p"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=fm_p] test.status.hp.hi 0
+scoreboard players set @e[tag=fm_p] test.status.hp.lo 1000
+execute as @e[tag=fm_p] run function test:status/hp/sync
+scoreboard players set @e[tag=fm_p] test.status.base.hp_max.hi 0
+scoreboard players set @e[tag=fm_p] test.status.base.hp_max.lo 1000
+execute as @e[tag=fm_p,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff set value [{id:"poison",stacks:1,remaining:26,elapsed:4,next_interval:5}]
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=fm_p,limit=1] at @s run function test:buff/step
+? if score @e[tag=fm_p,limit=1] test.status.hp.hi matches 0 if score @e[tag=fm_p,limit=1] test.status.hp.lo matches 900
+# 次は5秒後(経過10秒)。その前には発動しない
+scoreboard players set #buff_step test.buff.work 4
+execute as @e[tag=fm_p,limit=1] at @s run function test:buff/step
+? if score @e[tag=fm_p,limit=1] test.status.hp.hi matches 0 if score @e[tag=fm_p,limit=1] test.status.hp.lo matches 900
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=fm_p,limit=1] at @s run function test:buff/step
+? if score @e[tag=fm_p,limit=1] test.status.hp.hi matches 0 if score @e[tag=fm_p,limit=1] test.status.hp.lo matches 800
+# 残り時間は古い remaining どおり(26秒): ここまで6秒、あと20秒で切れる
+scoreboard players set #buff_step test.buff.work 19
+execute as @e[tag=fm_p,limit=1] at @s run function test:buff/step
+? if entity @e[tag=fm_p,tag=buffed,limit=1]
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=fm_p,limit=1] at @s run function test:buff/step
+? unless entity @e[tag=fm_p,tag=buffed,limit=1]
+kill @e[tag=fm_h]
+kill @e[tag=fm_p]

@@ -1,0 +1,12 @@
+summon armor_stand 3.5 100.0 0.5 {Tags:["cr_old_poison"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=cr_old_poison] test.status.hp.hi 0
+scoreboard players set @e[tag=cr_old_poison] test.status.hp.lo 1000
+execute as @e[tag=cr_old_poison] run function test:status/hp/sync
+scoreboard players set @e[tag=cr_old_poison] test.status.base.hp_max.hi 0
+scoreboard players set @e[tag=cr_old_poison] test.status.base.hp_max.lo 1000
+execute as @e[tag=cr_old_poison,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff set value [{id:"poison",stacks:1,remaining:26,elapsed:4,next_interval:5}]
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=cr_old_poison,limit=1] at @s run function test:buff/step
+? if score @e[tag=cr_old_poison,limit=1] test.status.hp.hi matches 0 if score @e[tag=cr_old_poison,limit=1] test.status.hp.lo matches 900
+? if score @e[tag=cr_old_poison,limit=1] test.status.hp.hi matches 0 if score @e[tag=cr_old_poison,limit=1] test.status.hp.lo matches 1000

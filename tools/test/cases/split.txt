@@ -1,0 +1,160 @@
+# 分裂弾: 敵や壁で multi_shot+1 に分かれる。子は当たった敵に当たらず、もう分かれず、射程は半分、つなぎのuidを引き継ぐ
+forceload add -16 -16 64 48
+WAIT 5
+PLAYER sp
+execute as @a[tag=sp,limit=1] run function test:init/player
+gamemode spectator @a[tag=sp,limit=1]
+teleport @a[tag=sp,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=sp,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=sp,limit=1] test.status.hp.lo 0
+execute as @a[tag=sp,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=sp,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=sp,limit=1] test.status.crit_rate 0
+scoreboard players set @a[tag=sp,limit=1] test.def.pene 0
+scoreboard players set @a[tag=sp,limit=1] test.fire_resist.pene 0
+scoreboard players set @a[tag=sp,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=sp,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=sp,limit=1] test.job.split 1
+execute positioned 20 100 10 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!sp_indexed,sort=nearest,limit=1,x=20,y=100,z=10] add sp_e
+tag @e[tag=sp_e] add sp_indexed
+data merge entity @e[tag=sp_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=sp_e] test.status.hp.hi 1
+scoreboard players set @e[tag=sp_e] test.status.hp.lo 0
+execute as @e[tag=sp_e] run function test:status/hp/sync
+scoreboard players set @e[tag=sp_e] test.status.def.hi 0
+scoreboard players set @e[tag=sp_e] test.status.def.lo 0
+scoreboard players set @e[tag=sp_e] test.def.coefficient 100
+scoreboard players set @e[tag=sp_e] test.def.debuff 0
+scoreboard players set @e[tag=sp_e] test.fire_resist 0
+scoreboard players set @e[tag=sp_e] test.fire_resist.debuff 0
+scoreboard players set @e[tag=sp_e] test.fire_damage_inc.bonus 100
+execute positioned 26 100 12 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!sp_indexed,sort=nearest,limit=1,x=26,y=100,z=12] add sp_f
+tag @e[tag=sp_f] add sp_indexed
+data merge entity @e[tag=sp_f,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=sp_f] test.status.hp.hi 1
+scoreboard players set @e[tag=sp_f] test.status.hp.lo 0
+execute as @e[tag=sp_f] run function test:status/hp/sync
+scoreboard players set @e[tag=sp_f] test.status.def.hi 0
+scoreboard players set @e[tag=sp_f] test.status.def.lo 0
+scoreboard players set @e[tag=sp_f] test.def.coefficient 100
+scoreboard players set @e[tag=sp_f] test.def.debuff 0
+scoreboard players set @e[tag=sp_f] test.fire_resist 0
+scoreboard players set @e[tag=sp_f] test.fire_resist.debuff 0
+scoreboard players set @e[tag=sp_f] test.fire_damage_inc.bonus 100
+# A: a shot hits E and splits in two, fanned ±30° around its flight
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}},uid:77}
+execute as @a[tag=sp,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=sp,limit=1] positioned 20.0 101.0 7.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add sp_a
+? if score @e[tag=sp_a,limit=1] test.magic_uid matches 77
+execute as @e[tag=sp_a] at @e[tag=sp_e,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=sp_a] at @s run function test:projectile/move
+? if score @e[tag=sp_e,limit=1] test.status.hp.hi matches 0 if score @e[tag=sp_e,limit=1] test.status.hp.lo matches 9000
+? if entity @e[tag=sp_a,tag=kill]
+execute store result score #n test.temporary if entity @e[tag=split_child]
+? if score #n test.temporary matches 2
+tag @e[tag=split_child] add sp_a_child
+execute store result score #n test.temporary if entity @e[tag=sp_a_child,scores={test.range=50,test.time=0,test.magic_uid=77}]
+? if score #n test.temporary matches 2
+scoreboard players set #c360 test.temporary 360000
+execute store result score #p test.temporary run data get entity @e[tag=sp_a,limit=1] Rotation[0] 1000
+execute as @e[tag=sp_a_child] store result score @s test.temporary run data get entity @s Rotation[0] 1000
+execute as @e[tag=sp_a_child] run scoreboard players operation @s test.temporary -= #p test.temporary
+execute as @e[tag=sp_a_child] run scoreboard players add @s test.temporary 720000
+execute as @e[tag=sp_a_child] run scoreboard players operation @s test.temporary %= #c360 test.temporary
+? if entity @e[tag=sp_a_child,scores={test.temporary=29900..30100}]
+? if entity @e[tag=sp_a_child,scores={test.temporary=329900..330100}]
+? if data entity @e[tag=sp_a_child,limit=1] data{uid:77}
+? if score @e[tag=sp_a_child,limit=1] test.magic.skip = @e[tag=sp_e,limit=1] test.magic.eid
+# the children sit inside E but don't hit it, and don't split again
+execute as @e[tag=sp_a_child] at @s run function test:projectile/move
+? if score @e[tag=sp_e,limit=1] test.status.hp.lo matches 9000
+execute store result score #n test.temporary if entity @e[tag=split_child]
+? if score #n test.temporary matches 2
+# a child that reaches F hits it, and does not split
+execute as @e[tag=sp_a_child,limit=1] at @e[tag=sp_f,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=sp_a_child] at @s run function test:projectile/move
+? if score @e[tag=sp_f,limit=1] test.status.hp.lo matches 9000
+execute store result score #n test.temporary if entity @e[tag=split_child]
+? if score #n test.temporary matches 2
+kill @e[tag=projectile]
+# B: without the unique skill nothing splits
+scoreboard players set @a[tag=sp,limit=1] test.job.split 0
+scoreboard players set @e[tag=sp_e] test.status.hp.lo 0
+scoreboard players set @e[tag=sp_e] test.status.hp.hi 1
+execute as @e[tag=sp_e] run function test:status/hp/sync
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=sp,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=sp,limit=1] positioned 20.0 101.0 7.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add sp_b
+execute as @e[tag=sp_b] at @e[tag=sp_e,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=sp_b] at @s run function test:projectile/move
+? if score @e[tag=sp_e,limit=1] test.status.hp.lo matches 9000
+? unless entity @e[tag=split_child]
+kill @e[tag=projectile]
+# C: homing children turn to another enemy, never the one that was hit
+scoreboard players set @a[tag=sp,limit=1] test.job.split 1
+summon armor_stand 20 100 7 {Tags:["sp_craft"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["projectile","homing","fire"]
+function test:magic/table/calc
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=sp,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=sp,limit=1] positioned 20.0 101.0 7.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add sp_c
+execute as @e[tag=sp_c] at @e[tag=sp_e,limit=1] run teleport @s ~ ~1 ~
+execute as @e[tag=sp_c] at @s run function test:projectile/move
+execute store result score #n test.temporary if entity @e[tag=split_child]
+? if score #n test.temporary matches 2
+? if data entity @e[tag=split_child,limit=1] data.homing
+execute as @e[tag=split_child] if score @s test.homing.target = @e[tag=sp_e,limit=1] test.magic.eid run tag @s add sp_bad
+? unless entity @e[tag=sp_bad]
+execute as @e[tag=split_child] if score @s test.homing.target = @e[tag=sp_f,limit=1] test.magic.eid run tag @s add sp_good
+execute store result score #n test.temporary if entity @e[tag=sp_good]
+? if score #n test.temporary matches 2
+kill @e[tag=projectile]
+# D: a shot that runs into a wall splits back the way it came
+fill 40 99 14 44 104 14 minecraft:stone
+teleport @a[tag=sp,limit=1] 42.0 100.0 6.0 0 0
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],speed:100,range:100,gravity:0},data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=sp,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=sp,limit=1] positioned 42.0 101.0 9.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add sp_d
+execute as @e[tag=sp_d] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=sp_d,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=sp_d,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=sp_d,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=sp_d,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=sp_d,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=sp_d,tag=!kill] at @s run function test:projectile/move
+? if entity @e[tag=sp_d,tag=kill]
+execute store result score #n test.temporary if entity @e[tag=split_child]
+? if score #n test.temporary matches 2
+scoreboard players set #c360 test.temporary 360000
+execute store result score #p test.temporary run data get entity @e[tag=sp_d,limit=1] Rotation[0] 1000
+execute as @e[tag=split_child] store result score @s test.temporary run data get entity @s Rotation[0] 1000
+execute as @e[tag=split_child] run scoreboard players operation @s test.temporary -= #p test.temporary
+execute as @e[tag=split_child] run scoreboard players add @s test.temporary 720000
+execute as @e[tag=split_child] run scoreboard players operation @s test.temporary %= #c360 test.temporary
+? if entity @e[tag=split_child,scores={test.temporary=149900..150100}]
+? if entity @e[tag=split_child,scores={test.temporary=209900..210100}]
+# the wall's children fly back out and stay alive (they never split again)
+execute as @e[tag=split_child,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=split_child,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=split_child,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=split_child,tag=!kill] at @s run function test:projectile/move
+? unless entity @e[tag=split_child,tag=kill]
+execute store result score #n test.temporary positioned 0 0 -50 if entity @e[tag=split_child,dx=100,dy=200,dz=62.5]
+? if score #n test.temporary matches 2
+execute store result score #n test.temporary if entity @e[tag=projectile,tag=!kill]
+? if score #n test.temporary matches 2

@@ -1,0 +1,575 @@
+# 魔法の全要素: 形(自己・投射・範囲・投射+範囲)ごとに、できる魔法の中身と説明文を丸ごと控える(前後の比較用)
+setblock 0 50 0 barrel
+data modify storage test: probe set value {}
+data modify storage test: magic_table.build set value ["self","fire","fire"]
+function test:magic/table/calc
+data modify storage test: probe.self_fire.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_fire.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","fire","fire"]
+function test:magic/table/calc
+data modify storage test: probe.proj_fire.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_fire.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","fire","fire"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_fire.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_fire.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","fire","fire"]
+function test:magic/table/calc
+data modify storage test: probe.burst_fire.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_fire.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","water","water"]
+function test:magic/table/calc
+data modify storage test: probe.self_water.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_water.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","water","water"]
+function test:magic/table/calc
+data modify storage test: probe.proj_water.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_water.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","water","water"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_water.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_water.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","water","water"]
+function test:magic/table/calc
+data modify storage test: probe.burst_water.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_water.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","wood","wood"]
+function test:magic/table/calc
+data modify storage test: probe.self_wood.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_wood.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","wood","wood"]
+function test:magic/table/calc
+data modify storage test: probe.proj_wood.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_wood.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","wood","wood"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_wood.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_wood.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","wood","wood"]
+function test:magic/table/calc
+data modify storage test: probe.burst_wood.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_wood.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","metal","metal"]
+function test:magic/table/calc
+data modify storage test: probe.self_metal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_metal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","metal","metal"]
+function test:magic/table/calc
+data modify storage test: probe.proj_metal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_metal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","metal","metal"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_metal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_metal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","metal","metal"]
+function test:magic/table/calc
+data modify storage test: probe.burst_metal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_metal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","earth","earth"]
+function test:magic/table/calc
+data modify storage test: probe.self_earth.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_earth.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","earth","earth"]
+function test:magic/table/calc
+data modify storage test: probe.proj_earth.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_earth.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","earth","earth"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_earth.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_earth.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","earth","earth"]
+function test:magic/table/calc
+data modify storage test: probe.burst_earth.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_earth.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","atk","atk"]
+function test:magic/table/calc
+data modify storage test: probe.self_atk.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_atk.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","atk","atk"]
+function test:magic/table/calc
+data modify storage test: probe.proj_atk.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_atk.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","atk","atk"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_atk.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_atk.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","atk","atk"]
+function test:magic/table/calc
+data modify storage test: probe.burst_atk.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_atk.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","atk_hp","atk_hp"]
+function test:magic/table/calc
+data modify storage test: probe.self_atk_hp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_atk_hp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","atk_hp","atk_hp"]
+function test:magic/table/calc
+data modify storage test: probe.proj_atk_hp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_atk_hp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","atk_hp","atk_hp"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_atk_hp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_atk_hp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","atk_hp","atk_hp"]
+function test:magic/table/calc
+data modify storage test: probe.burst_atk_hp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_atk_hp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","atk_mp","atk_mp"]
+function test:magic/table/calc
+data modify storage test: probe.self_atk_mp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_atk_mp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","atk_mp","atk_mp"]
+function test:magic/table/calc
+data modify storage test: probe.proj_atk_mp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_atk_mp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","atk_mp","atk_mp"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_atk_mp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_atk_mp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","atk_mp","atk_mp"]
+function test:magic/table/calc
+data modify storage test: probe.burst_atk_mp.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_atk_mp.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","atk_def","atk_def"]
+function test:magic/table/calc
+data modify storage test: probe.self_atk_def.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_atk_def.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","atk_def","atk_def"]
+function test:magic/table/calc
+data modify storage test: probe.proj_atk_def.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_atk_def.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","atk_def","atk_def"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_atk_def.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_atk_def.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","atk_def","atk_def"]
+function test:magic/table/calc
+data modify storage test: probe.burst_atk_def.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_atk_def.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","gravity","gravity"]
+function test:magic/table/calc
+data modify storage test: probe.self_gravity.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_gravity.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","gravity","gravity"]
+function test:magic/table/calc
+data modify storage test: probe.proj_gravity.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_gravity.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","gravity","gravity"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_gravity.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_gravity.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","gravity","gravity"]
+function test:magic/table/calc
+data modify storage test: probe.burst_gravity.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_gravity.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","heal","heal"]
+function test:magic/table/calc
+data modify storage test: probe.self_heal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_heal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","heal","heal"]
+function test:magic/table/calc
+data modify storage test: probe.proj_heal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_heal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","heal","heal"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_heal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_heal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","heal","heal"]
+function test:magic/table/calc
+data modify storage test: probe.burst_heal.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_heal.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","arc","arc"]
+function test:magic/table/calc
+data modify storage test: probe.self_arc.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_arc.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","arc","arc"]
+function test:magic/table/calc
+data modify storage test: probe.proj_arc.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_arc.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","arc","arc"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_arc.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_arc.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","arc","arc"]
+function test:magic/table/calc
+data modify storage test: probe.burst_arc.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_arc.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","shield","shield"]
+function test:magic/table/calc
+data modify storage test: probe.self_shield.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_shield.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","shield","shield"]
+function test:magic/table/calc
+data modify storage test: probe.proj_shield.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_shield.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","shield","shield"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_shield.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_shield.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","shield","shield"]
+function test:magic/table/calc
+data modify storage test: probe.burst_shield.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_shield.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","revive","revive"]
+function test:magic/table/calc
+data modify storage test: probe.self_revive.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_revive.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","revive","revive"]
+function test:magic/table/calc
+data modify storage test: probe.proj_revive.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_revive.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","revive","revive"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_revive.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_revive.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","revive","revive"]
+function test:magic/table/calc
+data modify storage test: probe.burst_revive.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_revive.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","blast","blast"]
+function test:magic/table/calc
+data modify storage test: probe.self_blast.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_blast.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","blast","blast"]
+function test:magic/table/calc
+data modify storage test: probe.proj_blast.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_blast.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","blast","blast"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_blast.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_blast.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","blast","blast"]
+function test:magic/table/calc
+data modify storage test: probe.burst_blast.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_blast.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","range","range"]
+function test:magic/table/calc
+data modify storage test: probe.self_range.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_range.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","range","range"]
+function test:magic/table/calc
+data modify storage test: probe.proj_range.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_range.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","range","range"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_range.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_range.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","range","range"]
+function test:magic/table/calc
+data modify storage test: probe.burst_range.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_range.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","atk_up","atk_up"]
+function test:magic/table/calc
+data modify storage test: probe.self_atk_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_atk_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","atk_up","atk_up"]
+function test:magic/table/calc
+data modify storage test: probe.proj_atk_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_atk_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","atk_up","atk_up"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_atk_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_atk_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","atk_up","atk_up"]
+function test:magic/table/calc
+data modify storage test: probe.burst_atk_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_atk_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","poison","poison"]
+function test:magic/table/calc
+data modify storage test: probe.self_poison.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_poison.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","poison","poison"]
+function test:magic/table/calc
+data modify storage test: probe.proj_poison.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_poison.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","poison","poison"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_poison.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_poison.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","poison","poison"]
+function test:magic/table/calc
+data modify storage test: probe.burst_poison.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_poison.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","speed_up","speed_up"]
+function test:magic/table/calc
+data modify storage test: probe.self_speed_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_speed_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","speed_up","speed_up"]
+function test:magic/table/calc
+data modify storage test: probe.proj_speed_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_speed_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","speed_up","speed_up"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_speed_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_speed_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","speed_up","speed_up"]
+function test:magic/table/calc
+data modify storage test: probe.burst_speed_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_speed_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","jump_up","jump_up"]
+function test:magic/table/calc
+data modify storage test: probe.self_jump_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_jump_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","jump_up","jump_up"]
+function test:magic/table/calc
+data modify storage test: probe.proj_jump_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_jump_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","jump_up","jump_up"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_jump_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_jump_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","jump_up","jump_up"]
+function test:magic/table/calc
+data modify storage test: probe.burst_jump_up.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_jump_up.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","dash","dash"]
+function test:magic/table/calc
+data modify storage test: probe.self_dash.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.self_dash.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","dash","dash"]
+function test:magic/table/calc
+data modify storage test: probe.proj_dash.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.proj_dash.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","dash","dash"]
+function test:magic/table/calc
+data modify storage test: probe.aoe_dash.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.aoe_dash.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","aoe","dash","dash"]
+function test:magic/table/calc
+data modify storage test: probe.burst_dash.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.burst_dash.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","continuous","fire"]
+function test:magic/table/calc
+data modify storage test: probe.c0.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c0.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","continuous","heal","fire"]
+function test:magic/table/calc
+data modify storage test: probe.c1.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c1.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","continuous","heal","shield"]
+function test:magic/table/calc
+data modify storage test: probe.c2.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c2.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","homing","fire","poison"]
+function test:magic/table/calc
+data modify storage test: probe.c3.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c3.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["place","on_touch","aoe","fire"]
+function test:magic/table/calc
+data modify storage test: probe.c4.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c4.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","fire","on_land","aoe","blast","fire"]
+function test:magic/table/calc
+data modify storage test: probe.c5.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c5.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","fire","periodic","projectile","water"]
+function test:magic/table/calc
+data modify storage test: probe.c6.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c6.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["self","dash","on_timer","aoe","fire"]
+function test:magic/table/calc
+data modify storage test: probe.c7.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c7.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["place","on_recast","projectile","arc","earth"]
+function test:magic/table/calc
+data modify storage test: probe.c8.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c8.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["projectile","fire","poison","atk_up"]
+function test:magic/table/calc
+data modify storage test: probe.c9.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c9.view set from storage test: ui_work.dlg.body
+data modify storage test: magic_table.build set value ["aoe","fire","poison","atk_up","heal","shield","range","range"]
+function test:magic/table/calc
+data modify storage test: probe.c10.loot set from storage test: magic.loot
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+data modify storage test: probe.c10.view set from storage test: ui_work.dlg.body
+? if data storage test: probe.proj_fire.loot.status
+? if data storage test: probe.aoe_poison.loot.status.buff[0]

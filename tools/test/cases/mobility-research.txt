@@ -1,0 +1,68 @@
+forceload add -16 -16 48 32
+WAIT 5
+CHUNK minecraft:overworld -16 0
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER dash_spell
+execute as @a[tag=dash_spell,limit=1] at @s run function test:init/player
+scoreboard players set @a[tag=dash_spell,limit=1] test.battle.id 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.hi 10
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.lo 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.hp_max.hi 10
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.magic_efficiency 100
+teleport @a[tag=dash_spell,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_spell,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.burnout 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.magic.press -1000
+scoreboard players set #clock test.time 0
+execute as @a[tag=dash_spell,limit=1] at @s run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known set value {self:1b}
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done
+setblock 0 100 0 barrel
+summon interaction 0.5 100.0 0.5 {Tags:["magic_table_i","dash_crafter"]}
+execute as @a[tag=dash_spell,limit=1] at @s run function test:magic/table/open
+? unless data storage test: ui_work.dlg.actions[{label:{text:"\uE0A7 加速"}}]
+? unless data storage test: ui_work.dlg.actions[{label:{text:"\uE0A8 跳躍"}}]
+? unless data storage test: ui_work.dlg.actions[{label:{text:"\uE0A9 ダッシュ"}}]
+? if data storage test: asset.research.magic_speed_up{cost:1}
+? unless data storage test: asset.research.magic_speed_up.pre[0]
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.skill_point 0
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_speed_up"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{speed_up:1b}
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.skill_point 1
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_speed_up"}
+? if score @a[tag=dash_spell,limit=1] test.status.skill_point matches 0
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{speed_up:1b}
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_speed_up"}
+? if score @a[tag=dash_spell,limit=1] test.status.skill_point matches 0
+? if data storage test: asset.research.magic_jump_up{cost:1}
+? unless data storage test: asset.research.magic_jump_up.pre[0]
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.skill_point 0
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_jump_up"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{jump_up:1b}
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.skill_point 1
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_jump_up"}
+? if score @a[tag=dash_spell,limit=1] test.status.skill_point matches 0
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{jump_up:1b}
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_jump_up"}
+? if score @a[tag=dash_spell,limit=1] test.status.skill_point matches 0
+? if data storage test: asset.research.magic_dash{cost:1}
+? unless data storage test: asset.research.magic_dash.pre[0]
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.skill_point 0
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_dash"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{dash:1b}
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.skill_point 1
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_dash"}
+? if score @a[tag=dash_spell,limit=1] test.status.skill_point matches 0
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{dash:1b}
+execute as @a[tag=dash_spell,limit=1] at @s run function test:research/try {id:"magic_dash"}
+? if score @a[tag=dash_spell,limit=1] test.status.skill_point matches 0
+execute as @a[tag=dash_spell,limit=1] at @s run function test:magic/table/open
+? if data storage test: ui_work.dlg.actions[{label:{text:"\uE0A7 加速"}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"\uE0A8 跳躍"}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"\uE0A9 ダッシュ"}}]

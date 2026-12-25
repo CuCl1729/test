@@ -1,0 +1,124 @@
+execute in test:turn run forceload add -16 -16 48 32
+WAIT 5
+PLAYER group_owner
+execute as @a[tag=group_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=group_owner,limit=1]
+execute in test:turn run teleport @a[tag=group_owner,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=group_owner,limit=1] test.battle.id 0
+scoreboard players set @a[tag=group_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=group_owner,limit=1] test.status.mp.lo 1000
+execute in test:turn positioned 20.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!group_indexed,sort=nearest,limit=1,x=20,y=100,z=0] add group_enemy_a
+tag @e[tag=group_enemy_a] add group_indexed
+data merge entity @e[tag=group_enemy_a,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=group_enemy_a] test.status.hp.hi 1
+scoreboard players set @e[tag=group_enemy_a] test.status.hp.lo 0
+execute as @e[tag=group_enemy_a] run function test:status/hp/sync
+scoreboard players set @e[tag=group_enemy_a] test.status.def.hi 0
+scoreboard players set @e[tag=group_enemy_a] test.status.def.lo 0
+scoreboard players set @e[tag=group_enemy_a] test.def.coefficient 100
+scoreboard players set @e[tag=group_enemy_a] test.def.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.fire_resist 0
+scoreboard players set @e[tag=group_enemy_a] test.fire_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_a] test.water_resist 0
+scoreboard players set @e[tag=group_enemy_a] test.water_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_a] test.wood_resist 0
+scoreboard players set @e[tag=group_enemy_a] test.wood_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_a] test.metal_resist 0
+scoreboard players set @e[tag=group_enemy_a] test.metal_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_a] test.earth_resist 0
+scoreboard players set @e[tag=group_enemy_a] test.earth_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_a] test.physics_resist 0
+scoreboard players set @e[tag=group_enemy_a] test.physics_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_a] test.physics_damage_inc.bonus 100
+execute in test:turn positioned 30.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!group_indexed,sort=nearest,limit=1,x=30,y=100,z=0] add group_enemy_b
+tag @e[tag=group_enemy_b] add group_indexed
+data merge entity @e[tag=group_enemy_b,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=group_enemy_b] test.status.hp.hi 1
+scoreboard players set @e[tag=group_enemy_b] test.status.hp.lo 0
+execute as @e[tag=group_enemy_b] run function test:status/hp/sync
+scoreboard players set @e[tag=group_enemy_b] test.status.def.hi 0
+scoreboard players set @e[tag=group_enemy_b] test.status.def.lo 0
+scoreboard players set @e[tag=group_enemy_b] test.def.coefficient 100
+scoreboard players set @e[tag=group_enemy_b] test.def.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.fire_resist 0
+scoreboard players set @e[tag=group_enemy_b] test.fire_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_b] test.water_resist 0
+scoreboard players set @e[tag=group_enemy_b] test.water_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_b] test.wood_resist 0
+scoreboard players set @e[tag=group_enemy_b] test.wood_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_b] test.metal_resist 0
+scoreboard players set @e[tag=group_enemy_b] test.metal_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_b] test.earth_resist 0
+scoreboard players set @e[tag=group_enemy_b] test.earth_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=group_enemy_b] test.physics_resist 0
+scoreboard players set @e[tag=group_enemy_b] test.physics_resist.debuff 0
+scoreboard players set @e[tag=group_enemy_b] test.physics_damage_inc.bonus 100
+execute in test:turn run summon marker 30.0 100.0 0.0 {Tags:["battle_entrance","group_decoy"]}
+scoreboard players set @e[tag=group_decoy] test.battle.id 99
+scoreboard players set @e[tag=group_decoy] test.battle.arena 4
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 999
+scoreboard players set #arena_3 test.arena.occupied 999
+scoreboard players set #arena_4 test.arena.occupied 999
+data modify storage test: action_hit set value {"kind":"weapon","combat":{"crit_rate":0,"crit_damage":150,"def_pene":0,"resist_pene":{"fire":0,"water":0,"wood":0,"metal":0,"earth":0,"physics":0}},"weapon":{"test":{"buff_on_hit":[]}}}
+function test:action/weapon/load_hit
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 1250
+data modify storage test: magic_buff.debuff set value []
+tag @a[tag=group_owner,limit=1] add damage_attacker
+execute as @a[tag=group_owner,limit=1] at @s run function test:action/weapon/group {body:"probe:weapon_group_parent"}
+? if score #group_during_child test.temporary matches 0
+? if score #group_during_parent test.temporary matches 0
+? if score #weapon_group_depth test.temporary matches 0
+? if score #battle test.battle.next_id matches 1
+? if score @a[tag=group_owner,limit=1] test.battle.id matches 1
+? as @a[tag=group_owner,limit=1] at @s if dimension test:arena
+? if score @a[tag=group_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=group_owner,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=group_enemy_a,limit=1] test.status.hp.hi matches 0 if score @e[tag=group_enemy_a,limit=1] test.status.hp.lo matches 8750
+? if score @e[tag=group_enemy_a,limit=1] test.battle.id matches 1
+? if entity @e[tag=group_enemy_a,tag=battle_member]
+? if score @e[tag=group_enemy_a,limit=1] test.battle.return_x matches 20
+? if score @e[tag=group_enemy_b,limit=1] test.status.hp.hi matches 0 if score @e[tag=group_enemy_b,limit=1] test.status.hp.lo matches 8750
+? if score @e[tag=group_enemy_b,limit=1] test.battle.id matches 1
+? if entity @e[tag=group_enemy_b,tag=battle_member]
+? if score @e[tag=group_enemy_b,limit=1] test.battle.return_x matches 30
+? unless entity @e[tag=hit]
+? unless entity @e[tag=weapon_hit]
+? if score @e[tag=group_decoy,limit=1] test.battle.id matches 99
+scoreboard players set #group_early_seen test.temporary 0
+scoreboard players set #group_after_return test.temporary 0
+execute as @a[tag=group_owner,limit=1] at @s run function test:action/weapon/group {body:"probe:weapon_group_early"}
+? if score #group_early_seen test.temporary matches 1
+? if score #group_after_return test.temporary matches 0
+? if score #weapon_group_depth test.temporary matches 0
+? if score #battle test.battle.next_id matches 1
+? unless entity @e[tag=hit]
+? unless entity @e[tag=weapon_hit]
+scoreboard players set #weapon_group_depth test.temporary 7
+tag @e[tag=group_enemy_a] add weapon_hit
+function test:init/scoreboard
+? if score #weapon_group_depth test.temporary matches 0
+? unless entity @e[tag=weapon_hit]

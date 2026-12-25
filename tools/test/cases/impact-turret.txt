@@ -1,0 +1,74 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER impact_turret
+execute as @a[tag=impact_turret,limit=1] run function test:init/player
+gamemode spectator @a[tag=impact_turret,limit=1]
+teleport @a[tag=impact_turret,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=impact_turret,limit=1] test.status.base.mp_max.hi 10
+scoreboard players set @a[tag=impact_turret,limit=1] test.status.base.mp_max.lo 0
+scoreboard players set @a[tag=impact_turret,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=impact_turret,limit=1] test.status.hp.lo 0
+execute as @a[tag=impact_turret,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=impact_turret,limit=1] test.status.mp.hi 10
+scoreboard players set @a[tag=impact_turret,limit=1] test.status.mp.lo 0
+scoreboard players set @a[tag=impact_turret,limit=1] test.battle.id 0
+scoreboard players set @a[tag=impact_turret,limit=1] test.magic.press -1000
+scoreboard players set @a[tag=impact_turret,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=impact_turret,limit=1] test.periodic.reduce 0
+scoreboard players set #clock test.time 0
+fill -2 50 5 2 54 5 stone
+data modify storage test: magic_recipe set value {build:["projectile","on_land","place","periodic","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+? if data storage test: magic.loot.status.chain[{link:"on_land"}].stage.type_flags.place
+? if data storage test: magic.loot.status.chain[{link:"periodic"}].stage.type_flags.projectile
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute store result storage test: magic.player.cost int 1 run scoreboard players get #cost test.temporary
+data modify storage test: magic.player.uid set value 4321
+execute as @a[tag=impact_turret,limit=1] at @s run function test:magic/
+? if entity @e[tag=projectile]
+tag @e[tag=projectile] add first_projectile
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+? if entity @e[tag=magic_device,tag=device_periodic,tag=!kill]
+data get entity @n[tag=magic_device] data
+data get entity @n[tag=magic_device] Pos
+? at @e[tag=magic_device,limit=1] if block ~ ~ ~ #minecraft:air
+scoreboard players get @n[tag=magic_device] test.device.timer
+scoreboard players get @n[tag=magic_device] test.periodic.count
+scoreboard players operation #impact_mp test.temporary = @a[tag=impact_turret,limit=1] test.status.mp.hi
+scoreboard players operation #impact_mp test.temporary *= #10000 test.constant
+scoreboard players operation #impact_mp test.temporary += @a[tag=impact_turret,limit=1] test.status.mp.lo
+execute as @e[tag=magic_device,tag=!kill] run scoreboard players set @s test.device.timer 1
+execute as @e[tag=magic_device,tag=!kill] at @s run function test:magic/place/tick
+? if entity @e[tag=projectile,tag=!first_projectile,tag=!kill]
+scoreboard players operation #pv44 test.temporary = @a[tag=impact_turret,limit=1] test.status.mp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=impact_turret,limit=1] test.status.mp.lo
+? if score #pv44 test.temporary = #impact_mp test.temporary
+
+data get entity @n[tag=projectile,tag=!first_projectile] Pos
+WAIT 1
+execute as @e[tag=projectile,tag=!first_projectile,tag=!kill] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile,tag=!first_projectile,tag=!kill] at @s run function test:projectile/move
+? if entity @e[tag=projectile,tag=!first_projectile,tag=!kill]
+data get entity @n[tag=projectile,tag=!first_projectile] Pos

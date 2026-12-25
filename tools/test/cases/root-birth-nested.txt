@@ -1,0 +1,154 @@
+forceload add -16 -16 48 48
+WAIT 5
+scoreboard players set #magic_cast test.time 0
+data modify storage test: asset.config.magic_root_limit set value 3
+PLAYER root_a
+execute as @a[tag=root_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=root_a,limit=1]
+teleport @a[tag=root_a,limit=1] 0 50 0 0 0
+scoreboard players set @a[tag=root_a,limit=1] test.status.mp.hi 10
+scoreboard players set @a[tag=root_a,limit=1] test.status.mp.lo 0
+scoreboard players set @a[tag=root_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=root_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=root_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=root_a,limit=1] test.multi_shot 5
+scoreboard players set @a[tag=root_a,limit=1] test.status.burnout 0
+PLAYER root_b
+execute as @a[tag=root_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=root_b,limit=1]
+teleport @a[tag=root_b,limit=1] 0 50 0 0 0
+scoreboard players set @a[tag=root_b,limit=1] test.status.mp.hi 10
+scoreboard players set @a[tag=root_b,limit=1] test.status.mp.lo 0
+scoreboard players set @a[tag=root_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=root_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=root_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=root_b,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=root_b,limit=1] test.status.burnout 0
+summon armor_stand 0 50 0 {Tags:["root_craft"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire","periodic","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: magic.loot.status.chain[0]
+? if data storage test: assert_path_probe{link:"periodic",link_behavior:"emit"}
+data modify storage test: root_spell set from storage test: magic.loot.status
+data modify storage test: root_spell.uid set value 100
+data modify storage test: root_spell.cost set value 100
+data modify storage test: magic.player set from storage test: root_spell
+execute as @a[tag=root_a,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device] add root_host_a
+? if data storage test: magic_roots[{id:1,remaining:3,refs:1,alive:0,max_alive:3}]
+? if data entity @e[tag=root_host_a,limit=1] data.magic_root{id:1,child:0}
+? if score @a[tag=root_a,limit=1] test.status.mp.hi matches 9 if score @a[tag=root_a,limit=1] test.status.mp.lo matches 9900
+execute as @e[tag=root_host_a] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{id:1,remaining:2,refs:4,alive:3,max_alive:3}]
+? if score @e[tag=root_host_a,limit=1] test.periodic.count matches 4
+tag @e[tag=projectile,sort=nearest,limit=1,x=0,y=50,z=0] add root_child
+? if data entity @e[tag=root_child,limit=1] data.magic_root{id:1,child:1}
+? if data entity @e[tag=root_child,limit=1] data.periodic{interval_ticks:40}
+execute at @e[tag=root_child,limit=1] run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy] add root_victim
+scoreboard players set @e[tag=root_victim] test.status.hp.hi 100
+scoreboard players set @e[tag=root_victim] test.status.hp.lo 0
+execute as @e[tag=root_victim] run function test:status/hp/sync
+execute as @e[tag=root_child] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{id:1,remaining:1,refs:4,alive:3,max_alive:3}]
+scoreboard players operation #pv44 test.temporary = @e[tag=root_victim,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=root_victim,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..999999
+scoreboard players operation #quota_victim_hp test.temporary = @e[tag=root_victim,limit=1] test.status.hp.hi
+scoreboard players operation #quota_victim_hp test.temporary *= #10000 test.constant
+scoreboard players operation #quota_victim_hp test.temporary += @e[tag=root_victim,limit=1] test.status.hp.lo
+execute as @e[tag=root_host_a] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{id:1,remaining:1,refs:4,alive:3,max_alive:3}]
+? if score @e[tag=root_host_a,limit=1] test.periodic.count matches 3
+tag @e[tag=projectile,tag=!root_child,sort=nearest,limit=1,x=0,y=50,z=0] add root_release
+execute as @e[tag=root_release] run function test:magic/root/release
+kill @e[tag=root_release]
+execute as @e[tag=root_host_a] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{id:1,remaining:0,refs:4,alive:3,max_alive:3}]
+? if score @e[tag=root_host_a,limit=1] test.periodic.count matches 2
+execute as @e[tag=root_child] at @s run function test:magic/periodic/fire
+scoreboard players operation #pv44 test.temporary = @e[tag=root_victim,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=root_victim,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #quota_victim_hp test.temporary
+? if data storage test: magic_roots[{id:1,remaining:0,refs:4,alive:3,max_alive:3}]
+? if score @a[tag=root_a,limit=1] test.status.mp.hi matches 9 if score @a[tag=root_a,limit=1] test.status.mp.lo matches 9900
+data modify storage test: magic.player set from storage test: root_spell
+execute as @a[tag=root_b,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!root_host_a] add root_host_b
+execute as @e[tag=root_host_b] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{id:2,remaining:2,refs:2,alive:1,max_alive:3}]
+? if data storage test: magic_roots[{id:1,remaining:0,refs:4,alive:3,max_alive:3}]
+data modify storage test: asset.config.magic_root_limit set value 10
+function test:magic/root/begin {id:99,max_alive:6}
+scoreboard players set @a[tag=root_a,limit=1] test.multi_shot 1
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/place/put
+? if data storage test: magic_roots[{id:99,remaining:9,refs:1,alive:1,max_alive:6}]
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/projectile/cast
+? if data storage test: magic_roots[{id:99,remaining:8,refs:2,alive:2,max_alive:6}]
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/periodic/self_spawn
+? if data storage test: magic_roots[{id:99,remaining:7,refs:3,alive:3,max_alive:6}]
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/field/spawn
+? if data storage test: magic_roots[{id:99,remaining:6,refs:4,alive:4,max_alive:6}]
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/beam/spawn
+? if data storage test: magic_roots[{id:99,remaining:5,refs:5,alive:5,max_alive:6}]
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/cont/self_spawn
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/place/put
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/projectile/cast
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/periodic/self_spawn
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/field/spawn
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/beam/spawn
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+data modify storage test: magic.player set value {uid:500,cast:99,root:{id:99,child:1,counted:0b},place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},continuous:{duration:10,period:20},heal:{power:1},aoe:{radius:3},data:{},types:["projectile"],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=root_a,limit=1] positioned 15 50 0 run function test:magic/cont/self_spawn
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+data modify storage test: magic.player set value {root:{id:99,child:1,counted:0b},types:["self"],effect:[],chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:6}}]}
+execute as @a[tag=root_a,limit=1] at @s run function test:magic/self/cast
+? if data storage test: magic_roots[{id:99,remaining:4,refs:6,alive:6,max_alive:6}]
+? if data storage test: magic.player.root{counted:0b}
+scoreboard players set @a[tag=root_a,limit=1] test.status.base.atk.hi 1
+scoreboard players set @a[tag=root_a,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=root_a,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[tag=root_a,limit=1] test.buff.atk.lo 0
+data modify storage test: magic.player.root.counted set value 0b
+data modify storage test: magic.player.buff set value [{id:"atk_up",stacks:1}]
+execute as @a[tag=root_a,limit=1] at @s run function test:magic/self/cast
+? if data storage test: magic_roots[{id:99,remaining:3,refs:6,alive:6,max_alive:6}]
+? if score @a[tag=root_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=root_a,limit=1] test.status.atk.lo matches 500

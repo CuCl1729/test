@@ -1,0 +1,93 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+data modify storage test: asset.buff.types append value {id:"fc_formula",duration:20,max_stacks:3,stack_lifetime:"independent",effects:[{kind:"stat",stat:"atk",mode:"add",terms:[{stat:"atk",percent:1000}],flat:0,sign:1,reference_flat:0b}]}
+summon armor_stand 0.5 100.0 0.5 {Tags:["fc_a"],Marker:1b,NoGravity:1b}
+summon armor_stand 2.5 100.0 0.5 {Tags:["fc_b"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=fc_a] test.status.base.atk.hi 5
+scoreboard players set @e[tag=fc_a] test.status.base.atk.lo 0
+scoreboard players set @e[tag=fc_b] test.status.base.atk.hi 1
+scoreboard players set @e[tag=fc_b] test.status.base.atk.lo 0
+scoreboard players set @e[tag=fc_a] test.status.base.hp_max.hi 10
+scoreboard players set @e[tag=fc_a] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=fc_b] test.status.base.hp_max.hi 10
+scoreboard players set @e[tag=fc_b] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=fc_a] test.status.hp.hi 10
+scoreboard players set @e[tag=fc_a] test.status.hp.lo 0
+execute as @e[tag=fc_a] run function test:status/hp/sync
+scoreboard players set @e[tag=fc_b] test.status.hp.hi 10
+scoreboard players set @e[tag=fc_b] test.status.hp.lo 0
+execute as @e[tag=fc_b] run function test:status/hp/sync
+# 自分に掛ける入口(buff/apply)は、番号の無い受け手でも受け手自身を付与者にする
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply {id:"fc_formula",stacks:1}
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 1000
+execute as @e[tag=fc_b,limit=1] run function test:buff/clear {reason:"reset"}
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 0
+# 相手に掛ける(付与者の場面の中の apply_list): 付与者 A の攻撃力の10%
+execute as @e[tag=fc_a,limit=1] run function #oh_my_dat:please
+execute as @e[tag=fc_a,limit=1] run function test:buff/from/live
+data modify storage test: buff_work.pending set value [{id:"fc_formula",stacks:1}]
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply_list
+function test:buff/from/end
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 5000
+# 入れ子の場面: 内側(B が付与者)を開いて閉じても、外側(A)の付与者に戻る
+execute as @e[tag=fc_b,limit=1] run function test:buff/clear {reason:"reset"}
+execute as @e[tag=fc_a,limit=1] run function test:buff/from/live
+execute as @e[tag=fc_b,limit=1] run function test:buff/from/live
+function test:buff/from/end
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply_list
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 5000
+function test:buff/from/end
+? unless data storage test: buff_from
+? unless data storage test: buff_from_stack[0]
+# 場面が終わった後の自分への付与は、付与者を取り違えない
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply {id:"fc_formula",stacks:1}
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 6000
+# 場面を置かずに apply_list を使うと受け手自身
+data modify storage test: buff_work.pending set value [{id:"fc_formula",stacks:1}]
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply_list
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 7000
+execute as @e[tag=fc_b,limit=1] run function test:buff/clear {reason:"reset"}
+# 撃ったときに控えた参照値(付与者が居なくなった後に当たる弾)
+summon armor_stand 4.5 100.0 0.5 {Tags:["fc_c"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=fc_c] test.status.base.atk.hi 3
+scoreboard players set @e[tag=fc_c] test.status.base.atk.lo 0
+scoreboard players set @e[tag=fc_c] test.status.base.hp_max.hi 10
+scoreboard players set @e[tag=fc_c] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=fc_c] test.status.hp.hi 10
+scoreboard players set @e[tag=fc_c] test.status.hp.lo 0
+execute as @e[tag=fc_c] run function test:status/hp/sync
+execute as @e[tag=fc_c,limit=1] run function #oh_my_dat:please
+data remove storage test: status
+execute as @e[tag=fc_c,limit=1] run function test:magic/projectile/buff_from
+? if data storage test: status.data.buff_from.last_refs
+? unless data storage test: buff_from
+data modify storage test: fc_saved set from storage test: status.data.buff_from
+kill @e[tag=fc_c]
+WAIT 1
+function test:buff/from/push
+data modify storage test: buff_from set from storage test: fc_saved
+data modify storage test: buff_work.pending set value [{id:"fc_formula",stacks:1}]
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply_list
+function test:buff/from/end
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 3000
+execute as @e[tag=fc_b,limit=1] run function test:buff/clear {reason:"reset"}
+# 外側の場面は弾の控えで壊れない
+execute as @e[tag=fc_a,limit=1] run function test:buff/from/live
+execute as @e[tag=fc_b,limit=1] run function test:magic/projectile/buff_from
+? if data storage test: buff_from.caster_uuid
+execute store result score #fc_ida test.temporary run scoreboard players get @e[tag=fc_a,limit=1] OhMyDatID
+execute store result score #fc_from test.temporary run data get storage test: buff_from.caster
+? if score #fc_from test.temporary = #fc_ida test.temporary
+function test:buff/from/end
+# 場(apply_source): 初回と、上限が空いて足す維持(新しい段)のどちらも付与者 A の値
+execute as @e[tag=fc_a,limit=1] run function test:buff/from/live
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply_source {id:"fc_formula",stacks:1,key:"f9",duration:20,initial:1b}
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 5000
+execute as @e[tag=fc_b,limit=1] run function test:buff/apply_source {id:"fc_formula",stacks:2,key:"f9",duration:20,initial:0b}
+function test:buff/from/end
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 2 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 0
+execute as @e[tag=fc_b,limit=1] run function test:buff/remove_source {id:"fc_formula",key:"f9"}
+? if score @e[tag=fc_b,limit=1] test.status.atk.hi matches 1 if score @e[tag=fc_b,limit=1] test.status.atk.lo matches 0
+kill @e[tag=fc_a]
+kill @e[tag=fc_b]
+? unless data storage test: buff_from_stack[0]

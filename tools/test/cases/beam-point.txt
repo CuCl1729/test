@@ -1,0 +1,106 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER point_a
+execute as @a[tag=point_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=point_a,limit=1]
+teleport @a[tag=point_a,limit=1] 0 50 0 70 35
+scoreboard players set @a[tag=point_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=point_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=point_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=point_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=point_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=point_a,limit=1] test.multi_shot 1
+function test:magic/root/begin {id:701,max_alive:8}
+function test:magic/root/hold {id:701}
+scoreboard players set @a[tag=point_a,limit=1] test.magic.beam_root 701
+execute store result storage test: point_test.a int 1 run scoreboard players get @a[tag=point_a,limit=1] OhMyDatID
+PLAYER point_b
+execute as @a[tag=point_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=point_b,limit=1]
+teleport @a[tag=point_b,limit=1] 0 50 0 70 35
+scoreboard players set @a[tag=point_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=point_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=point_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=point_b,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=point_b,limit=1] test.status.mp.lo 2000
+scoreboard players set @a[tag=point_b,limit=1] test.multi_shot 1
+function test:magic/root/begin {id:702,max_alive:8}
+function test:magic/root/hold {id:702}
+scoreboard players set @a[tag=point_b,limit=1] test.magic.beam_root 702
+execute store result storage test: point_test.b int 1 run scoreboard players get @a[tag=point_b,limit=1] OhMyDatID
+summon armor_stand 20 50 20 {Tags:["chain_carrier","point_unrelated"],Marker:1b,NoGravity:1b}
+data modify storage test: beam_events set value [{"owner":0,"dimension":"minecraft:overworld","x":1.25,"y":50,"z":5.75,"yaw":0,"pitch":0,"uid":701,"cast":701,"root":{"id":701,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]},{"owner":0,"dimension":"minecraft:overworld","x":-4.5,"y":60.25,"z":8.5,"yaw":0,"pitch":0,"uid":702,"cast":702,"root":{"id":702,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"projectile":1b},"types":["projectile"],"effect":[],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{}}}]},{"owner":0,"dimension":"minecraft:overworld","x":8.25,"y":50,"z":8.75,"yaw":0,"pitch":0,"uid":701,"cast":701,"root":{"id":701,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"projectile":1b},"types":["continuous","projectile"],"effect":[],"continuous":{"duration":10,"period":20},"projectile":{"range":8},"data":{}}}]}]
+data modify storage test: beam_events[0].owner set from storage test: point_test.a
+data modify storage test: beam_events[1].owner set from storage test: point_test.b
+data modify storage test: beam_events[2].owner set from storage test: point_test.a
+function test:magic/beam/link/drain
+tag @e[tag=magic_field] add point_field
+tag @e[tag=projectile] add point_arrow
+tag @e[tag=magic_beam] add point_beam
+? unless data storage test: beam_events[0]
+? positioned 1.25 50 5.75 if entity @e[tag=point_field,distance=..0.02]
+? positioned -4.5 60.25 8.5 if entity @e[tag=point_arrow,distance=..0.02]
+? positioned 8.25 50 8.75 if entity @e[tag=point_beam,distance=..0.02]
+? unless entity @e[tag=point_field,tag=field_parented]
+? unless entity @e[tag=point_field,tag=field_follow_owner]
+? unless entity @e[tag=point_beam,tag=beam_parented]
+scoreboard players set #point_vehicle test.temporary 0
+execute as @e[tag=point_field] on vehicle run scoreboard players set #point_vehicle test.temporary 1
+? if score #point_vehicle test.temporary matches 0
+? if data storage test: magic_roots[{id:701,remaining:254,refs:3,alive:2,held:1b}]
+? if data storage test: magic_roots[{id:702,remaining:255,refs:2,alive:1,held:1b}]
+? if score @a[tag=point_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=point_a,limit=1] test.status.mp.lo matches 1000
+? if score @a[tag=point_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=point_b,limit=1] test.status.mp.lo matches 2000
+? if score @e[tag=point_arrow,limit=1] test.owner = @a[tag=point_b,limit=1] OhMyDatID
+? if score @e[tag=point_field,limit=1] test.owner = @a[tag=point_a,limit=1] OhMyDatID
+execute as @a[tag=point_a,limit=1] run function test:magic/beam/stop
+teleport @a[tag=point_a,limit=1] 6 50 -6
+kill @e[tag=point_unrelated]
+scoreboard players set @e[tag=point_field] test.device.timer 100
+scoreboard players set @e[tag=point_beam] test.device.timer 100
+execute as @e[tag=point_field] at @s run function test:magic/field/tick
+execute as @e[tag=point_beam] at @s run function test:magic/beam/auto_tick
+? positioned 1.25 50 5.75 if entity @e[tag=point_field,distance=..0.02]
+? positioned 8.25 50 8.75 if entity @e[tag=point_beam,distance=..0.02]
+? if score @e[tag=point_field,limit=1] test.device.life matches 199
+? if score @e[tag=point_beam,limit=1] test.device.life matches 199
+? if data storage test: magic_roots[{id:701,refs:2,alive:2}]
+tag @e[tag=magic_field] add point_old_field
+data modify entity @e[tag=point_arrow,limit=1] data.chain set value [{"link":"on_land","stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]
+execute as @e[tag=point_arrow] at @s run function test:magic/chain/next
+tag @e[tag=magic_field,tag=!point_old_field] add point_physical_field
+? if entity @e[tag=point_physical_field,tag=field_parented]
+? unless data entity @e[tag=point_physical_field,limit=1] data.field.fixed_origin
+tag @e[tag=projectile] add point_old_arrow
+data modify storage test: magic.player set value {"type_flags":{"projectile":1b},"types":["projectile"],"effect":[],"projectile":{"behavior":[],"speed":100,"range":20,"gravity":0},"data":{},"device_radial":1b}
+execute as @a[tag=point_a,limit=1] positioned 0 70 0 run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!point_old_arrow] add point_normal_arrow
+? positioned 0 71.75 0 if entity @e[tag=point_normal_arrow,distance=..0.02]
+data modify storage test: beam_events set value [{"owner":0,"dimension":"minecraft:overworld","x":1,"y":50,"z":1,"yaw":0,"pitch":0,"uid":701,"cast":701,"root":{"id":701,"child":0},"chain":[]}]
+data modify storage test: beam_events[0].owner set from storage test: point_test.a
+function test:magic/beam/link/drain
+? if data storage test: magic_roots[{id:701,remaining:254,refs:2,alive:2}]
+tag @a[tag=point_a,limit=1] add downed
+data modify storage test: beam_events set value [{"owner":0,"dimension":"minecraft:overworld","x":2,"y":50,"z":2,"yaw":0,"pitch":0,"uid":701,"cast":701,"root":{"id":701,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}]
+data modify storage test: beam_events[0].owner set from storage test: point_test.a
+function test:magic/beam/link/drain
+tag @a[tag=point_a,limit=1] remove downed
+? if data storage test: magic_roots[{id:701,remaining:254,refs:2,alive:2}]
+execute as @a[tag=point_b,limit=1] in minecraft:the_end run teleport @s 0 60 0
+data modify storage test: beam_events set value [{"owner":0,"dimension":"minecraft:overworld","x":3,"y":50,"z":3,"yaw":0,"pitch":0,"uid":702,"cast":702,"root":{"id":702,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}]
+data modify storage test: beam_events[0].owner set from storage test: point_test.b
+function test:magic/beam/link/drain
+? if data storage test: magic_roots[{id:702,remaining:254,refs:3,alive:2}]
+data modify storage test: beam_events set value [{"owner":0,"dimension":"minecraft:overworld","x":4,"y":50,"z":4,"yaw":0,"pitch":0,"uid":701,"cast":701,"root":{"id":701,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}]
+data modify storage test: beam_events[0].owner set value 999999
+function test:magic/beam/link/drain
+? if data storage test: magic_roots[{id:701,remaining:254,refs:2,alive:2}]
+? unless data storage test: beam_events[0]
+function test:magic/root/begin {id:703,max_alive:8}
+function test:magic/root/hold {id:703}
+data modify storage test: beam_events set value [{"owner":0,"dimension":"minecraft:overworld","x":8,"y":50,"z":8,"yaw":0,"pitch":0,"uid":703,"cast":703,"root":{"id":703,"child":0},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}]
+data modify storage test: beam_events[0].owner set from storage test: point_test.a
+function test:magic/beam/link/drain
+tag @e[tag=magic_field,nbt={data:{magic_root:{id:703}}}] add point_integer
+? positioned 8.0 50.0 8.0 if entity @e[tag=point_integer,distance=..0.02]
+data get entity @e[tag=point_integer,limit=1] Pos

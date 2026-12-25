@@ -1,0 +1,21 @@
+summon armor_stand 0 50 0 {Tags:["stat_actor"],Marker:1b,NoGravity:1b}
+summon armor_stand 0 50 0 {Tags:["other_buff_actor"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=stat_actor] test.status.base.atk.hi 1
+scoreboard players set @e[tag=stat_actor] test.status.base.atk.lo 0
+scoreboard players set @e[tag=stat_actor] test.buff.atk.hi 0
+scoreboard players set @e[tag=stat_actor] test.buff.atk.lo 0
+data modify storage test: buff_work.src_arg set value {id:"atk_up",key:"fa",duration:20,stacks:1}
+execute as @e[tag=stat_actor,limit=1] run function test:buff/apply_source with storage test: buff_work.src_arg
+? if score @e[tag=stat_actor,limit=1] test.status.atk.hi matches 1 if score @e[tag=stat_actor,limit=1] test.status.atk.lo matches 500
+data modify storage test: buff_work.src_arg set value {id:"poison",key:"other",duration:20,stacks:1}
+execute as @e[tag=other_buff_actor,limit=1] run function test:buff/apply_source with storage test: buff_work.src_arg
+execute as @e[tag=stat_actor,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+? if score @e[tag=stat_actor,limit=1] test.status.atk.hi matches 1 if score @e[tag=stat_actor,limit=1] test.status.atk.lo matches 1000
+execute as @e[tag=stat_actor,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+? if score @e[tag=stat_actor,limit=1] test.status.atk.hi matches 1 if score @e[tag=stat_actor,limit=1] test.status.atk.lo matches 1500
+data modify storage test: buff_work.src_arg set value {id:"atk_up",key:"fa"}
+execute as @e[tag=stat_actor,limit=1] run function test:buff/remove_source with storage test: buff_work.src_arg
+? if score @e[tag=stat_actor,limit=1] test.status.atk.hi matches 1 if score @e[tag=stat_actor,limit=1] test.status.atk.lo matches 1000
+scoreboard players set #buff_step test.buff.work 30
+execute as @e[tag=stat_actor,limit=1] run function test:buff/step
+? if score @e[tag=stat_actor,limit=1] test.status.atk.hi matches 1 if score @e[tag=stat_actor,limit=1] test.status.atk.lo matches 0

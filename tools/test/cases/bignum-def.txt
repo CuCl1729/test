@@ -1,0 +1,2727 @@
+# def as a big number (hi*10000+lo)
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER BigDef
+execute as @a[name=BigDef,limit=1] at @s run function test:init/player
+execute as @a[name=BigDef,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {}
+summon armor_stand 0 50 2 {Tags:["bdf_v"],Marker:1b,NoGravity:1b,Invisible:1b}
+? if entity @e[tag=bdf_v,limit=1]
+# zero def: def 0 coef 100 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# small: def 1000 coef 1000 pene 0 debuff 0 -> e 0 pass 50
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1000
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 50
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# lo boundary 10000: def 10000 coef 1000 pene 0 debuff 0 -> e 0 pass 9
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# lo 9999: def 9999 coef 1000 pene 0 debuff 0 -> e 0 pass 9
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9999
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# hi 1 lo 1: def 10001 coef 1000 pene 30 debuff 0 -> e 2 pass 9
+scoreboard players set #damage test.def.pene 30
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 2
+? if score #pene_total test.temporary matches 30
+# int max def: def 2147483647 coef 1000000 pene 50 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 50
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 214748
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3647
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 50
+# just past int: def 2147483648 coef 1000000 pene 50 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 50
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 214748
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3648
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 50
+# 3e9 no pene (divisor too big -> 0): def 3000000000 coef 1000000 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 300000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# 3e9 pene 99: def 3000000000 coef 1000000 pene 99 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 99
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 300000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 99
+# 3e9 e=99: def 3000000000 coef 20000000 pene 19800099 debuff 0 -> e 99 pass 40
+scoreboard players set #damage test.def.pene 19800099
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 20000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 300000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 40
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19800099
+# 5e10 e=99: def 50000000000 coef 20000000 pene 19800099 debuff 0 -> e 99 pass 3
+scoreboard players set #damage test.def.pene 19800099
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 20000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 5000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 3
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19800099
+# 2.1e11 e=99 (fits): def 210000000000 coef 20000000 pene 19800099 debuff 0 -> e 99 pass 0
+scoreboard players set #damage test.def.pene 19800099
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 20000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 21000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19800099
+# 2.1e11 e=99 coef 5e6: def 210000000000 coef 5000000 pene 4950099 debuff 0 -> e 99 pass 0
+scoreboard players set #damage test.def.pene 4950099
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 5000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 21000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 4950099
+# 3e11 e=99 (divisor past 2^31 -> 0): def 300000000000 coef 20000000 pene 19800099 debuff 0 -> e 99 pass 0
+scoreboard players set #damage test.def.pene 19800099
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 20000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 30000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19800099
+# max def, e=100 (m=0) -> 100: def 21474836479999 coef 20000000 pene 21474836 debuff 0 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 21474836
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 20000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2147483647
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9999
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 21474836
+# 5e10, pene*100 fits, e=100: def 50000000000 coef 100 pene 21474836 debuff 0 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 21474836
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 5000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 21474836
+# 5e10, pene*100 overflows -> e=100: def 50000000000 coef 100 pene 100000000 debuff 0 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 100000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 5000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 100000000
+# coef shortcut: def 123456789 coef 21474837 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 21474837
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 12345
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6789
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# negative pene: def 123456789 coef 1000 pene -500 debuff 0 -> e -46 pass 0
+scoreboard players set #damage test.def.pene -500
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 12345
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6789
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -46
+? if score #pene_total test.temporary matches -500
+# negative pene overflow -> e=-21474836: def 123456789 coef 1000 pene -100000000 debuff 0 -> e -21474836 pass 0
+scoreboard players set #damage test.def.pene -100000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 12345
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6789
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -21474836
+? if score #pene_total test.temporary matches -100000000
+# def 99 with e=-21474836: def 99 coef 1000 pene -100000000 debuff 0 -> e -21474836 pass 0
+scoreboard players set #damage test.def.pene -100000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 99
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -21474836
+? if score #pene_total test.temporary matches -100000000
+# def 10099 with e=-21474836: def 10099 coef 1000 pene -100000000 debuff 0 -> e -21474836 pass 0
+scoreboard players set #damage test.def.pene -100000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 99
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -21474836
+? if score #pene_total test.temporary matches -100000000
+# def -1 (hi -1 lo 9999): def -1 coef 100 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9999
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def -9999: def -9999 coef 100 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def -10000: def -10000 coef 100 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def -1 coef 0: def -1 coef 0 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9999
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def -9999 coef 0: def -9999 coef 0 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def -10000 coef 0: def -10000 coef 0 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def min: def -21474836470000 coef 1000 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -2147483647
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# big negative def, negative pene: def -50000000000 coef 1000 pene -100000000 debuff 0 -> e -21474836 pass 100
+scoreboard players set #damage test.def.pene -100000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -5000000
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches -21474836
+? if score #pene_total test.temporary matches -100000000
+# negative def, coef shortcut: def -1 coef 21474837 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 21474837
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9999
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# no def.hi yet (old entity) counts as 0: def unset coef 100 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 100
+scoreboard players reset @e[tag=bdf_v,limit=1] test.status.def.hi
+scoreboard players reset @e[tag=bdf_v,limit=1] test.status.def.lo
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# no def.hi, coef 0: def unset coef 0 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 0
+scoreboard players reset @e[tag=bdf_v,limit=1] test.status.def.hi
+scoreboard players reset @e[tag=bdf_v,limit=1] test.status.def.lo
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# def 0 coef 0: def 0 coef 0 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 0
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 0: def 2031511975642 coef 435 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 435
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 203151197
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5642
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 1: def 60038044658 coef 4617 pene 233 debuff 0 -> e 4 pass 0
+scoreboard players set #damage test.def.pene 233
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4617
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6003804
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4658
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 4
+? if score #pene_total test.temporary matches 233
+# random 2: def 8722561790703 coef 3522 pene 70 debuff 0 -> e 1 pass 0
+scoreboard players set #damage test.def.pene 70
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3522
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 872256179
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 703
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 1
+? if score #pene_total test.temporary matches 70
+# random 3: def 3002504748195 coef 246 pene -96 debuff 2 -> e -28 pass 0
+scoreboard players set #damage test.def.pene -96
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 2
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 246
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 300250474
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8195
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -28
+? if score #pene_total test.temporary matches -94
+# random 4: def 91647399623 coef 2651 pene 2503 debuff 44 -> e 92 pass 0
+scoreboard players set #damage test.def.pene 2503
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 44
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2651
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9164739
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9623
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 92
+? if score #pene_total test.temporary matches 2547
+# random 5: def 61674 coef 11993854 pene 49 debuff 16 -> e 0 pass 99
+scoreboard players set #damage test.def.pene 49
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 16
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 11993854
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1674
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 99
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 65
+# random 6: def 90560908 coef 2800 pene 256 debuff 48 -> e 10 pass 0
+scoreboard players set #damage test.def.pene 256
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 48
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2800
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9056
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 908
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 10
+? if score #pene_total test.temporary matches 304
+# random 7: def 1654404682 coef 29827769 pene 28933032 debuff 0 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 28933032
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 29827769
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 165440
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4682
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 28933032
+# random 8: def 48999988226 coef 655 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 655
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 4899998
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8226
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 9: def 626828156 coef 23090444 pene -603 debuff 0 -> e -1 pass 100
+scoreboard players set #damage test.def.pene -603
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 23090444
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 62682
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8156
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -603
+# random 10: def 32425 coef 1328 pene 251 debuff 36 -> e 20 pass 4
+scoreboard players set #damage test.def.pene 251
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 36
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1328
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2425
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 4
+? if score #effective_pene test.temporary matches 20
+? if score #pene_total test.temporary matches 287
+# random 11: def 5919743056582 coef 20925836 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 20925836
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 591974305
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6582
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 12: def -809474263 coef 4375 pene 0 debuff 4 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 4
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4375
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -80948
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5737
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 4
+# random 13: def 4698295420158 coef 4614 pene -397 debuff 0 -> e -9 pass 0
+scoreboard players set #damage test.def.pene -397
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4614
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 469829542
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 158
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -9
+? if score #pene_total test.temporary matches -397
+# random 14: def 36549 coef 2268 pene -919 debuff 0 -> e -39 pass 4
+scoreboard players set #damage test.def.pene -919
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2268
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6549
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 4
+? if score #effective_pene test.temporary matches -39
+? if score #pene_total test.temporary matches -919
+# random 15: def 91647 coef 913 pene -313 debuff 0 -> e -31 pass 0
+scoreboard players set #damage test.def.pene -313
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 913
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1647
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -31
+? if score #pene_total test.temporary matches -313
+# random 16: def 55056775526 coef 2579 pene 158 debuff 19 -> e 6 pass 0
+scoreboard players set #damage test.def.pene 158
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 19
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2579
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 5505677
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5526
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 6
+? if score #pene_total test.temporary matches 177
+# random 17: def 48373170 coef 4421 pene -999 debuff 0 -> e -23 pass 0
+scoreboard players set #damage test.def.pene -999
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4421
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 4837
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3170
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -23
+? if score #pene_total test.temporary matches -999
+# random 18: def 95148982934 coef 1031 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1031
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9514898
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2934
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 19: def 1416183501275 coef 3066 pene 224 debuff 0 -> e 7 pass 0
+scoreboard players set #damage test.def.pene 224
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3066
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 141618350
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1275
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 7
+? if score #pene_total test.temporary matches 224
+# random 20: def 8362595809573 coef 1137 pene 251 debuff 0 -> e 20 pass 0
+scoreboard players set #damage test.def.pene 251
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1137
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 836259580
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9573
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 20
+? if score #pene_total test.temporary matches 251
+# random 21: def 72663417613 coef 4318 pene -176 debuff 0 -> e -4 pass 0
+scoreboard players set #damage test.def.pene -176
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4318
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 7266341
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7613
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -4
+? if score #pene_total test.temporary matches -176
+# random 22: def 92255838 coef 4208 pene 0 debuff 14 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 14
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4208
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9225
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5838
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 14
+# random 23: def 65374163683 coef 32 pene -583 debuff 0 -> e -442 pass 0
+scoreboard players set #damage test.def.pene -583
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 32
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6537416
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3683
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -442
+? if score #pene_total test.temporary matches -583
+# random 24: def 7933339905019 coef 21347675 pene -427 debuff 0 -> e -1 pass 0
+scoreboard players set #damage test.def.pene -427
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 21347675
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 793333990
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5019
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -427
+# random 25: def 1726589231561 coef 28583973 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 28583973
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 172658923
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1561
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 26: def 1993542661 coef 524 pene 130 debuff 0 -> e 20 pass 0
+scoreboard players set #damage test.def.pene 130
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 524
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 199354
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2661
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 20
+? if score #pene_total test.temporary matches 130
+# random 27: def 280650026 coef 2546 pene -499 debuff 0 -> e -19 pass 0
+scoreboard players set #damage test.def.pene -499
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2546
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 28065
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 26
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -19
+? if score #pene_total test.temporary matches -499
+# random 28: def 84052827250 coef 28267425 pene 0 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 28267425
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 8405282
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7250
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 29: def 22552942699 coef 3321 pene 0 debuff 41 -> e 1 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 41
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3321
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2255294
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2699
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 1
+? if score #pene_total test.temporary matches 41
+# random 30: def 14078625919825 coef 1281 pene 248 debuff 14 -> e 18 pass 0
+scoreboard players set #damage test.def.pene 248
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 14
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1281
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1407862591
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9825
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 18
+? if score #pene_total test.temporary matches 262
+# random 31: def 29908 coef 2110 pene 260 debuff 0 -> e 11 pass 7
+scoreboard players set #damage test.def.pene 260
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2110
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9908
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 7
+? if score #effective_pene test.temporary matches 11
+? if score #pene_total test.temporary matches 260
+# random 32: def 701544681 coef 3732 pene 3525 debuff 0 -> e 91 pass 0
+scoreboard players set #damage test.def.pene 3525
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3732
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 70154
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4681
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 91
+? if score #pene_total test.temporary matches 3525
+# random 33: def 29466 coef 3009 pene 0 debuff 23 -> e 0 pass 9
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 23
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3009
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9466
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 23
+# random 34: def 14568403535763 coef 931 pene 969 debuff 0 -> e 93 pass 0
+scoreboard players set #damage test.def.pene 969
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 931
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1456840353
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5763
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 93
+? if score #pene_total test.temporary matches 969
+# random 35: def 1846725046 coef 3480 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3480
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 184672
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5046
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 36: def -1181 coef 1570 pene 72 debuff 0 -> e 4 pass 100
+scoreboard players set #damage test.def.pene 72
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1570
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8819
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 4
+? if score #pene_total test.temporary matches 72
+# random 37: def 11563372799954 coef 3378 pene 270 debuff 0 -> e 7 pass 0
+scoreboard players set #damage test.def.pene 270
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3378
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1156337279
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9954
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 7
+? if score #pene_total test.temporary matches 270
+# random 38: def 44325597179 coef 3697 pene 86 debuff 0 -> e 2 pass 0
+scoreboard players set #damage test.def.pene 86
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3697
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 4432559
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7179
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 2
+? if score #pene_total test.temporary matches 86
+# random 39: def 18370 coef 26319218 pene 0 debuff 2 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 2
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 26319218
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8370
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 2
+# random 40: def 60928 coef 28752133 pene -654 debuff 0 -> e -1 pass 100
+scoreboard players set #damage test.def.pene -654
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 28752133
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 928
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -654
+# random 41: def 70797484468 coef 509 pene 49 debuff 0 -> e 8 pass 0
+scoreboard players set #damage test.def.pene 49
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 509
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 7079748
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4468
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 8
+? if score #pene_total test.temporary matches 49
+# random 42: def 642332412 coef 4627 pene 274 debuff 0 -> e 5 pass 0
+scoreboard players set #damage test.def.pene 274
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4627
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 64233
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2412
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 5
+? if score #pene_total test.temporary matches 274
+# random 43: def 62991 coef 468 pene -127 debuff 27 -> e -18 pass 0
+scoreboard players set #damage test.def.pene -127
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 27
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 468
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2991
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -18
+? if score #pene_total test.temporary matches -100
+# random 44: def 90426759288 coef 2068 pene 60 debuff 0 -> e 2 pass 0
+scoreboard players set #damage test.def.pene 60
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2068
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9042675
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9288
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 2
+? if score #pene_total test.temporary matches 60
+# random 45: def 10547078170410 coef 16688217 pene 0 debuff 5 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 5
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 16688217
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1054707817
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 410
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 5
+# random 46: def 12330 coef 3021 pene 0 debuff 0 -> e 0 pass 19
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3021
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2330
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 19
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 47: def -50860804821 coef 26425555 pene 24840115 debuff 0 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 24840115
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 26425555
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -5086081
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5179
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 24840115
+# random 48: def 9768385904800 coef 4295410 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4295410
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 976838590
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4800
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 49: def 63880651310 coef 2394 pene -506 debuff 0 -> e -21 pass 0
+scoreboard players set #damage test.def.pene -506
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2394
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6388065
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1310
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -21
+? if score #pene_total test.temporary matches -506
+# random 50: def 108162642 coef 1902 pene 1821 debuff 0 -> e 90 pass 0
+scoreboard players set #damage test.def.pene 1821
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1902
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 10816
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2642
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 90
+? if score #pene_total test.temporary matches 1821
+# random 51: def 48427 coef 346 pene 437 debuff 24 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 437
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 24
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 346
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 4
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8427
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 461
+# random 52: def 18380748915877 coef 862 pene -875 debuff 0 -> e -91 pass 0
+scoreboard players set #damage test.def.pene -875
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 862
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1838074891
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5877
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -91
+? if score #pene_total test.temporary matches -875
+# random 53: def 38650 coef 2166 pene 2220 debuff 0 -> e 97 pass 65
+scoreboard players set #damage test.def.pene 2220
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2166
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8650
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 65
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 2220
+# random 54: def 1940348842 coef 1029 pene -43 debuff 25 -> e -2 pass 0
+scoreboard players set #damage test.def.pene -43
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 25
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1029
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 194034
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8842
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -2
+? if score #pene_total test.temporary matches -18
+# random 55: def 1734345127 coef 3547 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3547
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 173434
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5127
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 56: def -14805258826 coef 1787 pene 138 debuff 24 -> e 8 pass 100
+scoreboard players set #damage test.def.pene 138
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 24
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1787
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -1480526
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1174
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 8
+? if score #pene_total test.temporary matches 162
+# random 57: def 1887454605 coef 2676 pene -720 debuff 43 -> e -25 pass 0
+scoreboard players set #damage test.def.pene -720
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 43
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2676
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 188745
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4605
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -25
+? if score #pene_total test.temporary matches -677
+# random 58: def 336228902 coef 21578955 pene 297 debuff 0 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 297
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 21578955
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 33622
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8902
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 297
+# random 59: def 7823166069018 coef 18676914 pene 16996082 debuff 0 -> e 90 pass 0
+scoreboard players set #damage test.def.pene 16996082
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 18676914
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 782316606
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9018
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 90
+? if score #pene_total test.temporary matches 16996082
+# random 60: def 1505894897 coef 3064 pene -82 debuff 29 -> e -2 pass 0
+scoreboard players set #damage test.def.pene -82
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 29
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3064
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 150589
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4897
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -2
+? if score #pene_total test.temporary matches -53
+# random 61: def 11524197835468 coef 1098 pene 0 debuff 19 -> e 1 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 19
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1098
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1152419783
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5468
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 1
+? if score #pene_total test.temporary matches 19
+# random 62: def 70788840149 coef 3326 pene 3117 debuff 0 -> e 90 pass 0
+scoreboard players set #damage test.def.pene 3117
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3326
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 7078884
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 149
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 90
+? if score #pene_total test.temporary matches 3117
+# random 63: def 95727809518 coef 987 pene 61 debuff 0 -> e 5 pass 0
+scoreboard players set #damage test.def.pene 61
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 987
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9572780
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9518
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 5
+? if score #pene_total test.temporary matches 61
+# random 64: def 12676875948651 coef 17973792 pene -969 debuff 0 -> e -1 pass 0
+scoreboard players set #damage test.def.pene -969
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17973792
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1267687594
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8651
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -969
+# random 65: def 14785824575467 coef 4340 pene 4440 debuff 6 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 4440
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 6
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4340
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1478582457
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5467
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 4446
+# random 66: def 8588652248 coef 931 pene 0 debuff 24 -> e 2 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 24
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 931
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 858865
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2248
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 2
+? if score #pene_total test.temporary matches 24
+# random 67: def 24880841563 coef 3992 pene 173 debuff 0 -> e 4 pass 0
+scoreboard players set #damage test.def.pene 173
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3992
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2488084
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1563
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 4
+? if score #pene_total test.temporary matches 173
+# random 68: def 64910 coef 262 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 262
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4910
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 69: def 6867 coef 436 pene -158 debuff 0 -> e -30 pass 4
+scoreboard players set #damage test.def.pene -158
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 436
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6867
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 4
+? if score #effective_pene test.temporary matches -30
+? if score #pene_total test.temporary matches -158
+# random 70: def -90745 coef 282 pene -185 debuff 20 -> e -44 pass 100
+scoreboard players set #damage test.def.pene -185
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 20
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 282
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -10
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9255
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches -44
+? if score #pene_total test.temporary matches -165
+# random 71: def 85472 coef 2500 pene -429 debuff 0 -> e -17 pass 2
+scoreboard players set #damage test.def.pene -429
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2500
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 8
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5472
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 2
+? if score #effective_pene test.temporary matches -17
+? if score #pene_total test.temporary matches -429
+# random 72: def 34655 coef 3851 pene 0 debuff 0 -> e 0 pass 10
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3851
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4655
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 73: def 16409094023892 coef 22628421 pene 22628521 debuff 0 -> e 100 pass 100
+scoreboard players set #damage test.def.pene 22628521
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 22628421
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1640909402
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3892
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 100
+? if score #pene_total test.temporary matches 22628521
+# random 74: def 35083 coef 9299261 pene -80 debuff 0 -> e -1 pass 99
+scoreboard players set #damage test.def.pene -80
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9299261
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5083
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 99
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -80
+# random 75: def 1070131880 coef 2976 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2976
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 107013
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1880
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 76: def 1823924081 coef 2501 pene 2496 debuff 4 -> e 96 pass 0
+scoreboard players set #damage test.def.pene 2496
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 4
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2501
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 182392
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4081
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 96
+? if score #pene_total test.temporary matches 2500
+# random 77: def 1352807939 coef 16833361 pene 0 debuff 21 -> e 0 pass 1
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 21
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 16833361
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 135280
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7939
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 1
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 21
+# random 78: def 24337 coef 1803 pene 220 debuff 46 -> e 13 pass 7
+scoreboard players set #damage test.def.pene 220
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 46
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1803
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4337
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 7
+? if score #effective_pene test.temporary matches 13
+? if score #pene_total test.temporary matches 266
+# random 79: def 21294421172279 coef 4708 pene -567 debuff 0 -> e -12 pass 0
+scoreboard players set #damage test.def.pene -567
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4708
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2129442117
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2279
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -12
+? if score #pene_total test.temporary matches -567
+# random 80: def 1008310668 coef 21982465 pene 241 debuff 22 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 241
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 22
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 21982465
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 100831
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 668
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 263
+# random 81: def 27919133796 coef 3606 pene 3631 debuff 5 -> e 98 pass 0
+scoreboard players set #damage test.def.pene 3631
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 5
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3606
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2791913
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3796
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 3636
+# random 82: def 650375134 coef 3442 pene 3258 debuff 24 -> e 92 pass 0
+scoreboard players set #damage test.def.pene 3258
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 24
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3442
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 65037
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5134
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 92
+? if score #pene_total test.temporary matches 3282
+# random 83: def -651241046 coef 3967 pene 3782 debuff 0 -> e 92 pass 100
+scoreboard players set #damage test.def.pene 3782
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3967
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -65125
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8954
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 92
+? if score #pene_total test.temporary matches 3782
+# random 84: def 2109012702 coef 2922 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2922
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 210901
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2702
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 85: def 12870121890 coef 2049 pene 2084 debuff 26 -> e 98 pass 0
+scoreboard players set #damage test.def.pene 2084
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 26
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2049
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1287012
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1890
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 2110
+# random 86: def 12675 coef 479 pene 526 debuff 27 -> e 95 pass 43
+scoreboard players set #damage test.def.pene 526
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 27
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 479
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2675
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 43
+? if score #effective_pene test.temporary matches 95
+? if score #pene_total test.temporary matches 553
+# random 87: def 97169 coef 2832 pene 2814 debuff 0 -> e 95 pass 36
+scoreboard players set #damage test.def.pene 2814
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2832
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7169
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 36
+? if score #effective_pene test.temporary matches 95
+? if score #pene_total test.temporary matches 2814
+# random 88: def 20429951385800 coef 95 pene 185 debuff 0 -> e 94 pass 0
+scoreboard players set #damage test.def.pene 185
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 95
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2042995138
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5800
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 94
+? if score #pene_total test.temporary matches 185
+# random 89: def 4163 coef 2364 pene 284 debuff 0 -> e 11 pass 38
+scoreboard players set #damage test.def.pene 284
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2364
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4163
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 38
+? if score #effective_pene test.temporary matches 11
+? if score #pene_total test.temporary matches 284
+# random 90: def -1224531648847 coef 1561 pene -3 debuff 44 -> e 2 pass 100
+scoreboard players set #damage test.def.pene -3
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 44
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1561
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi -122453165
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1153
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 2
+? if score #pene_total test.temporary matches 41
+# random 91: def 50143680241 coef 143 pene 0 debuff 20 -> e 8 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 20
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 143
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 5014368
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 241
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 8
+? if score #pene_total test.temporary matches 20
+# random 92: def 1447530072 coef 277 pene 358 debuff 0 -> e 94 pass 0
+scoreboard players set #damage test.def.pene 358
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 277
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 144753
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 72
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 94
+? if score #pene_total test.temporary matches 358
+# random 93: def 55186915501 coef 2930 pene 0 debuff 14 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 14
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2930
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 5518691
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5501
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 14
+# random 94: def 8465 coef 1010 pene 281 debuff 0 -> e 25 pass 13
+scoreboard players set #damage test.def.pene 281
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1010
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8465
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 13
+? if score #effective_pene test.temporary matches 25
+? if score #pene_total test.temporary matches 281
+# random 95: def 1342355542 coef 22608098 pene 135 debuff 24 -> e 0 pass 100
+scoreboard players set #damage test.def.pene 135
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 24
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 22608098
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 134235
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5542
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 100
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 159
+# random 96: def 1779968521 coef 1185 pene -303 debuff 0 -> e -24 pass 0
+scoreboard players set #damage test.def.pene -303
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1185
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 177996
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8521
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -24
+? if score #pene_total test.temporary matches -303
+# random 97: def 6442251287052 coef 2867 pene 2788 debuff 0 -> e 93 pass 0
+scoreboard players set #damage test.def.pene 2788
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2867
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 644225128
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7052
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 93
+? if score #pene_total test.temporary matches 2788
+# random 98: def 34253 coef 4088 pene -625 debuff 0 -> e -15 pass 9
+scoreboard players set #damage test.def.pene -625
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4088
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4253
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches -15
+? if score #pene_total test.temporary matches -625
+# random 99: def 30750 coef 9905026 pene 0 debuff 0 -> e 0 pass 99
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9905026
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 750
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 99
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 100: def 949415350 coef 4451 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4451
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 94941
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5350
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 101: def 208428616 coef 846 pene 870 debuff 34 -> e 95 pass 0
+scoreboard players set #damage test.def.pene 870
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 34
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 846
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 20842
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8616
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 95
+? if score #pene_total test.temporary matches 904
+# random 102: def 93170841395 coef 450 pene 500 debuff 0 -> e 90 pass 0
+scoreboard players set #damage test.def.pene 500
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 450
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 9317084
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1395
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 90
+? if score #pene_total test.temporary matches 500
+# random 103: def 21458000502795 coef 2981 pene 201 debuff 41 -> e 7 pass 0
+scoreboard players set #damage test.def.pene 201
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 41
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2981
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2145800050
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2795
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 7
+? if score #pene_total test.temporary matches 242
+# random 104: def 64272983014 coef 4150866 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4150866
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 6427298
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3014
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 105: def 893503383 coef 1813 pene 1836 debuff 0 -> e 95 pass 0
+scoreboard players set #damage test.def.pene 1836
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1813
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 89350
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3383
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 95
+? if score #pene_total test.temporary matches 1836
+# random 106: def 2818249970475 coef 2444 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2444
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 281824997
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 475
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 107: def 7249722796035 coef 2051 pene 0 debuff 19 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 19
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2051
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 724972279
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6035
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 19
+# random 108: def 2105702718 coef 1596 pene -816 debuff 0 -> e -49 pass 0
+scoreboard players set #damage test.def.pene -816
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1596
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 210570
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2718
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -49
+? if score #pene_total test.temporary matches -816
+# random 109: def 10377049345325 coef 4963 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4963
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1037704934
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5325
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 110: def 1439512445 coef 17402750 pene -39 debuff 0 -> e -1 pass 1
+scoreboard players set #damage test.def.pene -39
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17402750
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 143951
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2445
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 1
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -39
+# random 111: def 13069175537304 coef 2768 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2768
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1306917553
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7304
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 112: def 42450671 coef 55 pene 144 debuff 0 -> e 92 pass 0
+scoreboard players set #damage test.def.pene 144
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 55
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 4245
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 671
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 92
+? if score #pene_total test.temporary matches 144
+# random 113: def 41400 coef 4254 pene 4223 debuff 0 -> e 96 pass 71
+scoreboard players set #damage test.def.pene 4223
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4254
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 4
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1400
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 71
+? if score #effective_pene test.temporary matches 96
+? if score #pene_total test.temporary matches 4223
+# random 114: def 72599725737 coef 9051615 pene 0 debuff 0 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9051615
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 7259972
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5737
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 0
+# random 115: def 529088104425 coef 7797366 pene -651 debuff 26 -> e -1 pass 0
+scoreboard players set #damage test.def.pene -651
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 26
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 7797366
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 52908810
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4425
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -1
+? if score #pene_total test.temporary matches -625
+# random 116: def 29197983943 coef 3892 pene 3632 debuff 0 -> e 90 pass 0
+scoreboard players set #damage test.def.pene 3632
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3892
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 2919798
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3943
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 90
+? if score #pene_total test.temporary matches 3632
+# random 117: def 295484949 coef 2161 pene -189 debuff 0 -> e -9 pass 0
+scoreboard players set #damage test.def.pene -189
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2161
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 29548
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4949
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -9
+? if score #pene_total test.temporary matches -189
+# random 118: def 348911428 coef 2249 pene 0 debuff 3 -> e 0 pass 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 3
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2249
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 34891
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1428
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches 0
+? if score #pene_total test.temporary matches 3
+# random 119: def 19623785364578 coef 1782 pene -722 debuff 0 -> e -39 pass 0
+scoreboard players set #damage test.def.pene -722
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1782
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1962378536
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4578
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 0
+? if score #effective_pene test.temporary matches -39
+? if score #pene_total test.temporary matches -722
+# random big 0: def 4422775610 coef 17691064 pene 17691163 debuff 0 -> e 99 pass 28
+scoreboard players set #damage test.def.pene 17691163
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17691064
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 442277
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5610
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 28
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 17691163
+# random big 1: def 683567630 coef 4142822 pene 4101492 debuff 0 -> e 98 pass 23
+scoreboard players set #damage test.def.pene 4101492
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4142822
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 68356
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7630
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 23
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 4101492
+# random big 2: def 130877061 coef 5948548 pene 5889161 debuff 0 -> e 98 pass 69
+scoreboard players set #damage test.def.pene 5889161
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 5948548
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 13087
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7061
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 69
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 5889161
+# random big 3: def 4531045879 coef 14937481 pene 14638829 debuff 0 -> e 97 pass 9
+scoreboard players set #damage test.def.pene 14638829
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 14937481
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 453104
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5879
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 14638829
+# random big 4: def 1002961037 coef 5065446 pene 4964235 debuff 0 -> e 97 pass 14
+scoreboard players set #damage test.def.pene 4964235
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 5065446
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 100296
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1037
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 14
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 4964235
+# random big 5: def 9700431310 coef 12050215 pene 12050314 debuff 0 -> e 99 pass 11
+scoreboard players set #damage test.def.pene 12050314
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12050215
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 970043
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1310
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 11
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12050314
+# random big 6: def 480134328 coef 14121576 pene 13839242 debuff 0 -> e 97 pass 49
+scoreboard players set #damage test.def.pene 13839242
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 14121576
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 48013
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4328
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 49
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 13839242
+# random big 7: def 3105508008 coef 16696271 pene 16529407 debuff 0 -> e 98 pass 21
+scoreboard players set #damage test.def.pene 16529407
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 16696271
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 310550
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8008
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 21
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 16529407
+# random big 8: def 3464736176 coef 13970689 pene 13970788 debuff 0 -> e 99 pass 28
+scoreboard players set #damage test.def.pene 13970788
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 13970689
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 346473
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6176
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 28
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 13970788
+# random big 9: def 5275388220 coef 19113702 pene 18922663 debuff 0 -> e 98 pass 15
+scoreboard players set #damage test.def.pene 18922663
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 19113702
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 527538
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8220
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 15
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 18922663
+# random big 10: def 2583197356 coef 9822032 pene 9625689 debuff 0 -> e 97 pass 11
+scoreboard players set #damage test.def.pene 9625689
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9822032
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 258319
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7356
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 11
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 9625689
+# random big 11: def 4070601082 coef 9808659 pene 9808758 debuff 0 -> e 99 pass 19
+scoreboard players set #damage test.def.pene 9808758
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9808659
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 407060
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1082
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 19
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 9808758
+# random big 12: def 4965923990 coef 17992456 pene 17992555 debuff 0 -> e 99 pass 26
+scoreboard players set #damage test.def.pene 17992555
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17992456
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 496592
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3990
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 26
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 17992555
+# random big 13: def 16930679366 coef 19393671 pene 19393770 debuff 0 -> e 99 pass 10
+scoreboard players set #damage test.def.pene 19393770
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 19393671
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1693067
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9366
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19393770
+# random big 14: def 4220213920 coef 11674167 pene 11557524 debuff 0 -> e 98 pass 12
+scoreboard players set #damage test.def.pene 11557524
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 11674167
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 422021
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3920
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 12
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 11557524
+# random big 15: def 216952686 coef 6476107 pene 6411444 debuff 0 -> e 98 pass 59
+scoreboard players set #damage test.def.pene 6411444
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 6476107
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 21695
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2686
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 59
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 6411444
+# random big 16: def 10178236510 coef 19276958 pene 19277057 debuff 0 -> e 99 pass 15
+scoreboard players set #damage test.def.pene 19277057
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 19276958
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1017823
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6510
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 15
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19277057
+# random big 17: def 487201715 coef 3026068 pene 3026167 debuff 0 -> e 99 pass 38
+scoreboard players set #damage test.def.pene 3026167
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3026068
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 48720
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1715
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 38
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 3026167
+# random big 18: def 1256277344 coef 11267029 pene 11154457 debuff 0 -> e 98 pass 30
+scoreboard players set #damage test.def.pene 11154457
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 11267029
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 125627
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7344
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 30
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 11154457
+# random big 19: def 5569996337 coef 12268700 pene 12268799 debuff 0 -> e 99 pass 18
+scoreboard players set #damage test.def.pene 12268799
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12268700
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 556999
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6337
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 18
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12268799
+# random big 20: def 3665060707 coef 14205658 pene 14063700 debuff 0 -> e 98 pass 16
+scoreboard players set #damage test.def.pene 14063700
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 14205658
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 366506
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 707
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 16
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 14063700
+# random big 21: def 263048113 coef 10116982 pene 9914740 debuff 0 -> e 97 pass 56
+scoreboard players set #damage test.def.pene 9914740
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 10116982
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 26304
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8113
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 56
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 9914740
+# random big 22: def 3202836756 coef 19352463 pene 19159037 debuff 0 -> e 98 pass 23
+scoreboard players set #damage test.def.pene 19159037
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 19352463
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 320283
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6756
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 23
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 19159037
+# random big 23: def 9649228295 coef 12450611 pene 12450710 debuff 0 -> e 99 pass 11
+scoreboard players set #damage test.def.pene 12450710
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12450611
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 964922
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8295
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 11
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12450710
+# random big 24: def 2011139232 coef 14573432 pene 14573531 debuff 0 -> e 99 pass 42
+scoreboard players set #damage test.def.pene 14573531
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 14573432
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 201113
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9232
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 42
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 14573531
+# random big 25: def 4791838182 coef 11730317 pene 11613112 debuff 0 -> e 98 pass 10
+scoreboard players set #damage test.def.pene 11613112
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 11730317
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 479183
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8182
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 11613112
+# random big 26: def 2552526061 coef 5821039 pene 5762927 debuff 0 -> e 98 pass 10
+scoreboard players set #damage test.def.pene 5762927
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 5821039
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 255252
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6061
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 5762927
+# random big 27: def 2788453937 coef 9749818 pene 9749917 debuff 0 -> e 99 pass 25
+scoreboard players set #damage test.def.pene 9749917
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9749818
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 278845
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3937
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 25
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 9749917
+# random big 28: def 9204034408 coef 17700048 pene 17700147 debuff 0 -> e 99 pass 16
+scoreboard players set #damage test.def.pene 17700147
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17700048
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 920403
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4408
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 16
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 17700147
+# random big 29: def 1629488711 coef 12730333 pene 12730432 debuff 0 -> e 99 pass 43
+scoreboard players set #damage test.def.pene 12730432
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12730333
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 162948
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8711
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 43
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12730432
+# random big 30: def 6723710546 coef 8686960 pene 8687059 debuff 0 -> e 99 pass 11
+scoreboard players set #damage test.def.pene 8687059
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 8686960
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 672371
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 546
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 11
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 8687059
+# random big 31: def 1216586264 coef 19310836 pene 18924717 debuff 0 -> e 97 pass 34
+scoreboard players set #damage test.def.pene 18924717
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 19310836
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 121658
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6264
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 34
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 18924717
+# random big 32: def 2905125350 coef 6617595 pene 6617694 debuff 0 -> e 99 pass 18
+scoreboard players set #damage test.def.pene 6617694
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 6617595
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 290512
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5350
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 18
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 6617694
+# random big 33: def 339846088 coef 2211526 pene 2167393 debuff 0 -> e 97 pass 17
+scoreboard players set #damage test.def.pene 2167393
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2211526
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 33984
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6088
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 17
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 2167393
+# random big 34: def 3247879346 coef 8425104 pene 8340951 debuff 0 -> e 98 pass 11
+scoreboard players set #damage test.def.pene 8340951
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 8425104
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 324787
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9346
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 11
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 8340951
+# random big 35: def 986138303 coef 4134734 pene 4093485 debuff 0 -> e 98 pass 17
+scoreboard players set #damage test.def.pene 4093485
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4134734
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 98613
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8303
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 17
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 4093485
+# random big 36: def 243380289 coef 2036615 pene 2016347 debuff 0 -> e 98 pass 29
+scoreboard players set #damage test.def.pene 2016347
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2036615
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 24338
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 289
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 29
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 2016347
+# random big 37: def 1703051348 coef 10824419 pene 10608028 debuff 0 -> e 97 pass 17
+scoreboard players set #damage test.def.pene 10608028
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 10824419
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 170305
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1348
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 17
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 10608028
+# random big 38: def 1207913999 coef 7009172 pene 6869086 debuff 0 -> e 97 pass 16
+scoreboard players set #damage test.def.pene 6869086
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 7009172
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 120791
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3999
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 16
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 6869086
+# random big 39: def 1208930691 coef 7477919 pene 7328458 debuff 0 -> e 97 pass 17
+scoreboard players set #damage test.def.pene 7328458
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 7477919
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 120893
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 691
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 17
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 7328458
+# random big 40: def 3021822728 coef 9129355 pene 8946865 debuff 0 -> e 97 pass 9
+scoreboard players set #damage test.def.pene 8946865
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9129355
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 302182
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2728
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 8946865
+# random big 41: def 4856460749 coef 17323867 pene 16977487 debuff 0 -> e 97 pass 10
+scoreboard players set #damage test.def.pene 16977487
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17323867
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 485646
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 749
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 16977487
+# random big 42: def 600606065 coef 18018068 pene 17657804 debuff 0 -> e 97 pass 49
+scoreboard players set #damage test.def.pene 17657804
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 18018068
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 60060
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6065
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 49
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 17657804
+# random big 43: def 1665604228 coef 7469069 pene 7469168 debuff 0 -> e 99 pass 30
+scoreboard players set #damage test.def.pene 7469168
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 7469069
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 166560
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4228
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 30
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 7469168
+# random big 44: def 1990639577 coef 10702362 pene 10488412 debuff 0 -> e 97 pass 15
+scoreboard players set #damage test.def.pene 10488412
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 10702362
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 199063
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9577
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 15
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 10488412
+# random big 45: def 1356514197 coef 12276119 pene 12153456 debuff 0 -> e 98 pass 31
+scoreboard players set #damage test.def.pene 12153456
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12276119
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 135651
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4197
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 31
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 12153456
+# random big 46: def 242985435 coef 4339012 pene 4339111 debuff 0 -> e 99 pass 64
+scoreboard players set #damage test.def.pene 4339111
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4339012
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 24298
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5435
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 64
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 4339111
+# random big 47: def 1069960170 coef 9263692 pene 9171154 debuff 0 -> e 98 pass 30
+scoreboard players set #damage test.def.pene 9171154
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9263692
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 106996
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 170
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 30
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 9171154
+# random big 48: def 1383023871 coef 15716068 pene 15401844 debuff 0 -> e 97 pass 27
+scoreboard players set #damage test.def.pene 15401844
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 15716068
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 138302
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3871
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 27
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 15401844
+# random big 49: def 1122299010 coef 13049897 pene 12919497 debuff 0 -> e 98 pass 36
+scoreboard players set #damage test.def.pene 12919497
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 13049897
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 112229
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9010
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 36
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 12919497
+# random big 50: def 163202530 coef 2376651 pene 2329215 debuff 0 -> e 97 pass 32
+scoreboard players set #damage test.def.pene 2329215
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 2376651
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 16320
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2530
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 32
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 2329215
+# random big 51: def 2415469990 coef 17848243 pene 17491376 debuff 0 -> e 97 pass 19
+scoreboard players set #damage test.def.pene 17491376
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17848243
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 241546
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9990
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 19
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 17491376
+# random big 52: def 3660154136 coef 10339406 pene 10339505 debuff 0 -> e 99 pass 22
+scoreboard players set #damage test.def.pene 10339505
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 10339406
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 366015
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4136
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 22
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 10339505
+# random big 53: def 5269449977 coef 11908346 pene 11789361 debuff 0 -> e 98 pass 10
+scoreboard players set #damage test.def.pene 11789361
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 11908346
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 526944
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9977
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 11789361
+# random big 54: def 78736272 coef 1269849 pene 1244550 debuff 0 -> e 97 pass 34
+scoreboard players set #damage test.def.pene 1244550
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1269849
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 7873
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6272
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 34
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 1244550
+# random big 55: def 11144343161 coef 12479665 pene 12479764 debuff 0 -> e 99 pass 10
+scoreboard players set #damage test.def.pene 12479764
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12479665
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1114434
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3161
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12479764
+# random big 56: def 2841709676 coef 17577546 pene 17226093 debuff 0 -> e 97 pass 17
+scoreboard players set #damage test.def.pene 17226093
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 17577546
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 284170
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9676
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 17
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 17226093
+# random big 57: def 2194594406 coef 8778349 pene 8778448 debuff 0 -> e 99 pass 28
+scoreboard players set #damage test.def.pene 8778448
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 8778349
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 219459
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4406
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 28
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 8778448
+# random big 58: def 7248234112 coef 13701762 pene 13701861 debuff 0 -> e 99 pass 15
+scoreboard players set #damage test.def.pene 13701861
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 13701762
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 724823
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4112
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 15
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 13701861
+# random big 59: def 491955326 coef 1748629 pene 1713754 debuff 0 -> e 97 pass 10
+scoreboard players set #damage test.def.pene 1713754
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1748629
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 49195
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5326
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 1713754
+# random big 60: def 637433262 coef 1426024 pene 1426123 debuff 0 -> e 99 pass 18
+scoreboard players set #damage test.def.pene 1426123
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 1426024
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 63743
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3262
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 18
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 1426123
+# random big 61: def 5062016213 coef 10578910 pene 10473219 debuff 0 -> e 98 pass 9
+scoreboard players set #damage test.def.pene 10473219
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 10578910
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 506201
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6213
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 10473219
+# random big 62: def 258378543 coef 14625180 pene 14332774 debuff 0 -> e 97 pass 65
+scoreboard players set #damage test.def.pene 14332774
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 14625180
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 25837
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8543
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 65
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 14332774
+# random big 63: def 591818714 coef 4053492 pene 3972520 debuff 0 -> e 97 pass 18
+scoreboard players set #damage test.def.pene 3972520
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 4053492
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 59181
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8714
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 18
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 3972520
+# random big 64: def 1748423362 coef 9154009 pene 9062567 debuff 0 -> e 98 pass 20
+scoreboard players set #damage test.def.pene 9062567
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 9154009
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 174842
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3362
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 20
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 9062567
+# random big 65: def 5341547440 coef 13661232 pene 13661331 debuff 0 -> e 99 pass 20
+scoreboard players set #damage test.def.pene 13661331
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 13661232
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 534154
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 7440
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 20
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 13661331
+# random big 66: def 3013011624 coef 16677172 pene 16343726 debuff 0 -> e 97 pass 15
+scoreboard players set #damage test.def.pene 16343726
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 16677172
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 301301
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1624
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 15
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 16343726
+# random big 67: def 10762531246 coef 12399227 pene 12399326 debuff 0 -> e 99 pass 10
+scoreboard players set #damage test.def.pene 12399326
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12399227
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1076253
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 1246
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12399326
+# random big 68: def 2636742543 coef 19677129 pene 19677228 debuff 0 -> e 99 pass 42
+scoreboard players set #damage test.def.pene 19677228
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 19677129
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 263674
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2543
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 42
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 19677228
+# random big 69: def 16091289851 coef 18059802 pene 18059901 debuff 0 -> e 99 pass 10
+scoreboard players set #damage test.def.pene 18059901
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 18059802
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1609128
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 9851
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 18059901
+# random big 70: def 11313130180 coef 13325239 pene 13325338 debuff 0 -> e 99 pass 10
+scoreboard players set #damage test.def.pene 13325338
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 13325239
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 1131313
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 180
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 13325338
+# random big 71: def 4717484660 coef 12995799 pene 12995898 debuff 0 -> e 99 pass 21
+scoreboard players set #damage test.def.pene 12995898
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12995799
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 471748
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 4660
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 21
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 12995898
+# random big 72: def 6477562991 coef 14426626 pene 14282458 debuff 0 -> e 98 pass 10
+scoreboard players set #damage test.def.pene 14282458
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 14426626
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 647756
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2991
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 14282458
+# random big 73: def 5600970072 coef 12629018 pene 12502826 debuff 0 -> e 98 pass 10
+scoreboard players set #damage test.def.pene 12502826
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12629018
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 560097
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 72
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 10
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 12502826
+# random big 74: def 1417255006 coef 3997871 pene 3957991 debuff 0 -> e 98 pass 12
+scoreboard players set #damage test.def.pene 3957991
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 3997871
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 141725
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5006
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 12
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 3957991
+# random big 75: def 3593672853 coef 11978882 pene 11739402 debuff 0 -> e 97 pass 9
+scoreboard players set #damage test.def.pene 11739402
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 11978882
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 359367
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 2853
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 9
+? if score #effective_pene test.temporary matches 97
+? if score #pene_total test.temporary matches 11739402
+# random big 76: def 4163026361 coef 13830627 pene 13692419 debuff 0 -> e 98 pass 14
+scoreboard players set #damage test.def.pene 13692419
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 13830627
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 416302
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 6361
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 14
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 13692419
+# random big 77: def 6106175053 coef 8940213 pene 8940312 debuff 0 -> e 99 pass 12
+scoreboard players set #damage test.def.pene 8940312
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 8940213
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 610617
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 5053
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 12
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 8940312
+# random big 78: def 857518717 coef 12518431 pene 12393345 debuff 0 -> e 98 pass 42
+scoreboard players set #damage test.def.pene 12393345
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 12518431
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 85751
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 8717
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 42
+? if score #effective_pene test.temporary matches 98
+? if score #pene_total test.temporary matches 12393345
+# random big 79: def 224093552 coef 7228561 pene 7228660 debuff 0 -> e 99 pass 76
+scoreboard players set #damage test.def.pene 7228660
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bdf_v,limit=1] test.def.coefficient 7228561
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.hi 22409
+scoreboard players set @e[tag=bdf_v,limit=1] test.status.def.lo 3552
+scoreboard players set #def_pass test.temporary -999
+execute as @e[tag=bdf_v,limit=1] run function test:damage/def_rate
+? if score #def_pass test.temporary matches 76
+? if score #effective_pene test.temporary matches 99
+? if score #pene_total test.temporary matches 7228660
+kill @e[tag=bdf_v,limit=1]
+scoreboard players set @a[name=BigDef,limit=1] test.buff.m.def 0
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_m 0
+scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.hi 300000
+scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.hi 100000
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.lo 5
+scoreboard players set @a[name=BigDef,limit=1] test.level_bonus.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.level_bonus.def.lo 2000
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.hi 70000
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.def.hi 12345
+scoreboard players set @a[name=BigDef,limit=1] test.buff.def.lo 6789
+execute as @a[name=BigDef,limit=1] run function test:status/update {status:"def"}
+# gear = base + equip
+? if score @a[name=BigDef,limit=1] test.status.gear.def.hi matches 370000 if score @a[name=BigDef,limit=1] test.status.gear.def.lo matches 0
+# M=0 total past 2^31
+? if score @a[name=BigDef,limit=1] test.status.def.hi matches 482345 if score @a[name=BigDef,limit=1] test.status.def.lo matches 8794
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_m 1000
+scoreboard players set @a[name=BigDef,limit=1] test.buff.m.def 2500
+execute as @a[name=BigDef,limit=1] run function test:status/update {status:"def"}
+# gear = floor(base*1.1)+equip
+? if score @a[name=BigDef,limit=1] test.status.gear.def.hi matches 400000 if score @a[name=BigDef,limit=1] test.status.gear.def.lo matches 0
+# M=2500
+? if score @a[name=BigDef,limit=1] test.status.def.hi matches 640432 if score @a[name=BigDef,limit=1] test.status.def.lo matches 3492
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_m 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.m.def 0
+scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.hi 2147483647
+scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.lo 9994
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.level_bonus.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.level_bonus.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.def.lo 100
+execute as @a[name=BigDef,limit=1] run function test:status/update {status:"def"}
+# clamps at the max
+? if score @a[name=BigDef,limit=1] test.status.def.hi matches 2147483647 if score @a[name=BigDef,limit=1] test.status.def.lo matches 9999
+scoreboard players set @a[name=BigDef,limit=1] test.status.def.hi 987654
+scoreboard players set @a[name=BigDef,limit=1] test.status.def.lo 3210
+scoreboard players set #big_p test.temporary 37
+scoreboard players set #dmg_acc test.big.hi 0
+scoreboard players set #dmg_acc test.big.lo 0
+execute as @a[name=BigDef,limit=1] run function test:damage/stat_term {stat:"def"}
+# stat_term def uses the big def
+? if score #dmg_acc test.big.hi matches 365432 if score #dmg_acc test.big.lo matches 987
+scoreboard players set #amount test.job.work 300000
+scoreboard players set #level test.job.work 30000
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.lo 5
+execute as @a[name=BigDef,limit=1] run function test:job/recalc_bonus_growth_big {stat:"def"}
+# job growth past 2^31
+? if score @a[name=BigDef,limit=1] test.job_bonus.def.hi matches 900000 if score @a[name=BigDef,limit=1] test.job_bonus.def.lo matches 5
+data modify storage test: bdf_saved set from storage test: asset.level_growth.def
+data modify storage test: asset.level_growth.def set value 123457
+scoreboard players set #lv test.temporary 40000
+execute as @a[name=BigDef,limit=1] run function test:status/level_bonus_big {stat:"def"}
+# level growth past 2^31
+? if score @a[name=BigDef,limit=1] test.level_bonus.def.hi matches 493828 if score @a[name=BigDef,limit=1] test.level_bonus.def.lo matches 0
+data modify storage test: asset.level_growth.def set from storage test: bdf_saved
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.hi 214748
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.lo 3000
+data modify storage test: equip_work.entry set value {type:"def_add",value:12.34}
+execute as @a[name=BigDef,limit=1] run function test:equip/add_entry {type:"def_add"}
+execute as @a[name=BigDef,limit=1] run function test:equip/add_entry {type:"def_add"}
+# equip def_add sums past 2^31
+? if score @a[name=BigDef,limit=1] test.equip.def_add.hi matches 214748 if score @a[name=BigDef,limit=1] test.equip.def_add.lo matches 5468
+scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.hi 500000
+scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.level_bonus.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.level_bonus.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.flat.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.flat.def.lo 7
+execute as @a[name=BigDef,limit=1] run function test:status/update {status:"def"}
+execute as @a[name=BigDef,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:1b,refs:{def:{hi:500000,lo:7}}}
+scoreboard players set @a[name=BigDef,limit=1] test.buff.flat.def.hi 0
+scoreboard players set @a[name=BigDef,limit=1] test.buff.flat.def.lo 0
+scoreboard players set @a[name=BigDef,limit=1] test.status.atk.hi 987654
+scoreboard players set @a[name=BigDef,limit=1] test.status.atk.lo 3210
+scoreboard players set @a[name=BigDef,limit=1] test.status.def.hi 12345
+scoreboard players set @a[name=BigDef,limit=1] test.status.def.lo 6789
+execute as @a[name=BigDef,limit=1] run function test:ui/status/give_book
+? if data storage test: loot.stat{atk:"98,765,432.1",def:"1,234,567.89"}
+execute as @a[name=BigDef,limit=1] run function test:ui/status/check
+? if data storage test: ui_status{atk:"98,765,432.1"}
+? if data storage test: big{text:"1,234,567.89"}
+execute as @a[name=BigDef,limit=1] run function test:debug/inspect/show
+? if data storage test: debug_inspect{atk:"98,765,432.1"}
+summon armor_stand 0 50 0 {Tags:["bdf_e"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=bdf_e,limit=1] test.status.base.def.hi 250000
+scoreboard players set @e[tag=bdf_e,limit=1] test.status.base.def.lo 0
+scoreboard players set @e[tag=bdf_e,limit=1] test.buff.m.def 0
+execute as @e[tag=bdf_e,limit=1] run function test:buff/apply {id:"guard",stacks:1}
+# guard on a big def base
+? if score @e[tag=bdf_e,limit=1] test.status.def.hi matches 250000 if score @e[tag=bdf_e,limit=1] test.status.def.lo matches 1000
+? if score @e[tag=bdf_e,limit=1] test.buff.def.hi matches 0 if score @e[tag=bdf_e,limit=1] test.buff.def.lo matches 1000
+? if score @e[tag=bdf_e,limit=1] test.buff.flat.def.hi matches 0 if score @e[tag=bdf_e,limit=1] test.buff.flat.def.lo matches 1000
+execute as @e[tag=bdf_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[{stat:"def",value:{hi:0,lo:1000}}]
+execute as @e[tag=bdf_e,limit=1] run function test:buff/clear {reason:"t"}
+scoreboard players set @e[tag=bdf_e,limit=1] test.status.base.def.hi 3
+scoreboard players set @e[tag=bdf_e,limit=1] test.status.base.def.lo 0
+scoreboard players set @e[tag=bdf_e,limit=1] test.status.base.atk.hi 4
+scoreboard players set @e[tag=bdf_e,limit=1] test.status.base.atk.lo 0
+scoreboard players set @e[tag=bdf_e,limit=1] test.buff.m.atk 0
+execute as @e[tag=bdf_e,limit=1] run function test:buff/apply {id:"guard",stacks:1}
+execute as @e[tag=bdf_e,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+execute as @e[tag=bdf_e,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.version set value 3
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[0].value set value -5
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.refs.def set value 123456789
+execute as @e[tag=bdf_e,limit=1] run function test:buff/migrate
+execute as @e[tag=bdf_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[{value:{hi:-1,lo:9995}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.refs{def:{hi:12345,lo:6789}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{value:{hi:0,lo:500}}]
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=bdf_e,limit=1] run function test:buff/step
+# migrated negative def row is used
+? if score @e[tag=bdf_e,limit=1] test.status.def.hi matches 2 if score @e[tag=bdf_e,limit=1] test.status.def.lo matches 9995
+# atk row untouched
+? if score @e[tag=bdf_e,limit=1] test.status.atk.hi matches 4 if score @e[tag=bdf_e,limit=1] test.status.atk.lo matches 500
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[0].value set value 7
+execute as @e[tag=bdf_e,limit=1] run function test:buff/migrate_big
+execute as @e[tag=bdf_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[{value:7}]
+execute positioned 3 50 0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+? if score @e[tag=dummy,limit=1] test.status.def.hi matches 0 if score @e[tag=dummy,limit=1] test.status.def.lo matches 1000
+? if score @e[tag=dummy,limit=1] test.status.base.def.hi matches 0 if score @e[tag=dummy,limit=1] test.status.base.def.lo matches 1000
+execute as @e[tag=dummy,limit=1] run function test:debug/inspect/show
+? if data storage test: debug_inspect{def:"10"}
+kill @e[tag=dummy]
+kill @e[tag=hp_display]
+kill @e[tag=bdf_e]
+LOGOUT BigDef

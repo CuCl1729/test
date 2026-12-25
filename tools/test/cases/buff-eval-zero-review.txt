@@ -1,0 +1,12 @@
+data modify storage test: buff_eval.arg set value {terms:[{stat:"missing",percent:0}],flat:9,refs:{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:0b,error:"missing_reference"}
+data modify storage test: buff_eval.arg set value {terms:[{stat:"missing",percent:0}],flat:-9,refs:{}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:0b,error:"missing_reference"}
+data modify storage test: buff_eval.arg set value {terms:[{stat:"x",percent:0},{stat:"y",percent:-2147483648}],flat:-7,refs:{x:-2147483648,y:0}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-7}
+data modify storage test: buff_eval.arg set value {terms:[{stat:"x",percent:0},{stat:"y",percent:2147483647}],flat:99,max:12,sign:-1,refs:{x:-2147483648,y:0}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-12}

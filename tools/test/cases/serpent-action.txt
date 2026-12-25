@@ -1,0 +1,150 @@
+execute in test:action run forceload add -32 -32 32 32
+WAIT 5
+PLAYER sa_a
+PLAYER sa_b
+execute as @a[tag=sa_a,limit=1] run function test:init/player
+execute as @a[tag=sa_b,limit=1] run function test:init/player
+CHUNK test:action 0 0
+WAIT 5
+execute in test:action run fill -24 99 -12 24 99 12 minecraft:stone
+execute in test:action run fill -24 100 -12 24 104 12 minecraft:air
+gamemode adventure @a[tag=sa_a,limit=1]
+gamemode adventure @a[tag=sa_b,limit=1]
+scoreboard players set @a[tag=sa_a,limit=1] test.status.hp_max.hi 100
+scoreboard players set @a[tag=sa_a,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[tag=sa_a,limit=1] test.status.hp.hi 100
+scoreboard players set @a[tag=sa_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=sa_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=sa_b,limit=1] test.status.hp_max.hi 100
+scoreboard players set @a[tag=sa_b,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[tag=sa_b,limit=1] test.status.hp.hi 100
+scoreboard players set @a[tag=sa_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=sa_b,limit=1] run function test:status/hp/sync
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+execute in test:action run teleport @a[tag=sa_b,limit=1] 20.5 100.0 10.5
+execute in test:action positioned 0.5 100.0 0.5 run function test:asset/enemy/spawn {id:"serpent",level:1}
+tag @e[tag=serpent,tag=enemy,limit=1] add sa_s
+? if data entity @e[tag=sa_s,limit=1] data.ai_action{range:8}
+? if data entity @e[tag=sa_s,limit=1] data.ai_action.moves[{id:"breath",shape:"cone",half:30}]
+# 2 blocks away: 噛みつき, 10 ticks of warning, then a hit with 猛毒
+execute in test:action run teleport @a[tag=sa_a,limit=1] 2.5 100.0 0.5
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? if data entity @e[tag=sa_s,limit=1] data.ai_action.cur{id:"bite"}
+? if score @e[tag=sa_s,limit=1] test.ai.windup matches 10
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? if score @a[tag=sa_a,limit=1] test.status.hp.hi matches 100
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? unless score @a[tag=sa_a,limit=1] test.status.hp.hi matches 100
+? unless data entity @e[tag=sa_s,limit=1] data.ai_action.cur
+? if score @e[tag=sa_s,limit=1] test.ai.cd matches 40
+execute as @a[tag=sa_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}]
+# 5 blocks: 薙ぎ払い
+scoreboard players set @e[tag=sa_s,limit=1] test.ai.cd 0
+execute in test:action run teleport @a[tag=sa_a,limit=1] 5.5 100.0 0.5
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? if data entity @e[tag=sa_s,limit=1] data.ai_action.cur{id:"sweep"}
+? if score @e[tag=sa_s,limit=1] test.ai.windup matches 30
+# 7 blocks: 吐息 hits the one in front (A) but not B at the side, 7.5 blocks away
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+scoreboard players set @e[tag=sa_s,limit=1] test.ai.cd 0
+execute as @a[tag=sa_a,limit=1] run function test:buff/remove {id:"venom"}
+scoreboard players set @a[tag=sa_a,limit=1] test.status.hp.hi 100
+scoreboard players set @a[tag=sa_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=sa_a,limit=1] run function test:status/hp/sync
+execute in test:action run teleport @a[tag=sa_a,limit=1] 7.5 100.0 0.5
+execute in test:action run teleport @a[tag=sa_b,limit=1] 0.5 100.0 8.0
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? if data entity @e[tag=sa_s,limit=1] data.ai_action.cur{id:"breath"}
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? unless score @a[tag=sa_a,limit=1] test.status.hp.hi matches 100
+? if score @a[tag=sa_b,limit=1] test.status.hp.hi matches 100
+? if score @a[tag=sa_b,limit=1] test.status.hp.lo matches 0
+execute as @a[tag=sa_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}]
+execute as @a[tag=sa_b,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}]
+# the serpent faces A again after the cone check
+execute store result score #sa_yaw test.temporary run data get entity @e[tag=sa_s,limit=1] Rotation[0] 100
+? if score #sa_yaw test.temporary matches -9100..-8900
+# B steps in front: both hit
+scoreboard players set @e[tag=sa_s,limit=1] test.ai.cd 0
+execute in test:action run teleport @a[tag=sa_b,limit=1] 8.0 100.0 1.5
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+execute in test:action as @e[tag=sa_s,tag=enemy] at @s run function test:action_ai/tick
+? unless score @a[tag=sa_b,limit=1] test.status.hp.hi matches 100

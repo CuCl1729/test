@@ -1,0 +1,57 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER GearCancelReview
+execute as @a[name=GearCancelReview,limit=1] at @s run function test:init/player
+scoreboard players set @a[name=GearCancelReview] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=GearCancelReview] test.job_bonus.atk.lo 0
+scoreboard players set @a[name=GearCancelReview] test.level_bonus.atk.hi 0
+scoreboard players set @a[name=GearCancelReview] test.level_bonus.atk.lo 0
+scoreboard players set @a[name=GearCancelReview] test.buff.atk.hi 0
+scoreboard players set @a[name=GearCancelReview] test.buff.atk.lo 0
+scoreboard players set @a[name=GearCancelReview] test.buff.m.atk 0
+scoreboard players set @a[name=GearCancelReview] test.buff.flat.atk.hi 0
+scoreboard players set @a[name=GearCancelReview] test.buff.flat.atk.lo 0
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.hi 214748
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.lo 3600
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.hi -1
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.lo 9900
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_m 0
+scoreboard players set @a[name=GearCancelReview] test.status.atk.hi 0
+scoreboard players set @a[name=GearCancelReview] test.status.atk.lo 777
+execute as @a[name=GearCancelReview,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {components:{"minecraft:custom_data":{base_status:{type:"atk_add",value:1}}}}
+execute as @a[name=GearCancelReview,limit=1] run function test:status/update {status:"atk"}
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.hi
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.lo
+? if score @a[name=GearCancelReview,limit=1] test.status.atk.hi matches 214748 if score @a[name=GearCancelReview,limit=1] test.status.atk.lo matches 3600
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.hi 0
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.lo 1
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.hi 0
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.lo 0
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_m 2147483647
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {components:{"minecraft:custom_data":{base_status:{type:"atk_m",value:21474836.47d}}}}
+execute as @a[name=GearCancelReview,limit=1] run function test:status/update {status:"atk"}
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.hi
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.lo
+? if score @a[name=GearCancelReview,limit=1] test.status.atk.hi matches 42 if score @a[name=GearCancelReview,limit=1] test.status.atk.lo matches 9497
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.hi 1
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.lo 0
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.hi 214748
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.lo 3647
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_m -10000
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {components:{"minecraft:custom_data":{base_status:{type:"atk_add",value:1}}}}
+execute as @a[name=GearCancelReview,limit=1] run function test:status/update {status:"atk"}
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.hi
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.lo
+? if score @a[name=GearCancelReview,limit=1] test.status.atk.hi matches 214748 if score @a[name=GearCancelReview,limit=1] test.status.atk.lo matches 3647
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.hi 30
+scoreboard players set @a[name=GearCancelReview] test.status.base.atk.lo 0
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.hi 0
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_add.lo 7
+scoreboard players set @a[name=GearCancelReview] test.equip.atk_m 2500
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {components:{"minecraft:custom_data":{base_status:{type:"atk_add",value:1},status_bonus:{type:"atk_m",value:5},substatus:[{type:"atk_add",value:2}]}}}
+execute as @a[name=GearCancelReview,limit=1] run function test:status/update {status:"atk"}
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.hi
+TRACE scoreboard players get @a[name=GearCancelReview,limit=1] test.status.atk.lo
+? if score @a[name=GearCancelReview,limit=1] test.status.atk.hi matches 39 if score @a[name=GearCancelReview,limit=1] test.status.atk.lo matches 337
+LOGOUT GearCancelReview

@@ -1,0 +1,153 @@
+forceload add -16 -16 48 48
+WAIT 5
+PLAYER homing_owner
+execute as @a[tag=homing_owner] run function test:init/player
+gamemode spectator @a[tag=homing_owner]
+teleport @a[tag=homing_owner] 0 50 0 0 0
+scoreboard players set @a[tag=homing_owner] test.status.mp.hi 100
+scoreboard players set @a[tag=homing_owner] test.status.mp.lo 0
+scoreboard players set @a[tag=homing_owner] test.status.hp.hi 1
+scoreboard players set @a[tag=homing_owner] test.status.hp.lo 0
+execute as @a[tag=homing_owner] run function test:status/hp/sync
+scoreboard players set @a[tag=homing_owner] test.multi_shot 1
+summon armor_stand 0 50 0 {Tags:["homing_craft"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["projectile","homing","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: homing_spell set from storage test: magic.loot.status
+data modify storage test: homing_spell.cost set value 100
+? if data storage test: homing_spell.homing{delay_ticks:10}
+summon armor_stand 8 51.75 8 {Tags:["target_a","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=target_a] test.status.hp.hi 100
+scoreboard players set @e[tag=target_a] test.status.hp.lo 0
+execute as @e[tag=target_a] run function test:status/hp/sync
+tag @e[tag=projectile] add homing_old
+data modify storage test: magic.player set from storage test: homing_spell
+execute as @a[tag=homing_owner] at @s run function test:magic/
+tag @e[tag=projectile,tag=!homing_old] add direct_first
+? if entity @e[tag=direct_first]
+? if score @e[tag=direct_first,limit=1] test.homing.target = @e[tag=target_a,limit=1] test.magic.eid
+summon armor_stand 3 51.75 3 {Tags:["target_b","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=target_b] test.status.hp.hi 100
+scoreboard players set @e[tag=target_b] test.status.hp.lo 0
+execute as @e[tag=target_b] run function test:status/hp/sync
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+tag @e[tag=projectile] add homing_old
+data modify storage test: magic.player set from storage test: homing_spell
+execute as @a[tag=homing_owner] at @s run function test:magic/
+tag @e[tag=projectile,tag=!homing_old] add direct_late
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+execute as @e[tag=direct_late] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+execute as @e[tag=direct_late] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+execute as @e[tag=direct_late] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+execute as @e[tag=direct_late] at @s run function test:projectile/move
+execute store result score #yaw_early test.temporary run data get entity @e[tag=direct_first,limit=1] Rotation[0] 100
+? if score #yaw_early test.temporary matches -3..3
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+execute as @e[tag=direct_late] at @s run function test:projectile/move
+execute store result score #moved_z test.temporary run data get entity @e[tag=direct_first,limit=1] Pos[2] 100
+? if score #moved_z test.temporary matches 200..
+execute store result score #yaw_active test.temporary run data get entity @e[tag=direct_first,limit=1] Rotation[0] 100
+? if score #yaw_active test.temporary matches -905..-895
+execute store result score #yaw_late test.temporary run data get entity @e[tag=direct_late,limit=1] Rotation[0] 100
+? if score #yaw_late test.temporary matches -3..3
+? if score @e[tag=direct_first,limit=1] test.homing.target = @e[tag=target_a,limit=1] test.magic.eid
+scoreboard players set @e[tag=target_a] test.status.hp.hi 0
+scoreboard players set @e[tag=target_a] test.status.hp.lo 0
+execute as @e[tag=target_a] run function test:status/hp/sync
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+? if score @e[tag=direct_first,limit=1] test.homing.target = @e[tag=target_b,limit=1] test.magic.eid
+execute as @e[tag=target_b] in minecraft:the_nether run teleport @s 3 51.75 3
+summon armor_stand 6 51.75 12 {Tags:["target_c","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=target_c] test.status.hp.hi 100
+scoreboard players set @e[tag=target_c] test.status.hp.lo 0
+execute as @e[tag=target_c] run function test:status/hp/sync
+WAIT 1
+execute as @e[tag=direct_first] at @s run function test:projectile/move
+? if score @e[tag=direct_first,limit=1] test.homing.target = @e[tag=target_c,limit=1] test.magic.eid
+kill @e[tag=homing_enemy]
+execute in minecraft:the_nether run kill @e[tag=homing_enemy]
+tag @e[tag=projectile] add homing_old
+data modify storage test: magic.player set from storage test: homing_spell
+execute as @a[tag=homing_owner] at @s run function test:magic/
+tag @e[tag=projectile,tag=!homing_old] add direct_empty
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+summon armor_stand -5 51.75 7 {Tags:["target_d","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=target_d] test.status.hp.hi 100
+scoreboard players set @e[tag=target_d] test.status.hp.lo 0
+execute as @e[tag=target_d] run function test:status/hp/sync
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+execute store result score #empty_early test.temporary run data get entity @e[tag=direct_empty,limit=1] Rotation[0] 100
+? if score #empty_early test.temporary matches -3..3
+WAIT 1
+execute as @e[tag=direct_empty] at @s run function test:projectile/move
+execute store result score #empty_active test.temporary run data get entity @e[tag=direct_empty,limit=1] Rotation[0] 100
+? if score #empty_active test.temporary matches 895..905
+summon armor_stand 25 51.75 8 {Tags:["source_target","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=source_target] test.status.hp.hi 100
+scoreboard players set @e[tag=source_target] test.status.hp.lo 0
+execute as @e[tag=source_target] run function test:status/hp/sync
+tag @e[tag=projectile] add homing_old
+data modify storage test: magic.player set from storage test: homing_spell
+execute as @a[tag=homing_owner] positioned 20 50 0 run function test:magic/combo/behavior/aimed
+tag @e[tag=projectile,tag=!homing_old] add source_shot
+? if score @e[tag=source_shot,limit=1] test.homing.target = @e[tag=source_target,limit=1] test.magic.eid
+execute store result score #source_before test.temporary run data get entity @e[tag=source_shot,limit=1] Rotation[0] 100
+teleport @e[tag=source_target] 15 51.75 8
+WAIT 1
+execute as @e[tag=source_shot] at @s run function test:projectile/move
+execute store result score #source_after test.temporary run data get entity @e[tag=source_shot,limit=1] Rotation[0] 100
+? if score #source_after test.temporary > #source_before test.temporary
+summon armor_stand 25 51.75 25 {Tags:["beam_target","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=beam_target] test.status.hp.hi 100
+scoreboard players set @e[tag=beam_target] test.status.hp.lo 0
+execute as @e[tag=beam_target] run function test:status/hp/sync
+data modify storage test: magic.player set from storage test: homing_spell
+data modify storage test: magic.player.continuous set value {period:20,duration:10,mp_per_second:40}
+execute as @a[tag=homing_owner] positioned 20 50 20 run function test:magic/combo/behavior/beam_auto {endpoint_aoe:0}
+? if score @e[tag=magic_beam,limit=1] test.homing.target = @e[tag=beam_target,limit=1] test.magic.eid
+execute store result score #auto_before test.temporary run data get entity @e[tag=magic_beam,limit=1] Rotation[0] 100
+summon armor_stand 21 51.75 21 {Tags:["beam_closer","homing_enemy","enemy"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=beam_closer] test.status.hp.hi 100
+scoreboard players set @e[tag=beam_closer] test.status.hp.lo 0
+execute as @e[tag=beam_closer] run function test:status/hp/sync
+teleport @e[tag=beam_target] 15 51.75 25
+WAIT 1
+execute as @e[tag=magic_beam] at @s run function test:magic/beam/auto_tick
+execute store result score #auto_after test.temporary run data get entity @e[tag=magic_beam,limit=1] Rotation[0] 100
+? if score @e[tag=magic_beam,limit=1] test.homing.target = @e[tag=beam_target,limit=1] test.magic.eid
+? if score #auto_after test.temporary > #auto_before test.temporary

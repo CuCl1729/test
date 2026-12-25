@@ -1,0 +1,20 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 100.0 0.5 {Tags:["br_many"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=br_many] test.status.base.hp_max.hi 0
+scoreboard players set @e[tag=br_many] test.status.base.hp_max.lo 1000
+scoreboard players set @e[tag=br_many] test.status.hp.hi 0
+scoreboard players set @e[tag=br_many] test.status.hp.lo 1000
+execute as @e[tag=br_many] run function test:status/hp/sync
+data modify storage test: asset.buff.types append value {id:"br_many",duration:20,max_stacks:96,stack_lifetime:"independent",interval:1,effects:[{kind:"damage",resource:"hp",type:"true",event:"interval",terms:[],flat:20}]}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"br_many",count:96}
+execute as @e[tag=br_many,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=br_many,limit=1] at @s run function test:buff/events/submit
+? if score @e[tag=br_many,limit=1] test.status.hp.hi matches 0 if score @e[tag=br_many,limit=1] test.status.hp.lo matches 0
+? if entity @e[tag=br_many,tag=kill,limit=1]
+execute as @e[tag=br_many,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer{damage:1920}
+? unless data storage test: buff_queue.jobs[0]
+? unless data storage test: buff_frames.stack[0]

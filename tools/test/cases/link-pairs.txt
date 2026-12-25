@@ -1,0 +1,201 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER lp_a
+execute as @a[tag=lp_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=lp_a,limit=1]
+teleport @a[tag=lp_a,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=lp_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=lp_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=lp_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=lp_a,limit=1] test.multi_shot 1
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_touch","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_recast","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["self","heal","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["aoe","fire","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","aoe","fire","periodic","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+? if data storage test: magic.loot.status.chain[{link:"periodic",link_behavior:"emit"}]
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","projectile","fire","on_land","aoe","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["self","heal","periodic","projectile","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","projectile","fire","on_timer","aoe","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","projectile","fire","on_touch","aoe","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","aoe","fire","on_timer","aoe","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["aoe","fire","periodic","projectile","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","self","heal","on_timer","aoe","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["aoe","fire","on_touch","aoe","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["self","heal","on_recast","aoe","fire"]}
+function test:magic/recipe/compile
+? if data storage test: magic.loot{invalid:1b}
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4201
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=projectile,tag=on_timer]
+? if score @e[tag=projectile,tag=on_timer,limit=1] test.device.timer matches 60
+scoreboard players set @e[tag=projectile,tag=on_timer] test.device.timer 2
+execute as @e[tag=projectile,tag=on_timer] at @s run function test:projectile/move
+? unless entity @e[tag=projectile,tag=!on_timer]
+? unless entity @e[tag=projectile,tag=kill]
+execute as @e[tag=projectile,tag=on_timer] at @s run function test:projectile/move
+? if entity @e[tag=projectile,tag=on_timer,tag=kill]
+? if entity @e[tag=projectile,tag=!on_timer,tag=!kill]
+kill @e[tag=projectile]
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4202
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+execute as @e[tag=projectile,tag=on_timer] run scoreboard players operation @s test.time = @s test.range
+execute as @e[tag=projectile,tag=on_timer] at @s run function test:projectile/move
+? if entity @e[tag=projectile,tag=on_timer,tag=kill]
+? unless entity @e[tag=projectile,tag=!on_timer]
+kill @e[tag=projectile]
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_touch","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4203
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+? if data entity @e[tag=projectile,tag=on_touch,limit=1] data{radius:2}
+execute as @e[tag=projectile,tag=on_touch] at @s run function test:projectile/move
+? unless entity @e[tag=projectile,tag=!on_touch]
+execute at @e[tag=projectile,tag=on_touch,limit=1] run summon armor_stand ~ ~ ~1 {Tags:["enemy","lp_enemy"],NoGravity:1b,Invisible:1b}
+scoreboard players set @e[tag=lp_enemy] test.status.hp.hi 0
+scoreboard players set @e[tag=lp_enemy] test.status.hp.lo 100
+execute as @e[tag=lp_enemy] run function test:status/hp/sync
+execute as @e[tag=projectile,tag=on_touch] at @s run function test:projectile/move
+? if entity @e[tag=projectile,tag=on_touch,tag=kill]
+? if entity @e[tag=projectile,tag=!on_touch,tag=!kill]
+kill @e[tag=projectile]
+kill @e[tag=lp_enemy]
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_recast","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4204
+scoreboard players set @a[tag=lp_a,limit=1] test.multi_shot 2
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+scoreboard players set @a[tag=lp_a,limit=1] test.multi_shot 1
+? if score @e[tag=projectile,tag=on_recast,limit=1] test.magic_uid matches 4204
+data modify storage test: magic.player.uid set value 9999
+execute as @a[tag=lp_a,limit=1] store result score #lp_r test.temporary run function test:magic/place/recast
+? if score #lp_r test.temporary matches 0
+data modify storage test: magic.player.uid set value 4204
+execute as @a[tag=lp_a,limit=1] store result score #lp_r test.temporary run function test:magic/place/recast
+? if score #lp_r test.temporary matches 1
+? unless entity @e[tag=projectile,tag=on_recast,tag=!kill]
+? unless entity @e[tag=device_recast_hit]
+execute store result score #lp_n test.temporary if entity @e[tag=projectile,tag=!on_recast]
+? if score #lp_n test.temporary matches 2..
+kill @e[tag=projectile]
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["self","heal","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4205
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=magic_timer,tag=timer_follow]
+? if score @e[tag=magic_timer,limit=1] test.device.timer matches 60
+teleport @a[tag=lp_a,limit=1] 20.0 50.0 0.0 90 0
+scoreboard players set @e[tag=magic_timer] test.device.timer 1
+execute as @e[tag=magic_timer] at @s run function test:magic/timer/tick
+? if entity @e[tag=magic_timer,tag=kill,x=19,y=49,z=-1,dx=2,dy=2,dz=2]
+? if entity @e[tag=projectile,x=10,y=45,z=-10,dx=20,dy=10,dz=20]
+kill @e[tag=projectile]
+kill @e[tag=magic_timer]
+teleport @a[tag=lp_a,limit=1] 0.0 50.0 0.0 0 0
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["aoe","fire","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4206
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=magic_timer,tag=timer_fixed]
+teleport @a[tag=lp_a,limit=1] 20.0 50.0 0.0 0 0
+scoreboard players set @e[tag=magic_timer] test.device.timer 2
+execute as @e[tag=magic_timer] at @s run function test:magic/timer/tick
+? unless entity @e[tag=magic_timer,tag=kill]
+? if entity @e[tag=magic_timer,x=-1,y=49,z=-1,dx=2,dy=2,dz=2]
+execute as @e[tag=magic_timer] at @s run function test:magic/timer/tick
+? if entity @e[tag=projectile,x=-10,y=45,z=-10,dx=20,dy=10,dz=20]
+kill @e[tag=projectile]
+kill @e[tag=magic_timer]
+teleport @a[tag=lp_a,limit=1] 0.0 50.0 0.0 0 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4207
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=lp_a,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=magic_timer] test.device.timer 1
+execute as @e[tag=magic_timer] at @s run function test:magic/timer/tick
+? if entity @e[tag=magic_timer,tag=kill]
+? unless entity @e[tag=projectile]
+kill @e[tag=magic_timer]
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=lp_a,limit=1] run function test:status/hp/sync
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","aoe","fire","periodic","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4208
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=magic_field,tag=field_periodic]
+? if data entity @e[tag=magic_field,limit=1] data.chain[{link:"periodic"}]
+execute store result score #lp_c test.temporary run scoreboard players get @e[tag=magic_field,limit=1] test.periodic.count
+scoreboard players set @e[tag=magic_field] test.periodic.timer 1
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? if entity @e[tag=projectile]
+? if entity @e[tag=magic_field,tag=!kill]
+execute store result score #lp_c2 test.temporary run scoreboard players get @e[tag=magic_field,limit=1] test.periodic.count
+scoreboard players remove #lp_c test.temporary 1
+? if score #lp_c2 test.temporary = #lp_c test.temporary
+? if data entity @e[tag=magic_field,limit=1] data.field{magic_type:"aoe"}
+kill @e[tag=projectile]
+kill @e[tag=magic_field]

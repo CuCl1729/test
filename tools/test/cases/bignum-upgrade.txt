@@ -1,0 +1,638 @@
+# Old worlds come through the big-number upgrade: 32-bit scores move to hi/lo once (load, relog, enemies), init/player does not rerun
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER UpOn
+PLAYER UpOff
+WAIT 2
+# the harness ticks by hand and fires no location advancement: run tick, then the per-second regene, in the server order
+function test:tick
+execute as @a at @s run function test:status/regene/
+# brand-new players still get init/player
+? if score @a[name=UpOn,limit=1] test.settings.damage_display matches 3
+? if score @a[name=UpOff,limit=1] test.settings.damage_display matches 3
+execute store result score #up_hp test.temporary run scoreboard players get @a[name=UpOn,limit=1] test.status.hp.lo
+function test:load
+? if score @a[name=UpOn,limit=1] test.status.hp.lo = #up_hp test.temporary
+? if score @a[name=UpOn,limit=1] test.status.hp.hi matches 0
+# --- seed the old world ---
+scoreboard objectives add test.status.atk dummy
+scoreboard objectives add test.status.base.atk dummy
+scoreboard objectives add test.status.gear.atk dummy
+scoreboard objectives add test.buff.atk dummy
+scoreboard objectives add test.buff.flat.atk dummy
+scoreboard objectives add test.job_bonus.atk dummy
+scoreboard objectives add test.level_bonus.atk dummy
+scoreboard objectives add test.equip.atk_add dummy
+scoreboard objectives add test.status.def dummy
+scoreboard objectives add test.status.base.def dummy
+scoreboard objectives add test.status.gear.def dummy
+scoreboard objectives add test.buff.def dummy
+scoreboard objectives add test.buff.flat.def dummy
+scoreboard objectives add test.job_bonus.def dummy
+scoreboard objectives add test.level_bonus.def dummy
+scoreboard objectives add test.equip.def_add dummy
+scoreboard objectives add test.status.hp_max dummy
+scoreboard objectives add test.status.base.hp_max dummy
+scoreboard objectives add test.status.gear.hp_max dummy
+scoreboard objectives add test.buff.hp_max dummy
+scoreboard objectives add test.buff.flat.hp_max dummy
+scoreboard objectives add test.job_bonus.hp_max dummy
+scoreboard objectives add test.level_bonus.hp_max dummy
+scoreboard objectives add test.equip.hp_max_add dummy
+scoreboard objectives add test.status.mp_max dummy
+scoreboard objectives add test.status.base.mp_max dummy
+scoreboard objectives add test.status.gear.mp_max dummy
+scoreboard objectives add test.buff.mp_max dummy
+scoreboard objectives add test.buff.flat.mp_max dummy
+scoreboard objectives add test.job_bonus.mp_max dummy
+scoreboard objectives add test.level_bonus.mp_max dummy
+scoreboard objectives add test.equip.mp_max_add dummy
+scoreboard objectives add test.status.hp_regene dummy
+scoreboard objectives add test.status.base.hp_regene dummy
+scoreboard objectives add test.status.gear.hp_regene dummy
+scoreboard objectives add test.buff.hp_regene dummy
+scoreboard objectives add test.buff.flat.hp_regene dummy
+scoreboard objectives add test.job_bonus.hp_regene dummy
+scoreboard objectives add test.level_bonus.hp_regene dummy
+scoreboard objectives add test.equip.hp_regene_add dummy
+scoreboard objectives add test.status.mp_regene dummy
+scoreboard objectives add test.status.base.mp_regene dummy
+scoreboard objectives add test.status.gear.mp_regene dummy
+scoreboard objectives add test.buff.mp_regene dummy
+scoreboard objectives add test.buff.flat.mp_regene dummy
+scoreboard objectives add test.job_bonus.mp_regene dummy
+scoreboard objectives add test.level_bonus.mp_regene dummy
+scoreboard objectives add test.status.hp dummy
+scoreboard objectives add test.status.mp dummy
+scoreboard objectives add test.hp_display.cur dummy
+scoreboard objectives add test.hp_display.max dummy
+execute as @a[name=UpOn,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+execute as @a[name=UpOn,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.version set value 2
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[0].value set value 300
+scoreboard players reset @a[name=UpOn,limit=1] test.status.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.atk.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.atk.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.atk_add.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.atk_add.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.def.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.def.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.def_add.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.def_add.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.hp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.hp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.hp_max_add.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.hp_max_add.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.mp_max.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.mp_max.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.mp_max_add.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.mp_max_add.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.hp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.hp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.hp_regene_add.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.hp_regene_add.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.base.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.gear.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.buff.flat.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.job_bonus.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.mp_regene.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.level_bonus.mp_regene.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.mp_regene_add.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.equip.mp_regene_add.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.hp.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.hp.lo
+scoreboard players reset @a[name=UpOn,limit=1] test.status.mp.hi
+scoreboard players reset @a[name=UpOn,limit=1] test.status.mp.lo
+scoreboard players set @a[name=UpOn,limit=1] test.equip.mp_regene_add.hi 7
+scoreboard players set @a[name=UpOn,limit=1] test.equip.mp_regene_add.lo 77
+scoreboard players set @a[name=UpOn,limit=1] test.equip.hp_max_add.hi 0
+scoreboard players set @a[name=UpOn,limit=1] test.equip.hp_max_add.lo 42
+scoreboard players set @a[name=UpOn,limit=1] test.status.hp 4000
+scoreboard players set @a[name=UpOn,limit=1] test.status.mp 1500
+scoreboard players set @a[name=UpOn,limit=1] test.status.atk 777
+scoreboard players set @a[name=UpOn,limit=1] test.status.base.atk 999
+scoreboard players set @a[name=UpOn,limit=1] test.status.gear.atk 200
+scoreboard players set @a[name=UpOn,limit=1] test.buff.atk 300
+scoreboard players set @a[name=UpOn,limit=1] test.equip.atk_add 1234567
+scoreboard players set @a[name=UpOn,limit=1] test.equip.def_add -12345
+scoreboard players set @a[name=UpOn,limit=1] test.equip.mp_max_add 123456789
+scoreboard players set @a[name=UpOn,limit=1] test.equip.hp_regene_add -1
+scoreboard players set @a[name=UpOn,limit=1] test.equip.hp_max_add 5555
+scoreboard players set @a[name=UpOn,limit=1] test.settings.damage_display 1
+execute positioned 3 50 0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] add up_e
+execute as @e[tag=up_e,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+execute as @e[tag=up_e,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.version set value 3
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs.atk set value 123456789
+scoreboard players reset @e[tag=up_e,limit=1] test.status.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.atk.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.atk.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.atk_add.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.atk_add.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.def.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.def.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.def_add.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.def_add.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.hp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.hp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.hp_max_add.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.hp_max_add.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.mp_max.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.mp_max.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.mp_max_add.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.mp_max_add.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.hp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.hp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.hp_regene_add.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.hp_regene_add.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.base.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.gear.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.buff.flat.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.job_bonus.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.mp_regene.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.level_bonus.mp_regene.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.mp_regene_add.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.equip.mp_regene_add.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.hp.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.hp.lo
+scoreboard players reset @e[tag=up_e,limit=1] test.status.mp.hi
+scoreboard players reset @e[tag=up_e,limit=1] test.status.mp.lo
+execute as @e[tag=up_e,limit=1] on passengers run scoreboard players reset @s test.hp_display.cur.hi
+execute as @e[tag=up_e,limit=1] on passengers run scoreboard players reset @s test.hp_display.cur.lo
+execute as @e[tag=up_e,limit=1] on passengers run scoreboard players set @s test.hp_display.cur 2500
+execute as @e[tag=up_e,limit=1] on passengers run scoreboard players set @s test.hp_display.max 3000
+scoreboard players set @e[tag=up_e,limit=1] test.status.hp 250000
+scoreboard players set @e[tag=up_e,limit=1] test.status.hp_max 300000
+scoreboard players set @e[tag=up_e,limit=1] test.status.mp 0
+scoreboard players set @e[tag=up_e,limit=1] test.status.atk 12345678
+scoreboard players set @e[tag=up_e,limit=1] test.status.base.atk 12345678
+scoreboard players set @e[tag=up_e,limit=1] test.status.def -5
+scoreboard players set @e[tag=up_e,limit=1] test.buff.atk 99
+summon armor_stand 0 50 0 {Tags:["up_dead"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=up_dead,limit=1] test.status.hp -50
+scoreboard players set @e[tag=up_dead,limit=1] test.status.alive 1
+# --- /reload ---
+function test:load
+# player HP moved as is (not refilled)
+? if score @a[name=UpOn,limit=1] test.status.hp.hi matches 0 if score @a[name=UpOn,limit=1] test.status.hp.lo matches 4000
+? if score @a[name=UpOn,limit=1] test.status.alive matches 1
+? if score @a[name=UpOn,limit=1] test.status.mp.hi matches 0 if score @a[name=UpOn,limit=1] test.status.mp.lo matches 1500
+# equipment totals move: positive past 9999
+? if score @a[name=UpOn,limit=1] test.equip.atk_add.hi matches 123 if score @a[name=UpOn,limit=1] test.equip.atk_add.lo matches 4567
+# negative splits by floor
+? if score @a[name=UpOn,limit=1] test.equip.def_add.hi matches -2 if score @a[name=UpOn,limit=1] test.equip.def_add.lo matches 7655
+? if score @a[name=UpOn,limit=1] test.equip.mp_max_add.hi matches 12345 if score @a[name=UpOn,limit=1] test.equip.mp_max_add.lo matches 6789
+? if score @a[name=UpOn,limit=1] test.equip.hp_regene_add.hi matches -1 if score @a[name=UpOn,limit=1] test.equip.hp_regene_add.lo matches 9999
+# an already rebuilt total wins over the lingering old score
+? if score @a[name=UpOn,limit=1] test.equip.hp_max_add.hi matches 0 if score @a[name=UpOn,limit=1] test.equip.hp_max_add.lo matches 42
+# an old objective missing from the world converts nothing
+? if score @a[name=UpOn,limit=1] test.equip.mp_regene_add.hi matches 7 if score @a[name=UpOn,limit=1] test.equip.mp_regene_add.lo matches 77
+# base from the sheet at /reload wins
+? if score @a[name=UpOn,limit=1] test.status.base.atk.hi matches 0 if score @a[name=UpOn,limit=1] test.status.base.atk.lo matches 500
+# atk rebuilt at once from base, buff and the equipment total (the gear part is rebuilt too)
+? if score @a[name=UpOn,limit=1] test.status.atk.hi matches 123 if score @a[name=UpOn,limit=1] test.status.atk.lo matches 5367
+# max MP rebuilt with the equipment total
+? if score @a[name=UpOn,limit=1] test.status.mp_max.hi matches 12345 if score @a[name=UpOn,limit=1] test.status.mp_max.lo matches 8789
+? if score @a[name=UpOn,limit=1] test.settings.damage_display matches 1
+? unless score @a[name=UpOn,limit=1] test.status.hp = @a[name=UpOn,limit=1] test.status.hp
+? unless score @a[name=UpOn,limit=1] test.status.mp = @a[name=UpOn,limit=1] test.status.mp
+? unless score @a[name=UpOn,limit=1] test.status.atk = @a[name=UpOn,limit=1] test.status.atk
+? unless score @a[name=UpOn,limit=1] test.status.base.atk = @a[name=UpOn,limit=1] test.status.base.atk
+? unless score @a[name=UpOn,limit=1] test.equip.atk_add = @a[name=UpOn,limit=1] test.equip.atk_add
+? unless score @a[name=UpOn,limit=1] test.equip.hp_max_add = @a[name=UpOn,limit=1] test.equip.hp_max_add
+? unless score @a[name=UpOn,limit=1] test.buff.atk = @a[name=UpOn,limit=1] test.buff.atk
+# enemy HP, max, atk, base move
+? if score @e[tag=up_e,limit=1] test.status.hp.hi matches 25 if score @e[tag=up_e,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=up_e,limit=1] test.status.alive matches 1
+? if score @e[tag=up_e,limit=1] test.status.hp_max.hi matches 30 if score @e[tag=up_e,limit=1] test.status.hp_max.lo matches 0
+? if score @e[tag=up_e,limit=1] test.status.atk.hi matches 1234 if score @e[tag=up_e,limit=1] test.status.atk.lo matches 5678
+? if score @e[tag=up_e,limit=1] test.status.base.atk.hi matches 1234 if score @e[tag=up_e,limit=1] test.status.base.atk.lo matches 5678
+? if score @e[tag=up_e,limit=1] test.status.def.hi matches -1 if score @e[tag=up_e,limit=1] test.status.def.lo matches 9995
+? if score @e[tag=up_e,limit=1] test.status.mp.hi matches 0 if score @e[tag=up_e,limit=1] test.status.mp.lo matches 0
+? unless score @e[tag=up_e,limit=1] test.status.hp = @e[tag=up_e,limit=1] test.status.hp
+? unless score @e[tag=up_e,limit=1] test.status.hp_max = @e[tag=up_e,limit=1] test.status.hp_max
+? unless score @e[tag=up_e,limit=1] test.status.atk = @e[tag=up_e,limit=1] test.status.atk
+? unless score @e[tag=up_e,limit=1] test.status.def = @e[tag=up_e,limit=1] test.status.def
+? unless score @e[tag=up_e,limit=1] test.buff.atk = @e[tag=up_e,limit=1] test.buff.atk
+? as @e[tag=up_e,limit=1] on passengers unless score @s test.hp_display.cur = @s test.hp_display.cur unless score @s test.hp_display.max = @s test.hp_display.max
+execute as @e[tag=up_e,limit=1] run function #oh_my_dat:please
+# enemy ledger converted to version 5
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs{atk:{hi:12345,lo:6789}}
+execute as @a[name=UpOn,limit=1] run function #oh_my_dat:please
+# player ledger (v2) converted to version 5
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{value:{hi:0,lo:300}}]
+# negative old HP becomes 0 and dead
+? if score @e[tag=up_dead,limit=1] test.status.hp.hi matches 0 if score @e[tag=up_dead,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=up_dead,limit=1] test.status.alive matches 0
+? unless score @e[tag=up_dead,limit=1] test.status.hp = @e[tag=up_dead,limit=1] test.status.hp
+# the per-second regene check does not rerun init/player
+execute as @a[name=UpOn,limit=1] at @s run function test:status/regene/
+? if score @a[name=UpOn,limit=1] test.settings.damage_display matches 1
+? if score @a[name=UpOn,limit=1] test.status.hp.lo matches 4000..4999
+scoreboard players set @a[name=UpOn,limit=1] test.status.hp.lo 4000
+scoreboard players set @a[name=UpOn,limit=1] test.status.mp.hi 0
+scoreboard players set @a[name=UpOn,limit=1] test.status.mp.lo 1500
+# a second /reload changes nothing
+function test:load
+# player HP moved as is (not refilled)
+? if score @a[name=UpOn,limit=1] test.status.hp.hi matches 0 if score @a[name=UpOn,limit=1] test.status.hp.lo matches 4000
+? if score @a[name=UpOn,limit=1] test.status.alive matches 1
+? if score @a[name=UpOn,limit=1] test.status.mp.hi matches 0 if score @a[name=UpOn,limit=1] test.status.mp.lo matches 1500
+# equipment totals move: positive past 9999
+? if score @a[name=UpOn,limit=1] test.equip.atk_add.hi matches 123 if score @a[name=UpOn,limit=1] test.equip.atk_add.lo matches 4567
+# negative splits by floor
+? if score @a[name=UpOn,limit=1] test.equip.def_add.hi matches -2 if score @a[name=UpOn,limit=1] test.equip.def_add.lo matches 7655
+? if score @a[name=UpOn,limit=1] test.equip.mp_max_add.hi matches 12345 if score @a[name=UpOn,limit=1] test.equip.mp_max_add.lo matches 6789
+? if score @a[name=UpOn,limit=1] test.equip.hp_regene_add.hi matches -1 if score @a[name=UpOn,limit=1] test.equip.hp_regene_add.lo matches 9999
+# an already rebuilt total wins over the lingering old score
+? if score @a[name=UpOn,limit=1] test.equip.hp_max_add.hi matches 0 if score @a[name=UpOn,limit=1] test.equip.hp_max_add.lo matches 42
+# an old objective missing from the world converts nothing
+? if score @a[name=UpOn,limit=1] test.equip.mp_regene_add.hi matches 7 if score @a[name=UpOn,limit=1] test.equip.mp_regene_add.lo matches 77
+# base from the sheet at /reload wins
+? if score @a[name=UpOn,limit=1] test.status.base.atk.hi matches 0 if score @a[name=UpOn,limit=1] test.status.base.atk.lo matches 500
+# atk rebuilt at once from base, buff and the equipment total (the gear part is rebuilt too)
+? if score @a[name=UpOn,limit=1] test.status.atk.hi matches 123 if score @a[name=UpOn,limit=1] test.status.atk.lo matches 5367
+# max MP rebuilt with the equipment total
+? if score @a[name=UpOn,limit=1] test.status.mp_max.hi matches 12345 if score @a[name=UpOn,limit=1] test.status.mp_max.lo matches 8789
+? if score @a[name=UpOn,limit=1] test.settings.damage_display matches 1
+? unless score @a[name=UpOn,limit=1] test.status.hp = @a[name=UpOn,limit=1] test.status.hp
+? unless score @a[name=UpOn,limit=1] test.status.mp = @a[name=UpOn,limit=1] test.status.mp
+? unless score @a[name=UpOn,limit=1] test.status.atk = @a[name=UpOn,limit=1] test.status.atk
+? unless score @a[name=UpOn,limit=1] test.status.base.atk = @a[name=UpOn,limit=1] test.status.base.atk
+? unless score @a[name=UpOn,limit=1] test.equip.atk_add = @a[name=UpOn,limit=1] test.equip.atk_add
+? unless score @a[name=UpOn,limit=1] test.equip.hp_max_add = @a[name=UpOn,limit=1] test.equip.hp_max_add
+? unless score @a[name=UpOn,limit=1] test.buff.atk = @a[name=UpOn,limit=1] test.buff.atk
+# enemy HP, max, atk, base move
+? if score @e[tag=up_e,limit=1] test.status.hp.hi matches 25 if score @e[tag=up_e,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=up_e,limit=1] test.status.alive matches 1
+? if score @e[tag=up_e,limit=1] test.status.hp_max.hi matches 30 if score @e[tag=up_e,limit=1] test.status.hp_max.lo matches 0
+? if score @e[tag=up_e,limit=1] test.status.atk.hi matches 1234 if score @e[tag=up_e,limit=1] test.status.atk.lo matches 5678
+? if score @e[tag=up_e,limit=1] test.status.base.atk.hi matches 1234 if score @e[tag=up_e,limit=1] test.status.base.atk.lo matches 5678
+? if score @e[tag=up_e,limit=1] test.status.def.hi matches -1 if score @e[tag=up_e,limit=1] test.status.def.lo matches 9995
+? if score @e[tag=up_e,limit=1] test.status.mp.hi matches 0 if score @e[tag=up_e,limit=1] test.status.mp.lo matches 0
+? unless score @e[tag=up_e,limit=1] test.status.hp = @e[tag=up_e,limit=1] test.status.hp
+? unless score @e[tag=up_e,limit=1] test.status.hp_max = @e[tag=up_e,limit=1] test.status.hp_max
+? unless score @e[tag=up_e,limit=1] test.status.atk = @e[tag=up_e,limit=1] test.status.atk
+? unless score @e[tag=up_e,limit=1] test.status.def = @e[tag=up_e,limit=1] test.status.def
+? unless score @e[tag=up_e,limit=1] test.buff.atk = @e[tag=up_e,limit=1] test.buff.atk
+? as @e[tag=up_e,limit=1] on passengers unless score @s test.hp_display.cur = @s test.hp_display.cur unless score @s test.hp_display.max = @s test.hp_display.max
+execute as @e[tag=up_e,limit=1] run function #oh_my_dat:please
+# enemy ledger converted to version 5
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs{atk:{hi:12345,lo:6789}}
+execute as @a[name=UpOn,limit=1] run function #oh_my_dat:please
+# player ledger (v2) converted to version 5
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{value:{hi:0,lo:300}}]
+# negative old HP becomes 0 and dead
+? if score @e[tag=up_dead,limit=1] test.status.hp.hi matches 0 if score @e[tag=up_dead,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=up_dead,limit=1] test.status.alive matches 0
+? unless score @e[tag=up_dead,limit=1] test.status.hp = @e[tag=up_dead,limit=1] test.status.hp
+kill @e[tag=up_dead,limit=1]
+# a buff step recommits the total from the converted ledger: unchanged
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @a[name=UpOn,limit=1] at @s run function test:buff/events/submit
+? if score @a[name=UpOn,limit=1] test.buff.atk.hi matches 0 if score @a[name=UpOn,limit=1] test.buff.atk.lo matches 300
+? if score @a[name=UpOn,limit=1] test.status.atk.hi matches 123 if score @a[name=UpOn,limit=1] test.status.atk.lo matches 5367
+# the old HP bar is redrawn from the moved HP
+execute as @e[tag=up_e,limit=1] at @s run function test:status/hp_display_tick
+? as @e[tag=up_e,limit=1] on passengers if score @s test.hp_display.cur.hi matches 25 if score @s test.hp_display.cur.lo matches 0
+execute as @a[name=UpOff,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+execute as @a[name=UpOff,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.version set value 4
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[0].value set value 300
+LOGOUT UpOff
+scoreboard players reset UpOff test.status.atk.hi
+scoreboard players reset UpOff test.status.atk.lo
+scoreboard players reset UpOff test.status.base.atk.hi
+scoreboard players reset UpOff test.status.base.atk.lo
+scoreboard players reset UpOff test.status.gear.atk.hi
+scoreboard players reset UpOff test.status.gear.atk.lo
+scoreboard players reset UpOff test.buff.atk.hi
+scoreboard players reset UpOff test.buff.atk.lo
+scoreboard players reset UpOff test.buff.flat.atk.hi
+scoreboard players reset UpOff test.buff.flat.atk.lo
+scoreboard players reset UpOff test.job_bonus.atk.hi
+scoreboard players reset UpOff test.job_bonus.atk.lo
+scoreboard players reset UpOff test.level_bonus.atk.hi
+scoreboard players reset UpOff test.level_bonus.atk.lo
+scoreboard players reset UpOff test.equip.atk_add.hi
+scoreboard players reset UpOff test.equip.atk_add.lo
+scoreboard players reset UpOff test.status.def.hi
+scoreboard players reset UpOff test.status.def.lo
+scoreboard players reset UpOff test.status.base.def.hi
+scoreboard players reset UpOff test.status.base.def.lo
+scoreboard players reset UpOff test.status.gear.def.hi
+scoreboard players reset UpOff test.status.gear.def.lo
+scoreboard players reset UpOff test.buff.def.hi
+scoreboard players reset UpOff test.buff.def.lo
+scoreboard players reset UpOff test.buff.flat.def.hi
+scoreboard players reset UpOff test.buff.flat.def.lo
+scoreboard players reset UpOff test.job_bonus.def.hi
+scoreboard players reset UpOff test.job_bonus.def.lo
+scoreboard players reset UpOff test.level_bonus.def.hi
+scoreboard players reset UpOff test.level_bonus.def.lo
+scoreboard players reset UpOff test.equip.def_add.hi
+scoreboard players reset UpOff test.equip.def_add.lo
+scoreboard players reset UpOff test.status.hp_max.hi
+scoreboard players reset UpOff test.status.hp_max.lo
+scoreboard players reset UpOff test.status.base.hp_max.hi
+scoreboard players reset UpOff test.status.base.hp_max.lo
+scoreboard players reset UpOff test.status.gear.hp_max.hi
+scoreboard players reset UpOff test.status.gear.hp_max.lo
+scoreboard players reset UpOff test.buff.hp_max.hi
+scoreboard players reset UpOff test.buff.hp_max.lo
+scoreboard players reset UpOff test.buff.flat.hp_max.hi
+scoreboard players reset UpOff test.buff.flat.hp_max.lo
+scoreboard players reset UpOff test.job_bonus.hp_max.hi
+scoreboard players reset UpOff test.job_bonus.hp_max.lo
+scoreboard players reset UpOff test.level_bonus.hp_max.hi
+scoreboard players reset UpOff test.level_bonus.hp_max.lo
+scoreboard players reset UpOff test.equip.hp_max_add.hi
+scoreboard players reset UpOff test.equip.hp_max_add.lo
+scoreboard players reset UpOff test.status.mp_max.hi
+scoreboard players reset UpOff test.status.mp_max.lo
+scoreboard players reset UpOff test.status.base.mp_max.hi
+scoreboard players reset UpOff test.status.base.mp_max.lo
+scoreboard players reset UpOff test.status.gear.mp_max.hi
+scoreboard players reset UpOff test.status.gear.mp_max.lo
+scoreboard players reset UpOff test.buff.mp_max.hi
+scoreboard players reset UpOff test.buff.mp_max.lo
+scoreboard players reset UpOff test.buff.flat.mp_max.hi
+scoreboard players reset UpOff test.buff.flat.mp_max.lo
+scoreboard players reset UpOff test.job_bonus.mp_max.hi
+scoreboard players reset UpOff test.job_bonus.mp_max.lo
+scoreboard players reset UpOff test.level_bonus.mp_max.hi
+scoreboard players reset UpOff test.level_bonus.mp_max.lo
+scoreboard players reset UpOff test.equip.mp_max_add.hi
+scoreboard players reset UpOff test.equip.mp_max_add.lo
+scoreboard players reset UpOff test.status.hp_regene.hi
+scoreboard players reset UpOff test.status.hp_regene.lo
+scoreboard players reset UpOff test.status.base.hp_regene.hi
+scoreboard players reset UpOff test.status.base.hp_regene.lo
+scoreboard players reset UpOff test.status.gear.hp_regene.hi
+scoreboard players reset UpOff test.status.gear.hp_regene.lo
+scoreboard players reset UpOff test.buff.hp_regene.hi
+scoreboard players reset UpOff test.buff.hp_regene.lo
+scoreboard players reset UpOff test.buff.flat.hp_regene.hi
+scoreboard players reset UpOff test.buff.flat.hp_regene.lo
+scoreboard players reset UpOff test.job_bonus.hp_regene.hi
+scoreboard players reset UpOff test.job_bonus.hp_regene.lo
+scoreboard players reset UpOff test.level_bonus.hp_regene.hi
+scoreboard players reset UpOff test.level_bonus.hp_regene.lo
+scoreboard players reset UpOff test.equip.hp_regene_add.hi
+scoreboard players reset UpOff test.equip.hp_regene_add.lo
+scoreboard players reset UpOff test.status.mp_regene.hi
+scoreboard players reset UpOff test.status.mp_regene.lo
+scoreboard players reset UpOff test.status.base.mp_regene.hi
+scoreboard players reset UpOff test.status.base.mp_regene.lo
+scoreboard players reset UpOff test.status.gear.mp_regene.hi
+scoreboard players reset UpOff test.status.gear.mp_regene.lo
+scoreboard players reset UpOff test.buff.mp_regene.hi
+scoreboard players reset UpOff test.buff.mp_regene.lo
+scoreboard players reset UpOff test.buff.flat.mp_regene.hi
+scoreboard players reset UpOff test.buff.flat.mp_regene.lo
+scoreboard players reset UpOff test.job_bonus.mp_regene.hi
+scoreboard players reset UpOff test.job_bonus.mp_regene.lo
+scoreboard players reset UpOff test.level_bonus.mp_regene.hi
+scoreboard players reset UpOff test.level_bonus.mp_regene.lo
+scoreboard players reset UpOff test.equip.mp_regene_add.hi
+scoreboard players reset UpOff test.equip.mp_regene_add.lo
+scoreboard players reset UpOff test.status.hp.hi
+scoreboard players reset UpOff test.status.hp.lo
+scoreboard players reset UpOff test.status.mp.hi
+scoreboard players reset UpOff test.status.mp.lo
+scoreboard players set UpOff test.status.hp 3000
+scoreboard players set UpOff test.status.mp 100
+scoreboard players set UpOff test.status.hp_max 7000
+scoreboard players set UpOff test.status.base.hp_max 7000
+scoreboard players set UpOff test.status.base.atk 650
+scoreboard players set UpOff test.status.base.hp_regene 0
+scoreboard players set UpOff test.buff.atk 300
+scoreboard players set UpOff test.equip.def_add 20000
+scoreboard players set UpOff test.settings.damage_display 2
+WAIT 2
+LOGIN UpOff
+WAIT 1
+function test:tick
+execute as @a[name=UpOff] at @s run function test:status/regene/
+# relogged player: base moved from the old score
+? if score @a[name=UpOff,limit=1] test.status.base.atk.hi matches 0 if score @a[name=UpOff,limit=1] test.status.base.atk.lo matches 650
+? if score @a[name=UpOff,limit=1] test.equip.def_add.hi matches 2 if score @a[name=UpOff,limit=1] test.equip.def_add.lo matches 0
+? if score @a[name=UpOff,limit=1] test.status.hp_max.hi matches 0 if score @a[name=UpOff,limit=1] test.status.hp_max.lo matches 7000
+# HP not refilled after the per-second regene ran
+? if score @a[name=UpOff,limit=1] test.status.hp.hi matches 0 if score @a[name=UpOff,limit=1] test.status.hp.lo matches 3000
+? if score @a[name=UpOff,limit=1] test.settings.damage_display matches 2
+execute as @a[name=UpOff,limit=1] run function #oh_my_dat:please
+# relogged player ledger (v4) converted to version 5
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{value:{hi:0,lo:300}}]
+? if score @a[name=UpOff,limit=1] test.buff.atk.hi matches 0 if score @a[name=UpOff,limit=1] test.buff.atk.lo matches 300
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @a[name=UpOff,limit=1] at @s run function test:buff/events/submit
+# a buff step after relog keeps the total
+? if score @a[name=UpOff,limit=1] test.buff.atk.hi matches 0 if score @a[name=UpOff,limit=1] test.buff.atk.lo matches 300
+? unless score @a[name=UpOff,limit=1] test.status.hp = @a[name=UpOff,limit=1] test.status.hp
+? unless score @a[name=UpOff,limit=1] test.status.base.atk = @a[name=UpOff,limit=1] test.status.base.atk
+? unless score @a[name=UpOff,limit=1] test.equip.def_add = @a[name=UpOff,limit=1] test.equip.def_add
+PLAYER UpNew
+WAIT 1
+function test:tick
+execute as @a[name=UpNew] at @s run function test:status/regene/
+# a player who joins after the upgrade still gets init/player
+? if score @a[name=UpNew,limit=1] test.settings.damage_display matches 3
+? if score @a[name=UpNew,limit=1] test.status.alive matches 1
+# cleanup
+kill @e[tag=up_e,limit=1]
+kill @e[tag=hp_display]
+scoreboard objectives remove test.status.atk
+scoreboard objectives remove test.status.base.atk
+scoreboard objectives remove test.status.gear.atk
+scoreboard objectives remove test.buff.atk
+scoreboard objectives remove test.buff.flat.atk
+scoreboard objectives remove test.job_bonus.atk
+scoreboard objectives remove test.level_bonus.atk
+scoreboard objectives remove test.equip.atk_add
+scoreboard objectives remove test.status.def
+scoreboard objectives remove test.status.base.def
+scoreboard objectives remove test.status.gear.def
+scoreboard objectives remove test.buff.def
+scoreboard objectives remove test.buff.flat.def
+scoreboard objectives remove test.job_bonus.def
+scoreboard objectives remove test.level_bonus.def
+scoreboard objectives remove test.equip.def_add
+scoreboard objectives remove test.status.hp_max
+scoreboard objectives remove test.status.base.hp_max
+scoreboard objectives remove test.status.gear.hp_max
+scoreboard objectives remove test.buff.hp_max
+scoreboard objectives remove test.buff.flat.hp_max
+scoreboard objectives remove test.job_bonus.hp_max
+scoreboard objectives remove test.level_bonus.hp_max
+scoreboard objectives remove test.equip.hp_max_add
+scoreboard objectives remove test.status.mp_max
+scoreboard objectives remove test.status.base.mp_max
+scoreboard objectives remove test.status.gear.mp_max
+scoreboard objectives remove test.buff.mp_max
+scoreboard objectives remove test.buff.flat.mp_max
+scoreboard objectives remove test.job_bonus.mp_max
+scoreboard objectives remove test.level_bonus.mp_max
+scoreboard objectives remove test.equip.mp_max_add
+scoreboard objectives remove test.status.hp_regene
+scoreboard objectives remove test.status.base.hp_regene
+scoreboard objectives remove test.status.gear.hp_regene
+scoreboard objectives remove test.buff.hp_regene
+scoreboard objectives remove test.buff.flat.hp_regene
+scoreboard objectives remove test.job_bonus.hp_regene
+scoreboard objectives remove test.level_bonus.hp_regene
+scoreboard objectives remove test.equip.hp_regene_add
+scoreboard objectives remove test.status.mp_regene
+scoreboard objectives remove test.status.base.mp_regene
+scoreboard objectives remove test.status.gear.mp_regene
+scoreboard objectives remove test.buff.mp_regene
+scoreboard objectives remove test.buff.flat.mp_regene
+scoreboard objectives remove test.job_bonus.mp_regene
+scoreboard objectives remove test.level_bonus.mp_regene
+scoreboard objectives remove test.status.hp
+scoreboard objectives remove test.status.mp
+scoreboard objectives remove test.hp_display.cur
+scoreboard objectives remove test.hp_display.max
+LOGOUT UpOn
+LOGOUT UpOff
+LOGOUT UpNew

@@ -1,0 +1,112 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER s2_a
+# 作るボタンを押した人(test:station/run_craft が付ける印)。ここでは作る関数を直接呼ぶので先に付けておく
+tag @a[tag=s2_a,limit=1] add station_user
+execute as @a[tag=s2_a,limit=1] run function test:init/player
+execute as @a[tag=s2_a,limit=1] run function #oh_my_dat:please
+gamemode creative @a[tag=s2_a,limit=1]
+teleport @a[tag=s2_a,limit=1] 2.5 51.0 1.5 0 0
+setblock 2 50 0 minecraft:barrel
+setblock 0 -64 0 minecraft:shulker_box
+# Q32: 合成で増えた基礎ステ(base_extra)が能力値に乗る(会心ダメージ +16 = 内部 1600)
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 0b
+data modify storage test: s2_plain set from storage test: loot.item
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: s2_plain
+item replace entity @a[tag=s2_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=s2_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=s2_a,limit=1] run function test:status/update
+execute store result score #s2_c0 test.temporary run scoreboard players get @a[tag=s2_a,limit=1] test.status.crit_damage
+data modify storage test: s2_extra set from storage test: s2_plain
+data modify storage test: s2_extra.components."minecraft:custom_data".base_extra set value [{type:"crit_damage_add",value:16}]
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: s2_extra
+item replace entity @a[tag=s2_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=s2_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=s2_a,limit=1] run function test:status/update
+execute store result score #s2_c1 test.temporary run scoreboard players get @a[tag=s2_a,limit=1] test.status.crit_damage
+scoreboard players operation #s2_c1 test.temporary -= #s2_c0 test.temporary
+? if score #s2_c1 test.temporary matches 1600
+item replace entity @a[tag=s2_a,limit=1] weapon.mainhand with air
+# 改造で初めて右クリックの技が付いた武器は、右クリックが届くよう consumable を持つ
+data modify storage test: s2_plain.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: s2_plain
+function test:item/material/build {id:"aoe_core"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:consumable"
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test{right_click:true}
+# 払わずに断る: 伸びた回数が0
+function test:item/material/build {id:"steel"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".substatus set value [{type:"atk_m",value:3.0d,grow:0},{type:"atk_add",value:30.0d,grow:0}]
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+data remove block 2 50 0 Items[{Slot:10b}]
+# 払わずに断る: 特殊素材が上限(上限1にして、2回目)
+data modify storage test: asset.action.materials[{id:"poison_fang"}].max set value 1
+function test:item/material/build {id:"poison_fang"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"poison_fang",lv:1}]
+data remove storage test: asset.action.materials[{id:"poison_fang"}].max
+data remove block 2 50 0 Items[{Slot:10b}]
+# 払わずに断る: 合成で経験値が足りない(2本とも残る)
+xp set @a[tag=s2_a,limit=1] 0 levels
+data modify storage test: s2_plain.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: s2_plain
+execute positioned 2 50 0 run function test:smith/fuse
+? if data block 2 50 0 Items[{Slot:10b}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"Iron Sword・Iron Sword "}
+# エンチャントの無い2本の合成ではエンチャントの一覧を作らない(あとでエンチャントできる)
+xp set @a[tag=s2_a,limit=1] 30 levels
+execute positioned 2 50 0 run function test:smith/fuse
+? unless data block 2 50 0 Items[{Slot:10b}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: debug.rng.enchant_count set value {mode:"value",value:1}
+data modify storage test: debug.rng.enchant_pick set value {mode:"value",value:1}
+execute positioned 2 50 0 run function test:enchant/craft
+data remove storage test: debug.rng.enchant_count
+data remove storage test: debug.rng.enchant_pick
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[{id:"power"}]
+setblock 2 50 0 minecraft:air
+# ステーションの入口: 改造のボタン → 押すと1回だけ改造、モード切り替えで合成のボタンに費用
+teleport @a[tag=s2_a,limit=1] 6.5 51.0 1.5 0 0
+execute positioned 6 50 0 run function test:debug/spawn_station {id:"smith"}
+execute as @e[tag=station,limit=1,sort=nearest,x=6,y=50,z=0] at @s run function test:station/tick
+? if data block 6 50 0 Items[{Slot:26b,id:"minecraft:lime_stained_glass_pane"}]
+data modify storage test: s2_plain.Slot set value 9b
+data modify block 6 50 0 Items append from storage test: s2_plain
+function test:item/material/build {id:"slag"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 10b
+data modify block 6 50 0 Items append from storage test: loot.item
+data remove block 6 50 0 Items[{Slot:26b}]
+execute as @e[tag=station,limit=1,sort=nearest,x=6,y=50,z=0] at @s run function test:station/tick
+execute as @e[tag=station,limit=1,sort=nearest,x=6,y=50,z=0] at @s run function test:station/tick
+? if data block 6 50 0 Items[{Slot:9b}].components."minecraft:custom_data".damage.fire
+? if data block 6 50 0 Items[{Slot:10b,count:1}]
+data remove block 6 50 0 Items[{Slot:9b}]
+data remove block 6 50 0 Items[{Slot:10b}]
+data remove block 6 50 0 Items[{Slot:20b}]
+execute as @e[tag=station,limit=1,sort=nearest,x=6,y=50,z=0] at @s run function test:station/tick
+execute as @e[tag=station,limit=1,sort=nearest,x=6,y=50,z=0] at @s run function test:station/tick
+? if data block 6 50 0 Items[{Slot:26b}].components."minecraft:lore"[{text:"経験値 Lv10"}]

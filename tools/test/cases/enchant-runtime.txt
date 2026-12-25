@@ -1,0 +1,123 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER er_a
+execute as @a[tag=er_a,limit=1] run function test:init/player
+execute as @a[tag=er_a,limit=1] run function #oh_my_dat:please
+teleport @a[tag=er_a,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=er_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=er_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=er_a,limit=1] test.multi_shot 1
+# 武器の威力+50%: #damage が1.5倍
+data modify storage test: attack.player set value {damage:{physics:{base:9000}},test:{}}
+execute as @a[tag=er_a,limit=1] run function test:attack/prepare_damage
+scoreboard players operation #a test.big.hi = #damage test.physics_damage.hi
+scoreboard players operation #a test.big.lo = #damage test.physics_damage.lo
+execute store result score #er_d0 test.temporary run function test:big/to_int
+data modify storage test: attack.player set value {damage:{physics:{base:9000}},test:{ench:{dmg:50}}}
+execute as @a[tag=er_a,limit=1] run function test:attack/prepare_damage
+scoreboard players operation #a test.big.hi = #damage test.physics_damage.hi
+scoreboard players operation #a test.big.lo = #damage test.physics_damage.lo
+execute store result score #er_d1 test.temporary run function test:big/to_int
+scoreboard players set #er_15 test.temporary 3
+scoreboard players operation #er_d0 test.temporary *= #er_15 test.temporary
+scoreboard players set #er_15 test.temporary 2
+scoreboard players operation #er_d0 test.temporary /= #er_15 test.temporary
+? if score #er_d1 test.temporary = #er_d0 test.temporary
+? if score #er_d1 test.temporary matches 1..
+# 武器の技に範囲・射程・MP・命中時の効果を入れる(つないだ後の段も)
+data modify storage test: attack.player set value {test:{ench:{dmg:0,mp:50,radius:2,range:5,targets:0,rate:100,heal:0,buff:[],extra:[{type:"fire",amount:100}]}}}
+data modify storage test: magic.player set value {aoe:{radius:3},projectile:{range:20},cost:10,data:{},chain:[{link:"on_land",stage:{aoe:{radius:4},data:{}}}]}
+function test:enchant/weapon_action
+? if data storage test: magic.player{cost:5}
+? if data storage test: magic.player.aoe{radius:5}
+? if data storage test: magic.player.projectile{range:25}
+? if data storage test: magic.player.chain[0].stage.aoe{radius:6}
+? if data storage test: magic.player.data.ench.extra[{type:"fire",amount:100}]
+? if data storage test: magic.player.chain[0].stage.data.ench.extra[{type:"fire"}]
+# 命中時: 追加ダメージ・毒(付与者は場面の人)
+execute positioned 0.0 50.0 4.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=4] add er_e
+data merge entity @e[tag=er_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=er_e] test.status.hp.hi 10
+scoreboard players set @e[tag=er_e] test.status.hp.lo 0
+execute as @e[tag=er_e] run function test:status/hp/sync
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+execute as @a[tag=er_a,limit=1] run function test:buff/from/live
+data modify storage test: buff_from.ench set value {buff:[{id:"poison",stacks:1,chance:100}],extra:[{type:"physics",amount:1000}],heal:10}
+execute as @e[tag=er_e,limit=1] run function test:enchant/hit
+scoreboard players operation #pv44 test.temporary = @e[tag=er_e,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=er_e,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..99999
+scoreboard players operation #pv44 test.temporary = @e[tag=er_e,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=er_e,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches 99000..
+execute as @e[tag=er_e,limit=1] run function #oh_my_dat:please
+execute store result score #er_c test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}].units[0].caster
+execute store result score #er_id test.temporary run scoreboard players get @a[tag=er_a,limit=1] OhMyDatID
+? if score #er_c test.temporary = #er_id test.temporary
+# 撃破時の回復: 倒したら最大HPの10%、1回だけ
+scoreboard players operation #er_hp0 test.temporary = @a[tag=er_a,limit=1] test.status.hp_max.hi
+scoreboard players operation #er_hp0 test.temporary *= #10000 test.constant
+scoreboard players operation #er_hp0 test.temporary += @a[tag=er_a,limit=1] test.status.hp_max.lo
+scoreboard players set @a[tag=er_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=er_a,limit=1] test.status.hp.lo 1
+execute as @a[tag=er_a,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=er_e] test.status.hp.hi 0
+scoreboard players set @e[tag=er_e] test.status.hp.lo 1
+execute as @e[tag=er_e] run function test:status/hp/sync
+execute as @e[tag=er_e,limit=1] run function test:enchant/hit
+scoreboard players operation #pv44 test.temporary = @e[tag=er_e,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=er_e,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..0
+? if entity @e[tag=er_e,tag=kill]
+scoreboard players operation #er_hp0 test.temporary /= #10 test.constant
+scoreboard players add #er_hp0 test.temporary 1
+scoreboard players operation #pv44 test.temporary = @a[tag=er_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=er_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #er_hp0 test.temporary
+execute as @e[tag=er_e,limit=1] run function test:enchant/hit
+scoreboard players operation #pv44 test.temporary = @a[tag=er_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=er_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #er_hp0 test.temporary
+function test:buff/from/end
+? unless data storage test: buff_from
+data remove storage test: debug.rng.buff_chance
+kill @e[tag=er_e]
+# 魔法アイテムの弾: 段の data.ench を弾が運び、当たると付与者つきで毒が付く
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","fire"]}
+function test:magic/recipe/compile
+data remove storage test: ench_work
+data modify storage test: ench_work.item set value {id:"minecraft:nether_star",count:1,components:{"minecraft:custom_data":{test:{right_click:1b,magic:1b,cost:10}}}}
+data modify storage test: ench_work.item.components."minecraft:custom_data".test merge from storage test: magic.loot.status
+data modify storage test: ench_work.list set value [{id:"venom",lv:3}]
+function test:enchant/compute
+function test:enchant/apply_magic
+? if data storage test: loot.item.components."minecraft:custom_data".test.data.ench.buff[{id:"poison",chance:60}]
+data modify storage test: magic.player set from storage test: loot.item.components."minecraft:custom_data".test
+data modify storage test: magic.player.uid set value 5301
+execute as @a[tag=er_a,limit=1] at @s run function test:magic/dispatch
+? if data entity @e[tag=projectile,limit=1] data.ench.buff[{id:"poison"}]
+? if data entity @e[tag=projectile,limit=1] data.buff_from.caster
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+execute positioned 0.0 50.0 6.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=6] add er_f
+data merge entity @e[tag=er_f,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=er_f] test.status.hp.hi 10
+scoreboard players set @e[tag=er_f] test.status.hp.lo 0
+execute as @e[tag=er_f] run function test:status/hp/sync
+teleport @e[tag=projectile] @e[tag=er_f,limit=1]
+execute as @e[tag=projectile] at @s run function test:projectile/move
+data remove storage test: debug.rng.buff_chance
+execute as @e[tag=er_f,limit=1] run function #oh_my_dat:please
+execute store result score #er_c test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}].units[0].caster
+? if score #er_c test.temporary = #er_id test.temporary
+? unless data storage test: buff_from
+? unless data storage test: buff_from_stack[0]
+kill @e[tag=projectile]
+kill @e[tag=er_f]

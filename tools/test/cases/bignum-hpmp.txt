@@ -1,0 +1,405 @@
+# HP, MP, their max values and regene as big numbers: damage, heal, regen, revive, MP payment, thresholds, alive, buffs, migration, enemies, text
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER BigHp
+execute as @a[name=BigHp,limit=1] at @s run function test:init/player
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 5000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+# big HP is alive
+? if score @a[name=BigHp,limit=1] test.status.alive matches 1
+scoreboard players set #b test.big.hi 1234567
+scoreboard players set #b test.big.lo 8901
+execute as @a[name=BigHp,limit=1] run function test:status/hp/lose
+# damage past 2^31 is exact
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 3765432 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 1099
+scoreboard players set #b test.big.hi 5000000
+scoreboard players set #b test.big.lo 0
+execute as @a[name=BigHp,limit=1] run function test:status/hp/lose
+# damage past the remaining HP stops at 0
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+? if score @a[name=BigHp,limit=1] test.status.alive matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 3000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 1000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] run function test:consumable/heal {stat:"hp",percent:25,flat:7}
+# heal 25% of a big max + 7
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 1750000 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 700
+? if score @a[name=BigHp,limit=1] test.status.alive matches 1
+execute as @a[name=BigHp,limit=1] run function test:consumable/heal {stat:"hp",percent:100,flat:0}
+# heal clamps at the big max
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 3000000 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp_max.hi 2000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp_max.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 1
+execute as @a[name=BigHp,limit=1] run function test:consumable/heal {stat:"mp",percent:33,flat:0}
+# MP heal 33% of a big max
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 660000 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 1
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_regene.hi 400000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_regene.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 100000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] run function test:status/regene/hp
+# regen adds a big regene
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 500000 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 2999999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9999
+execute as @a[name=BigHp,limit=1] run function test:status/regene/hp
+# regen clamps at the max
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 3000000 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp_regene.hi 400000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp_regene.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 1600000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 1
+execute as @a[name=BigHp,limit=1] run function test:status/regene/mp
+# MP regen clamps at the max
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 2000000 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+execute as @a[name=BigHp,limit=1] at @s run function test:status/revive {percent:37}
+# revive 37% of a big max
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 1110000 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+? if score @a[name=BigHp,limit=1] test.status.alive matches 1
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 5
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 0
+scoreboard players set #big_x test.temporary 50001
+execute as @a[name=BigHp,limit=1] store result score #hp_ok test.temporary run function test:status/mp/spend
+# one short: refused
+? if score #hp_ok test.temporary matches 0
+# refused leaves MP alone
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 5 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 0
+scoreboard players set #big_x test.temporary 50000
+execute as @a[name=BigHp,limit=1] store result score #hp_ok test.temporary run function test:status/mp/spend
+# exactly enough: paid
+? if score #hp_ok test.temporary matches 1
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 3000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 0
+scoreboard players set #big_x test.temporary 2147483647
+execute as @a[name=BigHp,limit=1] store result score #hp_ok test.temporary run function test:status/mp/spend
+? if score #hp_ok test.temporary matches 1
+# a 32-bit cost from a big MP
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 2785251 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 6353
+scoreboard players set @a[name=BigHp,limit=1] test.status.burnout 0
+data modify storage test: magic.player.cost set value 300
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 299
+execute as @a[name=BigHp,limit=1] store result score #hp_ok test.temporary run function test:magic/pay
+# magic/pay one short
+? if score #hp_ok test.temporary matches 0
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 299
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 2000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 300
+execute as @a[name=BigHp,limit=1] store result score #hp_ok test.temporary run function test:magic/pay
+# magic/pay from a big MP
+? if score #hp_ok test.temporary matches 1
+? if score @a[name=BigHp,limit=1] test.status.mp.hi matches 2000000 if score @a[name=BigHp,limit=1] test.status.mp.lo matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1234567
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 8901
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 370370
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3669
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+# max 12345678901 (r=30), hp 3703703669
+? if entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1234567
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 8901
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 370370
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3670
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+# max 12345678901 (r=30), hp 3703703670
+? if entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1234567
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 8901
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 370370
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3671
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+# max 12345678901 (r=30), hp 3703703671
+? unless entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 299999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9999
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+# max 10000000000 (r=0), hp 2999999999
+? if entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 300000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+# max 10000000000 (r=0), hp 3000000000
+? unless entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 300000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 1
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+# max 10000000000 (r=0), hp 3000000001
+? unless entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
+tag @a[name=BigHp,limit=1] remove equip_below.bhp_w
+tag @a[name=BigHp,limit=1] remove equip_proc.bhp_w
+tag @a[name=BigHp,limit=1] remove equip_proc_queued
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+# hp 0 syncs
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+? if score @a[name=BigHp,limit=1] test.status.alive matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 1
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+# hp 1 syncs
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 1
+? if score @a[name=BigHp,limit=1] test.status.alive matches 1
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi -1
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9995
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+# hp -5 syncs
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+? if score @a[name=BigHp,limit=1] test.status.alive matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi -12345679
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 988
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+# hp -123456789012 syncs
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 0 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+? if score @a[name=BigHp,limit=1] test.status.alive matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 30000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+execute as @a[name=BigHp,limit=1] run function test:status/hp/sync
+# hp 300000000000 syncs
+? if score @a[name=BigHp,limit=1] test.status.hp.hi matches 30000000 if score @a[name=BigHp,limit=1] test.status.hp.lo matches 0
+? if score @a[name=BigHp,limit=1] test.status.alive matches 1
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 30000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.alive 0
+function test:tick
+# tick fixes a stale alive on a big HP
+? if score @a[name=BigHp,limit=1] test.status.alive matches 1
+summon armor_stand 0 50 0 {Tags:["bhp_e"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.base.hp_max.hi 5000000
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp_max.hi 5000000
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp_max.lo 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.hi 1000000
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=bhp_e,limit=1] run function test:status/hp/sync
+data modify storage test: asset.buff.types append value {id:"bhp_heal",duration:20,max_stacks:4,stack_lifetime:"independent",interval:1,effects:[{kind:"heal",resource:"hp",event:"interval",terms:[{stat:"hp_max",percent:3000}],flat:0}]}
+execute as @e[tag=bhp_e,limit=1] run function test:buff/apply {id:"bhp_heal",stacks:1}
+execute as @e[tag=bhp_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.effects[{kind:"heal",value:{hi:1500000,lo:0}}]
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bhp_e,limit=1] at @s run function test:buff/events/submit
+# heal row 30% of a big max
+? if score @e[tag=bhp_e,limit=1] test.status.hp.hi matches 2500000 if score @e[tag=bhp_e,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=bhp_e,limit=1] run function test:buff/apply {id:"bhp_heal",stacks:2}
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bhp_e,limit=1] at @s run function test:buff/events/submit
+# three heal units capped by the room
+? if score @e[tag=bhp_e,limit=1] test.status.hp.hi matches 5000000 if score @e[tag=bhp_e,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=bhp_e,limit=1] run function test:buff/clear {reason:"t"}
+data modify storage test: asset.buff.types append value {id:"bhp_dmg",duration:20,max_stacks:4,stack_lifetime:"independent",interval:1,effects:[{kind:"damage",resource:"hp",type:"true",event:"interval",terms:[{stat:"hp_max",percent:1500}],flat:0}]}
+execute as @e[tag=bhp_e,limit=1] run function test:buff/apply {id:"bhp_dmg",stacks:3}
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bhp_e,limit=1] at @s run function test:buff/events/submit
+# true damage 3 x 15% of a big max
+? if score @e[tag=bhp_e,limit=1] test.status.hp.hi matches 2750000 if score @e[tag=bhp_e,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=bhp_e,limit=1] test.status.alive matches 1
+execute as @e[tag=bhp_e,limit=1] run function test:buff/clear {reason:"t"}
+summon armor_stand 0.5 51 0.5 {Tags:["bhp_t"],Marker:1b,NoGravity:1b}
+summon armor_stand 1.5 51 0.5 {Tags:["bhp_a"],Marker:1b,NoGravity:1b}
+summon armor_stand 2.5 51 0.5 {Tags:["bhp_b"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bhp_t,limit=1] run function #oh_my_dat:please
+execute as @e[tag=bhp_a,limit=1] run function #oh_my_dat:please
+execute as @e[tag=bhp_b,limit=1] run function #oh_my_dat:please
+scoreboard players set @e[tag=bhp_a,limit=1] test.status.base.atk.hi 3000000
+scoreboard players set @e[tag=bhp_a,limit=1] test.status.base.atk.lo 1
+scoreboard players set @e[tag=bhp_b,limit=1] test.status.base.atk.hi 3000000
+scoreboard players set @e[tag=bhp_b,limit=1] test.status.base.atk.lo 0
+scoreboard players set @e[tag=bhp_t,limit=1] test.status.base.hp_max.hi 5000000
+scoreboard players set @e[tag=bhp_t,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=bhp_t,limit=1] test.status.hp_max.hi 5000000
+scoreboard players set @e[tag=bhp_t,limit=1] test.status.hp_max.lo 0
+scoreboard players set @e[tag=bhp_t,limit=1] test.status.hp.hi 5000000
+scoreboard players set @e[tag=bhp_t,limit=1] test.status.hp.lo 0
+execute as @e[tag=bhp_t,limit=1] run function test:status/hp/sync
+data modify storage test: asset.buff.types append value {id:"bhp_kill",duration:20,max_stacks:3,stack_lifetime:"independent",interval:1,effects:[{kind:"damage",resource:"hp",type:"true",event:"interval",terms:[{stat:"atk",percent:10000}],flat:0}]}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"bhp_kill",count:1,src:"a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bhp_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bhp_a,limit=1] UUID
+execute as @e[tag=bhp_t,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"bhp_kill",count:1,src:"b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bhp_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bhp_b,limit=1] UUID
+execute as @e[tag=bhp_t,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bhp_t,limit=1] at @s run function test:buff/events/submit
+# two big true-damage units kill a big HP
+? if score @e[tag=bhp_t,limit=1] test.status.hp.hi matches 0 if score @e[tag=bhp_t,limit=1] test.status.hp.lo matches 0
+? if entity @e[tag=bhp_t,limit=1,tag=kill]
+execute as @e[tag=bhp_t,limit=1] run function #oh_my_dat:please
+execute store result score #hp_k test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster
+# the larger raw total wins; its parts are base 1e9, and damage is left out when it does not fit 32 bits
+? if score #hp_k test.temporary = @e[tag=bhp_a,limit=1] OhMyDatID
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.damage_parts{hi:0,mid:30,lo:1}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.damage
+kill @e[tag=bhp_t,limit=1]
+kill @e[tag=bhp_a,limit=1]
+kill @e[tag=bhp_b,limit=1]
+data remove storage test: asset.buff.types[{id:"bhp_kill"}]
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.hi 5000000
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=bhp_e,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.def.coefficient 1000
+scoreboard players set @e[tag=bhp_e,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.fire_damage_inc.bonus 100
+data modify storage test: asset.buff.types append value {id:"bhp_fire",duration:20,max_stacks:1,stack_lifetime:"independent",interval:1,effects:[{kind:"damage",resource:"hp",type:"fire",event:"interval",terms:[{stat:"hp_max",percent:3000}],flat:0}]}
+execute as @e[tag=bhp_e,limit=1] run function test:buff/apply {id:"bhp_fire",stacks:1}
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bhp_e,limit=1] at @s run function test:buff/events/submit
+execute store result score #a test.big.hi run scoreboard players get @e[tag=bhp_e,limit=1] test.status.hp.hi
+execute store result score #a test.big.lo run scoreboard players get @e[tag=bhp_e,limit=1] test.status.hp.lo
+scoreboard players set #b test.big.hi 5000000
+scoreboard players set #b test.big.lo 0
+execute store result score #hp_k test.temporary run function test:big/cmp
+# mitigated fire row lowered a big HP
+? if score #hp_k test.temporary matches -1
+? if score @e[tag=bhp_e,limit=1] test.status.alive matches 1
+execute as @e[tag=bhp_e,limit=1] run function test:buff/clear {reason:"t"}
+data remove storage test: asset.buff.types[{id:"bhp_fire"}]
+execute as @e[tag=bhp_e,limit=1] run function test:buff/apply {id:"bhp_heal",stacks:1}
+execute as @e[tag=bhp_e,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.version set value 4
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.effects[0].value set value 123456789
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.refs.hp set value 987654321
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.refs.mp set value -1
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.refs.hp_max set value 2000000000
+execute as @e[tag=bhp_e,limit=1] run function test:buff/migrate
+execute as @e[tag=bhp_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.effects[{value:{hi:12345,lo:6789}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.refs{hp:{hi:98765,lo:4321},mp:{hi:-1,lo:9999},hp_max:{hi:200000,lo:0}}
+execute as @e[tag=bhp_e,limit=1] run function test:buff/migrate_big
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.effects[{value:{hi:12345,lo:6789}}]
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.lo 1
+data modify storage test: buff_runtime.arg set value {op:"advance",step:1}
+execute as @e[tag=bhp_e,limit=1] at @s run function test:buff/events/submit
+# the migrated heal value is used
+? if score @e[tag=bhp_e,limit=1] test.status.hp.hi matches 12345 if score @e[tag=bhp_e,limit=1] test.status.hp.lo matches 6790
+execute as @e[tag=bhp_e,limit=1] run function test:buff/clear {reason:"t"}
+data modify storage test: asset.enemy.bhp_big set from storage test: asset.enemy.dummy
+data modify storage test: asset.enemy.bhp_big.stats.hp set value {hi:30000000,lo:0}
+data modify storage test: asset.enemy.bhp_big.stats.mp set value {hi:7,lo:5}
+execute positioned 3 50 0 run function test:asset/enemy/spawn {id:"bhp_big",level:1}
+# enemy spawns at a big full HP
+? if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp.hi matches 30000000 if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp_max.hi matches 30000000 if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp_max.lo matches 0
+? if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.base.hp_max.hi matches 30000000 if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.base.hp_max.lo matches 0
+? if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.mp.hi matches 7 if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.mp.lo matches 5
+? if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.alive matches 1
+scoreboard players set @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp.hi 10000000
+scoreboard players set @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp.lo 1234
+execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] at @s run function test:status/hp_display_tick
+# bar 3, text 1,000,000,012.34/3,000,000,000
+execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] on passengers run data modify storage test: bhp_cmp set from entity @s text.extra[0]
+execute store success score #hp_ne test.temporary run data modify storage test: bhp_cmp set value {text:"■■■",color:"green"}
+? if score #hp_ne test.temporary matches 0
+execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] on passengers run data modify storage test: bhp_cmp set from entity @s text.extra[3]
+execute store success score #hp_ne test.temporary run data modify storage test: bhp_cmp set value "1,000,000,012.34"
+? if score #hp_ne test.temporary matches 0
+execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] on passengers run data modify storage test: bhp_cmp set from entity @s text.extra[5]
+execute store success score #hp_ne test.temporary run data modify storage test: bhp_cmp set value "3,000,000,000"
+? if score #hp_ne test.temporary matches 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 29
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 100
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 2
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 299999/1000000 digits 2
+? if score #hp_ratio test.temporary matches 29
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 29
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 100
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 1
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 299999/1000000 digits 1
+? if score #hp_ratio test.temporary matches 2
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 3333
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3333
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 9999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 9999
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 2
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 33333333/99999999 digits 2
+? if score #hp_ratio test.temporary matches 33
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 9999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 9999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 9999
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 2
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 99999999/99999999 digits 2
+? if score #hp_ratio test.temporary matches 100
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 10000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 30000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 2
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 100000000000/300000000000 digits 2
+? if score #hp_ratio test.temporary matches 33
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 29999
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 100000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 2
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 299990000/1000000000 digits 2
+? if score #hp_ratio test.temporary matches 29
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 5
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set #hp_ratio test.temporary -7
+scoreboard players set #hp_digits test.temporary 2
+execute as @a[name=BigHp,limit=1] run function test:status/hp_ratio
+# ratio 5/0 digits 2
+? if score #hp_ratio test.temporary matches -7
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 12345678
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9012
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 30000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.hi 2000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp.lo 5
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp_max.hi 2000000
+scoreboard players set @a[name=BigHp,limit=1] test.status.mp_max.lo 10
+execute as @a[name=BigHp,limit=1] run function test:ui/status/give_book
+? if data storage test: loot.stat{hp:"1,234,567,890.12",hp_max:"3,000,000,000",mp:"200,000,000.05",mp_max:"200,000,000.1"}
+execute as @a[name=BigHp,limit=1] run function test:big/text_score {obj:"test.status.mp",to:"bhp_text"}
+? if data storage test: {bhp_text:"200,000,000.05"}
+kill @e[tag=enemy,x=3,y=50,z=0,distance=..2]
+kill @e[tag=hp_display]
+kill @e[tag=bhp_e]
+data remove storage test: asset.enemy.bhp_big
+data remove storage test: bhp_text
+data remove storage test: bhp_cmp
+data remove storage test: asset.buff.types[{id:"bhp_heal"}]
+data remove storage test: asset.buff.types[{id:"bhp_dmg"}]
+LOGOUT BigHp

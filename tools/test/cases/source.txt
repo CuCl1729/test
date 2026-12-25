@@ -1,0 +1,24 @@
+summon armor_stand 0 50 0 {Tags:["source_probe"],Marker:1b,NoGravity:1b}
+data modify storage test: asset.buff.types append value {id:"probe_buff",name:"Probe",duration:100,max_stacks:1,refresh:"refresh",events:[]}
+data modify storage test: buff_work.src_arg set value {id:"probe_buff",stacks:1,key:"fa",duration:10}
+execute as @e[tag=source_probe] run function test:buff/apply_source with storage test: buff_work.src_arg
+data modify storage test: buff_work.src_arg set value {id:"probe_buff",key:"fa"}
+execute as @e[tag=source_probe] run function test:buff/remove_source with storage test: buff_work.src_arg
+execute as @e[tag=source_probe] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"probe_buff"}]
+execute as @e[tag=source_probe] run function test:buff/clear {reason:"probe"}
+data modify storage test: buff_work.src_arg set value {id:"probe_buff",stacks:1,key:"fa",duration:10}
+execute as @e[tag=source_probe] run function test:buff/apply_source with storage test: buff_work.src_arg
+execute as @e[tag=source_probe] run function test:buff/apply {id:"probe_buff",stacks:1}
+data modify storage test: buff_work.src_arg set value {id:"probe_buff",key:"fa"}
+execute as @e[tag=source_probe] run function test:buff/remove_source with storage test: buff_work.src_arg
+execute as @e[tag=source_probe] run function test:buff/load
+? if data storage test: buff_work.list[{id:"probe_buff"}]
+execute as @e[tag=source_probe] run function test:buff/clear {reason:"probe"}
+execute as @e[tag=source_probe] run function test:buff/load
+data modify storage test: buff_work.list set value [{id:"probe_buff",remaining:10,elapsed:0,stacks:1,src:[{k:"fa",remaining:10,stacks:1}]}]
+execute as @e[tag=source_probe] run function test:buff/save
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=source_probe] run function test:buff/step
+execute as @e[tag=source_probe] run function test:buff/load
+? if data storage test: buff_work.list[{id:"probe_buff",remaining:9}]

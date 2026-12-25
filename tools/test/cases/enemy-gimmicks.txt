@@ -1,0 +1,90 @@
+# 敵の技(battle/enemy_ai/gimmick)を1つずつと、重みの抽選(攻撃・防御・技・HP以下・クールダウン)
+execute in test:turn run forceload add -16 -16 48 32
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER gm1
+PLAYER gm2
+execute as @a run function test:init/player
+gamemode creative @a
+execute in test:turn run teleport @a[tag=gm1,limit=1] 0.0 100.0 0.0 0 0
+execute in test:turn run teleport @a[tag=gm2,limit=1] 1.0 100.0 1.0 0 0
+scoreboard players set @a test.settings.battle_ui 1
+scoreboard players set @a test.status.base.hp_max.hi 1000
+scoreboard players set @a test.status.base.mp_max.hi 1000
+execute as @a run function test:status/update {status:"hp_max"}
+execute as @a run function test:status/update {status:"mp_max"}
+scoreboard players set @a test.status.hp.hi 900
+scoreboard players set @a test.status.mp.hi 900
+execute as @a run function test:status/hp/sync
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+data modify storage test: debug.rng.crit set value {mode:"max"}
+data modify storage test: debug.rng.enemy_target set value {mode:"min"}
+execute in test:turn positioned 2.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn positioned 2.0 100.0 0.0 run tag @e[tag=enemy,tag=!gme,sort=nearest,limit=1] add gme1
+tag @e[tag=gme1] add gme
+data merge entity @e[tag=gme1,limit=1] {NoGravity:1b,NoAI:1b}
+execute in test:turn positioned 3.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn positioned 3.0 100.0 0.0 run tag @e[tag=enemy,tag=!gme,sort=nearest,limit=1] add gme2
+tag @e[tag=gme2] add gme
+data merge entity @e[tag=gme2,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=gme] test.status.hp_max.hi 1000
+scoreboard players set @e[tag=gme] test.status.hp.hi 900
+execute as @e[tag=gme] run function test:status/hp/sync
+execute as @a[tag=gm1,limit=1] at @s run function test:battle/start
+? if score @a[tag=gm1,limit=1] test.battle.id matches 1
+? if score @a[tag=gm2,limit=1] test.battle.id matches 1
+WAIT 2
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/curse {buff:"poison",stacks:2,chance:100,target:"one"}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/curse {buff:"poison",stacks:1,chance:100,target:"all"}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/rally {buff:"atk_up",stacks:1}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/enrage {buff:"atk_up",stacks:2}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/heal {percent:5}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/magic {element:"fire",power:150,target:"one",label:"火の玉"}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/magic {element:"water",power:80,target:"all",label:"水の波"}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/bite {element:"physics",power:120,buff:"poison",stacks:1}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/mist {element:"wood",power:60,buff:"poison",stacks:1}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/squeeze {element:"physics",power:200}
+WAIT 1
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/gimmick/molt {percent:10}
+WAIT 1
+# 重み: 攻撃 60 / 防御 10 / 1つ目 20 / 2つ目 30(HP 90%以下)
+data modify entity @e[tag=gme1,limit=1] data.ai set value {defend_weight:10,gimmicks:[{id:"heal",weight:20,cooldown:2,params:{percent:1}},{id:"rally",weight:30,hp_below:95,params:{buff:"atk_up",stacks:1}}]}
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:1}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:60}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:61}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:70}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:71}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:100}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:101}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:120}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1
+data modify storage test: debug.rng.enemy_action set value {mode:"value",value:71}
+execute as @e[tag=gme1] at @s run function test:battle/enemy_ai/decide
+WAIT 1

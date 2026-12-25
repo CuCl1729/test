@@ -1,0 +1,10 @@
+summon armor_stand 8.5 100.0 0.5 {Tags:["enemy","kill","review_dead"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=review_dead] test.status.hp.hi 0
+scoreboard players set @e[tag=review_dead] test.status.hp.lo 0
+execute as @e[tag=review_dead] run function test:status/hp/sync
+execute positioned 8.5 100.0 0.5 run function test:magic/projectile/touch {radius:1}
+? if score #proj_touch test.temporary matches 0
+scoreboard players set #mp_x test.temporary 99
+scoreboard players set #mp_p test.temporary 50000000
+function test:damage/mul_pct
+? if score #mp_x test.temporary matches 49500000

@@ -1,0 +1,181 @@
+# Independent actor/caster/cursor cases; no live client.
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 50.0 0.5 {Tags:["ar_review_source"],Marker:1b,NoGravity:1b}
+summon armor_stand 1.5 50.0 0.5 {Tags:["ar_review_target"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=ar_review_source] test.status.base.atk.hi 1
+scoreboard players set @e[tag=ar_review_source] test.status.base.atk.lo 0
+scoreboard players set @e[tag=ar_review_source] test.buff.atk.hi 0
+scoreboard players set @e[tag=ar_review_source] test.buff.atk.lo 3000
+scoreboard players set @e[tag=ar_review_source] test.buff.m.atk 2000
+scoreboard players set @e[tag=ar_review_source] test.buff.flat.atk.hi 0
+scoreboard players set @e[tag=ar_review_source] test.buff.flat.atk.lo 500
+scoreboard players set @e[tag=ar_review_source] test.status.atk.hi 99
+scoreboard players set @e[tag=ar_review_source] test.status.atk.lo 9999
+scoreboard players set @e[tag=ar_review_source] test.status.base.hp_max.hi 2
+scoreboard players set @e[tag=ar_review_source] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=ar_review_source] test.buff.hp_max.hi 0
+scoreboard players set @e[tag=ar_review_source] test.buff.hp_max.lo 5000
+scoreboard players set @e[tag=ar_review_source] test.buff.m.hp_max 1000
+scoreboard players set @e[tag=ar_review_source] test.buff.flat.hp_max.hi 0
+scoreboard players set @e[tag=ar_review_source] test.buff.flat.hp_max.lo 1000
+scoreboard players set @e[tag=ar_review_source] test.status.hp_max.hi 99
+scoreboard players set @e[tag=ar_review_source] test.status.hp_max.lo 9999
+scoreboard players set @e[tag=ar_review_source] test.status.hp.hi 1
+scoreboard players set @e[tag=ar_review_source] test.status.hp.lo 2345
+execute as @e[tag=ar_review_source] run function test:status/hp/sync
+scoreboard players set @e[tag=ar_review_source] test.status.base.mp_max.hi 0
+scoreboard players set @e[tag=ar_review_source] test.status.base.mp_max.lo 8000
+scoreboard players set @e[tag=ar_review_source] test.status.mp.hi 0
+scoreboard players set @e[tag=ar_review_source] test.status.mp.lo 3210
+execute as @e[tag=ar_review_source,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.actor_marker set value 999
+execute as @e[tag=ar_review_source,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:1b,refs:{atk:{hi:1,lo:500},hp_max:{hi:2,lo:1000},mp_max:{hi:0,lo:8000},hp:{hi:1,lo:2345},mp:{hi:0,lo:3210}}}
+execute as @e[tag=ar_review_source,limit=1] run function test:buff/actor/passives
+? if data storage test: buff_actor.passives[{stat:"atk",value:{hi:1,lo:0}}]
+? if data storage test: buff_actor.passives[{stat:"hp_max",value:{hi:2,lo:0}}]
+scoreboard players set @e[tag=ar_review_source] test.status.hp.hi 5
+scoreboard players set @e[tag=ar_review_source] test.status.hp.lo 0
+execute as @e[tag=ar_review_source] run function test:status/hp/sync
+scoreboard players set @e[tag=ar_review_source] test.status.mp.hi 1
+scoreboard players set @e[tag=ar_review_source] test.status.mp.lo 2000
+execute as @e[tag=ar_review_source,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result.refs{hp:{hi:5,lo:0},mp:{hi:1,lo:2000}}
+? if score @e[tag=ar_review_source,limit=1] test.status.hp.hi matches 5 if score @e[tag=ar_review_source,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=ar_review_source,limit=1] test.status.mp.hi matches 1 if score @e[tag=ar_review_source,limit=1] test.status.mp.lo matches 2000
+scoreboard players set @e[tag=ar_review_source] test.status.hp.hi 1
+scoreboard players set @e[tag=ar_review_source] test.status.hp.lo 2345
+execute as @e[tag=ar_review_source] run function test:status/hp/sync
+scoreboard players set @e[tag=ar_review_source] test.status.mp.hi 0
+scoreboard players set @e[tag=ar_review_source] test.status.mp.lo 3210
+
+# Prepare different recipient state so leakage is visible.
+scoreboard players set @e[tag=ar_review_target] test.status.base.atk.hi 2
+scoreboard players set @e[tag=ar_review_target] test.status.base.atk.lo 0
+scoreboard players set @e[tag=ar_review_target] test.buff.flat.atk.hi 0
+scoreboard players set @e[tag=ar_review_target] test.buff.flat.atk.lo 9000
+execute as @e[tag=ar_review_target,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.actor_marker set value 555
+data modify storage test: buff_actor.arg set value {caster:0,last_refs:{atk:777,hp_max:888,hp:99,mp:88}}
+execute store result storage test: buff_actor.arg.caster int 1 run scoreboard players get @e[tag=ar_review_source,limit=1] OhMyDatID
+execute as @e[tag=ar_review_target,limit=1] run function test:buff/actor/resolve
+? if data storage test: buff_actor.result.refs{atk:{hi:1,lo:500},hp_max:{hi:2,lo:1000},hp:{hi:1,lo:2345},mp:{hi:0,lo:3210}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{actor_marker:555}
+
+# A vanished caster must use launch/source snapshot, never recipient or stale live refs.
+kill @e[tag=ar_review_source]
+execute as @e[tag=ar_review_target,limit=1] run function test:buff/actor/resolve
+? if data storage test: buff_actor.result.refs{atk:777,hp_max:888,hp:99,mp:88}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{actor_marker:555}
+data remove storage test: buff_actor.arg.last_refs
+execute as @e[tag=ar_review_target,limit=1] run function test:buff/actor/resolve
+? if data storage test: buff_actor.result.refs
+? unless data storage test: buff_actor.result.refs.atk
+
+# Live source in another dimension; missing optional scores must reset to0.
+CHUNK minecraft:the_end 0 0
+WAIT 2
+execute in minecraft:the_end run summon armor_stand 0.5 50.0 0.5 {Tags:["ar_review_cross"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=ar_review_cross] test.status.base.atk.hi 0
+scoreboard players set @e[tag=ar_review_cross] test.status.base.atk.lo 4000
+execute as @e[tag=ar_review_cross,limit=1] run function #oh_my_dat:please
+data modify storage test: buff_actor.arg set value {caster:0,last_refs:{atk:777}}
+execute store result storage test: buff_actor.arg.caster int 1 run scoreboard players get @e[tag=ar_review_cross,limit=1] OhMyDatID
+execute as @e[tag=ar_review_target,limit=1] run function test:buff/actor/resolve
+? if data storage test: buff_actor.result.refs{atk:{hi:0,lo:4000}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{actor_marker:555}
+
+# Actual player: passives precede add/m, warm UI gear survives bonus changes.
+PLAYER ActorReviewPlayer
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:init/player
+tp @a[name=ActorReviewPlayer,limit=1] 1.5 50.0 0.5
+scoreboard players set @a[name=ActorReviewPlayer] test.status.base.atk.hi 1
+scoreboard players set @a[name=ActorReviewPlayer] test.status.base.atk.lo 0
+scoreboard players set @a[name=ActorReviewPlayer] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.job_bonus.atk.lo 1000
+scoreboard players set @a[name=ActorReviewPlayer] test.level_bonus.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.level_bonus.atk.lo 2000
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.atk.lo 1000
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.m.atk 2000
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.flat.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.flat.atk.lo 500
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:status/update {status:"atk"}
+? if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.hi matches 1 if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.lo matches 6800
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result.refs{atk:{hi:1,lo:3500}}
+scoreboard players set @a[name=ActorReviewPlayer] test.battle.id 42
+execute as @a[name=ActorReviewPlayer,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {id:"minecraft:stick",count:1,components:{"minecraft:custom_data":{test:{battle_action:"attack"}}}}
+scoreboard players set @a[name=ActorReviewPlayer] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.job_bonus.atk.lo 2000
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:status/update {status:"atk"}
+? if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.hi matches 1 if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.lo matches 8000
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result.refs{atk:{hi:1,lo:4500}}
+
+# Cold cache: select matching battle, not nearby wrong marker.
+summon marker 0.5 50.0 0.5 {Tags:["battle_marker","ar_review_wrong"],data:{turn:{actor_weapon:{item:{base_status:{type:"atk_add",value:99}}}}}}
+summon marker 3.5 50.0 0.5 {Tags:["battle_marker","ar_review_right"],data:{turn:{actor_weapon:{item:{base_status:{type:"atk_add",value:10}}}}}}
+scoreboard players set @e[tag=ar_review_wrong] test.battle.id 43
+scoreboard players set @e[tag=ar_review_right] test.battle.id 42
+scoreboard players reset @a[name=ActorReviewPlayer] test.status.gear.atk.hi
+scoreboard players reset @a[name=ActorReviewPlayer] test.status.gear.atk.lo
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:status/update {status:"atk"}
+? if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.hi matches 1 if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.lo matches 9200
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result.refs{atk:{hi:1,lo:5500}}
+
+# Player caster moves OhMyDat cursor; nonplayer recipient must be restored too.
+execute as @a[name=ActorReviewPlayer,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.actor_marker set value 333
+data modify storage test: buff_actor.arg set value {caster:0,last_refs:{atk:777}}
+execute store result storage test: buff_actor.arg.caster int 1 run scoreboard players get @a[name=ActorReviewPlayer,limit=1] OhMyDatID
+execute as @e[tag=ar_review_target,limit=1] run function #oh_my_dat:please
+execute as @e[tag=ar_review_target,limit=1] run function test:buff/actor/resolve
+? if data storage test: buff_actor.result.refs{atk:{hi:1,lo:5500}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{actor_marker:555}
+
+# Missing genuine UI weapon snapshot must refuse, never invent an empty weapon.
+kill @e[tag=ar_review_right]
+scoreboard players reset @a[name=ActorReviewPlayer] test.status.gear.atk.hi
+scoreboard players reset @a[name=ActorReviewPlayer] test.status.gear.atk.lo
+scoreboard players set @a[name=ActorReviewPlayer] test.status.atk.hi 12
+scoreboard players set @a[name=ActorReviewPlayer] test.status.atk.lo 3456
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:status/update {status:"atk"}
+? if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.hi matches 12 if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.lo matches 3456
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:0b}
+? unless data storage test: buff_actor.result.refs
+
+# Passive job/level sum must not wrap before references or effective stat composition.
+scoreboard players set @a[name=ActorReviewPlayer] test.battle.id 0
+execute as @a[name=ActorReviewPlayer,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {}
+scoreboard players set @a[name=ActorReviewPlayer] test.status.base.atk.hi 2147483647
+scoreboard players set @a[name=ActorReviewPlayer] test.status.base.atk.lo 9999
+scoreboard players set @a[name=ActorReviewPlayer] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.job_bonus.atk.lo 1
+scoreboard players set @a[name=ActorReviewPlayer] test.level_bonus.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.level_bonus.atk.lo 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.atk.lo 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.m.atk 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.flat.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.buff.flat.atk.lo 0
+scoreboard players set @a[name=ActorReviewPlayer] test.status.atk.hi 0
+scoreboard players set @a[name=ActorReviewPlayer] test.status.atk.lo 777
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:status/update {status:"atk"}
+? if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.hi matches 0 if score @a[name=ActorReviewPlayer,limit=1] test.status.atk.lo matches 777
+execute as @a[name=ActorReviewPlayer,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_actor.result.refs
+
+# Clean synthetic actors before unrelated suites in the same isolated server.
+scoreboard players set @a[name=ActorReviewPlayer] test.battle.id 0
+LOGOUT ActorReviewPlayer
+execute if entity @e[tag=ar_review_right] run kill @e[tag=ar_review_right]
+kill @e[tag=ar_review_wrong]
+kill @e[tag=ar_review_target]
+execute in minecraft:the_end run kill @e[tag=ar_review_cross]

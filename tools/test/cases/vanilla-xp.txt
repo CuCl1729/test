@@ -1,0 +1,25 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER vx_a
+execute as @a[tag=vx_a,limit=1] run function test:init/player
+teleport @a[tag=vx_a,limit=1] 0.0 50.0 0.0 0 0
+xp set @a[tag=vx_a,limit=1] 0 points
+xp set @a[tag=vx_a,limit=1] 0 levels
+execute positioned 0.0 50.0 4.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=4] add vx_g
+? if score @e[tag=vx_g,limit=1] test.vanilla_exp matches 5
+tag @a[tag=vx_a] add battle_reward_recipient
+execute as @e[tag=vx_g,limit=1] run function test:battle/grant_reward
+tag @a remove battle_reward_recipient
+execute store result score #vx_p test.temporary run xp query @a[tag=vx_a,limit=1] points
+? if score #vx_p test.temporary matches 5
+# バニラ経験値が0の敵は何も渡さない
+execute positioned 0.0 50.0 8.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!vx_g,sort=nearest,limit=1,x=0,y=50,z=8] add vx_d
+tag @a[tag=vx_a] add battle_reward_recipient
+execute as @e[tag=vx_d,limit=1] run function test:battle/grant_reward
+tag @a remove battle_reward_recipient
+execute store result score #vx_p test.temporary run xp query @a[tag=vx_a,limit=1] points
+? if score #vx_p test.temporary matches 5
+kill @e[tag=vx_g]
+kill @e[tag=vx_d]

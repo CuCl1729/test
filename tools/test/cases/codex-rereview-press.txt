@@ -1,0 +1,22 @@
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER rr_press
+execute as @a[tag=rr_press,limit=1] run function test:init/player
+execute as @a[tag=rr_press,limit=1] run function #oh_my_dat:please
+teleport @a[tag=rr_press,limit=1] 0.5 100.0 0.5 0 0
+scoreboard players set @a[tag=rr_press] test.status.hp.hi 1
+scoreboard players set @a[tag=rr_press] test.status.hp.lo 0
+execute as @a[tag=rr_press] run function test:status/hp/sync
+scoreboard players set @a[tag=rr_press] test.status.mp.hi 1
+scoreboard players set @a[tag=rr_press] test.status.mp.lo 0
+scoreboard players set @a[tag=rr_press] test.magic.press 0
+data modify storage test: magic_recipe set value {build:["self","heal","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 773345
+execute as @a[tag=rr_press,limit=1] at @s run function test:action/cast
+? if entity @e[tag=magic_timer,nbt={data:{uid:773345}}]
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 773346
+execute as @a[tag=rr_press,limit=1] at @s run function test:action/cast
+? if entity @e[tag=magic_timer,nbt={data:{uid:773346}}]

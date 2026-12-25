@@ -1,0 +1,126 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER payload_a
+execute as @a[tag=payload_a,limit=1] run function test:init/player
+scoreboard players set @a[tag=payload_a,limit=1] test.status.crit_damage 15000
+scoreboard players set @a[tag=payload_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.status.mp.lo 1000
+data modify storage test: magic.player set value {uid:77,cast:88,root:{id:88,child:0},chain:[{link:"on_land"}],data:{other:9}}
+data modify storage test: attack.player set value {test:{buff_on_hit:[{id:"poison",stacks:1,chance:30}]},weapon:[{type:"reach",value:5}]}
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 200
+scoreboard players set #damage test.water_resist.pene 1
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 300
+scoreboard players set #damage test.wood_resist.pene 2
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 400
+scoreboard players set #damage test.metal_resist.pene 3
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 500
+scoreboard players set #damage test.earth_resist.pene 4
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 600
+scoreboard players set #damage test.physics_resist.pene 5
+scoreboard players set #damage test.status.crit_rate 10000
+scoreboard players set #damage test.status.crit_damage 150
+scoreboard players set #damage test.def.pene 17
+execute as @a[tag=payload_a,limit=1] store result score #payload_result test.temporary run function test:action/weapon/snapshot
+? if score #payload_result test.temporary matches 1
+? if data storage test: magic.player{uid:77,cast:88,root:{id:88,child:0},data:{other:9}}
+? if data storage test: magic.player.chain[0]
+? if data storage test: magic.player.data.action.damage{fire:{hi:0,lo:100},water:{hi:0,lo:200},wood:{hi:0,lo:300},metal:{hi:0,lo:400},earth:{hi:0,lo:500},physics:{hi:0,lo:600}}
+? if data storage test: magic.player.data.action.combat{crit_rate:10000,crit_damage:150,def_pene:17,resist_pene:{fire:0,water:1,wood:2,metal:3,earth:4,physics:5}}
+data modify storage test: payload_saved set from storage test: magic.player.data.action
+data modify storage test: attack.player set value {test:{buff_on_hit:[]}}
+scoreboard players set @a[tag=payload_a,limit=1] test.fire_damage.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.fire_damage.lo 9999
+scoreboard players set @a[tag=payload_a,limit=1] test.water_damage.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.water_damage.lo 9999
+scoreboard players set @a[tag=payload_a,limit=1] test.wood_damage.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.wood_damage.lo 9999
+scoreboard players set @a[tag=payload_a,limit=1] test.metal_damage.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.metal_damage.lo 9999
+scoreboard players set @a[tag=payload_a,limit=1] test.earth_damage.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.earth_damage.lo 9999
+scoreboard players set @a[tag=payload_a,limit=1] test.physics_damage.hi 0
+scoreboard players set @a[tag=payload_a,limit=1] test.physics_damage.lo 9999
+execute as @a[tag=payload_a,limit=1] store result score #payload_result test.temporary run function test:action/weapon/prepare
+? if score #payload_result test.temporary matches 1
+? if score @a[tag=payload_a,limit=1] test.fire_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.fire_damage.lo matches 100
+? if score @a[tag=payload_a,limit=1] test.water_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.water_damage.lo matches 200
+? if score @a[tag=payload_a,limit=1] test.wood_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.wood_damage.lo matches 300
+? if score @a[tag=payload_a,limit=1] test.metal_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.metal_damage.lo matches 400
+? if score @a[tag=payload_a,limit=1] test.earth_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.earth_damage.lo matches 500
+? if score @a[tag=payload_a,limit=1] test.physics_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.physics_damage.lo matches 600
+? if score @a[tag=payload_a,limit=1] test.status.crit_damage matches 15000
+? if score @a[tag=payload_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=payload_a,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic.player set value {uid:999,types:["aoe"]}
+data modify storage test: action_hit set from storage test: payload_saved
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 2
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 3
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 4
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 5
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 6
+function test:action/weapon/load_hit
+? if score #damage test.fire_damage.hi matches 0 if score #damage test.fire_damage.lo matches 1
+? if score #damage test.water_damage.hi matches 0 if score #damage test.water_damage.lo matches 2
+? if score #damage test.wood_damage.hi matches 0 if score #damage test.wood_damage.lo matches 3
+? if score #damage test.metal_damage.hi matches 0 if score #damage test.metal_damage.lo matches 4
+? if score #damage test.earth_damage.hi matches 0 if score #damage test.earth_damage.lo matches 5
+? if score #damage test.physics_damage.hi matches 0 if score #damage test.physics_damage.lo matches 6
+? if score #damage test.status.crit_rate matches 10000
+? if score #damage test.status.crit_damage matches 150
+? if score #damage test.def.pene matches 17
+? if score #damage test.fire_resist.pene matches 0
+? if score #damage test.water_resist.pene matches 1
+? if score #damage test.wood_resist.pene matches 2
+? if score #damage test.metal_resist.pene matches 3
+? if score #damage test.earth_resist.pene matches 4
+? if score #damage test.physics_resist.pene matches 5
+? if data storage test: attack.player.test.buff_on_hit[{id:"poison",stacks:1,chance:30}]
+? if data storage test: magic.player{uid:999}
+data remove storage test: action_hit
+scoreboard players set #damage test.status.crit_rate 42
+execute store result score #payload_result test.temporary run function test:action/weapon/load_hit
+? if score #payload_result test.temporary matches 0
+? if score #damage test.status.crit_rate matches 42
+execute as @a[tag=payload_a,limit=1] store result score #payload_result test.temporary run function test:action/weapon/prepare
+? if score #payload_result test.temporary matches 0
+? if score @a[tag=payload_a,limit=1] test.fire_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.fire_damage.lo matches 100
+PLAYER payload_b
+execute as @a[tag=payload_b,limit=1] run function test:init/player
+data modify storage test: magic.player set value {uid:222}
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 700
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 700
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 700
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 700
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 700
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 700
+scoreboard players set #damage test.status.crit_damage 200
+data modify storage test: attack.player set value {test:{buff_on_hit:[{id:"atk_up",stacks:2}]}}
+execute as @a[tag=payload_b,limit=1] run function test:action/weapon/snapshot
+execute as @a[tag=payload_b,limit=1] run function test:action/weapon/prepare
+? if score @a[tag=payload_b,limit=1] test.physics_damage.hi matches 0 if score @a[tag=payload_b,limit=1] test.physics_damage.lo matches 700
+? if score @a[tag=payload_a,limit=1] test.physics_damage.hi matches 0 if score @a[tag=payload_a,limit=1] test.physics_damage.lo matches 600
+data modify storage test: action_hit set from storage test: payload_saved
+function test:action/weapon/load_hit
+? if score #damage test.status.crit_damage matches 150
+? if data storage test: attack.player.test.buff_on_hit[{id:"poison",chance:30}]
+? if data storage test: magic.player{uid:222}

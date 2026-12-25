@@ -1,0 +1,104 @@
+PLAYER cleanup_a
+execute as @a[tag=cleanup_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=cleanup_a,limit=1]
+scoreboard players set @a[tag=cleanup_a,limit=1] test.magic.eid 1001
+scoreboard players set @a[tag=cleanup_a,limit=1] test.status.base.atk.hi 1
+scoreboard players set @a[tag=cleanup_a,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=cleanup_a,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[tag=cleanup_a,limit=1] test.buff.atk.lo 0
+execute as @a[tag=cleanup_a,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 500
+PLAYER cleanup_b
+execute as @a[tag=cleanup_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=cleanup_b,limit=1]
+scoreboard players set @a[tag=cleanup_b,limit=1] test.magic.eid 1002
+scoreboard players set @a[tag=cleanup_b,limit=1] test.status.base.atk.hi 1
+scoreboard players set @a[tag=cleanup_b,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[tag=cleanup_b,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[tag=cleanup_b,limit=1] test.buff.atk.lo 0
+execute as @a[tag=cleanup_b,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+? if score @a[tag=cleanup_b,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_b,limit=1] test.status.atk.lo matches 500
+summon armor_stand 0 50 0 {Tags:["cleanup_901"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=cleanup_901] test.magic.eid 901
+data modify storage test: field_work set value {fid:901,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100},{id:"poison",stacks:1,chance:100}]}
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/enter_check {e:1001}
+data modify entity @e[tag=cleanup_901,limit=1] data.members set from storage test: field_work.keep
+? if data entity @e[tag=cleanup_901,limit=1] data.members[{e:1001,player:1b}]
+summon armor_stand 0 50 0 {Tags:["cleanup_902"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=cleanup_902] test.magic.eid 902
+data modify storage test: field_work set value {fid:902,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/enter_check {e:1001}
+data modify entity @e[tag=cleanup_902,limit=1] data.members set from storage test: field_work.keep
+? if data entity @e[tag=cleanup_902,limit=1] data.members[{e:1001,player:1b}]
+summon armor_stand 0 50 0 {Tags:["cleanup_903"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=cleanup_903] test.magic.eid 903
+data modify storage test: field_work set value {fid:903,secs:10,one:{e:1002},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
+execute as @a[tag=cleanup_b,limit=1] run function test:magic/field/enter_check {e:1002}
+data modify entity @e[tag=cleanup_903,limit=1] data.members set from storage test: field_work.keep
+? if data entity @e[tag=cleanup_903,limit=1] data.members[{e:1002,player:1b}]
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1500
+? if score @a[tag=cleanup_b,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_b,limit=1] test.status.atk.lo matches 1000
+LOGOUT cleanup_a
+LOGOUT cleanup_b
+? unless entity @a[tag=cleanup_a]
+? unless entity @a[tag=cleanup_b]
+execute as @e[tag=cleanup_901] run function test:magic/field/end
+execute as @e[tag=cleanup_902] run function test:magic/field/end
+execute as @e[tag=cleanup_903] run function test:magic/field/end
+? if data storage test: field_cleanup[{e:1001}].pending[{fid:901}]
+? if data storage test: field_cleanup[{e:1001}].pending[{fid:902}]
+? if data storage test: field_cleanup[{e:1002}].pending[{fid:903}]
+summon armor_stand 0 50 0 {Tags:["cleanup_mob"],Marker:1b,NoGravity:1b,data:{members:[{e:9999,buff:[{id:"poison"}]}]}}
+scoreboard players set @e[tag=cleanup_mob] test.magic.eid 904
+execute as @e[tag=cleanup_mob] run function test:magic/field/end
+? unless data storage test: field_cleanup[{e:9999}]
+LOGIN cleanup_a
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/rejoin
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 500
+execute as @a[tag=cleanup_a,limit=1] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"poison"}]
+? if data storage test: buff_work.list[{id:"atk_up",stacks:1}].src[{k:"-",remaining:30}]
+? unless data storage test: field_cleanup[{e:1001}]
+? if data storage test: field_cleanup[{e:1002}].pending[{fid:903}]
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/rejoin
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 500
+LOGIN cleanup_b
+scoreboard players set @a[tag=cleanup_b,limit=1] test.leave_game 1
+scoreboard players set #clock test.time 5
+function test:tick
+? if score @a[tag=cleanup_b,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_b,limit=1] test.status.atk.lo matches 500
+execute as @a[tag=cleanup_b,limit=1] run function test:buff/load
+? if data storage test: buff_work.list[{id:"atk_up",stacks:1}].src[{k:"-",remaining:30}]
+? unless data storage test: field_cleanup[0]
+summon armor_stand 0 50 0 {Tags:["cleanup_905"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=cleanup_905] test.magic.eid 905
+data modify storage test: field_work set value {fid:905,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/enter_check {e:1001}
+data modify entity @e[tag=cleanup_905,limit=1] data.members set from storage test: field_work.keep
+? if data entity @e[tag=cleanup_905,limit=1] data.members[{e:1001,player:1b}]
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1000
+LOGOUT cleanup_a
+data modify storage test: field_work.fid set value 905
+data modify storage test: field_work.members set from entity @e[tag=cleanup_905,limit=1] data.members
+data modify storage test: field_work.inside set value []
+data modify storage test: field_work.keep set value []
+function test:magic/field/leave_loop
+data modify entity @e[tag=cleanup_905,limit=1] data.members set from storage test: field_work.keep
+? if data storage test: field_cleanup[{e:1001}].pending[{fid:905}]
+? if entity @e[tag=cleanup_905]
+LOGIN cleanup_a
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/rejoin
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 500
+execute as @a[tag=cleanup_a,limit=1] run function test:buff/load
+? if data storage test: buff_work.list[{id:"atk_up",stacks:1}].src[{k:"-",remaining:30}]
+? unless data storage test: field_cleanup[0]
+execute as @e[tag=cleanup_905] run function test:magic/field/end
+data modify storage test: field_work set value {fid:906,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
+execute as @a[tag=cleanup_a] run function test:magic/field/enter_check {e:1001}
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1000
+data modify storage test: field_cleanup set value [{e:1001,pending:[]}]
+data modify storage test: field_work.fid set value 906
+data modify storage test: field_work.leave.buff set value [{id:"atk_up"}]
+execute as @a[tag=cleanup_a] run function test:magic/field/rejoin
+? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1000
+? unless data storage test: field_cleanup[0]

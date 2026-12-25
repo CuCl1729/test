@@ -1,0 +1,111 @@
+# 聖騎士: 守りの光(範囲+シールド、防御150%)と守護の加護(シールド÷最大HPに比例して会心ダメージ・神秘)
+forceload add -16 -16 64 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER PA
+PLAYER PB
+WAIT 1
+execute as @a[tag=PA,limit=1] run function test:init/player
+execute as @a[tag=PB,limit=1] run function test:init/player
+teleport @a[tag=PA,limit=1] 0.0 100.0 0.0 0 0
+teleport @a[tag=PB,limit=1] 2.0 100.0 0.0 0 0
+execute as @a[tag=PA,limit=1] run function test:job/unlock {id:"warrior"}
+execute as @a[tag=PA,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior merge value {level:5,skill_point:10}
+execute as @a[tag=PA,limit=1] run function test:job/ui/unlock {id:"paladin"}
+execute as @a[tag=PA,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin merge value {level:10,skill_point:20}
+execute as @a[tag=PA,limit=1] run function test:job/skill/unlock {job:"paladin",node:"smite"}
+execute as @a[tag=PA,limit=1] run function test:job/skill/unlock {job:"paladin",node:"aegis"}
+execute as @a[tag=PA,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.paladin.skills{aegis:1b}
+# aegis is an action, guardian is not
+execute store result score #t test.temporary run function test:job/skill/is_active {job:"paladin",node:"aegis"}
+? if score #t test.temporary matches 1
+execute store result score #t test.temporary run function test:job/skill/is_active {job:"paladin",node:"guardian"}
+? if score #t test.temporary matches 0
+# no giver yet: a shield gives nothing
+scoreboard players operation #cd0 test.temporary = @a[tag=PB,limit=1] test.status.crit_damage
+scoreboard players operation #ed0 test.temporary = @a[tag=PB,limit=1] test.status.effect_damage
+scoreboard players operation #b test.big.hi = @a[tag=PB,limit=1] test.status.hp_max.hi
+scoreboard players operation #b test.big.lo = @a[tag=PB,limit=1] test.status.hp_max.lo
+scoreboard players set #shield_sec test.temporary 30
+execute as @a[tag=PB,limit=1] run function test:shield/add
+execute as @a[tag=PB,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PB,limit=1] test.aura.crit_damage matches 0
+? if score @a[tag=PB,limit=1] test.status.crit_damage = #cd0 test.temporary
+# guardian: giver values in internal units
+execute as @a[tag=PA,limit=1] run function test:job/skill/unlock {job:"paladin",node:"guardian"}
+? if entity @a[tag=PA,limit=1,tag=job_aura]
+? if score @a[tag=PA,limit=1] test.aura.give.crit_damage matches 3000
+? if score @a[tag=PA,limit=1] test.aura.give.effect_damage matches 3000
+# full shield (= max HP): +30 each
+execute as @a[tag=PB,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PB,limit=1] test.aura.crit_damage matches 3000
+? if score @a[tag=PB,limit=1] test.aura.effect_damage matches 3000
+scoreboard players operation #want test.temporary = #cd0 test.temporary
+scoreboard players add #want test.temporary 3000
+? if score @a[tag=PB,limit=1] test.status.crit_damage = #want test.temporary
+scoreboard players operation #want test.temporary = #ed0 test.temporary
+scoreboard players add #want test.temporary 3000
+? if score @a[tag=PB,limit=1] test.status.effect_damage = #want test.temporary
+# a buff recompose keeps the aura (status/update path)
+execute as @a[tag=PB,limit=1] run function test:status/update {status:"crit_damage"}
+scoreboard players operation #want test.temporary = #cd0 test.temporary
+scoreboard players add #want test.temporary 3000
+? if score @a[tag=PB,limit=1] test.status.crit_damage = #want test.temporary
+# half shield: +15
+execute as @a[tag=PB,limit=1] run function test:shield/clear
+scoreboard players operation #a test.big.hi = @a[tag=PB,limit=1] test.status.hp_max.hi
+scoreboard players operation #a test.big.lo = @a[tag=PB,limit=1] test.status.hp_max.lo
+scoreboard players set #big_p test.temporary 50
+function test:big/mul_pct
+scoreboard players operation #b test.big.hi = #a test.big.hi
+scoreboard players operation #b test.big.lo = #a test.big.lo
+execute as @a[tag=PB,limit=1] run function test:shield/add
+execute as @a[tag=PB,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PB,limit=1] test.aura.crit_damage matches 1500
+# out of range (40 blocks): back to base
+teleport @a[tag=PB,limit=1] 40.0 100.0 0.0 0 0
+execute as @a[tag=PB,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PB,limit=1] test.aura.crit_damage matches 0
+? if score @a[tag=PB,limit=1] test.status.crit_damage = #cd0 test.temporary
+? if score @a[tag=PB,limit=1] test.status.effect_damage = #ed0 test.temporary
+# same battle: distance does not matter
+scoreboard players set @a[tag=PA,limit=1] test.battle.id 7
+scoreboard players set @a[tag=PB,limit=1] test.battle.id 7
+execute as @a[tag=PB,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PB,limit=1] test.aura.crit_damage matches 1500
+# another battle: nothing
+scoreboard players set @a[tag=PA,limit=1] test.battle.id 8
+execute as @a[tag=PB,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PB,limit=1] test.aura.crit_damage matches 0
+scoreboard players set @a[tag=PA,limit=1] test.battle.id 0
+scoreboard players set @a[tag=PB,limit=1] test.battle.id 0
+# the paladin with its own shield gets it too; the shield gone -> 0
+scoreboard players operation #b test.big.hi = @a[tag=PA,limit=1] test.status.hp_max.hi
+scoreboard players operation #b test.big.lo = @a[tag=PA,limit=1] test.status.hp_max.lo
+execute as @a[tag=PA,limit=1] run function test:shield/add
+execute as @a[tag=PA,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PA,limit=1] test.aura.crit_damage matches 3000
+execute as @a[tag=PA,limit=1] run function test:shield/clear
+execute as @a[tag=PA,limit=1] at @s run function test:shield/aura with storage test: asset.config
+? if score @a[tag=PA,limit=1] test.aura.crit_damage matches 0
+# aegis: shield = def x 150% on the caster and the ally nearby
+teleport @a[tag=PB,limit=1] 2.0 100.0 0.0 0 0
+execute as @a[tag=PB,limit=1] run function test:shield/clear
+scoreboard players operation #want test.temporary = @a[tag=PA,limit=1] test.status.def.lo
+scoreboard players set #k150 test.temporary 150
+scoreboard players operation #want test.temporary *= #k150 test.temporary
+scoreboard players operation #want test.temporary /= #100 test.constant
+? if score @a[tag=PA,limit=1] test.status.def.hi matches 0
+? if score #want test.temporary matches 1..
+execute as @a[tag=PA,limit=1] at @s run function test:job/skill/use {job:"paladin",node:"aegis"}
+? if score @a[tag=PA,limit=1] test.status.shield.lo = #want test.temporary
+? if score @a[tag=PB,limit=1] test.status.shield.lo = #want test.temporary
+? if score @a[tag=PB,limit=1] test.shield.time matches 30
+# job reset removes the giver
+execute as @a[tag=PA,limit=1] run function test:job/reset/run {job:"paladin"}
+? if entity @a[tag=PA,limit=1,tag=!job_aura]
+? if score @a[tag=PA,limit=1] test.aura.give.crit_damage matches 0

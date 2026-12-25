@@ -1,0 +1,132 @@
+forceload add -16 -16 48 32
+WAIT 5
+CHUNK minecraft:overworld -16 0
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER dash_a
+execute as @a[tag=dash_a,limit=1] at @s run function test:init/player
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 0 80
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+MOTION dash_a 0.1 0.8 0.2 12.5
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+? motion dash_a 0 0 0 12.5
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=0,distance=..0.02]
+? if score @e[type=mannequin,tag=magic_dash_proxy,limit=1] test.dash.ready matches 0
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=0,distance=..0.02]
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=3,distance=..0.02]
+? motion dash_a 0 0 0 12.5
+? if entity @a[tag=dash_a,limit=1,nbt={Rotation:[0.0f,80.0f]}]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=6,distance=..0.02]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=12,distance=..0.02]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+rotate @a[tag=dash_a,limit=1] 90 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=-3,y=100,z=3,distance=..0.02]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 45 0
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+rotate @a[tag=dash_a,limit=1] 225 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=0,distance=..0.02]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track
+PLAYER dash_b
+execute as @a[tag=dash_b,limit=1] at @s run function test:init/player
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+teleport @a[tag=dash_b,limit=1] 10.000 100.0 0.0 90 0
+scoreboard players set @a[tag=dash_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_b,limit=1] test.battle.id 0
+execute as @a[tag=dash_a,limit=1] at @s run function test:magic/dash/start {distance:3}
+execute as @a[tag=dash_b,limit=1] at @s run function test:magic/dash/start {distance:3}
+execute as @a[tag=dash_b,limit=1] at @s run function test:magic/dash/start {distance:3}
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=3,distance=..0.02]
+? if entity @a[tag=dash_b,limit=1,x=4,y=100,z=0,distance=..0.02]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track
+teleport @a[tag=dash_a,limit=1] 0.000 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_a,limit=1] test.battle.id 0
+execute as @a[tag=dash_a,limit=1] positioned 30.0 120.0 30.0 run function test:magic/dash/start {distance:3}
+tag @e[type=mannequin,tag=magic_dash_proxy] add dash_test_track
+WAIT 1
+? invisible magic_dash_proxy
+execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic/dash/tick
+? if entity @a[tag=dash_a,limit=1,x=0,y=100,z=3,distance=..0.02]
+WAIT 1
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]
+? absent dash_test_track

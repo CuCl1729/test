@@ -1,0 +1,348 @@
+# Independent BigInt oracle, no product implementation imported.
+data modify storage test: buff_work.eval_review set value 71
+data modify storage test: buff_ledger.eval_review set value 83
+# user capped formula
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"hp_max","percent":1000},{"stat":"atk","percent":2000}],"flat":10000,"max":100000,"sign":1,"refs":{"hp_max":2000000,"atk":100000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:100000}
+# same formula uncapped
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"hp_max","percent":1000},{"stat":"atk","percent":2000}],"flat":10000,"refs":{"hp_max":2000000,"atk":100000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:230000}
+# fractional carry
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5000},{"stat":"def","percent":5000}],"flat":0,"refs":{"atk":1,"def":1}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1}
+# negative floor
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5000}],"flat":0,"refs":{"atk":-1}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# direction after floor
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5000}],"flat":0,"sign":-1,"refs":{"atk":-1}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# zero constant
+data modify storage test: buff_eval.arg set value {"terms":[],"flat":0,"refs":{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# zero reference value
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":1000}],"flat":100,"refs":{"atk":0}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:100}
+# max constant
+data modify storage test: buff_eval.arg set value {"terms":[],"flat":2147483647,"refs":{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:2147483647}
+# rate cap
+data modify storage test: buff_eval.arg set value {"terms":[],"flat":8000,"max":5000,"refs":{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:5000}
+# large product fits
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2000}],"flat":0,"refs":{"atk":20000000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:4000000}
+# huge capped product
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2147483647}],"flat":2147483647,"max":100000,"refs":{"atk":2147483647}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:100000}
+# huge uncapped product
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2147483647}],"flat":0,"refs":{"atk":2147483647}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_eval.result.value
+# int min
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10000}],"flat":0,"refs":{"atk":-2147483648}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# int min inversion overflow
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10000}],"flat":0,"sign":-1,"refs":{"atk":-2147483648}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# negative direction int min result
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10000}],"flat":1,"sign":-1,"refs":{"atk":2147483647}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-2147483648}
+# positive direction overflow
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10000}],"flat":1,"refs":{"atk":2147483647}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_eval.result.value
+# negative reference offset by flat
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10000}],"flat":101,"refs":{"atk":-100}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1}
+# clamp below zero with max
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10000}],"flat":0,"max":100,"sign":-1,"refs":{"atk":-200}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# huge cancellation
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2147483647},{"stat":"def","percent":2147483647}],"flat":100,"refs":{"atk":2147483647,"def":-2147483647}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:100}
+# cancellation with remainder
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2147483647},{"stat":"def","percent":2147483647}],"flat":100,"refs":{"atk":2147483647,"def":-2147483648}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# missing reference
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":1000}],"flat":0,"refs":{}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:0b,error:"missing_reference"}
+? unless data storage test: buff_eval.result.value
+# seeded 0
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":3662},{"stat":"def","percent":15615},{"stat":"hp_max","percent":6968}],"flat":57596,"sign":-1,"refs":{"atk":1205581,"def":-36147,"hp_max":6154},"max":61722}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-61722}
+# seeded 1
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":3052},{"stat":"def","percent":9374},{"stat":"hp_max","percent":9161}],"flat":81796,"sign":1,"refs":{"atk":1977492,"def":1861953,"hp_max":1073173}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:3413855}
+# seeded 2
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":6101},{"stat":"def","percent":17995},{"stat":"hp_max","percent":9253}],"flat":55745,"sign":1,"refs":{"atk":-201973,"def":-395219,"hp_max":434736}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 3
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17157},{"stat":"def","percent":7566},{"stat":"hp_max","percent":711}],"flat":13170,"sign":-1,"refs":{"atk":-1743170,"def":963436,"hp_max":469973}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 4
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":85},{"stat":"def","percent":2156},{"stat":"hp_max","percent":19956}],"flat":84839,"sign":1,"refs":{"atk":1087509,"def":-1392964,"hp_max":1618737},"max":3618}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:3618}
+# seeded 5
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":7777},{"stat":"def","percent":2747},{"stat":"hp_max","percent":7903}],"flat":29935,"sign":1,"refs":{"atk":-1293944,"def":1770450,"hp_max":594617}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 6
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":6280},{"stat":"def","percent":1421},{"stat":"hp_max","percent":12304}],"flat":75352,"sign":-1,"refs":{"atk":-1513229,"def":-87788,"hp_max":239407}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 7
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":9256},{"stat":"def","percent":12895},{"stat":"hp_max","percent":17869}],"flat":26405,"sign":1,"refs":{"atk":916595,"def":-1686824,"hp_max":1136833}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:731052}
+# seeded 8
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":8466},{"stat":"def","percent":16422},{"stat":"hp_max","percent":7084}],"flat":83814,"sign":1,"refs":{"atk":1913682,"def":814622,"hp_max":161962},"max":46528}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:46528}
+# seeded 9
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17726},{"stat":"def","percent":7021},{"stat":"hp_max","percent":8638}],"flat":31054,"sign":-1,"refs":{"atk":-716756,"def":-1810500,"hp_max":125412}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 10
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":16892},{"stat":"def","percent":7744},{"stat":"hp_max","percent":7792}],"flat":66643,"sign":1,"refs":{"atk":-653514,"def":-1981799,"hp_max":1872702}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 11
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":7375},{"stat":"def","percent":4354},{"stat":"hp_max","percent":9999}],"flat":58060,"sign":1,"refs":{"atk":-305835,"def":-647580,"hp_max":264477}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 12
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":18929},{"stat":"def","percent":9504},{"stat":"hp_max","percent":10865}],"flat":18409,"sign":-1,"refs":{"atk":-452079,"def":-1910889,"hp_max":937636},"max":31607}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 13
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5057},{"stat":"def","percent":15524},{"stat":"hp_max","percent":19113}],"flat":49393,"sign":1,"refs":{"atk":617280,"def":-1104696,"hp_max":698621}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 14
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":3570},{"stat":"def","percent":10563},{"stat":"hp_max","percent":13555}],"flat":65698,"sign":1,"refs":{"atk":1148311,"def":-1062324,"hp_max":1619142}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1548259}
+# seeded 15
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":1903},{"stat":"def","percent":17626},{"stat":"hp_max","percent":5794}],"flat":52471,"sign":-1,"refs":{"atk":-385957,"def":337150,"hp_max":693756}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-975246}
+# seeded 16
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10676},{"stat":"def","percent":13228},{"stat":"hp_max","percent":6631}],"flat":94592,"sign":1,"refs":{"atk":1856496,"def":454532,"hp_max":573073},"max":37199}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:37199}
+# seeded 17
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":15233},{"stat":"def","percent":9802},{"stat":"hp_max","percent":18575}],"flat":31816,"sign":1,"refs":{"atk":515366,"def":1760116,"hp_max":1081199}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:4550465}
+# seeded 18
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":6192},{"stat":"def","percent":2248},{"stat":"hp_max","percent":628}],"flat":63189,"sign":-1,"refs":{"atk":-1448547,"def":-1323998,"hp_max":660297}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 19
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":9772},{"stat":"def","percent":12398},{"stat":"hp_max","percent":16996}],"flat":54838,"sign":1,"refs":{"atk":-359469,"def":-1377323,"hp_max":1808938}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1070430}
+# seeded 20
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17454},{"stat":"def","percent":10359},{"stat":"hp_max","percent":8600}],"flat":8027,"sign":1,"refs":{"atk":593843,"def":-315231,"hp_max":1683899},"max":60136}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:60136}
+# seeded 21
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":13395},{"stat":"def","percent":18073},{"stat":"hp_max","percent":8534}],"flat":57571,"sign":-1,"refs":{"atk":-1675065,"def":-1050536,"hp_max":571089}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 22
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":15916},{"stat":"def","percent":17242},{"stat":"hp_max","percent":1879}],"flat":25916,"sign":1,"refs":{"atk":-347554,"def":426139,"hp_max":1853063}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:555688}
+# seeded 23
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":3722},{"stat":"def","percent":17296},{"stat":"hp_max","percent":610}],"flat":87033,"sign":1,"refs":{"atk":-1490205,"def":-1673544,"hp_max":1881722}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 24
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":19612},{"stat":"def","percent":17346},{"stat":"hp_max","percent":16498}],"flat":37482,"sign":-1,"refs":{"atk":-146135,"def":-246714,"hp_max":902442},"max":80926}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-80926}
+# seeded 25
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":7629},{"stat":"def","percent":1301},{"stat":"hp_max","percent":8609}],"flat":48498,"sign":1,"refs":{"atk":1593468,"def":1378795,"hp_max":1390964}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:2641016}
+# seeded 26
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":19281},{"stat":"def","percent":8221},{"stat":"hp_max","percent":18145}],"flat":25767,"sign":1,"refs":{"atk":1016056,"def":140660,"hp_max":1328147}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:4510383}
+# seeded 27
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10159},{"stat":"def","percent":18630},{"stat":"hp_max","percent":13681}],"flat":53328,"sign":-1,"refs":{"atk":-1537752,"def":-74085,"hp_max":393385}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 28
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":1183},{"stat":"def","percent":6328},{"stat":"hp_max","percent":10499}],"flat":28541,"sign":1,"refs":{"atk":-894952,"def":1413312,"hp_max":690396},"max":11132}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:11132}
+# seeded 29
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10689},{"stat":"def","percent":11085},{"stat":"hp_max","percent":16793}],"flat":5381,"sign":1,"refs":{"atk":958795,"def":557378,"hp_max":492061}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:2474408}
+# seeded 30
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5328},{"stat":"def","percent":1230},{"stat":"hp_max","percent":13483}],"flat":83878,"sign":-1,"refs":{"atk":-1883595,"def":1211567,"hp_max":1428319}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1155123}
+# seeded 31
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":19015},{"stat":"def","percent":7721},{"stat":"hp_max","percent":14084}],"flat":62475,"sign":1,"refs":{"atk":-390492,"def":-1935818,"hp_max":1151892}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 32
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":8928},{"stat":"def","percent":12332},{"stat":"hp_max","percent":6823}],"flat":93668,"sign":1,"refs":{"atk":786886,"def":1608539,"hp_max":1825989},"max":89044}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:89044}
+# seeded 33
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":4053},{"stat":"def","percent":15322},{"stat":"hp_max","percent":13356}],"flat":76876,"sign":-1,"refs":{"atk":711482,"def":478285,"hp_max":423876}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1664196}
+# seeded 34
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5101},{"stat":"def","percent":14270},{"stat":"hp_max","percent":5195}],"flat":78857,"sign":1,"refs":{"atk":597891,"def":358887,"hp_max":335210}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1070114}
+# seeded 35
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17348},{"stat":"def","percent":74},{"stat":"hp_max","percent":17865}],"flat":34394,"sign":1,"refs":{"atk":-1844171,"def":-1907838,"hp_max":716884}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 36
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":15368},{"stat":"def","percent":8403},{"stat":"hp_max","percent":7142}],"flat":13327,"sign":-1,"refs":{"atk":-638630,"def":-1060755,"hp_max":588729},"max":63834}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 37
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17346},{"stat":"def","percent":14869},{"stat":"hp_max","percent":14314}],"flat":4983,"sign":1,"refs":{"atk":-347415,"def":-931496,"hp_max":1179384}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 38
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17082},{"stat":"def","percent":13698},{"stat":"hp_max","percent":36}],"flat":19680,"sign":1,"refs":{"atk":-1213740,"def":941809,"hp_max":1218484}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 39
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10400},{"stat":"def","percent":3328},{"stat":"hp_max","percent":17627}],"flat":52205,"sign":-1,"refs":{"atk":1282266,"def":-1801123,"hp_max":608618}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1859158}
+# seeded 40
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2250},{"stat":"def","percent":1579},{"stat":"hp_max","percent":752}],"flat":27118,"sign":1,"refs":{"atk":97774,"def":-1689703,"hp_max":1309799},"max":42442}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 41
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":14639},{"stat":"def","percent":4410},{"stat":"hp_max","percent":18723}],"flat":33878,"sign":1,"refs":{"atk":1853385,"def":-1063540,"hp_max":483376}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:3183052}
+# seeded 42
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":15876},{"stat":"def","percent":7851},{"stat":"hp_max","percent":2896}],"flat":39451,"sign":-1,"refs":{"atk":-1381858,"def":218787,"hp_max":251298}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 43
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":13369},{"stat":"def","percent":8031},{"stat":"hp_max","percent":9276}],"flat":16692,"sign":1,"refs":{"atk":-793794,"def":693355,"hp_max":567785}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:38979}
+# seeded 44
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":15533},{"stat":"def","percent":9430},{"stat":"hp_max","percent":10017}],"flat":45617,"sign":1,"refs":{"atk":-1801485,"def":1696092,"hp_max":1756319},"max":11510}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:11510}
+# seeded 45
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":2384},{"stat":"def","percent":7276},{"stat":"hp_max","percent":14575}],"flat":85529,"sign":-1,"refs":{"atk":-482007,"def":-351003,"hp_max":1414546}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1776929}
+# seeded 46
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":10737},{"stat":"def","percent":6579},{"stat":"hp_max","percent":4272}],"flat":2122,"sign":1,"refs":{"atk":472826,"def":-298279,"hp_max":987935}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:735603}
+# seeded 47
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":7744},{"stat":"def","percent":1824},{"stat":"hp_max","percent":9085}],"flat":26367,"sign":1,"refs":{"atk":-807650,"def":323148,"hp_max":488924}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 48
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":5370},{"stat":"def","percent":3712},{"stat":"hp_max","percent":13585}],"flat":2344,"sign":-1,"refs":{"atk":-751014,"def":-1903448,"hp_max":55593},"max":53400}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 49
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":17615},{"stat":"def","percent":15256},{"stat":"hp_max","percent":9573}],"flat":64912,"sign":1,"refs":{"atk":1510044,"def":-666051,"hp_max":740251}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:2417369}
+# seeded 50
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":13530},{"stat":"def","percent":3348},{"stat":"hp_max","percent":4004}],"flat":27389,"sign":1,"refs":{"atk":557981,"def":-1982921,"hp_max":1427272}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:689935}
+# seeded 51
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":13948},{"stat":"def","percent":1467},{"stat":"hp_max","percent":18366}],"flat":54718,"sign":-1,"refs":{"atk":-1483395,"def":974905,"hp_max":1733220}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1311929}
+# seeded 52
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":4986},{"stat":"def","percent":625},{"stat":"hp_max","percent":6007}],"flat":47875,"sign":1,"refs":{"atk":1386351,"def":302622,"hp_max":809105},"max":50369}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:50369}
+# seeded 53
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":11273},{"stat":"def","percent":11363},{"stat":"hp_max","percent":6082}],"flat":32363,"sign":1,"refs":{"atk":-375787,"def":1361098,"hp_max":1218156}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1896236}
+# seeded 54
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":6318},{"stat":"def","percent":8656},{"stat":"hp_max","percent":7560}],"flat":74532,"sign":-1,"refs":{"atk":1867299,"def":-1779855,"hp_max":985615}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-458773}
+# seeded 55
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":12512},{"stat":"def","percent":410},{"stat":"hp_max","percent":14929}],"flat":32001,"sign":1,"refs":{"atk":-632880,"def":1632912,"hp_max":1069047}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:903071}
+# seeded 56
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":7545},{"stat":"def","percent":1786},{"stat":"hp_max","percent":4904}],"flat":98194,"sign":1,"refs":{"atk":166514,"def":-1596834,"hp_max":730101},"max":43845}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:43845}
+# seeded 57
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":13612},{"stat":"def","percent":17295},{"stat":"hp_max","percent":10334}],"flat":50394,"sign":-1,"refs":{"atk":-1516395,"def":-385142,"hp_max":104284}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 58
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":6589},{"stat":"def","percent":7608},{"stat":"hp_max","percent":15434}],"flat":13167,"sign":1,"refs":{"atk":-1919197,"def":-362705,"hp_max":602727}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+# seeded 59
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":7995},{"stat":"def","percent":280},{"stat":"hp_max","percent":4254}],"flat":60216,"sign":1,"refs":{"atk":1453651,"def":739040,"hp_max":686167}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:1534998}
+# seeded 60
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":14587},{"stat":"def","percent":9043},{"stat":"hp_max","percent":16244}],"flat":45477,"sign":-1,"refs":{"atk":836846,"def":569997,"hp_max":1648830},"max":60515}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-60515}
+# seeded 61
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":19101},{"stat":"def","percent":4239},{"stat":"hp_max","percent":866}],"flat":3405,"sign":1,"refs":{"atk":1525091,"def":1485515,"hp_max":538070}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:3592787}
+# seeded 62
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":6396},{"stat":"def","percent":15042},{"stat":"hp_max","percent":11630}],"flat":43918,"sign":1,"refs":{"atk":227175,"def":1775103,"hp_max":1214845}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:4272193}
+# seeded 63
+data modify storage test: buff_eval.arg set value {"terms":[{"stat":"atk","percent":8658},{"stat":"def","percent":13757},{"stat":"hp_max","percent":18426}],"flat":70451,"sign":-1,"refs":{"atk":441497,"def":-553155,"hp_max":1115463}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1747075}
+? if data storage test: buff_work{eval_review:71}
+? if data storage test: buff_ledger{eval_review:83}

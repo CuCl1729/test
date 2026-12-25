@@ -1,0 +1,495 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER spread_owner
+execute as @a[tag=spread_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=spread_owner,limit=1]
+teleport @a[tag=spread_owner,limit=1] 0 50 0 75 45
+scoreboard players set @a[tag=spread_owner,limit=1] test.status.mp.hi 10
+scoreboard players set @a[tag=spread_owner,limit=1] test.status.mp.lo 0
+scoreboard players set @a[tag=spread_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=spread_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=spread_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=spread_owner,limit=1] test.multi_shot 5
+summon armor_stand 0 50 0 {Tags:["spread_craft"],Marker:1b,NoGravity:1b}
+tag @e[tag=projectile] add spread_visited
+tag @e[tag=magic_beam] add spread_visited
+data modify storage test: asset.config.magic_root_max_alive set value 1
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 500
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_projectile_1
+execute as @e[tag=spread_host_projectile_1] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!spread_visited] add spread_projectile_1
+tag @e[tag=projectile] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_projectile_1] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 1
+tag @e[tag=spread_projectile_1,tag=!spread_indexed,limit=1] add spread_projectile_1_0
+tag @e[tag=spread_projectile_1_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_projectile_1_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_1_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+data modify storage test: asset.config.magic_root_max_alive set value 1
+data modify storage test: magic_table.build set value ["place","periodic","projectile","continuous","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 501
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_magic_beam_1
+execute as @e[tag=spread_host_magic_beam_1] at @s run function test:magic/periodic/fire
+tag @e[tag=magic_beam,tag=!spread_visited] add spread_magic_beam_1
+tag @e[tag=magic_beam] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_magic_beam_1] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 1
+tag @e[tag=spread_magic_beam_1,tag=!spread_indexed,limit=1] add spread_magic_beam_1_0
+tag @e[tag=spread_magic_beam_1_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_magic_beam_1_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_1_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+data modify storage test: asset.config.magic_root_max_alive set value 2
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 502
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_projectile_2
+execute as @e[tag=spread_host_projectile_2] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!spread_visited] add spread_projectile_2
+tag @e[tag=projectile] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_projectile_2] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 2
+tag @e[tag=spread_projectile_2,tag=!spread_indexed,limit=1] add spread_projectile_2_0
+tag @e[tag=spread_projectile_2_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_projectile_2_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_2_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_2,tag=!spread_indexed,limit=1] add spread_projectile_2_1
+tag @e[tag=spread_projectile_2_1] add spread_indexed
+execute store result score #spread_yaw1 test.temporary run data get entity @e[tag=spread_projectile_2_1,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_2_1,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 17995..18005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+data modify storage test: asset.config.magic_root_max_alive set value 2
+data modify storage test: magic_table.build set value ["place","periodic","projectile","continuous","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 503
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_magic_beam_2
+execute as @e[tag=spread_host_magic_beam_2] at @s run function test:magic/periodic/fire
+tag @e[tag=magic_beam,tag=!spread_visited] add spread_magic_beam_2
+tag @e[tag=magic_beam] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_magic_beam_2] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 2
+tag @e[tag=spread_magic_beam_2,tag=!spread_indexed,limit=1] add spread_magic_beam_2_0
+tag @e[tag=spread_magic_beam_2_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_magic_beam_2_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_2_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_2,tag=!spread_indexed,limit=1] add spread_magic_beam_2_1
+tag @e[tag=spread_magic_beam_2_1] add spread_indexed
+execute store result score #spread_yaw1 test.temporary run data get entity @e[tag=spread_magic_beam_2_1,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_2_1,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 17995..18005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+data modify storage test: asset.config.magic_root_max_alive set value 3
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 504
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_projectile_3
+execute as @e[tag=spread_host_projectile_3] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!spread_visited] add spread_projectile_3
+tag @e[tag=projectile] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_projectile_3] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 3
+tag @e[tag=spread_projectile_3,tag=!spread_indexed,limit=1] add spread_projectile_3_0
+tag @e[tag=spread_projectile_3_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_projectile_3_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_3_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_3,tag=!spread_indexed,limit=1] add spread_projectile_3_1
+tag @e[tag=spread_projectile_3_1] add spread_indexed
+execute store result score #spread_yaw1 test.temporary run data get entity @e[tag=spread_projectile_3_1,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_3_1,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_3,tag=!spread_indexed,limit=1] add spread_projectile_3_2
+tag @e[tag=spread_projectile_3_2] add spread_indexed
+execute store result score #spread_yaw2 test.temporary run data get entity @e[tag=spread_projectile_3_2,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_3_2,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 11995..12005 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 23995..24005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 11995..12005 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 23995..24005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 11995..12005 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 23995..24005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+data modify storage test: asset.config.magic_root_max_alive set value 3
+data modify storage test: magic_table.build set value ["place","periodic","projectile","continuous","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 505
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_magic_beam_3
+execute as @e[tag=spread_host_magic_beam_3] at @s run function test:magic/periodic/fire
+tag @e[tag=magic_beam,tag=!spread_visited] add spread_magic_beam_3
+tag @e[tag=magic_beam] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_magic_beam_3] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 3
+tag @e[tag=spread_magic_beam_3,tag=!spread_indexed,limit=1] add spread_magic_beam_3_0
+tag @e[tag=spread_magic_beam_3_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_magic_beam_3_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_3_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_3,tag=!spread_indexed,limit=1] add spread_magic_beam_3_1
+tag @e[tag=spread_magic_beam_3_1] add spread_indexed
+execute store result score #spread_yaw1 test.temporary run data get entity @e[tag=spread_magic_beam_3_1,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_3_1,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_3,tag=!spread_indexed,limit=1] add spread_magic_beam_3_2
+tag @e[tag=spread_magic_beam_3_2] add spread_indexed
+execute store result score #spread_yaw2 test.temporary run data get entity @e[tag=spread_magic_beam_3_2,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_3_2,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 11995..12005 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 23995..24005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 11995..12005 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 23995..24005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 11995..12005 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 23995..24005 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+data modify storage test: asset.config.magic_root_max_alive set value 5
+data modify storage test: magic_table.build set value ["place","periodic","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 506
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_projectile_5
+execute as @e[tag=spread_host_projectile_5] at @s run function test:magic/periodic/fire
+tag @e[tag=projectile,tag=!spread_visited] add spread_projectile_5
+tag @e[tag=projectile] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_projectile_5] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 5
+tag @e[tag=spread_projectile_5,tag=!spread_indexed,limit=1] add spread_projectile_5_0
+tag @e[tag=spread_projectile_5_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_projectile_5_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_5_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_5,tag=!spread_indexed,limit=1] add spread_projectile_5_1
+tag @e[tag=spread_projectile_5_1] add spread_indexed
+execute store result score #spread_yaw1 test.temporary run data get entity @e[tag=spread_projectile_5_1,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_5_1,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_5,tag=!spread_indexed,limit=1] add spread_projectile_5_2
+tag @e[tag=spread_projectile_5_2] add spread_indexed
+execute store result score #spread_yaw2 test.temporary run data get entity @e[tag=spread_projectile_5_2,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_5_2,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_5,tag=!spread_indexed,limit=1] add spread_projectile_5_3
+tag @e[tag=spread_projectile_5_3] add spread_indexed
+execute store result score #spread_yaw3 test.temporary run data get entity @e[tag=spread_projectile_5_3,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_5_3,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_projectile_5,tag=!spread_indexed,limit=1] add spread_projectile_5_4
+tag @e[tag=spread_projectile_5_4] add spread_indexed
+execute store result score #spread_yaw4 test.temporary run data get entity @e[tag=spread_projectile_5_4,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_projectile_5_4,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+data modify storage test: asset.config.magic_root_max_alive set value 5
+data modify storage test: magic_table.build set value ["place","periodic","projectile","continuous","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 507
+data modify storage test: magic.player.cost set value 0
+scoreboard players reset @a[tag=spread_owner,limit=1] test.magic.press
+tag @e[tag=magic_device] add spread_old
+execute as @a[tag=spread_owner,limit=1] at @s run function test:magic/
+tag @e[tag=magic_device,tag=!spread_old] add spread_host_magic_beam_5
+execute as @e[tag=spread_host_magic_beam_5] at @s run function test:magic/periodic/fire
+tag @e[tag=magic_beam,tag=!spread_visited] add spread_magic_beam_5
+tag @e[tag=magic_beam] add spread_visited
+scoreboard players set #spread_count test.temporary 0
+execute as @e[tag=spread_magic_beam_5] run scoreboard players add #spread_count test.temporary 1
+? if score #spread_count test.temporary matches 5
+tag @e[tag=spread_magic_beam_5,tag=!spread_indexed,limit=1] add spread_magic_beam_5_0
+tag @e[tag=spread_magic_beam_5_0] add spread_indexed
+execute store result score #spread_yaw0 test.temporary run data get entity @e[tag=spread_magic_beam_5_0,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_5_0,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_5,tag=!spread_indexed,limit=1] add spread_magic_beam_5_1
+tag @e[tag=spread_magic_beam_5_1] add spread_indexed
+execute store result score #spread_yaw1 test.temporary run data get entity @e[tag=spread_magic_beam_5_1,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_5_1,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_5,tag=!spread_indexed,limit=1] add spread_magic_beam_5_2
+tag @e[tag=spread_magic_beam_5_2] add spread_indexed
+execute store result score #spread_yaw2 test.temporary run data get entity @e[tag=spread_magic_beam_5_2,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_5_2,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_5,tag=!spread_indexed,limit=1] add spread_magic_beam_5_3
+tag @e[tag=spread_magic_beam_5_3] add spread_indexed
+execute store result score #spread_yaw3 test.temporary run data get entity @e[tag=spread_magic_beam_5_3,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_5_3,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+tag @e[tag=spread_magic_beam_5,tag=!spread_indexed,limit=1] add spread_magic_beam_5_4
+tag @e[tag=spread_magic_beam_5_4] add spread_indexed
+execute store result score #spread_yaw4 test.temporary run data get entity @e[tag=spread_magic_beam_5_4,limit=1] Rotation[0] 100
+execute store result score #spread_pitch test.temporary run data get entity @e[tag=spread_magic_beam_5_4,limit=1] Rotation[1] 100
+? if score #spread_pitch test.temporary matches -3..3
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw0 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw1 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw2 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1
+scoreboard players operation #spread_diff test.temporary = #spread_yaw3 test.temporary
+scoreboard players operation #spread_diff test.temporary -= #spread_yaw4 test.temporary
+scoreboard players operation #spread_diff test.temporary %= #36000 test.constant
+scoreboard players set #spread_ok test.temporary 0
+execute if score #spread_diff test.temporary matches 7195..7205 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 14395..14405 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 21595..21605 run scoreboard players set #spread_ok test.temporary 1
+execute if score #spread_diff test.temporary matches 28795..28805 run scoreboard players set #spread_ok test.temporary 1
+? if score #spread_ok test.temporary matches 1

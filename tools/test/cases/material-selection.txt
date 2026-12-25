@@ -1,0 +1,35 @@
+forceload add -16 -16 32 32
+WAIT 5
+setblock 20 49 0 barrel
+summon armor_stand 20.0 49.0 0.0 {Tags:["material_forge"],Marker:1b,NoGravity:1b}
+data modify block 20 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"bone"}}}}},{"Slot":20b,"id":"minecraft:recovery_compass","count":2,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"aoe_core"}}}}},{"Slot":21b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"poison_fang"}}}}},{"Slot":22b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"aoe_core"}}}}},{"Slot":23b,"id":"minecraft:stone","count":3},{"Slot":24b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"unregistered_special"}}}}}]
+data modify storage test: forge_work.specials set value [{id:"previous_material"}]
+execute as @e[tag=material_forge] at @s run function test:action/material/collect
+execute store result score #selected test.temporary run data get storage test: forge_work.specials
+? if score #selected test.temporary matches 2
+? if data storage test: forge_work.specials[{id:"aoe_core",recipe:"core_cone",multiplier_min:50,multiplier_max:150}]
+? if data storage test: forge_work.specials[{id:"poison_fang",buff:{id:"poison",stacks:1,chance:30}}]
+? unless data storage test: forge_work.specials[{id:"previous_material"}]
+? if data block 20 49 0 Items[{Slot:9b}]
+? if data block 20 49 0 Items[{Slot:20b}]
+? if data block 20 49 0 Items[{Slot:21b}]
+? if data block 20 49 0 Items[{Slot:22b}]
+? if data block 20 49 0 Items[{Slot:23b}]
+? if data block 20 49 0 Items[{Slot:24b}]
+execute as @e[tag=material_forge] at @s run function test:action/material/consume
+? unless data block 20 49 0 Items[{Slot:20b}]
+? unless data block 20 49 0 Items[{Slot:21b}]
+? unless data block 20 49 0 Items[{Slot:22b}]
+? if data block 20 49 0 Items[{Slot:9b}]
+? if data block 20 49 0 Items[{Slot:23b}]
+? if data block 20 49 0 Items[{Slot:24b}]
+? unless data storage test: forge_work.specials
+data modify storage test: forge_work.specials set value [{id:"aoe_core"},{id:"poison_fang"}]
+execute as @e[tag=material_forge] at @s run function test:action/material/collect
+execute store result score #selected test.temporary run data get storage test: forge_work.specials
+? if score #selected test.temporary matches 0
+execute as @e[tag=material_forge] at @s run function test:action/material/consume
+? if data block 20 49 0 Items[{Slot:9b}]
+? if data block 20 49 0 Items[{Slot:23b}]
+? if data block 20 49 0 Items[{Slot:24b}]
+? unless data storage test: forge_work.specials

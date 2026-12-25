@@ -1,0 +1,101 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 100.0 0.5 {Tags:["bn_target"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bn_target,limit=1] run function #oh_my_dat:please
+summon armor_stand 1.5 100.0 0.5 {Tags:["bn_a"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bn_a,limit=1] run function #oh_my_dat:please
+summon armor_stand 2.5 100.0 0.5 {Tags:["bn_b"],Marker:1b,NoGravity:1b}
+execute as @e[tag=bn_b,limit=1] run function #oh_my_dat:please
+scoreboard players set @e[tag=bn_target,limit=1] test.status.base.hp_max.hi 10
+scoreboard players set @e[tag=bn_target,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.hi 10
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.lo 0
+execute as @e[tag=bn_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bn_target,limit=1] test.status.base.def.hi 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.base.def.lo 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=bn_target,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=bn_target,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=bn_target,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=bn_target,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=bn_target,limit=1] test.fire_damage_inc.bonus 100
+# 1. 補正の無い付与者・防御0・耐性0: 生の値のまま(1000)
+data modify storage test: asset.buff.types append value {"id":"bn_fire","duration":20,"max_stacks":3,"stack_lifetime":"independent","interval":1,"effects":[{"kind":"damage","resource":"hp","type":"fire","event":"interval","terms":[],"flat":1000}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bn_fire","count":1,"src":"bn_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bn_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bn_b,limit=1] UUID
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+? if score @e[tag=bn_target,limit=1] test.status.hp.hi matches 9 if score @e[tag=bn_target,limit=1] test.status.hp.lo matches 9000
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+# 2. 攻撃側の補正(付与した時点で固定)と、的の防御・耐性・被ダメ増加
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.hi 10
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.lo 0
+execute as @e[tag=bn_target,limit=1] run function test:status/hp/sync
+scoreboard players set @e[tag=bn_target,limit=1] test.status.base.def.hi 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.base.def.lo 100
+scoreboard players set @e[tag=bn_target,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.def.lo 100
+scoreboard players set @e[tag=bn_target,limit=1] test.fire_resist 50
+scoreboard players set @e[tag=bn_target,limit=1] test.fire_damage_inc.bonus 120
+scoreboard players set @e[tag=bn_a,limit=1] test.fire_damage.bonus 150
+scoreboard players set @e[tag=bn_a,limit=1] test.fire_resist.pene 20
+scoreboard players set @e[tag=bn_a,limit=1] test.def.pene 0
+scoreboard players set @e[tag=bn_a,limit=1] test.status.crit_rate 10000
+scoreboard players set @e[tag=bn_a,limit=1] test.status.effect_damage 50000
+scoreboard players set @e[tag=bn_b,limit=1] test.def.pene 50
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bn_fire","count":1,"src":"bn_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bn_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bn_a,limit=1] UUID
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+# 付与した後に補正を変えても、掛かっている段は変わらない
+scoreboard players set @e[tag=bn_a,limit=1] test.fire_damage.bonus 1000
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+? if score @e[tag=bn_target,limit=1] test.status.hp.hi matches 9 if score @e[tag=bn_target,limit=1] test.status.hp.lo matches 9370
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+# 3. 防御貫通50(B)。通過倍率57%、耐性50%、被ダメ120% -> 342
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.hi 10
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.lo 0
+execute as @e[tag=bn_target,limit=1] run function test:status/hp/sync
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bn_fire","count":1,"src":"bn_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bn_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bn_b,limit=1] UUID
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+? if score @e[tag=bn_target,limit=1] test.status.hp.hi matches 9 if score @e[tag=bn_target,limit=1] test.status.hp.lo matches 9658
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+# 4. 2人の段を1回にまとめて当て、倒した者は軽減後の値で大きい A(生の値は同じで、後から付けたのは B)
+scoreboard players set @e[tag=bn_a,limit=1] test.fire_damage.bonus 150
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=bn_target,limit=1] test.status.hp.lo 900
+execute as @e[tag=bn_target,limit=1] run function test:status/hp/sync
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bn_fire","count":1,"src":"bn_a"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bn_a,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bn_a,limit=1] UUID
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"bn_fire","count":1,"src":"bn_b"}
+execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @e[tag=bn_b,limit=1] OhMyDatID
+data modify storage test: buff_runtime.arg.caster_uuid set from entity @e[tag=bn_b,limit=1] UUID
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/begin
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":1}
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/submit
+execute store result score #bn_jobs test.buff.work run data get storage test: buff_queue.jobs
+? if score #bn_jobs test.buff.work matches 1
+execute as @e[tag=bn_target,limit=1] at @s run function test:buff/events/end
+? if score @e[tag=bn_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=bn_target,limit=1] test.status.hp.lo matches 0
+? if entity @e[tag=bn_target,tag=kill,limit=1]
+execute as @e[tag=bn_target,limit=1] at @s run function #oh_my_dat:please
+execute store result score #bn_killer test.buff.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer.caster
+? if score #bn_killer test.buff.work = @e[tag=bn_a,limit=1] OhMyDatID
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_killer{damage:630}
+data remove storage test: asset.buff.types[{id:"bn_fire"}]

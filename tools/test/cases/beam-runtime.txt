@@ -1,0 +1,288 @@
+forceload add -16 -16 32 32
+WAIT 5
+fill -6 48 -6 12 55 12 air
+scoreboard players set #magic_cast test.time 0
+data modify storage test: asset.config.magic_root_limit set value 256
+summon armor_stand 15 50 0 {Tags:["native_craft"],Marker:1b,NoGravity:1b}
+PLAYER native_tip
+execute as @a[tag=native_tip,limit=1] run function test:init/player
+gamemode spectator @a[tag=native_tip,limit=1]
+teleport @a[tag=native_tip,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=native_tip,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=native_tip,limit=1] test.status.hp.lo 0
+execute as @a[tag=native_tip,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=native_tip,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=native_tip,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=native_tip,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=native_tip,limit=1] test.periodic.reduce 100
+data modify storage test: asset.config.magic_root_max_alive set value 8
+data modify storage test: magic_table.build set value ["continuous","projectile","fire","periodic","continuous","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 1001
+data modify storage test: magic.player.cost set value 20
+data modify storage test: magic.player.continuous.mp_per_second set value 20
+data modify storage test: magic.player.projectile.range set value 4
+data modify storage test: magic.player.chain[0].stage.cost set value 99999
+execute as @a[tag=native_tip,limit=1] at @s run function test:magic/
+? if score @a[tag=native_tip,limit=1] test.magic.beam matches 1
+? if score @a[tag=native_tip,limit=1] test.magic.beam_root matches 1
+execute as @a[tag=native_tip,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_tip set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_tip.beam_link{interval_ticks:2,count:5,states:[]}
+scoreboard players set @a[tag=native_tip,limit=1] test.periodic.reduce 0
+execute store result score @a[tag=native_tip,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_tip,limit=1] at @s run function test:magic/beam/tick
+? unless entity @e[tag=magic_field,nbt={data:{magic_root:{id:1}}}]
+scoreboard players add @a[tag=native_tip,limit=1] test.magic.held 1
+execute store result score @a[tag=native_tip,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_tip,limit=1] at @s run function test:magic/beam/tick
+tag @e[tag=magic_field,nbt={data:{magic_root:{id:1}}}] add native_tip_field
+scoreboard players set #native_count test.temporary 0
+execute as @e[tag=native_tip_field] run scoreboard players add #native_count test.temporary 1
+? if score #native_count test.temporary matches 1
+? as @a[tag=native_tip,limit=1] at @s anchored eyes positioned ^ ^ ^4 if entity @e[tag=native_tip_field,distance=..0.02]
+data get entity @e[tag=native_tip_field,limit=1] Pos
+? if score @a[tag=native_tip,limit=1] test.status.mp.hi matches 0 if score @a[tag=native_tip,limit=1] test.status.mp.lo matches 998
+? if data storage test: magic_roots[{id:1,remaining:255,refs:2,alive:1}]
+execute as @a[tag=native_tip,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_tip set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_tip.beam_link.states[{index:0,timer:2,count:4}]
+? if data storage test: native_parent_tip.chain[0]
+execute store result score @a[tag=native_tip,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_tip,limit=1] at @s run function test:magic/beam/tick
+execute as @a[tag=native_tip,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_tip set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_tip.beam_link.states[{index:0,timer:2,count:4}]
+? if score @a[tag=native_tip,limit=1] test.status.mp.hi matches 0 if score @a[tag=native_tip,limit=1] test.status.mp.lo matches 998
+execute as @a[tag=native_tip,limit=1] run function test:magic/beam/stop
+teleport @a[tag=native_tip,limit=1] 6 50 0
+scoreboard players set @e[tag=native_tip_field] test.device.timer 100
+execute as @e[tag=native_tip_field] at @s run function test:magic/field/tick
+? if entity @e[tag=native_tip_field,tag=!field_follow_owner,tag=!field_parented]
+? if data storage test: magic_roots[{id:1,refs:1,alive:1}]
+PLAYER native_multi
+execute as @a[tag=native_multi,limit=1] run function test:init/player
+gamemode spectator @a[tag=native_multi,limit=1]
+teleport @a[tag=native_multi,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=native_multi,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=native_multi,limit=1] test.status.hp.lo 0
+execute as @a[tag=native_multi,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=native_multi,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=native_multi,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=native_multi,limit=1] test.multi_shot 2
+scoreboard players set @a[tag=native_multi,limit=1] test.periodic.reduce 100
+data modify storage test: asset.config.magic_root_max_alive set value 8
+data modify storage test: magic_table.build set value ["continuous","projectile","fire","periodic","continuous","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 1002
+data modify storage test: magic.player.cost set value 20
+data modify storage test: magic.player.continuous.mp_per_second set value 20
+data modify storage test: magic.player.projectile.range set value 4
+data modify storage test: magic.player.chain[0].stage.cost set value 99999
+execute as @a[tag=native_multi,limit=1] at @s run function test:magic/
+? if score @a[tag=native_multi,limit=1] test.magic.beam matches 1
+? if score @a[tag=native_multi,limit=1] test.magic.beam_root matches 2
+execute store result score @a[tag=native_multi,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_multi,limit=1] at @s run function test:magic/beam/tick
+scoreboard players add @a[tag=native_multi,limit=1] test.magic.held 1
+execute store result score @a[tag=native_multi,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_multi,limit=1] at @s run function test:magic/beam/tick
+tag @e[tag=magic_beam,nbt={data:{magic_root:{id:2}}}] add native_multi_child
+scoreboard players set #native_count test.temporary 0
+execute as @e[tag=native_multi_child] run scoreboard players add #native_count test.temporary 1
+? if score #native_count test.temporary matches 4
+? if data storage test: magic_roots[{id:2,remaining:254,refs:5,alive:4}]
+execute as @a[tag=native_multi,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_multi set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_multi.beam_link.states[{index:0,timer:2,count:4}]
+? if data storage test: native_parent_multi.beam_link.states[{index:1,timer:2,count:4}]
+? if data storage test: native_parent_multi{cost:20}
+? if data storage test: native_parent_multi.chain[0]
+? if score @a[tag=native_multi,limit=1] test.status.mp.hi matches 0 if score @a[tag=native_multi,limit=1] test.status.mp.lo matches 996
+? unless data storage test: beam_events[0]
+execute as @a[tag=native_multi,limit=1] run function test:magic/beam/stop
+execute as @e[tag=native_multi_child] at @s run function test:magic/beam/auto_tick
+scoreboard players set #native_count test.temporary 0
+execute as @e[tag=native_multi_child] run scoreboard players add #native_count test.temporary 1
+? if score #native_count test.temporary matches 4
+? if score @e[tag=native_multi_child,limit=1] test.device.life matches 199
+? unless entity @e[tag=native_multi_child,tag=beam_parented]
+? if data storage test: magic_roots[{id:2,refs:4,alive:4}]
+PLAYER native_cap
+execute as @a[tag=native_cap,limit=1] run function test:init/player
+gamemode spectator @a[tag=native_cap,limit=1]
+teleport @a[tag=native_cap,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=native_cap,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=native_cap,limit=1] test.status.hp.lo 0
+execute as @a[tag=native_cap,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=native_cap,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=native_cap,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=native_cap,limit=1] test.multi_shot 2
+scoreboard players set @a[tag=native_cap,limit=1] test.periodic.reduce 100
+data modify storage test: asset.config.magic_root_max_alive set value 2
+data modify storage test: magic_table.build set value ["continuous","projectile","fire","periodic","continuous","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 1003
+data modify storage test: magic.player.cost set value 20
+data modify storage test: magic.player.continuous.mp_per_second set value 20
+data modify storage test: magic.player.projectile.range set value 4
+data modify storage test: magic.player.chain[0].stage.cost set value 99999
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/
+? if score @a[tag=native_cap,limit=1] test.magic.beam matches 1
+? if score @a[tag=native_cap,limit=1] test.magic.beam_root matches 3
+execute store result score @a[tag=native_cap,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/beam/tick
+scoreboard players add @a[tag=native_cap,limit=1] test.magic.held 1
+execute store result score @a[tag=native_cap,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/beam/tick
+tag @e[tag=magic_field,nbt={data:{magic_root:{id:3}}}] add native_cap_field
+scoreboard players set #native_count test.temporary 0
+execute as @e[tag=native_cap_field] run scoreboard players add #native_count test.temporary 1
+? if score #native_count test.temporary matches 2
+? if data storage test: magic_roots[{id:3,remaining:254,refs:3,alive:2}]
+scoreboard players add @a[tag=native_cap,limit=1] test.magic.held 1
+execute store result score @a[tag=native_cap,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/beam/tick
+scoreboard players add @a[tag=native_cap,limit=1] test.magic.held 1
+execute store result score @a[tag=native_cap,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/beam/tick
+execute as @a[tag=native_cap,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_cap set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_cap.beam_link.states[{index:0,count:3}]
+? if data storage test: native_parent_cap.beam_link.states[{index:1,count:3}]
+? if data storage test: magic_roots[{id:3,remaining:254,alive:2}]
+? if score @a[tag=native_cap,limit=1] test.status.mp.hi matches 0 if score @a[tag=native_cap,limit=1] test.status.mp.lo matches 992
+execute as @e[tag=native_cap_field,limit=1] at @s run function test:magic/field/end
+scoreboard players add @a[tag=native_cap,limit=1] test.magic.held 1
+execute store result score @a[tag=native_cap,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/beam/tick
+scoreboard players add @a[tag=native_cap,limit=1] test.magic.held 1
+execute store result score @a[tag=native_cap,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_cap,limit=1] at @s run function test:magic/beam/tick
+? if data storage test: magic_roots[{id:3,remaining:253,alive:2,refs:3}]
+execute as @a[tag=native_cap,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_cap set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_cap.beam_link.states[{index:0,count:2}]
+? if data storage test: native_parent_cap.beam_link.states[{index:1,count:2}]
+setblock 0 51 3 stone
+PLAYER native_wall
+execute as @a[tag=native_wall,limit=1] run function test:init/player
+gamemode spectator @a[tag=native_wall,limit=1]
+teleport @a[tag=native_wall,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=native_wall,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=native_wall,limit=1] test.status.hp.lo 0
+execute as @a[tag=native_wall,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=native_wall,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=native_wall,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=native_wall,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=native_wall,limit=1] test.periodic.reduce 100
+data modify storage test: asset.config.magic_root_max_alive set value 8
+data modify storage test: magic_table.build set value ["continuous","projectile","fire","on_land","continuous","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 1004
+data modify storage test: magic.player.cost set value 20
+data modify storage test: magic.player.continuous.mp_per_second set value 20
+data modify storage test: magic.player.projectile.range set value 4
+data modify storage test: magic.player.chain[0].stage.cost set value 99999
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/
+? if score @a[tag=native_wall,limit=1] test.magic.beam matches 1
+? if score @a[tag=native_wall,limit=1] test.magic.beam_root matches 4
+execute store result score @a[tag=native_wall,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/beam/tick
+tag @e[tag=magic_field,nbt={data:{magic_root:{id:4}}}] add native_wall_field
+scoreboard players set #native_count test.temporary 0
+execute as @e[tag=native_wall_field] run scoreboard players add #native_count test.temporary 1
+? if score #native_count test.temporary matches 1
+? positioned 0.0 51.62 2.5 if entity @e[tag=native_wall_field,distance=..0.02]
+? if data storage test: magic_roots[{id:4,remaining:255,alive:1}]
+execute as @a[tag=native_wall,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_wall set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? if data storage test: native_parent_wall.beam_link.states[{index:0}].last_wall{x:0.0d,y:51.0d,z:3.0d}
+teleport @a[tag=native_wall,limit=1] 0.02 50.0 0.0 0 0
+scoreboard players add @a[tag=native_wall,limit=1] test.magic.held 1
+execute store result score @a[tag=native_wall,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/beam/tick
+? if data storage test: magic_roots[{id:4,remaining:255,alive:1}]
+setblock 0 51 3 air
+setblock 0 51 4 stone
+scoreboard players add @a[tag=native_wall,limit=1] test.magic.held 1
+execute store result score @a[tag=native_wall,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/beam/tick
+? if data storage test: magic_roots[{id:4,remaining:254,alive:2}]
+setblock 0 51 4 air
+scoreboard players add @a[tag=native_wall,limit=1] test.magic.held 1
+execute store result score @a[tag=native_wall,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/beam/tick
+execute as @a[tag=native_wall,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_wall set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+? unless data storage test: native_parent_wall.beam_link.states[{index:0}].last_wall
+setblock 0 51 4 stone
+scoreboard players add @a[tag=native_wall,limit=1] test.magic.held 1
+execute store result score @a[tag=native_wall,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/beam/tick
+? if data storage test: magic_roots[{id:4,remaining:253,alive:3}]
+setblock 0 51 4 air
+execute positioned 0.0 51.0 1.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=51,z=1.5] add native_enemy
+scoreboard players operation #native_enemy_hp test.temporary = @e[tag=native_enemy,limit=1] test.status.hp.hi
+scoreboard players operation #native_enemy_hp test.temporary *= #10000 test.constant
+scoreboard players operation #native_enemy_hp test.temporary += @e[tag=native_enemy,limit=1] test.status.hp.lo
+scoreboard players set @a[tag=native_wall,limit=1] test.device.timer 1
+scoreboard players add @a[tag=native_wall,limit=1] test.magic.held 1
+execute store result score @a[tag=native_wall,limit=1] test.magic.hold run time query gametime
+execute as @a[tag=native_wall,limit=1] at @s run function test:magic/beam/tick
+scoreboard players operation #pv44 test.temporary = @e[tag=native_enemy,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=native_enemy,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary < #native_enemy_hp test.temporary
+? if data storage test: magic_roots[{id:4,remaining:253,alive:3}]
+setblock -1 50 3 stone
+PLAYER native_auto
+execute as @a[tag=native_auto,limit=1] run function test:init/player
+gamemode spectator @a[tag=native_auto,limit=1]
+teleport @a[tag=native_auto,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=native_auto,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=native_auto,limit=1] test.status.hp.lo 0
+execute as @a[tag=native_auto,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=native_auto,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=native_auto,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=native_auto,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=native_auto,limit=1] test.periodic.reduce 100
+data modify storage test: asset.config.magic_root_max_alive set value 8
+data modify storage test: magic_table.build set value ["continuous","projectile","fire","on_land","continuous","aoe","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 1005
+data modify storage test: magic.player.cost set value 20
+data modify storage test: magic.player.continuous.mp_per_second set value 20
+data modify storage test: magic.player.projectile.range set value 4
+data modify storage test: magic.player.chain[0].stage.cost set value 99999
+execute as @a[tag=native_auto,limit=1] at @s run function test:magic/
+? if score @a[tag=native_auto,limit=1] test.magic.beam matches 1
+? if score @a[tag=native_auto,limit=1] test.magic.beam_root matches 5
+execute as @a[tag=native_auto,limit=1] run function #oh_my_dat:please
+data modify storage test: native_parent_auto set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam
+data modify storage test: magic.player set from storage test: native_parent_auto
+execute as @a[tag=native_auto,limit=1] positioned -0.25 50.0 0.0 rotated 0 0 run function test:magic/beam/spawn
+tag @e[tag=magic_beam,nbt={data:{magic_root:{id:5}}}] add native_auto_source
+execute as @a[tag=native_auto,limit=1] run function test:magic/beam/stop
+execute as @e[tag=native_auto_source] run function #oh_my_dat:please
+execute as @e[tag=native_auto_source] at @s run function test:magic/beam/auto_tick
+tag @e[tag=magic_field,nbt={data:{magic_root:{id:5}}}] add native_auto_field
+scoreboard players set #native_count test.temporary 0
+execute as @e[tag=native_auto_field] run scoreboard players add #native_count test.temporary 1
+? if score #native_count test.temporary matches 1
+? positioned -0.25 50 2.5 if entity @e[tag=native_auto_field,distance=..0.02]
+? if data entity @e[tag=native_auto_source,limit=1] data.beam.beam_link.states[{index:0}].last_wall{x:-1.0d,y:50.0d,z:3.0d}
+? if data storage test: magic_roots[{id:5,remaining:255,refs:2,alive:1}]
+? if score @a[tag=native_auto,limit=1] test.status.mp.hi matches 0 if score @a[tag=native_auto,limit=1] test.status.mp.lo matches 1000
+? if score @e[tag=native_auto_source,limit=1] test.device.life matches 199

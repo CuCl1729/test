@@ -1,0 +1,29 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER lp_a
+execute as @a[tag=lp_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=lp_a,limit=1]
+teleport @a[tag=lp_a,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=lp_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=lp_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=lp_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=lp_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=lp_a,limit=1] test.multi_shot 1
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","on_timer","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic_recipe set value {build:["continuous","aoe","fire","periodic","projectile","fire"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.uid set value 4208
+execute as @a[tag=lp_a,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=magic_field,tag=field_periodic]
+? if data entity @e[tag=magic_field,limit=1] data.chain[{link:"periodic"}]
+execute store result score #lp_c test.temporary run scoreboard players get @e[tag=magic_field,limit=1] test.periodic.count
+teleport @a[tag=lp_a,limit=1] 20.0 50.0 0.0 0 0
+scoreboard players set @e[tag=magic_field] test.periodic.timer 1
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? if entity @e[tag=magic_field,x=19,y=48,z=-2,dx=3,dy=5,dz=4]
+? if entity @e[tag=projectile,x=17,y=48,z=-4,dx=8,dy=7,dz=8]
+? unless entity @e[tag=projectile,x=-4,y=48,z=-4,dx=8,dy=7,dz=8]

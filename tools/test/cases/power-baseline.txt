@@ -1,0 +1,21 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER power_owner
+execute as @a[tag=power_owner] run function test:init/player
+scoreboard players set @a[tag=power_owner] test.status.base.atk.hi 1
+scoreboard players set @a[tag=power_owner] test.status.base.atk.lo 0
+scoreboard players set @a[tag=power_owner] test.status.base.effect_damage 10000
+function test:asset/magic/reset
+function test:asset/magic/status/atk {cost:0,per_stack:100,max_stacks:3}
+data modify storage test: magic.loot.status.effect set value ["water"]
+data modify storage test: magic.loot.status.data.magic.water.base set value 1000
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute as @a[tag=power_owner] run function test:magic/prepare_damage
+? if score @a[tag=power_owner,limit=1] test.status.atk.hi matches 1 if score @a[tag=power_owner,limit=1] test.status.atk.lo matches 0
+? if score @a[tag=power_owner,limit=1] test.fire_damage.hi matches 0 if score @a[tag=power_owner,limit=1] test.fire_damage.lo matches 0
+? if score @a[tag=power_owner,limit=1] test.water_damage.hi matches 1 if score @a[tag=power_owner,limit=1] test.water_damage.lo matches 1000
+? if score @a[tag=power_owner,limit=1] test.wood_damage.hi matches 0 if score @a[tag=power_owner,limit=1] test.wood_damage.lo matches 0
+scoreboard players get @a[tag=power_owner,limit=1] test.fire_damage.hi
+scoreboard players get @a[tag=power_owner,limit=1] test.fire_damage.lo
+scoreboard players get @a[tag=power_owner,limit=1] test.water_damage.hi
+scoreboard players get @a[tag=power_owner,limit=1] test.water_damage.lo

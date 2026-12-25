@@ -1,0 +1,14 @@
+WAIT 25
+execute store result score #ax test.temporary if entity @e[tag=Axis]
+? if score #ax test.temporary matches 2
+summon armor_stand 0.0 0.0 0.0 {Tags:[Axis],Marker:1b}
+summon armor_stand 0.0 0.0 0.0 {Tags:[Axis],Marker:1b}
+execute store result score #ax test.temporary if entity @e[tag=Axis]
+? if score #ax test.temporary matches 4
+function test:init/axis
+execute store result score #ax test.temporary if entity @e[tag=Axis]
+? if score #ax test.temporary matches 2
+kill @e[tag=Axis]
+function test:init/axis
+execute store result score #ax test.temporary if entity @e[tag=Axis]
+? if score #ax test.temporary matches 2

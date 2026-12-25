@@ -1,0 +1,105 @@
+# Every debug menu page opens as a dialog; buttons send /trigger test.ui.dialog.debug (no command confirmation) and the press runs the recorded command
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER P
+WAIT 1
+? as @a[tag=P,limit=1] run function test:debug/menu
+? if entity @a[tag=P,tag=debug_user]
+? if data storage test: debug_work.dlg.actions[{label:"乱数",action:{type:"run_command",command:"/trigger test.ui.dialog.debug set 3"}}]
+? if data storage test: debug_work.dlg{exit_action:{label:"閉じる"}}
+? unless data storage test: debug_work.dlg.exit_action.action
+? as @a[tag=P,limit=1] run function test:debug/menu/page/enemy
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/factory
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/farm
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/gather
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/item
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/material
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/log
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/machine
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/magic
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/mine
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/npc
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/research
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/rng
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/state
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/station
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+? as @a[tag=P,limit=1] run function test:debug/menu/page/watch
+? if data storage test: debug_work.dlg.exit_action.action{type:"run_command"}
+# index button 3 opens 乱数
+execute as @a[tag=P,limit=1] run function test:debug/menu
+scoreboard players set @a[tag=P] test.ui.dialog.debug 3
+execute as @a[tag=P,limit=1] at @s run function test:debug/menu/press
+? if data storage test: debug_work.dlg{title:"乱数"}
+? if score @a[tag=P,limit=1] test.ui.dialog.debug matches 0
+# the close button of a page goes back to the index
+data modify storage test: debug_work.t set from storage test: debug_work.dlg.exit_action.action.command
+? if data storage test: debug_work.dlg.exit_action{label:"目次"}
+# material picker: template packs count×10000 + button number
+execute as @a[tag=P,limit=1] run function test:debug/menu/page/material
+? if data storage test: debug_work.dlg{after_action:"none",inputs:[{key:"count"}]}
+? if data storage test: debug_work.dlg.actions[{label:"骨の欠片",action:{type:"dynamic/run_command",template:"/trigger test.ui.dialog.debug set $(count)0001"}}]
+? if data storage test: debug_work.dlg.exit_action{label:"戻る"}
+execute store result score #n test.temporary run data get storage test: debug_work.dlg.actions
+execute store result score #m test.temporary run data get storage test: asset.material_ids
+? if score #n test.temporary = #m test.temporary
+scoreboard players set @a[tag=P] test.ui.dialog.debug 50001
+execute as @a[tag=P,limit=1] at @s run function test:debug/menu/press
+? if entity @a[tag=P,nbt={Inventory:[{components:{"minecraft:custom_data":{test:{material:{kind:"bone"}}}},count:5}]}]
+# rng: list label shows state; key dialog buttons
+data modify storage test: debug.rng.crit set value {mode:"value",value:77,seed:5}
+execute as @a[tag=P,limit=1] run function test:debug/menu/page/rng
+? if data storage test: debug_work.dlg.actions[{label:{text:"会心判定: ",extra:[{text:"値に固定"}]}}]
+? as @a[tag=P,limit=1] run function test:debug/menu/rng_key {key:"crit"}
+data get storage test: debug_work.dlg
+? if data storage test: debug_work.dlg{title:"乱数: 会心判定"}
+? if data storage test: debug_work.dlg.actions[{label:"値に固定",action:{template:"/trigger test.ui.dialog.debug set $(value)0004"}}]
+? if data storage test: debug_work.dlg.actions[{label:"シードを設定",action:{template:"/trigger test.ui.dialog.debug set $(seed)0005"}}]
+? if data storage test: debug_work.dlg.actions[{label:"最小"}]
+? if data storage test: debug_work.dlg.inputs[{key:"value"}]
+# value 1234 through the dialog's value field
+scoreboard players set @a[tag=P] test.ui.dialog.debug 12340004
+execute as @a[tag=P,limit=1] at @s run function test:debug/menu/press
+? if data storage test: debug.rng.crit{mode:"value",value:1234}
+# the chat [メニュー] link of the confirmation goes back to the rng page
+? if data storage test: debug.links[{cmd:"function test:debug/menu/page/rng"}]
+? if data storage test: debug_work.link.menu{text:"[メニュー]",click_event:{action:"run_command"}}
+execute store result score @a[tag=P] test.ui.dialog.debug run data get storage test: debug.links[-1].id -1
+execute as @a[tag=P,limit=1] at @s run function test:debug/menu/press
+? if data storage test: debug_work.dlg{title:"乱数"}
+? as @a[tag=P,limit=1] run function test:debug/menu/rng_key {key:"substatus_type"}
+? unless data storage test: debug_work.dlg.actions[{label:"最小"}]
+? unless data storage test: debug_work.dlg.inputs[{key:"value"}]
+? if data storage test: debug_work.dlg.inputs[{key:"seed"}]
+data remove storage test: debug.rng.crit
+# factory: plot number goes into args.n
+execute as @a[tag=P,limit=1] run function test:debug/menu/page/factory
+? if data storage test: debug_work.dlg.actions[{label:"番号の区画へ移る",tooltip:"クリエイティブ向け",action:{template:"/trigger test.ui.dialog.debug set $(n)0004"}}]
+# watch: add (two text fields) keeps a command template; remove buttons appear
+execute as @a[tag=P,limit=1] run function test:debug/watch/add {name:"#x",objective:"test.temporary"}
+execute as @a[tag=P,limit=1] run function test:debug/menu/page/watch
+? if data storage test: debug_work.dlg.actions[{label:"#x test.temporary を外す"}]
+? if data storage test: debug_work.dlg.actions[{label:"追加",action:{template:'/function test:debug/watch/add {name:"$(name)",objective:"$(objective)"}'}}]
+execute as @a[tag=P,limit=1] run function test:debug/watch/clear
+# log toggle labels
+execute as @a[tag=P,limit=1] run function test:debug/menu/page/log
+? if data storage test: debug_work.dlg.actions[{label:"ダメージ計算: OFF"}]
+# quest list links keep their colours and run the quest op
+execute as @a[tag=P,limit=1] run function test:debug/quest_list
+? if data storage test: debug_work.link.l3{text:"[戻す]",color:"red"}

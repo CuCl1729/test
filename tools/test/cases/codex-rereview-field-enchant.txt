@@ -1,0 +1,52 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER ee_a
+execute as @a[tag=ee_a,limit=1] run function test:init/player
+execute as @a[tag=ee_a,limit=1] run function #oh_my_dat:please
+gamemode creative @a[tag=ee_a,limit=1]
+teleport @a[tag=ee_a,limit=1] 0.5 50.0 0.5 0 0
+scoreboard players set @a[tag=ee_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=ee_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=ee_a,limit=1] test.multi_shot 1
+execute store result score #ee_id test.temporary run scoreboard players get @a[tag=ee_a,limit=1] OhMyDatID
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+# ステーションの入口: 入ったときのボタンに費用、ボタンを取ると1回だけ付く
+execute positioned 6 50 0 run function test:debug/spawn_station {id:"enchant"}
+# エンチャントした場の魔法: パルスで命中時の毒が付く(付与者は持ち主)
+item replace entity @a[tag=ee_a,limit=1] weapon.mainhand with air
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","aoe","fire"]}
+function test:magic/recipe/compile
+data remove storage test: ench_work
+data modify storage test: ench_work.item set value {id:"minecraft:nether_star",count:1,components:{"minecraft:custom_data":{test:{right_click:1b,magic:1b,cost:10}}}}
+data modify storage test: ench_work.item.components."minecraft:custom_data".test merge from storage test: magic.loot.status
+data modify storage test: ench_work.list set value [{id:"venom",lv:3}]
+function test:enchant/compute
+function test:enchant/apply_magic
+execute positioned 0.5 50.0 2.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=2] add ee_f
+data merge entity @e[tag=ee_f,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=ee_f] test.status.hp.hi 10
+scoreboard players set @e[tag=ee_f] test.status.hp.lo 0
+execute as @e[tag=ee_f] run function test:status/hp/sync
+data modify storage test: magic.player set from storage test: loot.item.components."minecraft:custom_data".test
+data modify storage test: magic.player.uid set value 5401
+execute as @a[tag=ee_a,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=magic_field]
+scoreboard players set @e[tag=magic_field] test.device.timer 1
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+execute as @e[tag=ee_f,limit=1] run function #oh_my_dat:please
+execute store result score #ee_c test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}].units[0].caster
+? if score #ee_c test.temporary = #ee_id test.temporary
+? unless data storage test: buff_from
+? unless data storage test: buff_from_stack[0]
+# 2回目のパルスでも段は増えない(この場のキーのぶん1つ)
+scoreboard players set @e[tag=magic_field] test.device.timer 1
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+execute as @e[tag=ee_f,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}].units[1]
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}].units[{src:"-"}]
+teleport @e[tag=ee_f,limit=1] 20.5 50.0 0.5
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+execute as @e[tag=ee_f,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}]

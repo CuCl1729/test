@@ -1,0 +1,82 @@
+# 血の契約: MPの代わりにHPで払う、反動は増えない、最大MP0、MP回復をHPへ、MP回復の消耗品とスキルは使えない
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER C
+WAIT 1
+execute as @a[tag=C,limit=1] run function test:init/player
+teleport @a[tag=C,limit=1] 0.0 100.0 0.0 0 0
+execute as @a[tag=C,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage merge value {level:5,skill_point:10}
+execute as @a[tag=C,limit=1] run function test:job/skill/unlock {job:"mage",node:"wellspring"}
+execute as @a[tag=C,limit=1] run function test:job/unlock {id:"blood_mage"}
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage merge value {level:10,skill_point:20}
+# before the pact: MP is there
+? unless score @a[tag=C,limit=1] test.status.mp_max.lo matches 0
+execute as @a[tag=C,limit=1] run function test:job/skill/unlock {job:"blood_mage",node:"blood_pact"}
+? if score @a[tag=C,limit=1] test.job.blood_rate matches 100
+? if score @a[tag=C,limit=1] test.status.mp_max.hi matches 0
+? if score @a[tag=C,limit=1] test.status.mp_max.lo matches 0
+? if score @a[tag=C,limit=1] test.status.mp.lo matches 0
+# pay 10 MP from 50 HP: HP 40
+scoreboard players set @a[tag=C,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=C,limit=1] test.status.hp.lo 5000
+scoreboard players set #big_x test.temporary 1000
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:status/mp/spend
+? if score #r test.temporary matches 1
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 4000
+# 40 MP from 40 HP would leave 0: refused, HP kept
+scoreboard players set #big_x test.temporary 4000
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:status/mp/spend
+? if score #r test.temporary matches 0
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 4000
+# 39 MP leaves exactly 1 HP: allowed
+scoreboard players set #big_x test.temporary 3900
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:status/mp/spend
+? if score #r test.temporary matches 1
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 100
+# magic/pay: HP paid, burnout stays 0
+scoreboard players set @a[tag=C,limit=1] test.status.hp.lo 5000
+scoreboard players set @a[tag=C,limit=1] test.status.burnout 0
+data modify storage test: magic.player set value {cost:1000}
+execute as @a[tag=C,limit=1] run function test:magic/pay
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 4000
+? if score @a[tag=C,limit=1] test.status.burnout matches 0
+# a held beam keeps going on HP (MP is 0), and stops when HP would drop below 1
+data modify storage test: magic.player set value {continuous:{mp_per_second:40}}
+scoreboard players set @a[tag=C,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=C,limit=1] test.magic.mp_frac 0
+scoreboard players set #beam_owed test.temporary 20
+scoreboard players set @a[tag=C,limit=1] test.status.hp.lo 5000
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:magic/beam/upkeep
+? if score #r test.temporary matches 1
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 4960
+scoreboard players set @a[tag=C,limit=1] test.status.hp.lo 120
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:magic/beam/upkeep
+? if score #r test.temporary matches 0
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 120
+# regen: only hp_regene (mp_regene is moved into hp_regene by stat_scale when stats are built)
+scoreboard players set @a[tag=C,limit=1] test.status.hp.lo 1000
+scoreboard players set @a[tag=C,limit=1] test.status.hp_regene.hi 0
+scoreboard players set @a[tag=C,limit=1] test.status.hp_regene.lo 100
+scoreboard players set @a[tag=C,limit=1] test.status.mp_regene.hi 0
+scoreboard players set @a[tag=C,limit=1] test.status.mp_regene.lo 300
+execute as @a[tag=C,limit=1] run function test:status/regene/hp
+? if score @a[tag=C,limit=1] test.status.hp.lo matches 1100
+execute as @a[tag=C,limit=1] run function test:status/regene/mp
+? if score @a[tag=C,limit=1] test.status.mp.lo matches 0
+# MP items and MP skills are refused (no cooldown)
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:consumable/can_use {id:"mana_dust"}
+? if score #r test.temporary matches 0
+execute as @a[tag=C,limit=1] store result score #r test.temporary run function test:consumable/can_use {id:"healing_potion"}
+? if score #r test.temporary matches 1
+execute as @a[tag=C,limit=1] run function test:job/skill/use {job:"mage",node:"wellspring"}
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage.cd.wellspring
+# abandoning the pact gives MP back
+execute as @a[tag=C,limit=1] run function test:job/abandon/run {job:"blood_mage"}
+? if score @a[tag=C,limit=1] test.job.blood_rate matches 0
+? unless score @a[tag=C,limit=1] test.status.mp_max.lo matches 0

@@ -1,0 +1,22 @@
+PLAYER field_dim
+execute as @a[tag=field_dim] run function test:init/player
+gamemode spectator @a[tag=field_dim]
+teleport @a[tag=field_dim] 0 50 0
+scoreboard players set @a[tag=field_dim] test.magic.eid 777
+data modify storage test: asset.buff.types append value {id:"field_probe",name:"Field probe",duration:100,max_stacks:3,refresh:"stack",events:[]}
+data modify storage test: buff_work.src_arg set value {id:"field_probe",stacks:1,key:"f901",duration:10}
+execute as @a[tag=field_dim] run function test:buff/apply_source with storage test: buff_work.src_arg
+execute as @a[tag=field_dim] run function test:buff/apply {id:"field_probe",stacks:1}
+execute as @a[tag=field_dim] run function test:buff/load
+? if data storage test: buff_work.list[{id:"field_probe",stacks:2}]
+summon armor_stand 0 50 0 {Tags:["field_cleanup_probe"],Marker:1b,NoGravity:1b,data:{members:[{e:777,buff:[{id:"field_probe"}]}]}}
+scoreboard players set @e[tag=field_cleanup_probe] test.magic.eid 901
+LOGOUT field_dim
+? unless entity @a[tag=field_dim]
+execute as @e[tag=field_cleanup_probe] at @s run function test:magic/field/end
+? unless entity @e[tag=field_cleanup_probe]
+LOGIN field_dim
+? if entity @a[tag=field_dim]
+execute as @a[tag=field_dim] run function test:buff/load
+? unless data storage test: buff_work.list[{id:"field_probe"}].src[{k:"f901"}]
+? if data storage test: buff_work.list[{id:"field_probe",stacks:1}].src[{k:"-",remaining:100}]

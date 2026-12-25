@@ -1,0 +1,135 @@
+forceload add -16 -16 16 16
+WAIT 5
+fill -5 48 -5 5 54 12 air
+setblock 0 50 6 stone
+? if block 0 50 6 stone
+execute positioned 0 50 2 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ray_target,sort=nearest,limit=1,x=0,y=50,z=2] add ray_a
+tag @e[tag=ray_a] add ray_target
+execute positioned 0 50 4 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ray_target,sort=nearest,limit=1,x=0,y=50,z=4] add ray_b
+tag @e[tag=ray_b] add ray_target
+execute positioned 2 50 5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ray_target,sort=nearest,limit=1,x=2,y=50,z=5] add ray_end
+tag @e[tag=ray_end] add ray_target
+execute positioned 2 50 1 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ray_target,sort=nearest,limit=1,x=2,y=50,z=1] add ray_mid
+tag @e[tag=ray_mid] add ray_target
+execute positioned 0 50 11 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!ray_target,sort=nearest,limit=1,x=0,y=50,z=11] add ray_back
+tag @e[tag=ray_back] add ray_target
+data modify storage test: magic.player set value {projectile:{range:8},endpoint_aoe:0,aoe:{radius:3}}
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1000
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #aoe_heal test.temporary 0
+scoreboard players set #aoe_revive test.temporary 0
+data modify storage test: magic_buff set value {buff:[],debuff:[]}
+data remove storage test: magic_blast
+scoreboard players set #beam_apply test.temporary 1
+execute positioned 0 50.5 0 rotated 0 0 run function test:magic/beam/ray
+scoreboard players operation #pv44 test.temporary = @e[tag=ray_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=ray_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..99999
+scoreboard players operation #pv44 test.temporary = @e[tag=ray_b,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=ray_b,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..99999
+scoreboard players operation #single_a test.temporary = @e[tag=ray_a,limit=1] test.status.hp.hi
+scoreboard players operation #single_a test.temporary *= #10000 test.constant
+scoreboard players operation #single_a test.temporary += @e[tag=ray_a,limit=1] test.status.hp.lo
+scoreboard players operation #single_b test.temporary = @e[tag=ray_b,limit=1] test.status.hp.hi
+scoreboard players operation #single_b test.temporary *= #10000 test.constant
+scoreboard players operation #single_b test.temporary += @e[tag=ray_b,limit=1] test.status.hp.lo
+scoreboard players set @e[tag=ray_target] test.status.hp.hi 10
+scoreboard players set @e[tag=ray_target] test.status.hp.lo 0
+execute as @e[tag=ray_target] run function test:status/hp/sync
+data modify storage test: magic.player.endpoint_aoe set value 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1000
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #aoe_heal test.temporary 0
+scoreboard players set #aoe_revive test.temporary 0
+data modify storage test: magic_buff set value {buff:[],debuff:[]}
+data remove storage test: magic_blast
+scoreboard players set #beam_apply test.temporary 1
+execute positioned 0 50.5 0 rotated 0 0 run function test:magic/beam/ray
+scoreboard players operation #pv44 test.temporary = @e[tag=ray_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=ray_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #single_a test.temporary
+scoreboard players operation #pv44 test.temporary = @e[tag=ray_b,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=ray_b,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #single_b test.temporary
+scoreboard players operation #pv44 test.temporary = @e[tag=ray_end,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=ray_end,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..99999
+? if score @e[tag=ray_mid,limit=1] test.status.hp.hi matches 10 if score @e[tag=ray_mid,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=ray_back,limit=1] test.status.hp.hi matches 10 if score @e[tag=ray_back,limit=1] test.status.hp.lo matches 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1000
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #aoe_heal test.temporary 0
+scoreboard players set #aoe_revive test.temporary 0
+data modify storage test: magic_buff set value {buff:[],debuff:[]}
+data remove storage test: magic_blast
+scoreboard players set #beam_apply test.temporary 1
+execute positioned 0 50.5 0 rotated 0 0 run function test:magic/beam/ray
+scoreboard players operation #pv44 test.temporary = @e[tag=ray_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=ray_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary < #single_a test.temporary

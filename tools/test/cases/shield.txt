@@ -1,0 +1,89 @@
+# シールド: 足し算で最大HPの100%まで、HPより先に減る、血の契約の支払いは受けない、時間・バフ解除で消える、HUD の枠
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER H
+WAIT 1
+execute as @a[tag=H,limit=1] run function test:init/player
+teleport @a[tag=H,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=H,limit=1] test.status.hp_max.hi 0
+scoreboard players set @a[tag=H,limit=1] test.status.hp_max.lo 5000
+scoreboard players set @a[tag=H,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=H,limit=1] test.status.hp.lo 5000
+# add 30 for 10 s
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 3000
+scoreboard players set #shield_sec test.temporary 10
+execute as @a[tag=H,limit=1] run function test:shield/add
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 3000
+? if score @a[tag=H,limit=1] test.shield.time matches 10
+# add 30 more for 5 s: capped at max HP (50), time follows the new one
+scoreboard players set #b test.big.lo 3000
+scoreboard players set #shield_sec test.temporary 5
+execute as @a[tag=H,limit=1] run function test:shield/add
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 5000
+? if score @a[tag=H,limit=1] test.shield.time matches 5
+# HUD: closed frame
+execute as @a[tag=H,limit=1] run function #oh_my_dat:please
+execute as @a[tag=H,limit=1] run function test:ui/hud/
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[{color:"#E32329"}]
+data modify storage test: probe set from storage test: asset.hud_glyph.frame[80]
+execute store success score #r test.temporary run data modify storage test: probe set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[{color:"#E32329"}].text
+? if score #r test.temporary matches 0
+# a hit of 20 only takes the shield
+scoreboard players set #b test.big.hi 0
+scoreboard players set #b test.big.lo 2000
+execute as @a[tag=H,limit=1] run function test:status/hp/lose
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 3000
+? if score @a[tag=H,limit=1] test.status.hp.lo matches 5000
+# HUD: partial frame (60%)
+execute as @a[tag=H,limit=1] run function test:ui/hud/
+data modify storage test: probe set from storage test: asset.hud_glyph.frame[47]
+execute store success score #r test.temporary run data modify storage test: probe set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[{color:"#E32329"}].text
+? if score #r test.temporary matches 0
+# a hit of 40: shield gone, 10 to HP
+scoreboard players set #b test.big.lo 4000
+execute as @a[tag=H,limit=1] run function test:status/hp/lose
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 0
+? if score @a[tag=H,limit=1] test.status.hp.lo matches 4000
+? if score @a[tag=H,limit=1] test.shield.time matches 0
+execute as @a[tag=H,limit=1] run function test:ui/hud/
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.hud.part.hp[{color:"#E32329"}]
+# blood payment skips the shield
+scoreboard players set #b test.big.lo 2000
+scoreboard players set #shield_sec test.temporary 10
+execute as @a[tag=H,limit=1] run function test:shield/add
+scoreboard players set @a[tag=H,limit=1] test.job.blood_rate 100
+scoreboard players set #big_x test.temporary 500
+execute as @a[tag=H,limit=1] run function test:status/mp/spend
+? if score @a[tag=H,limit=1] test.status.hp.lo matches 3500
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 2000
+scoreboard players set @a[tag=H,limit=1] test.job.blood_rate 0
+# buff damage (poison) hits the shield first
+execute as @a[tag=H,limit=1] run function test:buff/apply {id:"poison",stacks:1}
+scoreboard players set #buff_step test.buff.work 5
+execute as @a[tag=H,limit=1] run function test:buff/step
+? if score @a[tag=H,limit=1] test.status.hp.lo matches 3500
+? if score @a[tag=H,limit=1] test.status.shield.lo matches ..1999
+# time: 10 s, one step of 10 ends it
+scoreboard players set #buff_step test.buff.work 9
+execute as @a[tag=H,limit=1] run function test:shield/step
+? if score @a[tag=H,limit=1] test.shield.time matches 1
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 1..
+scoreboard players set #buff_step test.buff.work 1
+execute as @a[tag=H,limit=1] run function test:shield/step
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 0
+# buff/clear removes it
+scoreboard players set #b test.big.lo 1000
+scoreboard players set #shield_sec test.temporary 10
+execute as @a[tag=H,limit=1] run function test:shield/add
+execute as @a[tag=H,limit=1] run function test:buff/clear {reason:"battle_end"}
+? if score @a[tag=H,limit=1] test.status.shield.lo matches 0
+? if score @a[tag=H,limit=1] test.shield.time matches 0
+# enemies get none
+execute positioned 4 100 0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+scoreboard players set #b test.big.lo 1000
+execute as @e[tag=enemy,limit=1] run function test:shield/add
+? unless score @e[tag=enemy,limit=1] test.status.shield.lo matches 1..
+kill @e[tag=enemy]

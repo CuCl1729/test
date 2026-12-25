@@ -1,0 +1,361 @@
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"atk_up",count:2,src:"fa",caster:1,seq:1,duration:20,max_stacks:3,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+? if data storage test: buff_ledger{status:"ok"}
+? if data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:1,src:"fa",caster:1,remaining:20,elapsed:0}]
+? if data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:2,src:"fa"}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"atk_up",event:"apply",reason:"grant",n:1,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:1}]
+? if data storage test: buff_ledger.probe.units[{seq:2}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.arg set value {id:"atk_up",count:1,src:"fb",caster:2,seq:3,duration:30,max_stacks:3,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"atk_up"}].units
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.arg set value {id:"atk_up",count:2,src:"-",caster:3,seq:4,duration:40,max_stacks:3,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 2
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"atk_up",event:"expire",reason:"cap",n:1,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:1,src:"fa"}]
+? if data storage test: buff_ledger.probe.units[{seq:2,src:"fa"}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[1]
+? if data storage test: buff_ledger.probe{id:"atk_up",event:"apply",reason:"grant",n:1,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:4,src:"-"}]
+? if data storage test: buff_ledger.probe.units[{seq:5,src:"-"}]
+? unless data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:1}]
+? unless data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:2}]
+? if data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:3,src:"fb",remaining:30}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"atk_up"}].units
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.arg set value {id:"atk_up",src:"fb"}
+function test:buff/ledger/remove_source with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"atk_up",event:"expire",reason:"remove",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:3,src:"fb"}]
+? unless data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{src:"fb"}]
+? if data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:4,src:"-",remaining:40,elapsed:0}]
+? if data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:5,src:"-",remaining:40}]
+data modify storage test: buff_ledger.arg set value {id:"atk_up",count:0,src:"-",caster:3,seq:6,duration:40,max_stacks:3,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 6
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"atk_up"}].units
+? if score #lg_t test.buff.work matches 2
+data modify storage test: buff_ledger.arg set value {step:40}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+? unless data storage test: buff_ledger.ledger[{id:"atk_up"}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"atk_up",event:"expire",reason:"expire",n:1,count:2}
+? unless data storage test: buff_ledger.probe.units[{seq:1}]
+? unless data storage test: buff_ledger.probe.units[{seq:3}]
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"poison",count:1,src:"a",caster:1,seq:1,duration:10,max_stacks:5,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {id:"poison",count:1,src:"b",caster:2,seq:2,duration:30,max_stacks:5,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+? if data storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:2,src:"b",remaining:20,elapsed:10}]
+? unless data storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:1}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"expire",reason:"expire",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,src:"a"}]
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"guard",count:1,src:"a",caster:1,seq:1,duration:30,max_stacks:5,policy:"refresh_all",eff:{atk_add:500},interval:5,timers:[7]}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 2
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"guard",event:"timer",reason:"tick",n:7,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:7}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[1]
+? if data storage test: buff_ledger.probe{id:"guard",event:"interval",reason:"tick",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:10,elapsed:10}]
+? if data storage test: buff_ledger.ledger[{id:"guard"}].units[{seq:1,remaining:20,elapsed:10,next_interval:15}]
+data modify storage test: buff_ledger.arg set value {id:"guard",count:1,src:"b",caster:2,seq:2,duration:30,max_stacks:5,policy:"refresh_all",eff:{atk_add:700}}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+? if data storage test: buff_ledger.ledger[{id:"guard"}].units[{seq:1,src:"a",caster:1,remaining:30,elapsed:10,next_interval:15,interval:5}]
+? if data storage test: buff_ledger.ledger[{id:"guard"}].units[{seq:1,eff:{atk_add:500}}]
+? if data storage test: buff_ledger.ledger[{id:"guard"}].units[{seq:2,src:"b",caster:2,remaining:30,elapsed:0,eff:{atk_add:700}}]
+? unless data storage test: buff_ledger.ledger[{id:"guard"}].units[{seq:2,interval:5}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"guard",event:"apply",reason:"grant",n:1,count:1}
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"speed_up",count:2,src:"fld",caster:1,seq:1,duration:20,max_stacks:3,policy:"independent",eff:{spd_m:10}}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"speed_up",event:"apply",reason:"maintain",n:1,count:2}
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+? if data storage test: buff_ledger.ledger[{id:"speed_up"}].units[{seq:1,remaining:10,elapsed:10}]
+data modify storage test: buff_ledger.arg set value {id:"speed_up",count:2,src:"fld",caster:4,seq:3,duration:20,max_stacks:3,policy:"independent",eff:{spd_m:20},initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"speed_up"}].units
+? if score #lg_t test.buff.work matches 2
+? if data storage test: buff_ledger.ledger[{id:"speed_up"}].units[{seq:1,src:"fld",caster:4,remaining:20,elapsed:10,eff:{spd_m:20}}]
+? if data storage test: buff_ledger.ledger[{id:"speed_up"}].units[{seq:2,remaining:20,elapsed:10}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.arg set value {id:"speed_up",count:1,src:"other",caster:5,seq:3,duration:20,max_stacks:3,policy:"independent"}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+? if data storage test: buff_ledger.ledger[{id:"speed_up"}].units[{seq:3,src:"other",caster:5}]
+? if data storage test: buff_ledger.ledger[{id:"speed_up"}].units[{seq:1,src:"fld"}]
+? if data storage test: buff_ledger.ledger[{id:"speed_up"}].units[{seq:2,src:"fld"}]
+data modify storage test: buff_ledger.arg set value {id:"speed_up",count:2,src:"full",caster:6,seq:4,duration:20,max_stacks:3,policy:"independent"}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"speed_up"}].units
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"poison",count:1,src:"-",caster:1,seq:1,duration:100,max_stacks:1,policy:"independent",interval:3}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"interval",reason:"tick",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:10}]
+? if data storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:1,next_interval:12,elapsed:10}]
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"interval",reason:"tick",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:20}]
+? if data storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:1,next_interval:21,elapsed:20}]
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"poison",count:1,src:"-",caster:1,seq:1,duration:100,max_stacks:2,policy:"independent",timers:[3,7]}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 2
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:3,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:3}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[1]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:7,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:7}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:1}].timers
+? if score #lg_t test.buff.work matches 0
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+data modify storage test: buff_ledger.ledger set value [{id:"poison",units:[{seq:1,src:"a",caster:1,remaining:20,elapsed:0,interval:1,next_interval:1,eff:{value:100}},{seq:2,src:"b",caster:2,remaining:20,elapsed:5,interval:1,next_interval:6,eff:{value:200}}]}]
+data modify storage test: buff_ledger.arg set value {step:1}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"interval",reason:"tick",n:1,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:1,elapsed:1,eff:{value:100}}]
+? if data storage test: buff_ledger.probe.units[{seq:2,at:6,elapsed:6,eff:{value:200}}]
+? if data storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:1,next_interval:2}]
+? if data storage test: buff_ledger.ledger[{id:"poison"}].units[{seq:2,next_interval:7}]
+data modify storage test: buff_ledger.ledger set value [{id:"poison",units:[{seq:1,src:"a",caster:1,remaining:20,elapsed:0,timers:[1,2]},{seq:2,src:"b",caster:2,remaining:20,elapsed:5,timers:[6]}]}]
+data modify storage test: buff_ledger.arg set value {step:2}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 2
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:1,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:1}]
+? if data storage test: buff_ledger.probe.units[{seq:2,at:6}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[1]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:2,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:2}]
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:5,src:"-",caster:1,remaining:20,elapsed:0}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:2,src:"-",caster:1,seq:2147483647,duration:20,max_stacks:1,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+? if data storage test: buff_ledger{status:"seq_exhausted"}
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"probe"}].units
+? if score #lg_t test.buff.work matches 1
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:5,remaining:20}]
+? unless data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:-2147483648}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 2147483647
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"probe",count:1,src:"-",caster:1,seq:2147483646,duration:20,max_stacks:2,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+? if data storage test: buff_ledger{status:"ok"}
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:2147483646}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 2147483647
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:5,src:"f",caster:1,remaining:20,elapsed:0}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:2,src:"f",caster:1,seq:2147483647,duration:50,max_stacks:3,policy:"independent",initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+? if data storage test: buff_ledger{status:"seq_exhausted"}
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:5,remaining:20,elapsed:0}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"probe"}].units
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"field-a",caster:1,remaining:10,elapsed:5,eff:{value:100}}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:2,src:"field-a",caster:1,seq:3,duration:20,max_stacks:3,policy:"independent",eff:{value:150},initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+? unless data storage test: buff_ledger.events[{event:"apply"}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:1,remaining:20,elapsed:5,eff:{value:150}}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:3,src:"field-a",remaining:20,elapsed:0}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.next_seq
+? if score #lg_t test.buff.work matches 4
+data modify storage test: buff_ledger.ledger set value [{id:"probe",units:[{seq:1,src:"field-a",caster:1,remaining:10,elapsed:5,eff:{value:100}},{seq:2,src:"field-a",caster:1,remaining:12,elapsed:3,eff:{value:120}},{seq:3,src:"field-b",caster:2,remaining:18,elapsed:2,eff:{value:200}}]}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:1,src:"field-a",caster:1,seq:4,duration:20,max_stacks:3,policy:"independent",eff:{value:150},initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"probe",event:"expire",reason:"remove",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,eff:{value:100}}]
+? unless data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:1}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:2,remaining:20,elapsed:3,eff:{value:150}}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:3,remaining:18,elapsed:2,eff:{value:200}}]
+data modify storage test: buff_ledger.arg set value {id:"probe",count:0,src:"field-a",caster:1,seq:5,duration:20,max_stacks:3,policy:"independent",initial:0b}
+function test:buff/ledger/maintain with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"probe",event:"expire",reason:"remove",n:1,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:2}]
+? unless data storage test: buff_ledger.ledger[{id:"probe"}].units[{src:"field-a"}]
+? if data storage test: buff_ledger.ledger[{id:"probe"}].units[{seq:3,remaining:18,elapsed:2,eff:{value:200}}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger[{id:"probe"}].units
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"poison",count:1,src:"-",caster:1,seq:1,duration:20,max_stacks:5,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {id:"poison",count:1,src:"fld",caster:2,seq:2,duration:20,max_stacks:5,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {id:"atk_up",count:1,src:"fa",caster:2,seq:3,duration:20,max_stacks:5,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {id:"poison"}
+function test:buff/ledger/remove with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"expire",reason:"remove",n:1,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:1,src:"-"}]
+? if data storage test: buff_ledger.probe.units[{seq:2,src:"fld"}]
+? unless data storage test: buff_ledger.ledger[{id:"poison"}]
+? if data storage test: buff_ledger.ledger[{id:"atk_up"}].units[{seq:3}]
+function test:buff/ledger/clear
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"atk_up",event:"expire",reason:"remove",n:1,count:1}
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.ledger
+? if score #lg_t test.buff.work matches 0
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"guard",count:1,src:"-",caster:1,seq:1,duration:50,max_stacks:3,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.target_a set from storage test: buff_ledger.ledger
+data modify storage test: buff_ledger.ledger set value []
+data modify storage test: buff_ledger.arg set value {id:"guard",count:2,src:"-",caster:9,seq:1,duration:50,max_stacks:3,policy:"independent"}
+function test:buff/ledger/grant with storage test: buff_ledger.arg
+data modify storage test: buff_ledger.arg set value {step:50}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+? unless data storage test: buff_ledger.ledger[{id:"guard"}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"guard",event:"expire",reason:"expire",n:1,count:2}
+? if data storage test: buff_ledger.target_a[{id:"guard"}].units[{seq:1,caster:1,remaining:50,elapsed:0}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.target_a[{id:"guard"}].units
+? if score #lg_t test.buff.work matches 1
+data modify storage test: buff_ledger.ledger set from storage test: buff_ledger.target_a
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+? if data storage test: buff_ledger.ledger[{id:"guard"}].units[{seq:1,caster:1,remaining:40,elapsed:10}]
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 0
+data modify storage test: buff_ledger.ledger set value [{id:"poison",units:[{seq:1,src:"a",caster:1,remaining:20,elapsed:0,timers:[3,7]},{seq:2,src:"b",caster:2,remaining:20,elapsed:2,timers:[5,7]}]}]
+data modify storage test: buff_ledger.arg set value {step:10}
+function test:buff/ledger/advance with storage test: buff_ledger.arg
+scoreboard players set #lg_t test.buff.work -1
+execute store result score #lg_t test.buff.work run data get storage test: buff_ledger.events
+? if score #lg_t test.buff.work matches 3
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[0]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:3,count:2}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:3}]
+? if data storage test: buff_ledger.probe.units[{seq:2,at:5}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[1]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:5,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:2,at:7}]
+data modify storage test: buff_ledger.probe set from storage test: buff_ledger.events[2]
+? if data storage test: buff_ledger.probe{id:"poison",event:"timer",reason:"tick",n:7,count:1}
+? if data storage test: buff_ledger.probe.units[{seq:1,at:7}]

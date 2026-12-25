@@ -1,0 +1,275 @@
+execute in test:action run forceload add -16 -16 32 16
+WAIT 5
+PLAYER pd_a
+execute as @a[tag=pd_a,limit=1] run function test:init/player
+PLAYER pd_b
+execute as @a[tag=pd_b,limit=1] run function test:init/player
+CHUNK test:action 0 0
+WAIT 5
+execute in test:action run fill -2 99 -2 24 99 2 minecraft:stone
+execute in test:action run summon armor_stand 20.5 100.0 0.5 {Tags:["safe_area"],NoGravity:1b,Marker:1b,Invisible:1b}
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp_max.hi 10
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.hi 10
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=pd_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=pd_b,limit=1] test.status.hp_max.hi 10
+scoreboard players set @a[tag=pd_b,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[tag=pd_b,limit=1] test.status.hp.hi 10
+scoreboard players set @a[tag=pd_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=pd_b,limit=1] run function test:status/hp/sync
+execute in test:action run teleport @a[tag=pd_a,limit=1] 0.5 100.0 0.5
+execute in test:action run teleport @a[tag=pd_b,limit=1] 10.5 100.0 0.5
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=pd_a,limit=1] run function test:status/hp/sync
+execute as @a[tag=pd_a,limit=1] at @s run function test:damage/kill
+? if entity @a[tag=pd_a,tag=downed]
+function test:tick
+function test:tick
+function test:tick
+? if entity @a[tag=pd_a,tag=downed]
+? if score @a[tag=pd_a,limit=1] test.status.downed_timer matches 0
+WAIT 1
+execute in test:action run teleport @a[tag=pd_b,limit=1] 1.5 100.0 0.5
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+? if score @a[tag=pd_a,limit=1] test.status.downed_timer matches 50
+execute in test:action run teleport @a[tag=pd_b,limit=1] 10.5 100.0 0.5
+function test:tick
+? if score @a[tag=pd_a,limit=1] test.status.downed_timer matches 0
+WAIT 1
+execute in test:action run teleport @a[tag=pd_b,limit=1] 1.5 100.0 0.5
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+WAIT 1
+function test:tick
+function test:tick
+function test:tick
+function test:tick
+? if entity @a[tag=pd_a,tag=downed]
+function test:tick
+? unless entity @a[tag=pd_a,tag=downed]
+scoreboard players operation #pd_e test.temporary = @a[tag=pd_a,limit=1] test.status.hp_max.hi
+scoreboard players operation #pd_e test.temporary *= #10000 test.constant
+scoreboard players operation #pd_e test.temporary += @a[tag=pd_a,limit=1] test.status.hp_max.lo
+scoreboard players set #pd_30 test.temporary 30
+scoreboard players operation #pd_e test.temporary *= #pd_30 test.temporary
+scoreboard players operation #pd_e test.temporary /= #100 test.constant
+scoreboard players operation #pv44 test.temporary = @a[tag=pd_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=pd_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #pd_e test.temporary
+WAIT 1
+execute in test:action run teleport @a[tag=pd_b,limit=1] 10.5 100.0 0.5
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=pd_a,limit=1] run function test:status/hp/sync
+execute as @a[tag=pd_a,limit=1] at @s run function test:damage/kill
+scoreboard players set @a[tag=pd_a,limit=1] test.give_up 1
+function test:tick
+? unless entity @a[tag=pd_a,tag=downed]
+scoreboard players operation #pd_e test.temporary = @a[tag=pd_a,limit=1] test.status.hp_max.hi
+scoreboard players operation #pd_e test.temporary *= #10000 test.constant
+scoreboard players operation #pd_e test.temporary += @a[tag=pd_a,limit=1] test.status.hp_max.lo
+scoreboard players operation #pv44 test.temporary = @a[tag=pd_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=pd_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #pd_e test.temporary
+? in test:action positioned 20.5 100.0 0.5 if entity @a[tag=pd_a,distance=..1]
+WAIT 1
+execute in test:action run teleport @a[tag=pd_a,limit=1] 0.5 100.0 0.5
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=pd_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=pd_a,limit=1] run function test:status/hp/sync
+execute as @a[tag=pd_a,limit=1] at @s run function test:damage/kill
+scoreboard players set @a[tag=pd_b,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=pd_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=pd_b,limit=1] run function test:status/hp/sync
+execute as @a[tag=pd_b,limit=1] at @s run function test:damage/kill
+function test:tick
+? unless entity @a[tag=downed]
+scoreboard players operation #pd_e test.temporary = @a[tag=pd_a,limit=1] test.status.hp_max.hi
+scoreboard players operation #pd_e test.temporary *= #10000 test.constant
+scoreboard players operation #pd_e test.temporary += @a[tag=pd_a,limit=1] test.status.hp_max.lo
+scoreboard players operation #pv44 test.temporary = @a[tag=pd_a,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=pd_a,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #pd_e test.temporary
+scoreboard players operation #pd_e test.temporary = @a[tag=pd_b,limit=1] test.status.hp_max.hi
+scoreboard players operation #pd_e test.temporary *= #10000 test.constant
+scoreboard players operation #pd_e test.temporary += @a[tag=pd_b,limit=1] test.status.hp_max.lo
+scoreboard players operation #pv44 test.temporary = @a[tag=pd_b,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=pd_b,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary = #pd_e test.temporary
+? in test:action positioned 20.5 100.0 0.5 if entity @a[tag=pd_b,distance=..1]
+kill @e[tag=safe_area]

@@ -1,0 +1,58 @@
+# 職業の競合と、職業を手放す
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER P
+WAIT 1
+execute as @a[tag=P,limit=1] run function test:init/player
+execute as @a[tag=P,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage.level set value 5
+? if data storage test: asset.job.jobs[{id:"archmage",conflicts:["blood_mage"]}]
+? if data storage test: asset.job.jobs[{id:"blood_mage",conflicts:["archmage"]}]
+execute as @a[tag=P,limit=1] run function test:job/ui/unlock {id:"archmage"}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.archmage
+# the other one is refused with the reason
+execute as @a[tag=P,limit=1] run function test:job/ui/unlock {id:"blood_mage"}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.blood_mage
+? if data storage test: ui_work.dlg.body{contents:{text:"競合する職業がある"}}
+# the list shows it gray, with 競合: 大魔導士 in red in the hover
+? if data storage test: ui_work.dlg.actions[{label:{text:"血魔術師(未解放)",color:"gray"}}]
+data remove storage test: tcase.t
+data modify storage test: tcase.t set from storage test: ui_work.dlg.actions[{label:{text:"血魔術師(未解放)"}}].tooltip
+? if data storage test: tcase.t.extra[{text:"競合: ",color:"red",extra:[{text:"大魔導士"}]}]
+# the tree has the abandon button, and its confirmation
+execute as @a[tag=P,limit=1] run function test:job/ui/tree {job:"mage"}
+? if data storage test: ui_work.dlg.actions[{label:{text:"職業を手放す"}}]
+execute as @a[tag=P,limit=1] run function test:job/ui/abandon_ask {job:"archmage"}
+? if data storage test: ui_work.dlg{title:"職業を手放す"}
+? if data storage test: ui_work.dlg.actions[0].label{text:"手放す"}
+# a prerequisite of an unlocked job can't go
+execute as @a[tag=P,limit=1] run function test:job/ui/abandon_do {job:"mage"}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.mage
+? if data storage test: ui_work.dlg.body[0].contents.extra[{text:"大魔導士"}]
+# not in battle
+scoreboard players set @a[tag=P,limit=1] test.battle.id 3
+execute as @a[tag=P,limit=1] store success score #t test.temporary run function test:job/abandon/run {job:"archmage"}
+? if score #t test.temporary matches 0
+? if score #abandon_why test.temporary matches 1
+scoreboard players set @a[tag=P,limit=1] test.battle.id 0
+# abandon archmage: back to locked, everything gone
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.archmage.level set value 4
+execute as @a[tag=P,limit=1] run function test:job/ui/abandon_do {job:"archmage"}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.archmage
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.archmage
+? if data storage test: ui_work.dlg{title:"ジョブ"}
+? if data storage test: ui_work.dlg.body{contents:{text:"手放した"}}
+# now the other one can be unlocked, and re-unlocking starts from level 1
+execute as @a[tag=P,limit=1] run function test:job/ui/unlock {id:"blood_mage"}
+execute as @a[tag=P,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.blood_mage
+execute as @a[tag=P,limit=1] run function test:job/requires_check {id:"archmage"}
+? if score #job_conflict test.job.work matches 1

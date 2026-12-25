@@ -1,0 +1,74 @@
+data modify storage test: beam_root_config_save set from storage test: asset.config
+? if data storage test: asset.config{magic_root_max_alive:3,magic_root_limit:256}
+? if data storage test: asset.magic.types[{id:"periodic"}].params{interval:2,count:5}
+? unless data storage test: asset.magic.types[{id:"periodic"}].params.max_alive
+data modify storage test: asset.config.magic_root_limit set value 3
+data modify storage test: asset.config.magic_root_max_alive set value 2
+data modify storage test: magic.player set value {"cast":100,"type_flags":{"continuous":1b,"projectile":1b},"chain":[{"link":"on_land","link_params":{},"stage":{"type_flags":{"aoe":1b}}}],"root":{"id":999,"child":1,"counted":1b}}
+function test:magic/root/open
+? if data storage test: magic_roots[{id:100,remaining:3,refs:0,alive:0,max_alive:2}]
+? if data storage test: magic.player.root{id:100,child:0,counted:0b}
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: magic.player.chain[0]
+? if data storage test: assert_path_probe{link:"on_land"}
+data modify storage test: asset.config.magic_root_max_alive set value 9
+? if data storage test: magic_roots[{id:100,max_alive:2}]
+function test:magic/root/prune {id:100}
+data modify storage test: magic.player set value {"cast":101,"type_flags":{"projectile":1b},"chain":[{"link":"on_land","stage":{"type_flags":{"continuous":1b,"projectile":1b}}},{"link":"on_land","stage":{"type_flags":{"aoe":1b}}}],"root":{"id":999,"child":1,"counted":1b}}
+function test:magic/root/open
+? if data storage test: magic_roots[{id:101,max_alive:9}]
+function test:magic/root/prune {id:101}
+data modify storage test: asset.config.magic_root_max_alive set value 2
+data modify storage test: magic.player set value {"cast":102,"type_flags":{"self":1b},"chain":[{"link":"periodic","link_params":{"interval":2,"count":5,"max_alive":99},"stage":{"type_flags":{"projectile":1b}}}],"root":{"id":999,"child":1,"counted":1b}}
+function test:magic/root/open
+? if data storage test: magic_roots[{id:102,max_alive:2}]
+function test:magic/root/prune {id:102}
+data modify storage test: magic.player set value {"cast":103,"type_flags":{"projectile":1b},"chain":[{"link":"on_land","stage":{"type_flags":{"aoe":1b}}}],"root":{"id":999,"child":1,"counted":1b}}
+function test:magic/root/open
+? unless data storage test: magic.player.root
+? unless data storage test: magic_roots[{id:103}]
+function test:magic/root/begin {id:201,max_alive:3}
+function test:magic/root/hold {id:201}
+? if data storage test: magic_roots[{id:201,remaining:3,refs:1,alive:0,held:1b}]
+function test:magic/root/hold {id:201}
+? if data storage test: magic_roots[{id:201,remaining:3,refs:1,alive:0,held:1b}]
+function test:magic/root/prune {id:201}
+? if data storage test: magic_roots[{id:201,remaining:3,refs:1,alive:0,held:1b}]
+summon armor_stand 0 50 0 {Tags:["hold_child_201"],Marker:1b,NoGravity:1b}
+execute as @e[tag=hold_child_201] run function test:magic/root/retain {id:201,child:1,source:0}
+? if data storage test: magic_roots[{id:201,remaining:3,refs:2,alive:1,held:1b}]
+function test:magic/root/unhold {id:201}
+? if data storage test: magic_roots[{id:201,remaining:3,refs:1,alive:1}]
+? unless data storage test: magic_roots[{id:201,held:1b}]
+function test:magic/root/unhold {id:201}
+? if data storage test: magic_roots[{id:201,remaining:3,refs:1,alive:1}]
+execute as @e[tag=hold_child_201] run function test:magic/root/release
+? unless data storage test: magic_roots[{id:201}]
+function test:magic/root/begin {id:202,max_alive:3}
+function test:magic/root/hold {id:202}
+summon armor_stand 0 50 0 {Tags:["hold_child_202"],Marker:1b,NoGravity:1b}
+execute as @e[tag=hold_child_202] run function test:magic/root/retain {id:202,child:1,source:0}
+execute as @e[tag=hold_child_202] run function test:magic/root/release
+? if data storage test: magic_roots[{id:202,remaining:3,refs:1,alive:0,held:1b}]
+function test:magic/root/prune {id:202}
+? if data storage test: magic_roots[{id:202,remaining:3,refs:1,alive:0,held:1b}]
+function test:magic/root/unhold {id:202}
+? unless data storage test: magic_roots[{id:202}]
+function test:magic/root/begin {id:203,max_alive:3}
+summon armor_stand 0 50 0 {Tags:["hold_child_203"],Marker:1b,NoGravity:1b}
+execute as @e[tag=hold_child_203] run function test:magic/root/retain {id:203,child:1,source:0}
+function test:magic/root/unhold {id:203}
+? if data storage test: magic_roots[{id:203,remaining:3,refs:1,alive:1}]
+execute as @e[tag=hold_child_203] run function test:magic/root/release
+? unless data storage test: magic_roots[{id:203}]
+function test:magic/root/begin {id:204,max_alive:3}
+function test:magic/root/hold {id:204}
+function test:magic/root/begin {id:205,max_alive:3}
+function test:magic/root/hold {id:205}
+function test:magic/root/unhold {id:204}
+? unless data storage test: magic_roots[{id:204}]
+function test:magic/root/unhold {id:999}
+? if data storage test: magic_roots[{id:205,remaining:3,refs:1,alive:0,held:1b}]
+function test:magic/root/unhold {id:205}
+? unless data storage test: magic_roots[0]
+data modify storage test: asset.config set from storage test: beam_root_config_save

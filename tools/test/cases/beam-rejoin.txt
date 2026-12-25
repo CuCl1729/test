@@ -1,0 +1,23 @@
+WAIT 5
+PLAYER dimension_beam
+execute as @a[tag=dimension_beam] run function test:init/player
+gamemode spectator @a[tag=dimension_beam]
+teleport @a[tag=dimension_beam] 0 50 0 0 0
+scoreboard players set @a[tag=dimension_beam] test.status.hp.hi 1
+scoreboard players set @a[tag=dimension_beam] test.status.hp.lo 0
+execute as @a[tag=dimension_beam] run function test:status/hp/sync
+scoreboard players set @a[tag=dimension_beam] test.status.mp.hi 0
+scoreboard players set @a[tag=dimension_beam] test.status.mp.lo 1000
+scoreboard players set @a[tag=dimension_beam] test.multi_shot 1
+data modify storage test: magic.player set value {magic_type:"projectile",type_flags:{projectile:1b,continuous:1b,fire:1b},types:["projectile","continuous"],effect:["fire"],data:{magic:{fire:{base:1000}}},continuous:{period:20,duration:10,mp_per_second:40},projectile:{range:8,speed:100},upkeep:40,cost:0}
+execute as @a[tag=dimension_beam] at @s run function test:magic/
+? if score @a[tag=dimension_beam,limit=1] test.magic.beam matches 1
+scoreboard players set @a[tag=dimension_beam] test.leave_game 1
+LOGOUT dimension_beam
+LOGIN dimension_beam
+gamemode spectator @a[tag=dimension_beam]
+teleport @a[tag=dimension_beam] 0 50 0
+scoreboard players set #clock test.time 5
+function test:tick
+? if score @a[tag=dimension_beam,limit=1] test.magic.beam matches 0
+? if score @a[tag=dimension_beam,limit=1] test.status.mp.hi matches 0 if score @a[tag=dimension_beam,limit=1] test.status.mp.lo matches 1000

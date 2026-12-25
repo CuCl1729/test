@@ -1,0 +1,43 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER sheet_recipe
+execute as @a[tag=sheet_recipe,limit=1] run function test:init/player
+scoreboard players set @a[tag=sheet_recipe,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=sheet_recipe,limit=1] test.status.mp.lo 1000
+? if data storage test: asset.action.recipes.core_cone.build[0]
+data modify storage test: magic_recipe.build set from storage test: asset.action.recipes.core_cone.build
+data modify storage test: magic_recipe.settings set from storage test: asset.action.recipes.core_cone.settings
+data modify storage test: sheet_recipe_before set from storage test: asset.action.recipes.core_cone
+execute as @a[tag=sheet_recipe,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+execute store success score #recipe_changed test.temporary run data modify storage test: sheet_recipe_before set from storage test: asset.action.recipes.core_cone
+? if score #recipe_changed test.temporary matches 0
+? if score #cost test.temporary matches 20
+? if data storage test: magic.loot.status{aoe:{shape:"cone",half_angle:45,radius:5},type_flags:{aoe:1b}}
+? unless data storage test: magic.loot.status.data.action
+? unless data storage test: magic.loot.status.chain[0]
+? if data storage test: asset.action.recipes.test_turret.build[0]
+data modify storage test: magic_recipe.build set from storage test: asset.action.recipes.test_turret.build
+data modify storage test: magic_recipe.settings set from storage test: asset.action.recipes.test_turret.settings
+data modify storage test: sheet_recipe_before set from storage test: asset.action.recipes.test_turret
+execute as @a[tag=sheet_recipe,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+execute store success score #recipe_changed test.temporary run data modify storage test: sheet_recipe_before set from storage test: asset.action.recipes.test_turret
+? if score #recipe_changed test.temporary matches 0
+? if score #cost test.temporary matches 30
+? if data storage test: magic.loot.status.place{life:30}
+data modify storage test: sheet_child set from storage test: magic.loot.status.chain[0]
+? if data storage test: sheet_child{link:"periodic",link_params:{interval:0.5d,count:3},stage:{projectile:{range:8,speed:100},data:{magic:{water:{base:1234}}}}}
+? if data storage test: asset.action.recipes.test_beam.build[0]
+data modify storage test: magic_recipe.build set from storage test: asset.action.recipes.test_beam.build
+data modify storage test: magic_recipe.settings set from storage test: asset.action.recipes.test_beam.settings
+data modify storage test: sheet_recipe_before set from storage test: asset.action.recipes.test_beam
+execute as @a[tag=sheet_recipe,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+execute store success score #recipe_changed test.temporary run data modify storage test: sheet_recipe_before set from storage test: asset.action.recipes.test_beam
+? if score #recipe_changed test.temporary matches 0
+? if score #cost test.temporary matches 0
+? if data storage test: magic.loot.status{continuous:{period:2,mp_per_second:37},upkeep:37}
+data modify storage test: sheet_child set from storage test: magic.loot.status.chain[0]
+? if data storage test: sheet_child{link:"periodic",link_params:{interval:0.2d,count:4},stage:{aoe:{radius:2}}}
+? if score @a[tag=sheet_recipe,limit=1] test.status.mp.hi matches 0 if score @a[tag=sheet_recipe,limit=1] test.status.mp.lo matches 1000

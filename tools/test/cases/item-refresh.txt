@@ -1,0 +1,232 @@
+# Item versions: new items are stamped, old ones are rebuilt or re-rendered in the same slot, count kept
+CHUNK minecraft:overworld 0 0
+CHUNK test:factory 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER P
+WAIT 1
+clear @a[tag=P]
+? if score #item_ver test.constant matches 2
+# builders stamp the current version (an int, the same type the loot tables give)
+function test:item/material/build {id:"bone"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2}
+function test:item/ore/build {id:"iron",rare:3,stage:0}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2}
+function test:item/coin/build {value:10}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2}
+function test:item/rune/build {id:"power_rune"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2}
+function test:item/machine/build {id:"port_in"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2,machine_item:"port_in"}
+function test:station/build_egg {id:"smithy"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2}
+function test:gather/egg/build {type:"herb"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2,egg:"gather:herb"}
+function test:item/scanner/build
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:2}
+# factory drops of machine parts carry the same int ver as built ones (so they stack)
+execute in test:factory run setblock 0 70 0 minecraft:dropper
+execute in test:factory run loot spawn 0 72 0 mine 0 70 0 debug_stick
+execute in test:factory positioned 0 72 0 run data get entity @n[type=item,distance=..3] Item
+? in test:factory positioned 0 72 0 if data entity @n[type=item,distance=..3] Item.components."minecraft:custom_data".test{ver:2,machine_item:"port_in"}
+execute in test:factory run kill @e[type=item]
+execute in test:factory run setblock 0 70 0 minecraft:iron_block
+execute in test:factory run loot spawn 0 72 0 mine 0 70 0 debug_stick
+? in test:factory positioned 0 72 0 if data entity @n[type=item,distance=..3] Item.components."minecraft:custom_data".test{ver:2,machine_item:"casing_iron"}
+execute in test:factory run kill @e[type=item]
+# weapons and armor remember their source; new magic keeps its build order
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=P,limit=1] run function test:asset/weapon/sword/apply {material:"wooden_sword"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components."minecraft:custom_data".test{ver:2,weapon_id:"wooden_sword"}
+clear @a[tag=P]
+# a weapon on a stackable base (stick) is built with max_stack_size 1
+execute as @a[tag=P,limit=1] run function test:asset/weapon/sword/apply {material:"wooden_wand"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b,id:"minecraft:stick"}].components{"minecraft:max_stack_size":1}
+clear @a[tag=P]
+execute as @a[tag=P,limit=1] run function test:asset/equip/apply {id:"power_ring"}
+data get entity @a[tag=P,limit=1] Inventory[{Slot:0b}]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components."minecraft:custom_data".equip{id:"power_ring",slot:"accessory"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components{"minecraft:max_stack_size":1}
+clear @a[tag=P]
+data modify storage test: magic_table.build set value ["projectile","fire"]
+function test:magic/table/calc
+execute as @a[tag=P,limit=1] run function test:item/magic/give
+data remove storage test: tcase.x
+data modify storage test: tcase.x set from entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components."minecraft:custom_data".test
+? if data storage test: tcase{x:{ver:2,magic:1b,build:["projectile","fire"]}}
+# (each item replace below is an inventory change: cache/update already refreshes those items, so the ender chest is what the explicit runs count)
+# --- old items: slot 0 magic (lore wiped, no ver) ---
+item replace block 0 -64 0 container.0 from entity @a[tag=P,limit=1] container.0
+data remove block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data".test.ver
+data modify block 0 -64 0 Items[{Slot:0b}].components."minecraft:lore" set value [{text:"old"}]
+data modify block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_name" set value {text:"MyMagic"}
+item replace entity @a[tag=P,limit=1] container.0 from block 0 -64 0 container.0
+# slot 3 material x5 with an old name
+function test:item/material/build {id:"bone"}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"old"}
+data modify storage test: loot.item.count set value 5
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.3 from block 0 -64 0 container.0
+# slot 4 rune (old name)
+function test:item/rune/build {id:"power_rune"}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"old"}
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.4 from block 0 -64 0 container.0
+# slot 5 staged ore x3
+function test:item/ore/build {id:"iron",rare:3,stage:0}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"old"}
+data modify storage test: loot.item.count set value 3
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.5 from block 0 -64 0 container.0
+# slot 6 coins x7
+function test:item/coin/build {value:10}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"old"}
+data modify storage test: loot.item.count set value 7
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.6 from block 0 -64 0 container.0
+# slot 7 vein egg (no tooltip_display, the old loot/give look)
+function test:mine/egg/build {id:"iron_vein"}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"old"}
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.7 from block 0 -64 0 container.0
+# slot 9 station egg, slot 10 pickaxe, slot 11 factory key
+function test:station/build_egg {id:"smithy"}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.9 from block 0 -64 0 container.0
+function test:item/pickaxe/build {id:"novice_pickaxe"}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:lore" set value []
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.10 from block 0 -64 0 container.0
+function test:item/factory_key/build
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.11 from block 0 -64 0 container.0
+# slot 12 accessory from before max_stack_size, renamed by the player
+data remove storage test: loot.item
+data modify storage test: loot.item set value {id:"minecraft:gold_nugget",count:1}
+data modify storage test: loot.item.components set from storage test: asset.equip.items.power_ring.components
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"MyRing"}
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.12 from block 0 -64 0 container.0
+# slot 13 a stack of 2 old wands with no lore (a stick wand used to stack)
+data remove storage test: loot.item
+data modify storage test: loot.item set value {id:"minecraft:stick",count:2}
+data modify storage test: loot.item.components set from storage test: asset.wooden_wand.components
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"MyWand"}
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.13 from block 0 -64 0 container.0
+# head: an old helmet
+data remove storage test: loot.item
+data modify storage test: loot.item set value {id:"minecraft:leather_helmet",count:1}
+data modify storage test: loot.item.components set from storage test: asset.equip.items.goblin_helmet.components
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] armor.head from block 0 -64 0 container.0
+# slot 20 an item the refresh must leave alone; slot 21 a current material renamed (current version: untouched)
+item replace entity @a[tag=P,limit=1] container.20 with minecraft:stick[custom_data={test:{status_check:1b}}]
+function test:item/material/build {id:"bone"}
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"keep"}
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.21 from block 0 -64 0 container.0
+# ender chest slot 2: a gather egg
+function test:gather/egg/build {type:"herb"}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.components."minecraft:custom_name" set value {text:"old"}
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] enderchest.2 from block 0 -64 0 container.0
+# --- inventory change: ender chest is not looked at ---
+execute as @a[tag=P,limit=1] run function test:item/refresh/run {ender:0}
+scoreboard players get #iv_n test.temporary
+? if data entity @a[tag=P,limit=1] EnderItems[{Slot:2b,components:{"minecraft:custom_name":"old"}}]
+# --- login / reload: the ender chest too ---
+execute as @a[tag=P,limit=1] run function test:item/refresh/run {ender:1}
+? if score #iv_n test.temporary matches 1
+data get entity @a[tag=P,limit=1] Inventory
+# magic: same slot, ver, name kept, lore rebuilt
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components."minecraft:custom_data".test{ver:2,magic:1b}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b,components:{"minecraft:custom_name":"MyMagic"}}]
+? unless data entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components."minecraft:lore"[{text:"old"}]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:0b}].components."minecraft:lore"[1]
+# rebuilt kinds: new name, count kept, ver
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:3b,count:5}].components."minecraft:custom_data".test{ver:2,material:{kind:"bone"}}
+? unless data entity @a[tag=P,limit=1] Inventory[{Slot:3b,components:{"minecraft:custom_name":"old"}}]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:4b}].components."minecraft:custom_data".test{ver:2,rune:"power_rune"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:4b}].components."minecraft:tooltip_display".hidden_components[]
+? unless data entity @a[tag=P,limit=1] Inventory[{Slot:4b,components:{"minecraft:custom_name":"old"}}]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:5b,count:3}].components."minecraft:custom_data".test{ver:2,ore:{kind:"iron",rare:3}}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:6b,count:7}].components."minecraft:custom_data".test{ver:2,coin:10}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:7b}].components."minecraft:custom_data".test{ver:2,egg:"vein:iron_vein"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:7b}].components."minecraft:tooltip_display".hidden_components[]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:7b}].components."minecraft:entity_data".data{egg:"iron_vein"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:9b}].components."minecraft:custom_data".test{ver:2,egg:"station:smithy"}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:10b}].components."minecraft:custom_data".test{ver:2,pickaxe:{id:"novice_pickaxe"}}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:10b}].components."minecraft:lore"[0]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:11b}].components."minecraft:custom_data".test{ver:2,factory_key:1b}
+# accessory: max_stack_size 1 (v1 migration), player's name kept, lore rendered
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:12b}].components{"minecraft:max_stack_size":1}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:12b}].components."minecraft:custom_data".test{ver:2}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:12b,components:{"minecraft:custom_name":"MyRing"}}]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:12b}].components."minecraft:lore"[0]
+# weapon: name kept, lore rendered
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:13b}].components."minecraft:custom_data".test{ver:2}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:13b,components:{"minecraft:custom_name":"MyWand"}}]
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:13b,count:2}].components{"minecraft:max_stack_size":1}
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:13b}].components."minecraft:lore"[0]
+# armor slot
+? if data entity @a[tag=P,limit=1] equipment.head.components."minecraft:custom_data".test{ver:2}
+? if data entity @a[tag=P,limit=1] equipment.head.components."minecraft:lore"[0]
+# left alone
+? unless data entity @a[tag=P,limit=1] Inventory[{Slot:20b}].components."minecraft:custom_data".test.ver
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:21b,components:{"minecraft:custom_name":"keep"}}]
+# ender chest
+? if data entity @a[tag=P,limit=1] EnderItems[{Slot:2b}].components."minecraft:custom_data".test{ver:2,egg:"gather:herb"}
+? unless data entity @a[tag=P,limit=1] EnderItems[{Slot:2b,components:{"minecraft:custom_name":"old"}}]
+# nothing left to do the next time
+execute as @a[tag=P,limit=1] run function test:item/refresh/run {ender:1}
+? if score #iv_n test.temporary matches 0
+# a shop sample that also names a material stays a sample, even when forced
+item replace entity @a[tag=P,limit=1] container.22 with minecraft:recovery_compass[custom_data={test:{shop_ui:{act:"buy"},material:{kind:"bone"}}}]
+# debug: force rebuilds even current items (the renamed current material gets its real name back)
+execute as @a[tag=P,limit=1] run function test:debug/item_refresh
+? unless data entity @a[tag=P,limit=1] Inventory[{Slot:21b,components:{"minecraft:custom_name":"keep"}}]
+? if score #iv_force test.temporary matches 0
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:22b}].components."minecraft:custom_data".test.shop_ui
+? unless data entity @a[tag=P,limit=1] Inventory[{Slot:22b}].components."minecraft:custom_data".test.ver
+# the cursor slot
+item replace entity @a[tag=P,limit=1] player.cursor with minecraft:recovery_compass[custom_data={test:{coin:1}}]
+execute as @a[tag=P,limit=1] run function test:item/refresh/run {ender:0}
+item replace block 0 -64 0 container.0 from entity @a[tag=P,limit=1] player.cursor
+? if data block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data".test{ver:2,coin:1}
+# the real trigger: an inventory change (cache/update) refreshes an old item by itself
+advancement revoke @a[tag=P] only test:cache/change_inventory
+function test:item/coin/build {value:100}
+data remove storage test: loot.item.components."minecraft:custom_data".test.ver
+data modify storage test: loot.item.count set value 4
+item replace block 0 -64 0 container.0 with minecraft:stone
+data modify block 0 -64 0 Items[{Slot:0b}] merge from storage test: loot.item
+item replace entity @a[tag=P,limit=1] container.30 from block 0 -64 0 container.0
+WAIT 1
+? if data entity @a[tag=P,limit=1] Inventory[{Slot:30b,count:4}].components."minecraft:custom_data".test{ver:2,coin:100}

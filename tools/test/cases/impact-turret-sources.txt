@@ -1,0 +1,42 @@
+? if data storage test: magic_roots[{alive:12,remaining:247}]
+tag @n[tag=magic_device] add source_a
+tag @n[tag=magic_device,tag=!source_a] add source_b
+execute store result score #scope_a test.temporary run data get entity @n[tag=source_a] data.magic_source
+execute store result score #scope_b test.temporary run data get entity @n[tag=source_b] data.magic_source
+? if score #scope_a test.temporary matches 1..
+? unless score #scope_a test.temporary = #scope_b test.temporary
+execute as @e[tag=projectile,tag=!first_projectile,tag=magic_root_member] store result score @s test.temporary run data get entity @s data.magic_root.source
+execute as @e[tag=projectile,tag=!first_projectile,tag=magic_root_member] if score @s test.temporary = #scope_a test.temporary run tag @s add from_a
+execute as @e[tag=projectile,tag=!first_projectile,tag=magic_root_member] if score @s test.temporary = #scope_b test.temporary run tag @s add from_b
+scoreboard players set #from_a test.temporary 0
+execute as @e[tag=from_a,tag=magic_root_member] run scoreboard players add #from_a test.temporary 1
+? if score #from_a test.temporary matches 3
+scoreboard players set #from_b test.temporary 0
+execute as @e[tag=from_b,tag=magic_root_member] run scoreboard players add #from_b test.temporary 1
+? if score #from_b test.temporary matches 3
+execute as @e[tag=source_a] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{alive:12,remaining:247}]
+? if score @e[tag=source_a,limit=1] test.periodic.count matches 2
+tag @n[tag=from_a] add release_a
+execute as @e[tag=release_a] run function test:magic/root/release
+execute as @e[tag=release_a] run function test:magic/root/release
+? if data storage test: magic_roots[{alive:11,remaining:247}]
+kill @e[tag=release_a]
+execute as @e[tag=source_b] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{alive:11,remaining:247}]
+execute as @e[tag=source_a] at @s run function test:magic/periodic/fire
+? if data storage test: magic_roots[{alive:12,remaining:246}]
+execute as @e[tag=projectile,tag=!first_projectile,tag=magic_root_member] store result score @s test.temporary run data get entity @s data.magic_root.source
+scoreboard players set #from_a test.temporary 0
+execute as @e[tag=projectile,tag=magic_root_member] if score @s test.temporary = #scope_a test.temporary run scoreboard players add #from_a test.temporary 1
+? if score #from_a test.temporary matches 3
+scoreboard players set #from_b test.temporary 0
+execute as @e[tag=projectile,tag=magic_root_member] if score @s test.temporary = #scope_b test.temporary run scoreboard players add #from_b test.temporary 1
+? if score #from_b test.temporary matches 3
+execute as @e[tag=projectile,tag=magic_root_member] run function test:magic/root/kill
+data modify storage test: magic_roots[0].remaining set value 0
+execute as @e[tag=source_a] at @s run function test:magic/periodic/fire
+? unless entity @e[tag=projectile,tag=magic_root_member]
+? if data storage test: magic_roots[{remaining:0}]
+execute as @e[tag=magic_device] run function test:magic/root/kill
+? unless data storage test: magic_roots[0]

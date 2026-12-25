@@ -1,0 +1,135 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER sm_a
+# 作るボタンを押した人(test:station/run_craft が付ける印)。ここでは作る関数を直接呼ぶので先に付けておく
+tag @a[tag=sm_a,limit=1] add station_user
+execute as @a[tag=sm_a,limit=1] run function test:init/player
+execute as @a[tag=sm_a,limit=1] run function #oh_my_dat:please
+gamemode creative @a[tag=sm_a,limit=1]
+teleport @a[tag=sm_a,limit=1] 2.5 51.0 1.5 0 0
+xp set @a[tag=sm_a,limit=1] 0 points
+xp set @a[tag=sm_a,limit=1] 30 levels
+setblock 2 50 0 minecraft:barrel
+setblock 0 -64 0 minecraft:shulker_box
+# 改造: 属性(鉄の剣の物理 → 鉱滓で火。項目は引き継ぐ)。古い武器(rare なし)は名前の色から rare を読む
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data remove storage test: loot.item.components."minecraft:custom_data".rare
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"slag"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".damage.fire{atk:200,base:200}
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".damage.physics
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data"{rare:3}
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+data remove block 2 50 0 Items[{Slot:10b}]
+# 改造: サブステの伸び方(合計2回を全部2つ目へ)。値 = 表の値 ×(1 + grow)
+data modify block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".substatus set value [{type:"atk_m",value:9.0d,grow:2},{type:"atk_add",value:30.0d,grow:0}]
+function test:item/material/build {id:"steel"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: debug.rng.substatus_regrow set value {mode:"value",value:1}
+execute positioned 2 50 0 run function test:smith/modify
+data remove storage test: debug.rng.substatus_regrow
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".substatus[{type:"atk_m",grow:0,value:3.0d}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".substatus[{type:"atk_add",grow:2,value:90.0d}]
+? unless data block 2 50 0 Items[{Slot:10b}]
+# 改造: 特殊素材(命中時)。2回目でレベル2、確率 30 → 40
+function test:item/material/build {id:"poison_fang"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"poison_fang",lv:1}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit[{id:"poison",chance:30}]
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"poison_fang",lv:2}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit[{id:"poison",chance:40}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit[1]
+# 改造: 特殊素材(右クリックの技)。1つ目は weapon_action と weapon[] にも写る。2回目で倍率 +10
+function test:item/material/build {id:"aoe_core"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.weapon_actions[{special:"aoe_core"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.weapon_action{recipe:"core_cone"}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test{aoe_attack:1b}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".weapon[{type:"aoe_multiplier"}]
+execute store result score #sm_m0 test.temporary run data get block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.weapon_actions[0].multiplier
+execute positioned 2 50 0 run function test:smith/modify
+execute store result score #sm_m1 test.temporary run data get block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.weapon_actions[0].multiplier
+execute store result score #sm_w1 test.temporary run data get block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".weapon[{type:"aoe_multiplier"}].value
+scoreboard players add #sm_m0 test.temporary 10
+? if score #sm_m1 test.temporary = #sm_m0 test.temporary
+? if score #sm_w1 test.temporary = #sm_m0 test.temporary
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"aoe_core",lv:2}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.weapon_actions[1]
+data remove block 2 50 0 Items[{Slot:10b}]
+# 合成: 1本目(上の鉄の剣)+ 2本目(ダイヤの剣、レア度5・レベル10・威力+ III・毒の牙)
+data modify block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants set value [{id:"power",lv:4}]
+data modify storage test: loot.rare set value 5
+function test:asset/weapon/sword/apply {material:"diamond_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".level set value 10
+data modify storage test: loot.item.components."minecraft:custom_data".test.enchants set value [{id:"power",lv:3}]
+data modify storage test: loot.item.components."minecraft:custom_data".test.specials set value [{id:"poison_fang",lv:1}]
+data modify storage test: loot.item.components."minecraft:custom_data".test.buff_on_hit set value [{id:"poison",stacks:1,chance:30}]
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+xp set @a[tag=sm_a,limit=1] 20 levels
+execute positioned 2 50 0 run function test:smith/fuse
+? unless data block 2 50 0 Items[{Slot:10b}]
+execute store result score #sm_lv test.temporary run xp query @a[tag=sm_a,limit=1] levels
+? if score #sm_lv test.temporary matches 10
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".base_status{type:"atk_add"}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".base_extra[{type:"crit_damage_add"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".damage.fire
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".damage.physics{atk:300,base:300}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data"{level:10,rare:5,tier:6}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[{id:"power",lv:5}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench{dmg:50}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"poison_fang",lv:3}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit[{id:"poison",chance:50}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"Iron Sword・Diamond Sword ",color:"gold"}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name".extra[{text:"10"}]
+? if data block 2 50 0 Items[{Slot:9b,id:"minecraft:iron_sword"}]
+# 右クリックの技が2つある武器: 右クリックで両方が出て、MPは両方ぶん
+data modify storage test: sm_w set from block 2 50 0 Items[{Slot:9b}]
+data modify storage test: sm_w.components."minecraft:custom_data".test.weapon_actions append from storage test: sm_w.components."minecraft:custom_data".test.weapon_actions[0]
+data modify storage test: sm_w.components."minecraft:custom_data".test.weapon_actions[1].special set value "sm_second"
+data modify storage test: sm_w.components."minecraft:custom_data".test.weapon_actions[1].cost set value 7
+data modify storage test: sm_w.components."minecraft:custom_data".test.weapon_actions[1].action.status.cost set value 7
+data modify storage test: sm_w.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: sm_w
+item replace entity @a[tag=sm_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute store result score #sm_c0 test.temporary run data get storage test: sm_w.components."minecraft:custom_data".test.weapon_actions[0].cost
+scoreboard players set @a[tag=sm_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=sm_a,limit=1] test.status.mp.lo 1000
+execute as @a[tag=sm_a,limit=1] at @s run function test:action/weapon/use_all
+scoreboard players set #sm_mp test.temporary 993
+scoreboard players operation #sm_mp test.temporary -= #sm_c0 test.temporary
+scoreboard players operation #pv44 test.temporary = @a[tag=sm_a,limit=1] test.status.mp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=sm_a,limit=1] test.status.mp.lo
+? if score #pv44 test.temporary = #sm_mp test.temporary
+? unless data storage test: weapon_use
+# ステーションの入口: 合成モードのボタンに費用
+execute positioned 2 50 0 run function test:smith/enter_fuse
+? if data block 2 50 0 Items[{Slot:26b}].components."minecraft:lore"[{text:"経験値 Lv10"}]
+# 合成した武器のレベルアップ: 名前のレベルと、増えた基礎ステも伸びる
+data modify storage test: loot.item set from block 2 50 0 Items[{Slot:9b}]
+execute store result score #sm_e0 test.temporary run data get storage test: loot.item.components."minecraft:custom_data".base_extra[0].value 100
+function test:item/weapon/level_up/
+execute store result score #sm_e1 test.temporary run data get storage test: loot.item.components."minecraft:custom_data".base_extra[0].value 100
+? if score #sm_e1 test.temporary > #sm_e0 test.temporary
+? if data storage test: loot.item.components."minecraft:custom_name".extra[{text:"11"}]

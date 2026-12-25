@@ -1,0 +1,212 @@
+# --- test:buff/eval/signed : internal signed arithmetic ---
+
+# signed: negative coefficient, atk%-10000, atk=500
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:-10000}],flat:0,refs:{atk:500}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-500}
+
+# signed: both sides negative cancel to positive, atk%-10000, atk=-500
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:-10000}],flat:0,refs:{atk:-500}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:500}
+
+# signed: negative rounding is floor, atk%5000, atk=-1 -> floor(-0.5) = -1
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:5000}],flat:0,refs:{atk:-1}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-1}
+
+# signed: negative flat with no terms
+data modify storage test: buff_eval.arg set value {terms:[],flat:-2147483648,refs:{}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-2147483648}
+
+# signed: INT_MIN through a term, atk%10000, atk=-2147483648
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,refs:{atk:-2147483648}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-2147483648}
+
+# signed: large cancelling sum, partial +4e9 overflows but the total fits
+data modify storage test: buff_eval.arg set value {terms:[{stat:"a",percent:2000000000},{stat:"b",percent:2000000000},{stat:"c",percent:-2000000000}],flat:0,refs:{a:10000,b:10000,c:10000}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:2000000000}
+
+# signed: negative overflow is explicit, nothing partially written
+data modify storage test: buff_eval.arg set value {terms:[{stat:"a",percent:-20000}],flat:0,refs:{a:2000000000}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_eval.result.value
+? unless data storage test: buff_eval.work
+
+# signed: max and sign in the arg are ignored by the internal entry
+data modify storage test: buff_eval.arg set value {terms:[],flat:-5,max:1,sign:-1,refs:{}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-5}
+
+# signed: missing reference still reported
+data modify storage test: buff_eval.arg set value {terms:[{stat:"nope",percent:-1}],flat:0,refs:{atk:1}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:0b,error:"missing_reference"}
+
+# mode is not stale: public row rule still clamps a negative subtotal right after a signed call
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:5000}],flat:0,refs:{atk:-1}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:0}
+
+# ... and the signed entry is still signed right after a public call
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:5000}],flat:0,refs:{atk:-1}}
+function test:buff/eval/signed
+? if data storage test: buff_eval.result{ok:1b,value:-1}
+
+# public row rule unchanged: cap before sign
+data modify storage test: buff_eval.arg set value {terms:[{stat:"atk",percent:10000}],flat:0,max:1000,sign:-1,refs:{atk:5000}}
+function test:buff/eval/evaluate
+? if data storage test: buff_eval.result{ok:1b,value:-1000}
+
+# --- test:buff/layers/evaluate : stat aggregation ---
+
+# same stat from two different buff ids, both accepted units contribute
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:1000},reference_flat:1b}]}}]},{id:"b",units:[{seq:2,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:2000},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result{ok:1b}
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:3000}}
+? if data storage test: buff_layers.result.refs{atk:{hi:1,lo:3000}}
+? if data storage test: buff_layers.result.add{atk:{hi:0,lo:3000}}
+? if data storage test: buff_layers.result.flat{atk:{hi:0,lo:3000}}
+? if data storage test: buff_layers.result.m{atk:0}
+? unless data storage test: buff_layers.work
+? unless data storage test: buff_eval.work
+? unless data storage test: buff_eval.arg
+? unless data storage test: buff_eval.result
+
+# add joins the base before the summed rates: 10000 +1000, m 2000+1000 -> 14300
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:1000},reference_flat:1b},{kind:"stat",stat:"atk",mode:"m",value:2000}]}}]},{id:"b",units:[{seq:2,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"m",value:1000}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:4300}}
+? if data storage test: buff_layers.result.refs{atk:{hi:1,lo:1000}}
+? if data storage test: buff_layers.result.add{atk:{hi:0,lo:1000}}
+? if data storage test: buff_layers.result.m{atk:3000}
+? if data storage test: buff_layers.result.flat{atk:{hi:0,lo:1000}}
+
+# flat reference keeps 11000; the formula add row is excluded from refs entirely
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:1000},reference_flat:1b},{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:500},reference_flat:0b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.refs{atk:{hi:1,lo:1000}}
+? if data storage test: buff_layers.result.flat{atk:{hi:0,lo:1000}}
+? if data storage test: buff_layers.result.add{atk:{hi:0,lo:1500}}
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:1500}}
+
+# an m row never reaches refs even with the flag wrongly set
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"m",value:5000,reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.refs{atk:{hi:1,lo:0}}
+? if data storage test: buff_layers.result.flat{atk:{hi:0,lo:0}}
+? if data storage test: buff_layers.result.m{atk:5000}
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:5000}}
+
+# mixed rows in one buff: two stats plus a non-stat kind that stat aggregation ignores
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}},{stat:"def",value:{hi:0,lo:5000}}],ledger:[{id:"mix",units:[{seq:1,src:"-",caster:3,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:1000},reference_flat:1b},{kind:"stat",stat:"atk",mode:"m",value:-1000},{kind:"function",name:"test:noop"},{kind:"stat",stat:"def",mode:"add",value:{hi:0,lo:2000},reference_flat:0b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{atk:{hi:0,lo:9900}}
+? if data storage test: buff_layers.result.refs{atk:{hi:1,lo:1000}}
+? if data storage test: buff_layers.result.m{atk:-1000}
+? if data storage test: buff_layers.result.stats{def:{hi:0,lo:7000}}
+? if data storage test: buff_layers.result.refs{def:{hi:0,lo:5000}}
+? if data storage test: buff_layers.result.flat{def:{hi:0,lo:0}}
+
+# negative add and negative rate
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:-1,lo:7000},reference_flat:1b},{kind:"stat",stat:"atk",mode:"m",value:-2000}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{atk:{hi:0,lo:5600}}
+? if data storage test: buff_layers.result.refs{atk:{hi:0,lo:7000}}
+? if data storage test: buff_layers.result.add{atk:{hi:-1,lo:7000}}
+? if data storage test: buff_layers.result.m{atk:-2000}
+
+# no extra zero clamp on an aggregate: a negative passive floors toward -inf
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:-1,lo:9993}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"m",value:3333}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{atk:{hi:-1,lo:9990}}
+? if data storage test: buff_layers.result.refs{atk:{hi:-1,lo:9993}}
+
+# three rows already capped at 100000 each aggregate to 300000, not re-capped
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:0,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:10,lo:0},reference_flat:1b}]}},{seq:2,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:10,lo:0},reference_flat:1b}]}},{seq:3,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:10,lo:0},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.add{atk:{hi:30,lo:0}}
+? if data storage test: buff_layers.result.stats{atk:{hi:30,lo:0}}
+? if data storage test: buff_layers.result.refs{atk:{hi:30,lo:0}}
+
+# unlike caster values sum one by one; no representative value times a stack count
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:0,lo:1000}}],ledger:[{id:"a",units:[{seq:1,src:"fa",caster:1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:100},reference_flat:1b}]}},{seq:2,src:"fa",caster:2,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:200},reference_flat:1b}]}},{seq:3,src:"fa",caster:7,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:0,lo:300},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.add{atk:{hi:0,lo:600}}
+? if data storage test: buff_layers.result.stats{atk:{hi:0,lo:1600}}
+? if data storage test: buff_layers.result.refs{atk:{hi:0,lo:1600}}
+
+# a unit with no effects leaves the stat untouched
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"empty",units:[{seq:1,src:"-",caster:-1,eff:{effects:[]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:0}}
+? if data storage test: buff_layers.result.refs{atk:{hi:1,lo:0}}
+? if data storage test: buff_layers.result.add{atk:{hi:0,lo:0}}
+? if data storage test: buff_layers.result.m{atk:0}
+? if data storage test: buff_layers.result.flat{atk:{hi:0,lo:0}}
+
+# hp/mp pass through when supplied as passives, with an empty ledger
+data modify storage test: buff_layers.arg set value {passives:[{stat:"hp_max",value:{hi:2,lo:0}},{stat:"mp_max",value:{hi:1,lo:5000}}],ledger:[]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{hp_max:{hi:2,lo:0}}
+? if data storage test: buff_layers.result.stats{mp_max:{hi:1,lo:5000}}
+? if data storage test: buff_layers.result.refs{hp_max:{hi:2,lo:0}}
+? if data storage test: buff_layers.result.add{mp_max:{hi:0,lo:0}}
+? unless data storage test: buff_layers.work
+
+# separate targets: a ledger stat that is not a published passive is ignored
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"def",mode:"add",value:{hi:0,lo:9999},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:0}}
+? if data storage test: buff_layers.result.add{atk:{hi:0,lo:0}}
+? unless data storage test: buff_layers.result.stats.def
+? unless data storage test: buff_layers.result.add.def
+
+# empty passives and empty ledger are legal and publish empty maps
+data modify storage test: buff_layers.arg set value {passives:[],ledger:[]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result{ok:1b}
+? if data storage test: buff_layers.result.stats
+? if data storage test: buff_layers.result.refs
+? if data storage test: buff_layers.result.add
+? if data storage test: buff_layers.result.m
+? if data storage test: buff_layers.result.flat
+? unless data storage test: buff_layers.work
+
+# INT_MIN survives the whole aggregation
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:0,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:-214749,lo:6352},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.add{atk:{hi:-214749,lo:6352}}
+? if data storage test: buff_layers.result.stats{atk:{hi:-214749,lo:6352}}
+? if data storage test: buff_layers.result.refs{atk:{hi:-214749,lo:6352}}
+
+# terms are summed exactly first: +2e9 +2e9 -2e9 fits even though the partial sum does not
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:0,lo:0}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:2000000000,lo:0},reference_flat:1b},{kind:"stat",stat:"atk",mode:"add",value:{hi:2000000000,lo:0},reference_flat:1b},{kind:"stat",stat:"atk",mode:"add",value:{hi:-2000000000,lo:0},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result.add{atk:{hi:2000000000,lo:0}}
+? if data storage test: buff_layers.result.stats{atk:{hi:2000000000,lo:0}}
+? if data storage test: buff_layers.result.refs{atk:{hi:2000000000,lo:0}}
+
+# a total that cannot fit is explicit, with no partial maps left behind
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:0,lo:0}},{stat:"def",value:{hi:0,lo:5000}}],ledger:[{id:"a",units:[{seq:1,src:"-",caster:-1,eff:{effects:[{kind:"stat",stat:"atk",mode:"add",value:{hi:2000000000,lo:0},reference_flat:1b},{kind:"stat",stat:"atk",mode:"add",value:{hi:2000000000,lo:0},reference_flat:1b}]}}]}]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result{ok:0b,error:"out_of_range"}
+? unless data storage test: buff_layers.result.stats
+? unless data storage test: buff_layers.result.refs
+? unless data storage test: buff_layers.result.add
+? unless data storage test: buff_layers.result.m
+? unless data storage test: buff_layers.result.flat
+? unless data storage test: buff_layers.work
+? unless data storage test: buff_eval.work
+
+# the failure above leaves no stale map for the next call either
+data modify storage test: buff_layers.arg set value {passives:[{stat:"atk",value:{hi:1,lo:0}}],ledger:[]}
+function test:buff/layers/evaluate
+? if data storage test: buff_layers.result{ok:1b}
+? if data storage test: buff_layers.result.stats{atk:{hi:1,lo:0}}
+? unless data storage test: buff_layers.result.error

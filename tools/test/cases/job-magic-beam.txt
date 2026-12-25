@@ -1,0 +1,175 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER rt_a
+execute as @a[tag=rt_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=rt_a,limit=1]
+teleport @a[tag=rt_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=rt_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=rt_a,limit=1] test.status.burnout 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.base.magic_efficiency 100
+scoreboard players set @a[tag=rt_a,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=rt_a,limit=1] test.status.base.crit_rate 10000
+scoreboard players set @a[tag=rt_a,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=rt_a,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.physics_damage.bonus 100
+PLAYER rt_b
+execute as @a[tag=rt_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=rt_b,limit=1]
+teleport @a[tag=rt_b,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=rt_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=rt_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=rt_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=rt_b,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_b,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=rt_b,limit=1] test.status.burnout 0
+scoreboard players set @a[tag=rt_b,limit=1] test.status.base.magic_efficiency 100
+scoreboard players set @a[tag=rt_b,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=rt_b,limit=1] test.status.base.crit_rate 10000
+scoreboard players set @a[tag=rt_b,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=rt_b,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.physics_damage.bonus 100
+data modify storage test: asset.action.recipes.rt_shot set value {"build":["projectile","water"],"settings":[{"stage":{"projectile":{"range":12,"speed":100}},"cost":20}]}
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"rt_shot","label":"rt_shot","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"rt_shot"}}
+data modify storage test: asset.action.recipes.rt_beam_a set value {"build":["continuous","projectile","fire"],"settings":[{"stage":{"continuous":{"period":20,"duration":10,"mp_per_second":20},"projectile":{"range":4}},"cost":9999}]}
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"rt_beam_a","label":"rt_beam_a","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"rt_beam_a"}}
+data modify storage test: asset.action.recipes.rt_beam_b set value {"build":["continuous","projectile","water"],"settings":[{"stage":{"continuous":{"period":20,"duration":10,"mp_per_second":60},"projectile":{"range":4}},"cost":9999}]}
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"rt_beam_b","label":"rt_beam_b","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"rt_beam_b"}}
+? unless data entity @a[tag=rt_a,limit=1] SelectedItem
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.rt_beam_a set value 1b
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.rt_beam_b set value 1b
+execute as @a[tag=rt_b,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.rt_beam_a set value 1b
+scoreboard players set @a[tag=rt_a,limit=1] test.status.burnout 50
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 1000
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 998
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 997
+WAIT 2
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 996
+? unless data entity @a[tag=rt_a,limit=1] SelectedItem
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 996
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+scoreboard players set @a[tag=rt_a,limit=1] test.multi_shot 2
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_b"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 996
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam.data.job_skill{job:"warrior",node:"rt_beam_b"}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.beam.continuous{mp_per_second:60}
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+? if score @a[tag=rt_a,limit=1] test.status.burnout matches 50
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_b"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_b"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.rt_beam_b
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_b"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.rt_beam_b set value 1b
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_b"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills[{id:"rt_beam_b"}].kind set value "stat_bonus"
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills[{id:"rt_beam_b"}].kind set value "magic"
+scoreboard players set @a[tag=rt_a,limit=1] test.multi_shot 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=rt_a,limit=1] run function test:status/hp/sync
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=rt_a,limit=1] run function test:status/hp/sync
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+tag @a[tag=rt_a,limit=1] add downed
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+tag @a[tag=rt_a,limit=1] remove downed
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+scoreboard players set @a[tag=rt_a,limit=1] test.battle.id 1
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+scoreboard players set @a[tag=rt_a,limit=1] test.battle.id 0
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+execute in minecraft:the_nether run teleport @a[tag=rt_a,limit=1] 0.0 100.0 0.0
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 984
+execute in minecraft:overworld run teleport @a[tag=rt_a,limit=1] 0.0 100.0 0.0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.lo 0
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 1
+WAIT 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 0
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+execute store result score #rt_uid_a test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids.warrior.rt_beam_a
+execute as @a[tag=rt_b,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_beam_a"}
+? if score @a[tag=rt_b,limit=1] test.magic.beam matches 1
+execute as @a[tag=rt_b,limit=1] run function #oh_my_dat:please
+execute store result score #rt_uid_b test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids.warrior.rt_beam_a
+? unless score #rt_uid_a test.temporary = #rt_uid_b test.temporary
+WAIT 1
+execute as @a[tag=rt_b,limit=1] at @s run function test:magic/beam/tick
+? if score @a[tag=rt_b,limit=1] test.magic.beam matches 1
+? if score @a[tag=rt_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_b,limit=1] test.status.mp.lo matches 998
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 0
+? if score @a[tag=rt_a,limit=1] test.magic.beam matches 0
+LOGOUT rt_b
+LOGIN rt_b
+execute as @a[tag=rt_b,limit=1] at @s run function test:magic/owner/rejoin
+? if score @a[tag=rt_b,limit=1] test.magic.beam matches 0
+? if score @a[tag=rt_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_b,limit=1] test.status.mp.lo matches 998
+? unless data entity @a[tag=rt_b,limit=1] SelectedItem

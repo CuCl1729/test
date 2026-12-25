@@ -1,0 +1,216 @@
+# atk as a big number (hi*10000+lo): compose, gear, job/level, equip, buffs, damage, migration, text
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER BigAtk
+execute as @a[name=BigAtk,limit=1] at @s run function test:init/player
+execute as @a[name=BigAtk,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.SelectedItem set value {}
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 0
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_m 0
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.hi 300000
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 100000
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 5
+scoreboard players set @a[name=BigAtk,limit=1] test.level_bonus.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.level_bonus.atk.lo 2000
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.hi 70000
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.hi 12345
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.lo 6789
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# gear = base + equip
+? if score @a[name=BigAtk,limit=1] test.status.gear.atk.hi matches 370000 if score @a[name=BigAtk,limit=1] test.status.gear.atk.lo matches 0
+# M=0 total past 2^31
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 482345 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 8794
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_m 1000
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 2500
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# gear = floor(base*(10000+1000)/10000)+equip
+? if score @a[name=BigAtk,limit=1] test.status.gear.atk.hi matches 400000 if score @a[name=BigAtk,limit=1] test.status.gear.atk.lo matches 0
+# M=2500
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 640432 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 3492
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk -3333
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# M=-3333 floors
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 341580 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 9977
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_m 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 0
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.hi 2147483647
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.lo 9994
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.level_bonus.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.level_bonus.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.lo 100
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# M=0 clamps at the max
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 2147483647 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 9999
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 5000
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# M!=0 clamps at the max
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 2147483647 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 9999
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.hi -1
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.lo 9900
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.hi -2147483647
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 0
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# M=0 clamps at the min
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches -2147483647 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 0
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.hi 2147483647
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.lo 9999
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 2147483647
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# P=MAX, M=INT_MAX clamps at the max
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 2147483647 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 9999
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk -2147483648
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# P=MAX, M=INT_MIN clamps at the min
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches -2147483647 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.m.atk 0
+scoreboard players set @a[name=BigAtk,limit=1] test.status.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.status.atk.lo 4242
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.hi 2147483647
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.lo 9994
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 10
+execute as @a[name=BigAtk,limit=1] run function test:status/update {status:"atk"}
+# gear+job past the range: refused, old value kept
+? if score @a[name=BigAtk,limit=1] test.status.atk.hi matches 0 if score @a[name=BigAtk,limit=1] test.status.atk.lo matches 4242
+execute as @a[name=BigAtk,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:0b,error:"out_of_range"}
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.hi 500000
+scoreboard players set @a[name=BigAtk,limit=1] test.status.base.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.flat.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.flat.atk.lo 7
+execute as @a[name=BigAtk,limit=1] run function test:buff/actor/reference
+? if data storage test: buff_actor.result{ok:1b,refs:{atk:{hi:500000,lo:7}}}
+execute as @a[name=BigAtk,limit=1] run function test:buff/actor/passives
+? if data storage test: buff_actor.passives[{stat:"atk",value:{hi:500000,lo:0}}]
+? if data storage test: buff_actor.passives[{stat:"crit_rate"}]
+? unless data storage test: buff_actor.passives[{stat:"crit_rate"}].value.hi
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.flat.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.buff.flat.atk.lo 0
+scoreboard players set #amount test.job.work 300000
+scoreboard players set #level test.job.work 30000
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 0
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 5
+execute as @a[name=BigAtk,limit=1] run function test:job/recalc_bonus_growth_big {stat:"atk"}
+# job growth amount*level past 2^31
+? if score @a[name=BigAtk,limit=1] test.job_bonus.atk.hi matches 900000 if score @a[name=BigAtk,limit=1] test.job_bonus.atk.lo matches 5
+data modify storage test: bat_saved set from storage test: asset.level_growth.atk
+data modify storage test: asset.level_growth.atk set value 123457
+scoreboard players set #lv test.temporary 40000
+execute as @a[name=BigAtk,limit=1] run function test:status/level_bonus_big {stat:"atk"}
+# level growth*lv past 2^31
+? if score @a[name=BigAtk,limit=1] test.level_bonus.atk.hi matches 493828 if score @a[name=BigAtk,limit=1] test.level_bonus.atk.lo matches 0
+data modify storage test: asset.level_growth.atk set from storage test: bat_saved
+execute as @a[name=BigAtk,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.bat_job.skills set value {bat_p:1b}
+data modify storage test: job_work.passive_entry set value {bonus:[{stat:"atk",amount:300000000}]}
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 200000
+scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 0
+execute as @a[name=BigAtk,limit=1] run function test:job/recalc_bonus_passive {job:"bat_job",id:"bat_p"}
+# job passive atk bonus past 2^31
+? if score @a[name=BigAtk,limit=1] test.job_bonus.atk.hi matches 230000 if score @a[name=BigAtk,limit=1] test.job_bonus.atk.lo matches 0
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.bat_job
+data remove storage test: job_work.passive_entry
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.hi 214748
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.lo 3000
+data modify storage test: equip_work.entry set value {type:"atk_add",value:12.34}
+execute as @a[name=BigAtk,limit=1] run function test:equip/add_entry {type:"atk_add"}
+execute as @a[name=BigAtk,limit=1] run function test:equip/add_entry {type:"atk_add"}
+# equip atk_add sums past 2^31
+? if score @a[name=BigAtk,limit=1] test.equip.atk_add.hi matches 214748 if score @a[name=BigAtk,limit=1] test.equip.atk_add.lo matches 5468
+data modify storage test: equip_work.entry set value {type:"crit_rate_add",value:1.5}
+scoreboard players set @a[name=BigAtk,limit=1] test.equip.crit_rate_add 7
+execute as @a[name=BigAtk,limit=1] run function test:equip/add_entry {type:"crit_rate_add"}
+? if score @a[name=BigAtk,limit=1] test.equip.crit_rate_add matches 157
+scoreboard players set @a[name=BigAtk,limit=1] test.status.atk.hi 987654
+scoreboard players set @a[name=BigAtk,limit=1] test.status.atk.lo 3210
+scoreboard players set #big_p test.temporary 150
+execute as @a[name=BigAtk,limit=1] run function test:damage/atk_pct {el:"physics"}
+# atk_pct uses the big atk
+? if score #damage test.physics_damage.hi matches 1481481 if score #damage test.physics_damage.lo matches 4815
+scoreboard players set #big_p test.temporary 37
+scoreboard players set #dmg_acc test.big.hi 0
+scoreboard players set #dmg_acc test.big.lo 0
+execute as @a[name=BigAtk,limit=1] run function test:damage/stat_term {stat:"atk"}
+# stat_term atk
+? if score #dmg_acc test.big.hi matches 365432 if score #dmg_acc test.big.lo matches 987
+scoreboard players set @a[name=BigAtk,limit=1] test.status.hp_max.hi 3000001
+scoreboard players set @a[name=BigAtk,limit=1] test.status.hp_max.lo 2345
+scoreboard players set #big_p test.temporary 100
+execute as @a[name=BigAtk,limit=1] run function test:damage/stat_term {stat:"hp_max"}
+# stat_term hp_max is big
+? if score #dmg_acc test.big.hi matches 3365433 if score #dmg_acc test.big.lo matches 3332
+execute as @a[name=BigAtk,limit=1] run function test:ui/status/give_book
+? if data storage test: loot.stat{atk:"98,765,432.1"}
+summon armor_stand 0 50 0 {Tags:["bat_e"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=bat_e,limit=1] test.status.base.atk.hi 250000
+scoreboard players set @e[tag=bat_e,limit=1] test.status.base.atk.lo 0
+scoreboard players set @e[tag=bat_e,limit=1] test.buff.m.atk 0
+execute as @e[tag=bat_e,limit=1] run function test:buff/apply {id:"atk_up",stacks:2}
+# atk_up x2 on a big base
+? if score @e[tag=bat_e,limit=1] test.status.atk.hi matches 250000 if score @e[tag=bat_e,limit=1] test.status.atk.lo matches 1000
+? if score @e[tag=bat_e,limit=1] test.buff.atk.hi matches 0 if score @e[tag=bat_e,limit=1] test.buff.atk.lo matches 1000
+? if score @e[tag=bat_e,limit=1] test.buff.flat.atk.hi matches 0 if score @e[tag=bat_e,limit=1] test.buff.flat.atk.lo matches 1000
+execute as @e[tag=bat_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{stat:"atk",value:{hi:0,lo:500}}]
+data modify storage test: asset.buff.types append value {id:"bat_half",label:"t",color:"white",icon:{text:"t"},kind:"buff",duration:20,max_stacks:1,stack_lifetime:"independent",params:{},effects:[{kind:"stat",stat:"atk",mode:"add",sign:1,terms:[{stat:"atk",percent:5000}],flat:0,reference_flat:0b},{kind:"stat",stat:"atk",mode:"m",sign:1,terms:[],flat:2500,reference_flat:0b}]}
+execute as @e[tag=bat_e,limit=1] run function test:buff/apply {id:"bat_half",stacks:1}
+# formula row from the big ref + m row
+? if score @e[tag=bat_e,limit=1] test.status.atk.hi matches 468750 if score @e[tag=bat_e,limit=1] test.status.atk.lo matches 1875
+? if score @e[tag=bat_e,limit=1] test.buff.m.atk matches 2500
+execute as @e[tag=bat_e,limit=1] run function test:status/compose {status:"atk"}
+# compose agrees with the layers
+? if score @e[tag=bat_e,limit=1] test.status.atk.hi matches 468750 if score @e[tag=bat_e,limit=1] test.status.atk.lo matches 1875
+execute as @e[tag=bat_e,limit=1] run function test:buff/clear {reason:"t"}
+scoreboard players set @e[tag=bat_e,limit=1] test.status.base.atk.hi 2147483647
+scoreboard players set @e[tag=bat_e,limit=1] test.status.base.atk.lo 9899
+data modify storage test: asset.buff.types append value {id:"bat_m",label:"t",color:"white",icon:{text:"t"},kind:"buff",duration:20,max_stacks:1,stack_lifetime:"independent",params:{},effects:[{kind:"stat",stat:"atk",mode:"m",sign:1,terms:[],flat:2500,reference_flat:0b}]}
+execute as @e[tag=bat_e,limit=1] run function test:buff/apply {id:"bat_m",stacks:1}
+# layers clamp the public total
+? if score @e[tag=bat_e,limit=1] test.status.atk.hi matches 2147483647 if score @e[tag=bat_e,limit=1] test.status.atk.lo matches 9999
+execute as @e[tag=bat_e,limit=1] run function test:status/compose {status:"atk"}
+# compose clamps the same
+? if score @e[tag=bat_e,limit=1] test.status.atk.hi matches 2147483647 if score @e[tag=bat_e,limit=1] test.status.atk.lo matches 9999
+execute as @e[tag=bat_e,limit=1] run function test:buff/clear {reason:"t"}
+scoreboard players set @e[tag=bat_e,limit=1] test.status.base.atk.hi 3
+scoreboard players set @e[tag=bat_e,limit=1] test.status.base.atk.lo 0
+execute as @e[tag=bat_e,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
+execute as @e[tag=bat_e,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.version set value 2
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[0].value set value -1
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs.atk set value 123456789
+execute as @e[tag=bat_e,limit=1] run function test:buff/migrate
+execute as @e[tag=bat_e,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{value:{hi:-1,lo:9999}}]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs{atk:{hi:12345,lo:6789}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs.hp
+execute as @e[tag=bat_e,limit=1] run function test:buff/migrate_big
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs{atk:{hi:12345,lo:6789}}
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=bat_e,limit=1] run function test:buff/step
+# migrated row value is used
+? if score @e[tag=bat_e,limit=1] test.status.atk.hi matches 2 if score @e[tag=bat_e,limit=1] test.status.atk.lo matches 9999
+execute positioned 3 50 0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+? if score @e[tag=dummy,limit=1] test.status.atk.hi matches 0 if score @e[tag=dummy,limit=1] test.status.atk.lo matches 100
+? if score @e[tag=dummy,limit=1] test.status.base.atk.hi matches 0 if score @e[tag=dummy,limit=1] test.status.base.atk.lo matches 100
+kill @e[tag=dummy]
+kill @e[tag=hp_display]
+kill @e[tag=bat_e]
+data remove storage test: asset.buff.types[{id:"bat_half"}]
+data remove storage test: asset.buff.types[{id:"bat_m"}]
+LOGOUT BigAtk

@@ -1,0 +1,28 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER es_a
+execute as @a[tag=es_a,limit=1] run function test:init/player
+teleport @a[tag=es_a,limit=1] 2.5 51.0 1.5 0 0
+setblock 2 50 0 minecraft:barrel
+xp set @a[tag=es_a,limit=1] 0 points
+xp set @a[tag=es_a,limit=1] 10 levels
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 3
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+# 2個付く目、種類はどちらも威力+ → 威力+ II
+PLAYER es_b
+teleport @a[tag=es_b,limit=1] 2.1 50.5 0.1
+xp set @a[tag=es_b,limit=1] 0 levels
+xp set @a[tag=es_a,limit=1] 10 levels
+execute positioned 2 50 0 run function test:enchant/button with storage test: asset.config
+item replace entity @a[tag=es_a,limit=1] hotbar.0 from block 2 50 0 container.26
+data remove block 2 50 0 Items[{Slot:26b}]
+execute positioned 2 50 0 run function test:station/run_craft {craft:"enchant/craft"}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[0]
+? if data block 2 50 0 Items[{Slot:10b,count:2}]

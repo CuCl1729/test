@@ -1,0 +1,34 @@
+forceload add -16 -16 32 32
+WAIT 5
+data modify storage test: magic_roots set value [{id:910,refs:2,alive:2,max_alive:3,remaining:256}]
+summon armor_stand 0.0 50.0 0.0 {Tags:["legacy_a","magic_root_member"],Marker:1b,NoGravity:1b,data:{magic_root:{id:910,child:1}}}
+summon armor_stand 0.0 50.0 0.0 {Tags:["legacy_b","magic_root_member"],Marker:1b,NoGravity:1b,data:{magic_root:{id:910,child:1}}}
+data modify storage test: magic.player.root set value {id:910,child:1,source:1,counted:0b}
+scoreboard players set #legacy_gate test.temporary -99
+execute store result score #legacy_gate test.temporary run function test:magic/root/can_spawn
+? if score #legacy_gate test.temporary matches 1
+? if data storage test: magic_roots[{id:910}].sources[{id:0,alive:2}]
+summon armor_stand 0.0 50.0 0.0 {Tags:["new_c"],Marker:1b,NoGravity:1b}
+execute as @e[tag=new_c] run function test:magic/root/retain {id:910,child:1,source:1}
+? if data storage test: magic_roots[{id:910,alive:3,refs:3}].sources[{id:1,alive:1}]
+execute as @e[tag=legacy_a] run function test:magic/root/release
+? if data storage test: magic_roots[{id:910,alive:2,refs:2}].sources[{id:0,alive:1}]
+execute as @e[tag=new_c] run function test:magic/root/release
+? if data storage test: magic_roots[{id:910,alive:1,refs:1}].sources[{id:0,alive:1}]
+execute as @e[tag=legacy_b] run function test:magic/root/release
+? unless data storage test: magic_roots[{id:910}]
+function test:magic/root/begin {id:911,max_alive:3}
+data modify storage test: magic.player.root set value {id:911,child:1,counted:0b}
+scoreboard players set #legacy_gate test.temporary -99
+execute store result score #legacy_gate test.temporary run function test:magic/root/can_spawn
+? if score #legacy_gate test.temporary matches 1
+PLAYER legacy_scope
+execute as @a[tag=legacy_scope,limit=1] run function test:init/player
+scoreboard players set @a[tag=legacy_scope,limit=1] test.multi_shot 5
+data modify storage test: magic.player.root set value {id:911,child:1,counted:0b}
+execute as @a[tag=legacy_scope,limit=1] store result score #legacy_burst test.temporary run function test:magic/root/burst_count
+? if score #legacy_burst test.temporary matches 3
+data modify storage test: magic.player set value {root:{id:911,child:0,counted:0b},projectile:{range:20,speed:100},types:["projectile"],data:{}}
+execute as @a[tag=legacy_scope,limit=1] at @s run function test:magic/projectile/cast
+? if entity @e[tag=projectile,tag=magic_root_member]
+? if data storage test: magic_roots[{id:911,refs:5,alive:0}]

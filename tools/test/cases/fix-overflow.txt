@@ -1,0 +1,53 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 0.5 100.0 0.5 {Tags:["fo_t"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=fo_t] test.status.base.hp_max.hi 10000
+scoreboard players set @e[tag=fo_t] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=fo_t] test.status.hp.hi 10000
+scoreboard players set @e[tag=fo_t] test.status.hp.lo 0
+execute as @e[tag=fo_t] run function test:status/hp/sync
+scoreboard players set @e[tag=fo_t] test.def.coefficient 1000
+scoreboard players set @e[tag=fo_t] test.def.debuff 0
+scoreboard players set @e[tag=fo_t] test.fire_resist 0
+scoreboard players set @e[tag=fo_t] test.fire_resist.debuff 0
+scoreboard players set @e[tag=fo_t] test.fire_damage_inc.bonus 100
+data modify storage test: asset.buff.types append value {id:"fo_large",duration:20,max_stacks:1,stack_lifetime:"independent",effects:[{kind:"damage",resource:"hp",type:"fire",event:"apply",terms:[],flat:30000000}]}
+execute as @e[tag=fo_t,limit=1] run function test:buff/apply {id:"fo_large",stacks:1}
+? if score @e[tag=fo_t,limit=1] test.status.hp.hi matches 7000 if score @e[tag=fo_t,limit=1] test.status.hp.lo matches 0
+# 補正が掛かっても桁あふれしない: 被ダメ増加150%で 30000000 → 45000000
+execute as @e[tag=fo_t,limit=1] run function test:buff/clear {reason:"reset"}
+scoreboard players set @e[tag=fo_t] test.status.hp.hi 10000
+scoreboard players set @e[tag=fo_t] test.status.hp.lo 0
+execute as @e[tag=fo_t] run function test:status/hp/sync
+scoreboard players set @e[tag=fo_t] test.fire_damage_inc.bonus 150
+execute as @e[tag=fo_t,limit=1] run function test:buff/apply {id:"fo_large",stacks:1}
+? if score @e[tag=fo_t,limit=1] test.status.hp.hi matches 5500 if score @e[tag=fo_t,limit=1] test.status.hp.lo matches 0
+# 本当の答えが 2^31−1 を超えるときは上限で止まる(負にならず、上限ぶん減る)
+execute as @e[tag=fo_t,limit=1] run function test:buff/clear {reason:"reset"}
+scoreboard players set @e[tag=fo_t] test.status.hp.hi 214748
+scoreboard players set @e[tag=fo_t] test.status.hp.lo 3647
+execute as @e[tag=fo_t] run function test:status/hp/sync
+scoreboard players set @e[tag=fo_t] test.fire_damage_inc.bonus 100000
+execute as @e[tag=fo_t,limit=1] run function test:buff/apply {id:"fo_large",stacks:1}
+scoreboard players operation #pv44 test.temporary = @e[tag=fo_t,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=fo_t,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..0
+# 端数の扱いは x×p÷100 の切り捨てと同じ
+scoreboard players set #mp_x test.temporary 12345
+scoreboard players set #mp_p test.temporary 37
+function test:damage/mul_pct
+? if score #mp_x test.temporary matches 4567
+scoreboard players set #mp_x test.temporary 2147483647
+scoreboard players set #mp_p test.temporary 100
+function test:damage/mul_pct
+? if score #mp_x test.temporary matches 2147483647
+scoreboard players set #mp_x test.temporary 2147483647
+scoreboard players set #mp_p test.temporary 101
+function test:damage/mul_pct
+? if score #mp_x test.temporary matches 2147483647
+scoreboard players set #mp_x test.temporary 2147483600
+scoreboard players set #mp_p test.temporary 50
+function test:damage/mul_pct
+? if score #mp_x test.temporary matches 1073741800
+kill @e[tag=fo_t]

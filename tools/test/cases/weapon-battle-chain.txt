@@ -1,0 +1,129 @@
+forceload add -16 -16 32 32
+execute in test:turn run forceload add -16 -16 48 32
+WAIT 5
+PLAYER wb_owner
+execute as @a[tag=wb_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=wb_owner,limit=1]
+execute in test:turn run teleport @a[tag=wb_owner,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=wb_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.burnout 50
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.base.crit_rate 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.status.base.crit_damage 15000
+scoreboard players set @a[tag=wb_owner,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=wb_owner,limit=1] test.def.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.fire_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.water_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.wood_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.metal_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.earth_resist.pene 0
+scoreboard players set @a[tag=wb_owner,limit=1] test.physics_damage.bonus 100
+scoreboard players set @a[tag=wb_owner,limit=1] test.physics_resist.pene 0
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 999
+scoreboard players set #arena_3 test.arena.occupied 999
+scoreboard players set #arena_4 test.arena.occupied 999
+data modify storage test: debug.rng.aoe_multiplier set value {mode:"value",value:125}
+data modify storage test: debug.rng.crit set value {mode:"min"}
+data modify storage test: loot.context set value "give"
+setblock 0 -64 0 barrel
+setblock 0 49 0 barrel
+summon armor_stand 0.5 49.0 0.5 {Tags:["wb_forge"],Marker:1b,NoGravity:1b}
+data modify storage test: asset.action.recipes.core_cone.build set value ["projectile","aoe","on_land","aoe"]
+data modify storage test: asset.action.recipes.core_cone.settings set value [{"stage":{"projectile":{"range":30,"speed":100},"aoe":{"radius":3}},"cost":20,"link":{"cost":0}},{"stage":{"aoe":{"radius":3}},"cost":0}]
+data modify block 0 49 0 Items set value [{Slot:9b,id:"minecraft:recovery_compass",count:1,components:{"minecraft:custom_data":{test:{material:{kind:"bone"}}}}},{Slot:20b,id:"minecraft:recovery_compass",count:1,components:{"minecraft:custom_data":{test:{material:{kind:"aoe_core"}}}}}]
+execute as @e[tag=wb_forge] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item.components."minecraft:custom_data".test.weapon_action.status
+data modify block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify block 0 -64 0 Items[{Slot:0b}].components."minecraft:custom_data".weapon set value [{type:"reach",value:5},{type:"aoe_angle",value:90},{type:"aoe_multiplier",value:125},{type:"aoe_mp_cost",value:20}]
+item replace entity @a[tag=wb_owner,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=wb_owner,limit=1] run function test:cache/mainhand
+? if data entity @a[tag=wb_owner,limit=1] SelectedItem.components."minecraft:custom_data".test.weapon_action.status
+execute in test:turn positioned 20.00 100.0 0.00 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!wb_indexed,sort=nearest,limit=1,x=20,y=100,z=0] add wb_a
+tag @e[tag=wb_a] add wb_indexed
+data merge entity @e[tag=wb_a,limit=1] {NoGravity:1b,NoAI:1b,Invulnerable:1b}
+scoreboard players set @e[tag=wb_a] test.status.hp.hi 1
+scoreboard players set @e[tag=wb_a] test.status.hp.lo 0
+execute as @e[tag=wb_a] run function test:status/hp/sync
+scoreboard players set @e[tag=wb_a] test.status.def.hi 0
+scoreboard players set @e[tag=wb_a] test.status.def.lo 0
+scoreboard players set @e[tag=wb_a] test.def.coefficient 100
+scoreboard players set @e[tag=wb_a] test.def.debuff 0
+scoreboard players set @e[tag=wb_a] test.fire_resist 0
+scoreboard players set @e[tag=wb_a] test.fire_resist.debuff 0
+scoreboard players set @e[tag=wb_a] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_a] test.water_resist 0
+scoreboard players set @e[tag=wb_a] test.water_resist.debuff 0
+scoreboard players set @e[tag=wb_a] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_a] test.wood_resist 0
+scoreboard players set @e[tag=wb_a] test.wood_resist.debuff 0
+scoreboard players set @e[tag=wb_a] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_a] test.metal_resist 0
+scoreboard players set @e[tag=wb_a] test.metal_resist.debuff 0
+scoreboard players set @e[tag=wb_a] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_a] test.earth_resist 0
+scoreboard players set @e[tag=wb_a] test.earth_resist.debuff 0
+scoreboard players set @e[tag=wb_a] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_a] test.physics_resist 0
+scoreboard players set @e[tag=wb_a] test.physics_resist.debuff 0
+scoreboard players set @e[tag=wb_a] test.physics_damage_inc.bonus 100
+execute in test:turn positioned 22.00 100.0 0.00 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!wb_indexed,sort=nearest,limit=1,x=22,y=100,z=0] add wb_b
+tag @e[tag=wb_b] add wb_indexed
+data merge entity @e[tag=wb_b,limit=1] {NoGravity:1b,NoAI:1b,Invulnerable:1b}
+scoreboard players set @e[tag=wb_b] test.status.hp.hi 1
+scoreboard players set @e[tag=wb_b] test.status.hp.lo 0
+execute as @e[tag=wb_b] run function test:status/hp/sync
+scoreboard players set @e[tag=wb_b] test.status.def.hi 0
+scoreboard players set @e[tag=wb_b] test.status.def.lo 0
+scoreboard players set @e[tag=wb_b] test.def.coefficient 100
+scoreboard players set @e[tag=wb_b] test.def.debuff 0
+scoreboard players set @e[tag=wb_b] test.fire_resist 0
+scoreboard players set @e[tag=wb_b] test.fire_resist.debuff 0
+scoreboard players set @e[tag=wb_b] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_b] test.water_resist 0
+scoreboard players set @e[tag=wb_b] test.water_resist.debuff 0
+scoreboard players set @e[tag=wb_b] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_b] test.wood_resist 0
+scoreboard players set @e[tag=wb_b] test.wood_resist.debuff 0
+scoreboard players set @e[tag=wb_b] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_b] test.metal_resist 0
+scoreboard players set @e[tag=wb_b] test.metal_resist.debuff 0
+scoreboard players set @e[tag=wb_b] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_b] test.earth_resist 0
+scoreboard players set @e[tag=wb_b] test.earth_resist.debuff 0
+scoreboard players set @e[tag=wb_b] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=wb_b] test.physics_resist 0
+scoreboard players set @e[tag=wb_b] test.physics_resist.debuff 0
+scoreboard players set @e[tag=wb_b] test.physics_damage_inc.bonus 100
+execute as @a[tag=wb_owner,limit=1] at @s run function test:trigger/right_click/mainhand
+? if entity @e[tag=projectile]
+teleport @e[tag=projectile] @e[tag=wb_a,limit=1]
+execute as @e[tag=projectile] at @s run function test:projectile/move
+? if score @e[tag=wb_a,limit=1] test.status.hp.hi matches 0 if score @e[tag=wb_a,limit=1] test.status.hp.lo matches 7500
+? if score @e[tag=wb_a,limit=1] test.battle.id matches 1
+? if entity @e[tag=wb_a,tag=battle_member]
+? as @e[tag=wb_a] at @s if dimension test:arena
+? if score @e[tag=wb_b,limit=1] test.status.hp.hi matches 0 if score @e[tag=wb_b,limit=1] test.status.hp.lo matches 7500
+? if score @e[tag=wb_b,limit=1] test.battle.id matches 1
+? if entity @e[tag=wb_b,tag=battle_member]
+? as @e[tag=wb_b] at @s if dimension test:arena
+? if score @a[tag=wb_owner,limit=1] test.battle.id matches 1
+? as @a[tag=wb_owner,limit=1] at @s if dimension test:arena
+? if score #battle test.battle.next_id matches 1
+? if score #weapon_group_depth test.temporary matches 0
+? unless entity @e[tag=weapon_hit]
+? unless entity @e[tag=hit]
+? in test:turn positioned 20.0 100.0 0.0 if entity @e[tag=battle_entrance,scores={test.battle.id=1},distance=..0.05]
+? if score @a[tag=wb_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=wb_owner,limit=1] test.status.mp.lo matches 980
+? if score @a[tag=wb_owner,limit=1] test.status.burnout matches 50

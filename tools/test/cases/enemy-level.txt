@@ -1,0 +1,187 @@
+execute in test:action run forceload add -16 -16 16 16
+execute in test:turn run forceload add -16 -16 16 16
+WAIT 5
+PLAYER el_a
+execute as @a[tag=el_a,limit=1] run function test:init/player
+CHUNK test:action 0 0
+CHUNK test:turn 0 0
+WAIT 5
+execute in test:action run fill -4 99 -4 8 99 4 minecraft:stone
+execute in test:action run teleport @a[tag=el_a,limit=1] 4.5 100.0 40.5
+# level 1 keeps the sheet's numbers (goblin: HP 100, atk 1, def 10, exp 200, vanilla exp 5)
+execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"goblin",level:1}
+? if score @e[tag=goblin,limit=1] test.enemy.level matches 1
+? if score @e[tag=goblin,limit=1] test.status.hp_max.hi matches 1
+? if score @e[tag=goblin,limit=1] test.status.hp_max.lo matches 0
+? if score @e[tag=goblin,limit=1] test.status.atk.lo matches 100
+? if score @e[tag=goblin,limit=1] test.status.exp matches 200
+? if entity @e[tag=goblin,limit=1,nbt={CustomName:{text:"Lv.1 ",extra:[{text:"ゴブリン"}]}}]
+kill @e[tag=goblin]
+kill @e[type=text_display,tag=hp_display]
+# level 11: HP +20%x10 = 300, atk/def +10%x10 = x2, exp +15%x10 = 500, vanilla exp +10%x10 = 10; HP and MP start full
+execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"goblin",level:11}
+? if score @e[tag=goblin,limit=1] test.enemy.level matches 11
+? if score @e[tag=goblin,limit=1] test.status.hp_max.hi matches 3
+? if score @e[tag=goblin,limit=1] test.status.hp_max.lo matches 0
+? if score @e[tag=goblin,limit=1] test.status.hp.hi matches 3
+? if score @e[tag=goblin,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=goblin,limit=1] test.status.base.hp_max.hi matches 3
+? if score @e[tag=goblin,limit=1] test.status.atk.hi matches 0
+? if score @e[tag=goblin,limit=1] test.status.atk.lo matches 200
+? if score @e[tag=goblin,limit=1] test.status.base.atk.lo matches 200
+? if score @e[tag=goblin,limit=1] test.status.def.lo matches 2000
+? if score @e[tag=goblin,limit=1] test.status.exp matches 500
+? if score @e[tag=goblin,limit=1] test.vanilla_exp matches 10
+? if score @e[tag=goblin,limit=1] test.physics_resist matches 20
+? if score @e[tag=goblin,limit=1] test.status.alive matches 1
+? if entity @e[tag=goblin,limit=1,nbt={CustomName:{text:"Lv.11 ",extra:[{text:"ゴブリン",color:"dark_green"}]}}]
+# the name is the HP bar's first line; the vanilla name tag (hidden behind the bar) is off
+? unless entity @e[tag=goblin,nbt={CustomNameVisible:1b}]
+execute as @e[tag=goblin] run function test:status/hp_display_tick
+? if entity @e[type=text_display,tag=hp_display,nbt={text:{extra:[{text:"Lv.11 ",extra:[{text:"ゴブリン"}]}]}}]
+data modify storage test: tcase.a set from entity @e[type=text_display,tag=hp_display,limit=1] text.extra[0]
+? if data storage test: tcase.a{text:"Lv.11 "}
+kill @e[tag=goblin]
+kill @e[type=text_display,tag=hp_display]
+# out of range levels are kept inside 1..100
+execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"goblin",level:0}
+? if score @e[tag=goblin,limit=1] test.enemy.level matches 1
+? if score @e[tag=goblin,limit=1] test.status.hp_max.hi matches 1
+kill @e[tag=goblin]
+execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"goblin",level:150}
+? if score @e[tag=goblin,limit=1] test.enemy.level matches 100
+# HP 100 x (1 + 0.2 x 99) = 2080
+? if score @e[tag=goblin,limit=1] test.status.hp_max.hi matches 20
+? if score @e[tag=goblin,limit=1] test.status.hp_max.lo matches 8000
+kill @e[tag=goblin]
+kill @e[type=text_display,tag=hp_display]
+# material counts: level 11 = +50%; 3 -> 4.5, the half goes by the material_level roll
+scoreboard players set #drop_lv test.temporary 11
+data modify storage test: battle.temporary.material_hits set value []
+data modify storage test: debug.rng.material_drop set value {mode:"value",value:3}
+data modify storage test: debug.rng.material_level set value {mode:"value",value:50}
+execute as @a[tag=el_a,limit=1] run function test:item/material/roll_drops
+? if score #drop_pct test.temporary matches 150
+data modify storage test: item_work.material_drop_queue set value [{id:"x",min:1,max:5}]
+data modify storage test: battle.temporary.material_hits set value []
+function test:item/material/roll_drops_loop
+? if data storage test: battle.temporary.material_hits[{id:"x",count:5}]
+data modify storage test: debug.rng.material_level set value {mode:"value",value:51}
+data modify storage test: item_work.material_drop_queue set value [{id:"x",min:1,max:5}]
+data modify storage test: battle.temporary.material_hits set value []
+function test:item/material/roll_drops_loop
+? if data storage test: battle.temporary.material_hits[{id:"x",count:4}]
+# capped at one stack
+scoreboard players set #drop_pct test.temporary 2000
+data modify storage test: debug.rng.material_drop set value {mode:"value",value:5}
+data modify storage test: item_work.material_drop_queue set value [{id:"x",min:1,max:5}]
+data modify storage test: battle.temporary.material_hits set value []
+function test:item/material/roll_drops_loop
+? if data storage test: battle.temporary.material_hits[{id:"x",count:64}]
+# level 1 is unchanged
+scoreboard players set #drop_pct test.temporary 100
+data modify storage test: debug.rng.material_drop set value {mode:"value",value:3}
+data modify storage test: item_work.material_drop_queue set value [{id:"x",min:1,max:5}]
+data modify storage test: battle.temporary.material_hits set value []
+function test:item/material/roll_drops_loop
+? if data storage test: battle.temporary.material_hits[{id:"x",count:3}]
+data remove storage test: debug.rng.material_drop
+data remove storage test: debug.rng.material_level
+# equipment rarity. level 1: 1..50 -> 3, 51..100 -> 4 (as before)
+data modify storage test: battle.temporary.level set value 1
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:50}
+function test:equip/drop/rare
+? if data storage test: loot{rare:3}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:51}
+function test:equip/drop/rare
+? if data storage test: loot{rare:4}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:100}
+function test:equip/drop/rare
+? if data storage test: loot{rare:4}
+# level 11: 5 is 10%, 4 is 60% -> 1..30 -> 3, 31..90 -> 4, 91..100 -> 5
+data modify storage test: battle.temporary.level set value 11
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:30}
+function test:equip/drop/rare
+? if data storage test: loot{rare:3}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:31}
+function test:equip/drop/rare
+? if data storage test: loot{rare:4}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:90}
+function test:equip/drop/rare
+? if data storage test: loot{rare:4}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:91}
+function test:equip/drop/rare
+? if data storage test: loot{rare:5}
+# level 100: 5 is capped at 30%, 4 at 80-30 = 50% -> 1..20 -> 3, 21..70 -> 4, 71..100 -> 5
+data modify storage test: battle.temporary.level set value 100
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:20}
+function test:equip/drop/rare
+? if data storage test: loot{rare:3}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:21}
+function test:equip/drop/rare
+? if data storage test: loot{rare:4}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:70}
+function test:equip/drop/rare
+? if data storage test: loot{rare:4}
+data modify storage test: debug.rng.equip_drop_rare set value {mode:"value",value:71}
+function test:equip/drop/rare
+? if data storage test: loot{rare:5}
+data remove storage test: debug.rng.equip_drop_rare
+# grant_reward hands the enemy's level to the drops (an enemy from before levels counts as 1)
+execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"goblin",level:7}
+execute as @e[tag=goblin,limit=1] run function test:battle/grant_reward
+? if data storage test: battle.temporary{level:7}
+? if score #drop_lv test.temporary matches 7
+scoreboard players reset @e[tag=goblin] test.enemy.level
+execute as @e[tag=goblin,limit=1] run function test:battle/grant_reward
+? if data storage test: battle.temporary{level:1}
+kill @e[tag=goblin]
+kill @e[type=text_display,tag=hp_display]
+# spawn eggs carry the level; the point remembers it and spawns at it
+function test:spawn/egg/build {id:"goblin",level:5}
+? if data storage test: loot.item.components."minecraft:custom_data".test{egg:"spawn:goblin",level:5}
+? if data storage test: loot.item.components.entity_data.data{egg:"goblin",level:5}
+? if data storage test: loot.item.components."minecraft:custom_name"[{text:"Lv.5 "}]
+data remove storage test: spawn_world
+data remove storage test: spawn_state
+execute in test:action run summon armor_stand 4.5 100.0 0.5 {Tags:["spawn_egg","summoned"],Marker:1b,Invisible:1b,data:{egg:"goblin",level:5}}
+execute in test:action as @a[tag=el_a,limit=1] at @n[type=armor_stand,tag=summoned,tag=spawn_egg] run function test:spawn/egg/place with entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data
+? if data storage test: spawn_world.point.s1{enemy:"goblin",level:5}
+function test:spawn/tick_second
+? if score @e[tag=spawn_action,limit=1] test.enemy.level matches 5
+kill @e[tag=spawn_action]
+kill @e[tag=spawn_turn]
+kill @e[type=text_display,tag=hp_display]
+# a point from before levels spawns level 1
+data remove storage test: spawn_world.point.s1.level
+data modify storage test: spawn_state.action.s1 set value {ready_at:0}
+function test:spawn/tick_second
+function test:spawn/tick_second
+? if score @e[tag=spawn_action,limit=1] test.enemy.level matches 1
+kill @e[tag=spawn_action]
+kill @e[tag=spawn_turn]
+# an old egg item (no level) is rebuilt as level 1
+data modify storage test: item_ref.d set value {test:{egg:"spawn:goblin"}}
+data remove storage test: loot.item
+function test:item/refresh/k/egg
+? if data storage test: loot.item.components."minecraft:custom_data".test{egg:"spawn:goblin",level:1}
+# the debug menu's 敵 page: a level field; each enemy's 召喚 / エッグ buttons send level×10000 + button number
+execute in test:action run teleport @a[tag=el_a,limit=1] 2.5 100.0 8.5
+execute as @a[tag=el_a,limit=1] run function test:debug/menu
+execute as @a[tag=el_a,limit=1] run function test:debug/menu/page/enemy
+? if data storage test: debug_work.dlg{columns:2,inputs:[{key:"level",start:1,end:100}]}
+data modify storage test: tcase.a set from storage test: debug_work.dlg.actions[2]
+? if data storage test: tcase.a{label:"goblin 召喚",action:{type:"dynamic/run_command",template:"/trigger test.ui.dialog.debug set $(level)0003"}}
+data modify storage test: tcase.a set from storage test: debug_work.dlg.actions[3]
+? if data storage test: tcase.a{label:"goblin エッグ"}
+data modify storage test: tcase.a set from storage test: debug_work.dlg.actions[-1]
+? if data storage test: tcase.a{label:"近くの湧き場所を消す"}
+scoreboard players set @a[tag=el_a] test.ui.dialog.debug 110003
+execute as @a[tag=el_a,limit=1] at @s run function test:debug/menu/press
+? if score @e[tag=goblin,limit=1] test.enemy.level matches 11
+? if score @e[tag=goblin,limit=1] test.status.hp_max.hi matches 3
+kill @e[tag=goblin]
+scoreboard players set @a[tag=el_a] test.ui.dialog.debug 70004
+execute as @a[tag=el_a,limit=1] at @s run function test:debug/menu/press
+? if data storage test: loot.item.components."minecraft:custom_data".test{egg:"spawn:goblin",level:7}
+? if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{test:{egg:"spawn:goblin",level:7}}}}}]

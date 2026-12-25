@@ -1,0 +1,42 @@
+# 分裂弾のデメリット: 取ると反動の減る速さ(divergence)が0になり、反動が自然に減らない。リセットで戻る
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER S
+WAIT 1
+execute as @a[tag=S,limit=1] run function test:init/player
+teleport @a[tag=S,limit=1] 0.0 100.0 0.0 0 0
+execute as @a[tag=S,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=S,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage merge value {level:5,skill_point:10}
+execute as @a[tag=S,limit=1] run function test:job/unlock {id:"archmage"}
+execute as @a[tag=S,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.archmage merge value {level:10,skill_point:20}
+# before: divergence is positive and burnout decays
+? if score @a[tag=S,limit=1] test.status.divergence matches 1..
+scoreboard players set @a[tag=S,limit=1] test.status.burnout 500
+execute as @a[tag=S,limit=1] run function test:status/regene/
+? if score @a[tag=S,limit=1] test.status.burnout matches ..499
+execute as @a[tag=S,limit=1] run function test:job/skill/unlock {job:"archmage",node:"split"}
+? if score @a[tag=S,limit=1] test.job.split matches 1
+? if score @a[tag=S,limit=1] test.status.divergence matches 0
+? if entity @a[tag=S,limit=1,tag=job_zero.divergence]
+# burnout no longer decays
+scoreboard players set @a[tag=S,limit=1] test.status.burnout 500
+execute as @a[tag=S,limit=1] run function test:status/regene/
+? if score @a[tag=S,limit=1] test.status.burnout matches 500
+# a divergence buff or a rebuild keeps it at 0
+scoreboard players set @a[tag=S,limit=1] test.buff.divergence 300
+execute as @a[tag=S,limit=1] run function test:status/update {status:"divergence"}
+? if score @a[tag=S,limit=1] test.status.divergence matches 0
+scoreboard players set @a[tag=S,limit=1] test.buff.divergence 0
+execute as @a[tag=S,limit=1] run function test:job/refresh_bonus
+? if score @a[tag=S,limit=1] test.status.divergence matches 0
+# other stats are untouched
+? unless score @a[tag=S,limit=1] test.status.mp_max.lo matches 0
+# reset: back to normal
+execute as @a[tag=S,limit=1] run function test:job/reset/run {job:"archmage"}
+? if score @a[tag=S,limit=1] test.job.split matches 0
+? if score @a[tag=S,limit=1] test.status.divergence matches 1..
+? if entity @a[tag=S,limit=1,tag=!job_zero.divergence]

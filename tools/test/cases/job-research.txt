@@ -1,0 +1,41 @@
+# 職業の前提に研究: 大魔導士と血魔術師は、それぞれの研究が済むまで解放できない。ツールチップに「研究: <名前>」
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER R
+WAIT 1
+execute as @a[tag=R,limit=1] run function test:init/player
+teleport @a[tag=R,limit=1] 0.0 100.0 0.0 0 0
+execute as @a[tag=R,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=R,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage merge value {level:5,skill_point:10}
+data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research
+# level is enough, research is not
+execute as @a[tag=R,limit=1] run function test:job/requires_check {id:"archmage"}
+? if score #job_requires_ok test.job.work matches 0
+execute as @a[tag=R,limit=1] run function test:job/requires_check {id:"blood_mage"}
+? if score #job_requires_ok test.job.work matches 0
+# the dialog button: tooltip has the research line in red
+execute as @a[tag=R,limit=1] run function test:job/ui/list
+? if data storage test: ui_work.dlg.actions[{label:{text:"大魔導士(未解放)",color:"gray"}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"血魔術師(未解放)"}}].tooltip.extra[{text:"研究: ",color:"red",extra:[{text:"血の魔術の研究"}]}]
+# the unlock button refuses
+execute as @a[tag=R,limit=1] run function test:job/ui/unlock {id:"archmage"}
+execute as @a[tag=R,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.archmage
+# after the research: allowed, the line turns green
+execute as @a[tag=R,limit=1] run function test:research/grant {id:"archmage_study"}
+execute as @a[tag=R,limit=1] run function #oh_my_dat:please
+execute as @a[tag=R,limit=1] run function test:job/requires_check {id:"archmage"}
+? if score #job_requires_ok test.job.work matches 1
+execute as @a[tag=R,limit=1] run function test:job/requires_check {id:"blood_mage"}
+? if score #job_requires_ok test.job.work matches 0
+execute as @a[tag=R,limit=1] run function test:job/ui/list
+? if data storage test: ui_work.dlg.actions[{label:{text:"大魔導士(未解放)",color:"yellow"}}]
+execute as @a[tag=R,limit=1] run function test:job/ui/unlock {id:"archmage"}
+execute as @a[tag=R,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.archmage
+# jobs without research are unchanged
+execute as @a[tag=R,limit=1] run function test:job/requires_check {id:"warrior"}
+? if score #job_requires_ok test.job.work matches 1

@@ -1,0 +1,152 @@
+# The Job station moves to a player dialog opened from the menu; buttons send /trigger test.ui.dialog
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER P
+WAIT 1
+TRACE execute as @a[tag=P,limit=1] run dialog show @s test:menu
+# menu button 2 opens the job list; nothing is unlocked yet
+scoreboard players set @a[tag=P] test.ui.dialog 2
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg{title:"ジョブ",pause:false,exit_action:{label:"閉じる"}}
+execute store result score #n test.temporary run data get storage test: ui_work.dlg.actions
+execute store result score #m test.temporary run data get storage test: asset.job.jobs
+? if score #n test.temporary = #m test.temporary
+? if data storage test: ui_work.dlg.actions[0].label{text:"戦士(未解放)",color:"yellow"}
+? if data storage test: ui_work.dlg.actions[{label:{text:"聖騎士(未解放)",color:"gray"},tooltip:{extra:[{color:"red",extra:[{text:"戦士"},{text:" Lv.5"}]}]}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"聖騎士(未解放)"},tooltip:{extra:[{text:"守りが固い、戦士の上位の職業"},{text:"\n"},{color:"red"}]}}]
+# the menu buttons come from the sheet's メニュー tab
+? if data storage test: asset.menu[{fn:"research/ui/list"}]
+? if data storage test: asset.menu[{fn:"job/ui/list"}]
+data get storage test: ui_work.dlg
+# a locked job whose conditions are not met stays locked
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 2
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg{title:"ジョブ",body:{contents:{text:"条件が足りない"}}}
+execute as @a[tag=P] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.paladin
+# unlocking 戦士 opens its skills
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 1
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg{title:"戦士 Lv.1",exit_action:{label:"戻る"}}
+? if data storage test: ui_work.dlg.body[0].contents{text:"解放した"}
+? if data storage test: ui_work.dlg.body[{contents:"スキルポイント 0"}]
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.warrior
+# level 5 with 3 points: colors and conditions
+execute as @a[tag=P] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior merge value {level:5,skill_point:3}
+execute as @a[tag=P,limit=1] at @s run function test:job/ui/tree {job:"warrior"}
+data get storage test: ui_work.dlg
+? if data storage test: ui_work.dlg{title:"戦士 Lv.5"}
+? if data storage test: ui_work.dlg.actions[0].label{text:"回し斬り",color:"yellow"}
+? if data storage test: ui_work.dlg.actions[1].label{text:"鉄壁の構え",color:"gray"}
+? if data storage test: ui_work.dlg.actions[1].tooltip.extra[{text:"Lv.6",color:"red"}]
+? if data storage test: ui_work.dlg.actions[1].tooltip.extra[{text:"ポイント 2",color:"green"}]
+? if data storage test: ui_work.dlg.actions[1].tooltip.extra[{text:"前提: ",color:"red",extra:[{text:"回し斬り"}]}]
+? if data storage test: ui_work.dlg.actions[2].label{text:"剛力",color:"yellow"}
+? if data storage test: ui_work.dlg.actions[2].tooltip.extra[{text:"攻撃力 +5"}]
+# the sheet's 説明 comes first in the tooltip (job and skill)
+? if data storage test: ui_work.dlg.actions[0].tooltip.extra[{text:"前方の扇形の敵をまとめて斬る"}]
+? if data storage test: ui_work.dlg.actions[1].tooltip.extra[{text:"自分の守りを固める"}]
+? unless data storage test: ui_work.dlg.actions[2].tooltip.extra[{text:"前方の扇形の敵をまとめて斬る"}]
+? if data storage test: ui_work.dlg.actions[4].label{text:"スキルをリセット",color:"red"}
+# 剛力 is button 3: it is acquired and the screen comes back
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 3
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg.actions[2].label{text:"剛力 [済]",color:"green"}
+? if data storage test: ui_work.dlg.body[0].contents{text:"取得した: ",extra:[{text:"剛力"}]}
+? if data storage test: ui_work.dlg.body[{contents:"スキルポイント 2"}]
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:2,skills:{might:1b}}
+? if data storage test: ui_work.dlg.actions[3].label{text:"頑健",color:"yellow"}
+# in battle nothing is acquired
+scoreboard players set @a[tag=P] test.battle.id 1
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 1
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg.body[0].contents{text:"戦闘中はできない"}
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:2}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.cleave
+# reset is refused in battle too
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 5
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg{title:"戦士 Lv.5"}
+? if data storage test: ui_work.dlg.body[0].contents{text:"戦闘中はできない"}
+scoreboard players set @a[tag=P] test.battle.id 0
+# reset asks first
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 5
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+data get storage test: ui_work.dlg
+? if data storage test: ui_work.dlg{title:"スキルのリセット",exit_action:{label:"やめる"}}
+? if data storage test: ui_work.dlg.actions[0].label{text:"リセットする",color:"red"}
+? if data storage test: ui_work.dlg.body.contents.extra[{text:"剛力",color:"white"}]
+? if data storage test: ui_work.dlg.body.contents.extra[{text:"4"}]
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:2,skills:{might:1b}}
+scoreboard players operation #old test.temporary = @a[tag=P,limit=1] test.ui.dialog.seq
+# リセットする is button 1
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 1
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg{title:"戦士 Lv.5"}
+? if data storage test: ui_work.dlg.body[0].contents{text:"リセットした"}
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:4,skills:{}}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_order[{job:"warrior"}]
+# the old confirmation's button does nothing
+execute as @a[tag=P] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skill_point set value 1
+scoreboard players operation @a[tag=P] test.ui.dialog = #old test.temporary
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 1
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:1}
+# 戻る goes back to the list, which now shows the level
+execute as @a[tag=P,limit=1] at @s run function test:job/ui/list
+? if data storage test: ui_work.dlg.actions[{label:{text:"戦士 Lv.5",color:"red"},tooltip:{extra:[{text:"攻撃と防御が伸びる前衛"},{text:"\n"},{text:"スキルポイント 1"}]}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"聖騎士(未解放)",color:"yellow"}}]
+# an active skill through the dialog: points, notice and skill_order
+execute as @a[tag=P,limit=1] at @s run function test:job/ui/tree {job:"warrior"}
+scoreboard players operation @a[tag=P] test.ui.dialog = @a[tag=P,limit=1] test.ui.dialog.seq
+scoreboard players operation @a[tag=P] test.ui.dialog *= #1000 test.constant
+scoreboard players add @a[tag=P] test.ui.dialog 1
+execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press
+? if data storage test: ui_work.dlg.body[0].contents{text:"取得した: ",extra:[{text:"回し斬り"}]}
+? if data storage test: ui_work.dlg.actions[0].label{text:"回し斬り [済]",color:"green"}
+execute as @a[tag=P] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:0,skills:{cleave:1b}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_order[{job:"warrior",node:"cleave"}]
+# the client accepts each dialog (dialog show returns 1)
+? as @a[tag=P,limit=1] at @s run function test:job/ui/list
+? as @a[tag=P,limit=1] at @s run function test:job/ui/tree {job:"warrior"}
+? as @a[tag=P,limit=1] at @s run function test:job/ui/reset_ask {job:"warrior"}
+# the confirmation reads the overworld text entity from another dimension too
+data modify storage test: ui_work.dlg.body set value {}
+execute in test:action as @a[tag=P,limit=1] run function test:job/ui/reset_ask {job:"warrior"}
+? if data storage test: ui_work.dlg.body.contents.extra[{text:"回し斬り",color:"white"}]
+# a Job station left in the world is removed with its barrel and decoration
+setblock 3 -60 3 barrel
+summon armor_stand 3.5 -59.5 3.5 {Tags:["station","old_job"],Marker:1b,Invisible:1b,data:{station:{id:"job",mode:0}},Passengers:[{id:"text_display",Tags:["old_job_label"]}]}
+? if entity @e[tag=old_job_label]
+execute as @e[tag=old_job,limit=1] at @s run function test:station/tick
+? unless entity @e[tag=old_job]
+? unless entity @e[tag=old_job_label]
+? if block 3 -60 3 air
+# the job station is gone from the registry
+? unless data storage test: asset.station.job

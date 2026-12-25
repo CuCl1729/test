@@ -1,0 +1,97 @@
+# 戦闘を始めた一撃の自動発動: 戦闘の前に発動し、全員倒れたら戦闘を始めない
+execute in test:turn run forceload add -16 -16 48 32
+CHUNK minecraft:overworld 0 0
+WAIT 5
+PLAYER fs_a
+PLAYER fs_b
+execute as @a[tag=fs_a,limit=1] run function test:init/player
+execute as @a[tag=fs_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=fs_a,limit=1]
+gamemode spectator @a[tag=fs_b,limit=1]
+execute in test:turn run teleport @a[tag=fs_a,limit=1] 0.0 100.0 0.0 0 0
+execute in test:turn run teleport @a[tag=fs_b,limit=1] 30.0 100.0 0.0 0 0
+scoreboard players set @a test.settings.battle_ui 1
+CHUNK test:arena 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+# 範囲+火 の魔法を、両方のプレイヤーの命中時の枠に入れる
+data modify storage test: magic_table.build set value ["aoe","fire"]
+function test:magic/table/calc
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=fs_a,limit=1] run function test:item/magic/give
+data modify storage test: fs.magic set from entity @a[tag=fs_a,limit=1] Inventory[0].components."minecraft:custom_data".test
+clear @a[tag=fs_a,limit=1]
+? if data storage test: fs.magic.aoe
+execute as @a[tag=fs_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs set value [{event:"attack_hit",kind:"magic",key:"k_m"}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs[0].magic set from storage test: fs.magic
+execute as @a[tag=fs_b,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs set value [{event:"attack_hit",kind:"magic",key:"k_m"}]
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs[0].magic set from storage test: fs.magic
+scoreboard players set @a test.equip.has_procs 1
+scoreboard players set @a test.status.mp.hi 100
+# --- A: a real first strike; the proc hits both enemies before the battle, both survive and join ---
+execute in test:turn positioned 1.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=1,y=100,z=0] add fs_a1
+execute in test:turn positioned 3.0 100.0 2.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!fs_a1,sort=nearest,limit=1,x=3,y=100,z=2] add fs_a2
+scoreboard players set @e[tag=fs_a1] test.status.hp.hi 20
+scoreboard players set @e[tag=fs_a1] test.status.hp.lo 0
+scoreboard players set @e[tag=fs_a2] test.status.hp.hi 20
+scoreboard players set @e[tag=fs_a2] test.status.hp.lo 0
+execute as @e[tag=fs_a1] run function test:status/hp/sync
+execute as @e[tag=fs_a2] run function test:status/hp/sync
+data modify storage test: attack.player set value {test:{}}
+execute in test:turn run tag @e[tag=fs_a1] add hit
+execute as @a[tag=fs_a,limit=1] at @s run function test:attack/damage
+? if score @a[tag=fs_a,limit=1] test.battle.id matches 1
+? if entity @e[tag=fs_a2,tag=battle_member,scores={test.status.alive=1}]
+? if score @e[tag=fs_a2,limit=1] test.status.hp.hi matches ..19
+? unless entity @a[tag=fs_a,tag=equip_proc_queued]
+? unless entity @a[tag=fs_a,tag=equip_proc.attack_hit]
+# --- B: the proc kills both enemies: no battle, both are field kills ---
+execute in test:turn positioned 31.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=31,y=100,z=0] add fs_b1
+execute in test:turn positioned 33.0 100.0 2.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!fs_b1,sort=nearest,limit=1,x=33,y=100,z=2] add fs_b2
+scoreboard players set @e[tag=fs_b1] test.status.hp.hi 0
+scoreboard players set @e[tag=fs_b1] test.status.hp.lo 50
+scoreboard players set @e[tag=fs_b2] test.status.hp.hi 0
+scoreboard players set @e[tag=fs_b2] test.status.hp.lo 50
+execute as @e[tag=fs_b1] run function test:status/hp/sync
+execute as @e[tag=fs_b2] run function test:status/hp/sync
+execute in test:turn run tag @e[tag=fs_b1] add hit
+execute in test:turn run tag @e[tag=fs_b1] add equip_event_target
+execute as @a[tag=fs_b,limit=1] at @s run function test:equip/proc/queue {event:"attack_hit"}
+execute in test:turn run tag @e[tag=fs_b1] remove equip_event_target
+execute as @a[tag=fs_b,limit=1] at @s run function test:action/finish
+? unless score @a[tag=fs_b,limit=1] test.battle.id matches 1..
+? if entity @e[tag=fs_b1,tag=kill,tag=!battle_member]
+? if entity @e[tag=fs_b2,tag=kill,tag=!battle_member]
+? unless entity @a[tag=fs_b,tag=equip_proc_queued]
+? unless entity @e[tag=battle_marker,scores={test.battle.id=2}]
+execute in test:turn run kill @e[tag=fs_b1]
+execute in test:turn run kill @e[tag=fs_b2]
+# --- C: the struck enemy dies, the neighbour survives: battle with the neighbour only ---
+execute in test:turn positioned 31.0 100.0 0.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=31,y=100,z=0] add fs_c1
+execute in test:turn positioned 33.0 100.0 2.0 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:turn run tag @e[tag=enemy,tag=!fs_c1,sort=nearest,limit=1,x=33,y=100,z=2] add fs_c2
+scoreboard players set @e[tag=fs_c1] test.status.hp.hi 0
+scoreboard players set @e[tag=fs_c1] test.status.hp.lo 50
+scoreboard players set @e[tag=fs_c2] test.status.hp.hi 20
+scoreboard players set @e[tag=fs_c2] test.status.hp.lo 0
+execute as @e[tag=fs_c1] run function test:status/hp/sync
+execute as @e[tag=fs_c2] run function test:status/hp/sync
+scoreboard players set @a[tag=fs_b,limit=1] test.status.mp.hi 100
+execute in test:turn run tag @e[tag=fs_c1] add hit
+execute as @a[tag=fs_b,limit=1] at @s run function test:equip/proc/queue {event:"attack_hit"}
+execute as @a[tag=fs_b,limit=1] at @s run function test:action/finish
+? if score @a[tag=fs_b,limit=1] test.battle.id matches 2
+? if entity @e[tag=fs_c1,tag=kill,tag=!battle_member]
+? if entity @e[tag=fs_c2,tag=battle_member,scores={test.status.alive=1}]
+? if score @e[tag=fs_c2,limit=1] test.status.hp.hi matches ..19

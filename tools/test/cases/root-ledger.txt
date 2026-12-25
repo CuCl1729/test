@@ -1,0 +1,105 @@
+forceload add 0 0
+WAIT 5
+data remove storage test: magic_roots
+data modify storage test: asset.config.magic_root_limit set value 256
+execute store result score #quota_ok test.temporary run function test:magic/root/begin {id:1,max_alive:3}
+? if data storage test: magic_roots[{id:1,remaining:256,refs:0,alive:0,max_alive:3}]
+data modify storage test: asset.config.magic_root_limit set value 7
+execute store result score #quota_ok test.temporary run function test:magic/root/begin {id:1,max_alive:99}
+? if data storage test: magic_roots[{id:1,remaining:256,refs:0,alive:0,max_alive:3}]
+execute store result score #quota_ok test.temporary run function test:magic/root/begin {id:2,max_alive:3}
+? if data storage test: magic_roots[{id:2,remaining:7,refs:0,alive:0,max_alive:3}]
+data modify storage test: magic.player.root set value {id:2,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if data storage test: magic_roots[{id:2,remaining:6,refs:0,alive:0,max_alive:3}]
+? if data storage test: magic.player.root{counted:1b}
+data modify storage test: magic.player.root set value {id:2,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if data storage test: magic_roots[{id:2,remaining:5,refs:0,alive:0,max_alive:3}]
+data modify storage test: magic.player.root set value {id:2,child:0,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if data storage test: magic_roots[{id:2,remaining:5,refs:0,alive:0,max_alive:3}]
+? if score #quota_ok test.temporary matches 1
+data modify storage test: magic.player.root set value {id:2,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 1
+summon armor_stand 0 50 0 {Tags:["quota_child_0"],Marker:1b,NoGravity:1b}
+execute as @e[tag=quota_child_0] run function test:magic/root/retain {id:2,child:1,source:0}
+summon armor_stand 0 50 0 {Tags:["quota_child_1"],Marker:1b,NoGravity:1b}
+execute as @e[tag=quota_child_1] run function test:magic/root/retain {id:2,child:1,source:0}
+summon armor_stand 0 50 0 {Tags:["quota_child_2"],Marker:1b,NoGravity:1b}
+execute as @e[tag=quota_child_2] run function test:magic/root/retain {id:2,child:1,source:0}
+? if data storage test: magic_roots[{id:2,remaining:5,refs:3,alive:3,max_alive:3}]
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 0
+execute as @e[tag=quota_child_0] run function test:magic/root/retain {id:2,child:1,source:0}
+? if data storage test: magic_roots[{id:2,remaining:5,refs:3,alive:3,max_alive:3}]
+summon armor_stand 0 50 0 {Tags:["quota_host"],Marker:1b,NoGravity:1b}
+execute as @e[tag=quota_host] run function test:magic/root/retain {id:2,child:0,source:0}
+? if data storage test: magic_roots[{id:2,remaining:5,refs:4,alive:3,max_alive:3}]
+execute store result score #quota_ok test.temporary run function test:magic/root/prune {id:2}
+? if data storage test: magic_roots[{id:2,remaining:5,refs:4,alive:3,max_alive:3}]
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 0
+? if data storage test: magic_roots[{id:2,remaining:5,refs:4,alive:3,max_alive:3}]
+execute as @e[tag=quota_child_0] run function test:magic/root/release
+? if data storage test: magic_roots[{id:2,remaining:5,refs:3,alive:2,max_alive:3}]
+? unless data entity @e[tag=quota_child_0,limit=1] data.magic_root
+? unless entity @e[tag=quota_child_0,tag=magic_root_member]
+execute as @e[tag=quota_child_0] run function test:magic/root/release
+? if data storage test: magic_roots[{id:2,remaining:5,refs:3,alive:2,max_alive:3}]
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 1
+execute as @e[tag=quota_host] run function test:magic/root/release
+? if data storage test: magic_roots[{id:2,remaining:5,refs:2,alive:2,max_alive:3}]
+execute as @e[tag=quota_child_1] run function test:magic/root/release
+? if data storage test: magic_roots[{id:2,remaining:5,refs:1,alive:1,max_alive:3}]
+execute as @e[tag=quota_child_2] run function test:magic/root/release
+? unless data storage test: magic_roots[{id:2}]
+? if data storage test: magic_roots[{id:1,remaining:256,refs:0,alive:0,max_alive:3}]
+data modify storage test: asset.config.magic_root_limit set value 3
+execute store result score #quota_ok test.temporary run function test:magic/root/begin {id:3,max_alive:1}
+data modify storage test: magic.player.root set value {id:3,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if score #quota_ok test.temporary matches 1
+data modify storage test: magic.player.root set value {id:3,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if score #quota_ok test.temporary matches 1
+data modify storage test: magic.player.root set value {id:3,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if score #quota_ok test.temporary matches 1
+? if data storage test: magic_roots[{id:3,remaining:0,refs:0,alive:0,max_alive:1}]
+data modify storage test: magic.player.root set value {id:3,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if score #quota_ok test.temporary matches 0
+? if data storage test: magic_roots[{id:3,remaining:0,refs:0,alive:0,max_alive:1}]
+data modify storage test: magic.player.root set value {id:404,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 0
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if score #quota_ok test.temporary matches 0
+execute as @e[tag=quota_host] store result score #quota_ok test.temporary run function test:magic/root/retain {id:404,child:1,source:0}
+? if score #quota_ok test.temporary matches 0
+? unless data entity @e[tag=quota_host,limit=1] data.magic_root
+data remove storage test: magic.player.root
+execute store result score #quota_ok test.temporary run function test:magic/root/commit
+? if score #quota_ok test.temporary matches 1
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 1
+execute store result score #quota_ok test.temporary run function test:magic/root/prune {id:3}
+execute store result score #quota_ok test.temporary run function test:magic/root/prune {id:1}
+? unless data storage test: magic_roots[0]
+execute store result score #quota_ok test.temporary run function test:magic/root/begin {id:4,max_alive:1}
+summon armor_stand 0 50 0 {Tags:["quota_unloaded"],Marker:1b,NoGravity:1b}
+execute as @e[tag=quota_unloaded] run function test:magic/root/retain {id:4,child:1,source:0}
+execute as @e[tag=quota_unloaded] in minecraft:the_nether run teleport @s 1000 50 1000
+WAIT 1
+execute store result score #quota_ok test.temporary run function test:magic/root/prune {id:4}
+? if data storage test: magic_roots[{id:4,remaining:3,refs:1,alive:1,max_alive:1}]
+data modify storage test: magic.player.root set value {id:4,child:1,counted:0b}
+execute store result score #quota_ok test.temporary run function test:magic/root/can_spawn
+? if score #quota_ok test.temporary matches 0

@@ -1,0 +1,66 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER jp_a
+execute as @a[tag=jp_a] run function test:init/player
+scoreboard players set @a[tag=jp_a] test.status.mp.hi 0
+scoreboard players set @a[tag=jp_a] test.status.mp.lo 1000
+scoreboard players set @a[tag=jp_a] test.status.burnout 50
+PLAYER jp_b
+execute as @a[tag=jp_b] run function test:init/player
+scoreboard players set @a[tag=jp_b] test.status.mp.hi 0
+scoreboard players set @a[tag=jp_b] test.status.mp.lo 1000
+scoreboard players set @a[tag=jp_b] test.status.burnout 50
+scoreboard players set #magic_uid test.time 7000
+data modify storage test: asset.action.recipes.jp_instant set value {"build":["self","heal"],"settings":[{"stage":{"heal":{"power":13}},"cost":23}]}
+data modify storage test: asset.action.recipes.jp_beam set value {"build":["continuous","projectile","water"],"settings":[{"stage":{"continuous":{"duration":6,"period":20,"mp_per_second":17},"projectile":{"range":12}},"cost":9999}]}
+data modify storage test: asset.action.recipes.jp_link set value {"build":["place","periodic","projectile","water"],"settings":[{"stage":{"place":{"life":30}},"cost":20,"link":{"params":{"interval":0.5,"count":2},"cost":0}},{"stage":{"projectile":{"range":8}},"cost":9999}]}
+data modify storage test: asset.action.recipes.jp_invalid set value {"build":["self","projectile"],"settings":[]}
+data modify storage test: jp_assets_before set from storage test: asset.action.recipes
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_instant",job:"warrior",node:"instant"}
+? if score #jp_result test.temporary matches 1
+? if data storage test: magic.player{magic_type:"self",cost:23,heal:{power:13},data:{job_skill:{job:"warrior",node:"instant"}}}
+? unless data storage test: magic.player.uid
+? unless data storage test: magic.player.data.action
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids{warrior:{instant:7001}}
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_beam",job:"warrior",node:"beam"}
+? if score #jp_result test.temporary matches 1
+? if data storage test: magic.player{uid:7002,continuous:{duration:6,period:20,mp_per_second:17},projectile:{range:12},data:{job_skill:{job:"warrior",node:"beam"}}}
+? if data storage test: magic.player.upkeep
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_link",job:"warrior",node:"beam"}
+? if score #jp_result test.temporary matches 1
+? if data storage test: magic.player{uid:7002,cost:20,magic_type:"place"}
+? if data storage test: magic.player.chain[0]
+? if score #magic_uid test.time matches 7002
+execute as @a[tag=jp_b,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_beam",job:"warrior",node:"beam"}
+? if score #jp_result test.temporary matches 1
+? if data storage test: magic.player{uid:7003}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids{warrior:{beam:7003}}
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_beam",job:"warrior",node:"other"}
+? if score #jp_result test.temporary matches 1
+? if data storage test: magic.player{uid:7004}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids{warrior:{beam:7002,other:7004,instant:7001}}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills set value {}
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_link",job:"warrior",node:"beam"}
+? if score #jp_result test.temporary matches 1
+? if data storage test: magic.player{uid:7002}
+? if score #magic_uid test.time matches 7004
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_missing",job:"warrior",node:"invalid"}
+? if score #jp_result test.temporary matches 0
+? unless data storage test: magic.player
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids.warrior.invalid
+? if score #magic_uid test.time matches 7004
+execute as @a[tag=jp_a,limit=1] store result score #jp_result test.temporary run function test:job/skill/magic/profile {recipe:"jp_invalid",job:"warrior",node:"invalid"}
+? if score #jp_result test.temporary matches 0
+? unless data storage test: magic.player
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.magic_uids.warrior.invalid
+? if score #magic_uid test.time matches 7004
+? if score @a[tag=jp_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=jp_a,limit=1] test.status.mp.lo matches 1000
+? if score @a[tag=jp_a,limit=1] test.status.burnout matches 50
+? if score @a[tag=jp_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=jp_b,limit=1] test.status.mp.lo matches 1000
+? if score @a[tag=jp_b,limit=1] test.status.burnout matches 50
+? unless entity @e[tag=projectile]
+? unless entity @e[tag=magic_device]
+? unless entity @e[tag=magic_field]
+? unless entity @e[tag=magic_beam]
+execute store success score #jp_changed test.temporary run data modify storage test: jp_assets_before set from storage test: asset.action.recipes
+? if score #jp_changed test.temporary matches 0

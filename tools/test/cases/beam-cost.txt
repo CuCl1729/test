@@ -1,0 +1,49 @@
+summon armor_stand 0 50 0 {Tags:["cost_craft"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["continuous","projectile","fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+? if score #cost test.temporary matches 0
+data modify storage test: cost_probe_spell set from storage test: magic.loot.status
+data modify storage test: cost_probe_spell.cost set value 0
+data modify storage test: cost_probe_spell.uid set value 99
+PLAYER cost_owner
+execute as @a[tag=cost_owner] run function test:init/player
+scoreboard players set @a[tag=cost_owner] test.status.hp.hi 0
+scoreboard players set @a[tag=cost_owner] test.status.hp.lo 100
+execute as @a[tag=cost_owner] run function test:status/hp/sync
+scoreboard players set @a[tag=cost_owner] test.status.mp.hi 0
+scoreboard players set @a[tag=cost_owner] test.status.mp.lo 1000
+scoreboard players set @a[tag=cost_owner] test.status.burnout 50
+scoreboard players set @a[tag=cost_owner] test.multi_shot 1
+scoreboard players set @a[tag=cost_owner] test.magic.press -10000
+data modify storage test: magic.player set from storage test: cost_probe_spell
+execute as @a[tag=cost_owner] at @s run function test:magic/
+? if score @a[tag=cost_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=cost_owner,limit=1] test.status.mp.lo matches 1000
+? if score @a[tag=cost_owner,limit=1] test.magic.beam matches 1
+scoreboard players set @a[tag=cost_owner] test.status.mp.hi 0
+scoreboard players set @a[tag=cost_owner] test.status.mp.lo 1000
+execute as @a[tag=cost_owner] at @s run function test:magic/beam/tick
+? if score @a[tag=cost_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=cost_owner,limit=1] test.status.mp.lo matches 998
+scoreboard players operation #cost_after test.temporary = @a[tag=cost_owner,limit=1] test.status.mp.hi
+scoreboard players operation #cost_after test.temporary *= #10000 test.constant
+scoreboard players operation #cost_after test.temporary += @a[tag=cost_owner,limit=1] test.status.mp.lo
+execute as @a[tag=cost_owner] at @s run function test:magic/beam/tick
+scoreboard players operation #pv44 test.temporary = @a[tag=cost_owner,limit=1] test.status.mp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=cost_owner,limit=1] test.status.mp.lo
+? if score #pv44 test.temporary = #cost_after test.temporary
+WAIT 1
+execute as @a[tag=cost_owner] at @s run function test:magic/beam/tick
+scoreboard players operation #pv44 test.temporary = @a[tag=cost_owner,limit=1] test.status.mp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=cost_owner,limit=1] test.status.mp.lo
+? if score #pv44 test.temporary = #cost_after test.temporary
+WAIT 1
+execute as @a[tag=cost_owner] run function test:magic/cont/hold
+execute as @a[tag=cost_owner] run function test:magic/cont/hold
+execute as @a[tag=cost_owner] at @s run function test:magic/beam/tick
+scoreboard players remove #cost_after test.temporary 2
+scoreboard players operation #pv44 test.temporary = @a[tag=cost_owner,limit=1] test.status.mp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @a[tag=cost_owner,limit=1] test.status.mp.lo
+? if score #pv44 test.temporary = #cost_after test.temporary

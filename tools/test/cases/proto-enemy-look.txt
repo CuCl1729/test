@@ -1,0 +1,50 @@
+execute in test:action run forceload add -16 -16 16 16
+WAIT 5
+PLAYER pe_a
+execute as @a[tag=pe_a,limit=1] run function test:init/player
+execute in test:action run teleport @a[tag=pe_a,limit=1] 8.5 100.0 0.5 0 0
+CHUNK test:action 0 0
+WAIT 5
+time set noon
+xp set @a[tag=pe_a,limit=1] 0 levels
+xp set @a[tag=pe_a,limit=1] 0 points
+execute in test:action run fill 0 99 0 12 99 8 minecraft:stone
+execute in test:action positioned 0.5 100.0 0.5 run function test:asset/enemy/spawn {id:"goblin",level:1}
+execute in test:action positioned 2.5 100.0 0.5 run function test:asset/enemy/spawn {id:"wisp",level:1}
+execute in test:action positioned 6.5 100.0 0.5 run function test:asset/enemy/spawn {id:"golem",level:1}
+execute in test:action positioned 0.5 100.0 3.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+# 見た目と、動かない・消えない・ドロップなし
+? if entity @e[type=minecraft:zombie,tag=goblin,tag=enemy,nbt={NoAI:1b,PersistenceRequired:1b,DeathLootTable:"test:empty"}]
+? if entity @e[type=minecraft:vex,tag=wisp,tag=enemy,nbt={NoAI:1b}]
+? if entity @e[type=minecraft:iron_golem,tag=golem,tag=enemy,nbt={NoAI:1b}]
+? if entity @e[type=minecraft:armor_stand,tag=dummy,tag=enemy]
+? as @e[type=minecraft:zombie,tag=goblin] on passengers if entity @s[tag=hp_display]
+? as @e[type=minecraft:vex,tag=wisp] on passengers if entity @s[tag=hp_display]
+? if score @e[type=minecraft:zombie,tag=goblin,limit=1] test.status.hp.hi matches 1 if score @e[type=minecraft:zombie,tag=goblin,limit=1] test.status.hp.lo matches 0
+? if score @e[type=minecraft:iron_golem,tag=golem,limit=1] test.status.hp.hi matches 2 if score @e[type=minecraft:iron_golem,tag=golem,limit=1] test.status.hp.lo matches 0
+# ウィスプは1ブロック浮く
+? in test:action if entity @e[type=minecraft:vex,tag=wisp,x=2,y=100.9,z=0,dx=1,dy=0.2,dz=1]
+# 昼でも燃えない・落ちない(NoAI)
+WAIT 60
+execute store result score #pe_fire test.temporary run data get entity @e[type=minecraft:zombie,tag=goblin,limit=1] Fire
+? if score #pe_fire test.temporary matches ..0
+? in test:action if entity @e[type=minecraft:vex,tag=wisp,x=2,y=100.9,z=0,dx=1,dy=0.2,dz=1]
+# 倒す: タグが外れ、何も落とさず、報酬(バニラの経験値 5)は1回だけ
+scoreboard players set @e[type=minecraft:zombie,tag=goblin] test.status.hp.hi 0
+scoreboard players set @e[type=minecraft:zombie,tag=goblin] test.status.hp.lo 0
+execute as @e[type=minecraft:zombie,tag=goblin] run function test:status/hp/sync
+execute as @e[type=minecraft:zombie,tag=goblin] at @s run function test:damage/kill
+function test:tick
+# 倒れる演出のあいだにもう1回: 報酬を二重に払わない
+function test:tick
+? unless entity @e[tag=goblin]
+? unless entity @e[type=minecraft:zombie,tag=enemy]
+WAIT 40
+function test:tick
+? unless entity @e[type=minecraft:zombie]
+? unless entity @e[type=minecraft:item]
+? unless entity @e[type=minecraft:experience_orb]
+execute store result score #pe_xp test.temporary run xp query @a[tag=pe_a,limit=1] points
+? if score #pe_xp test.temporary matches 5
+? if entity @e[type=minecraft:vex,tag=wisp]
+? if entity @e[type=minecraft:iron_golem,tag=golem]

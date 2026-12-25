@@ -1,0 +1,185 @@
+summon armor_stand 10 30 10 {Tags:["scale_probe"],Marker:1b,NoGravity:1b}
+scoreboard players set #total_heal test.temporary 0
+scoreboard players set #total_fire test.temporary 0
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+data modify storage test: magic.player set value {continuous:{period:1},heal:{ref:"def",percent:0,flat:0}}
+scoreboard players set #heal_r test.big.hi 0
+scoreboard players set #heal_r test.big.lo 1
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 1
+execute as @e[tag=scale_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #pulse_heal test.temporary = #heal_r test.big.lo
+scoreboard players operation #total_heal test.temporary += #pulse_heal test.temporary
+scoreboard players operation #total_fire test.temporary += #damage test.fire_damage.lo
+? if score #total_heal test.temporary matches 1
+? if score #total_fire test.temporary matches 1

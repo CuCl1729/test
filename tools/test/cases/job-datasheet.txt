@@ -1,0 +1,37 @@
+forceload add -16 -16 16 16
+WAIT 5
+PLAYER generated_job_player
+execute as @a[tag=generated_job_player] run function test:init/player
+teleport @a[tag=generated_job_player] 0.0 100.0 0.0
+? if data storage test: asset.job.jobs[{id:"warrior"}].skills[{id:"generated_magic_probe",kind:"magic",cost:1,requires_level:2,params:{recipe:"core_cone"}}]
+execute as @a[tag=generated_job_player] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.warrior set value 1b
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior set value {level:3,skill_point:0,skills:{}}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_order set value []
+execute as @a[tag=generated_job_player] run function test:job/skill/unlock {job:"warrior",node:"generated_magic_probe"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills{generated_magic_probe:1b}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skill_point set value 2
+execute as @a[tag=generated_job_player] run function test:job/skill/unlock {job:"warrior",node:"generated_magic_probe"}
+execute as @a[tag=generated_job_player] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:1,skills:{generated_magic_probe:1b}}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_order[{job:"warrior",node:"generated_magic_probe"}]
+execute as @a[tag=generated_job_player] run function test:job/skill/unlock {job:"warrior",node:"generated_magic_probe"}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:1}
+scoreboard players set @a[tag=generated_job_player] test.status.mp.hi 0
+scoreboard players set @a[tag=generated_job_player] test.status.mp.lo 1000
+scoreboard players set @a[tag=generated_job_player] test.status.burnout 0
+execute as @a[tag=generated_job_player] at @s run function test:job/skill/use {job:"warrior",node:"generated_magic_probe"}
+? if score @a[tag=generated_job_player,limit=1] test.status.mp.hi matches 0 if score @a[tag=generated_job_player,limit=1] test.status.mp.lo matches 980
+execute as @a[tag=generated_job_player] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:1}
+summon armor_stand 1.0 100.0 0.0 {Tags:["station","generated_job_station"],NoGravity:1b,Marker:1b}
+data modify storage test: generated_job_reset set value {job:"warrior"}
+data modify storage test: generated_job_reset.station set from entity @e[tag=generated_job_station,limit=1] UUID
+execute as @a[tag=generated_job_player] at @s run function #oh_my_dat:please
+execute as @a[tag=generated_job_player] at @s run function test:job/reset/run with storage test: generated_job_reset
+execute as @a[tag=generated_job_player] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills{generated_magic_probe:1b}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{level:3,skill_point:2}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_order[{job:"warrior",node:"generated_magic_probe"}]
+execute as @a[tag=generated_job_player] at @s run function test:job/skill/use {job:"warrior",node:"generated_magic_probe"}
+? if score @a[tag=generated_job_player,limit=1] test.status.mp.hi matches 0 if score @a[tag=generated_job_player,limit=1] test.status.mp.lo matches 980

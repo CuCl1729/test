@@ -1,0 +1,139 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER native_user
+execute as @a[tag=native_user] run function test:init/player
+data modify storage test: asset.buff.types append value {"id":"native_speed_up","duration":20,"max_stacks":3,"stack_lifetime":"independent","params":{"per_stack":2000},"effects":[{"kind":"function","path":"test:buff/on/apply/speed_up","tag":false,"event":"apply"},{"kind":"function","path":"test:buff/on/expire/speed_up","tag":false,"event":"expire"}]}
+execute as @a[tag=native_user,limit=1] at @s run attribute @s minecraft:movement_speed modifier add test:external_native 0.05 add_value
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_speed_up","count":1,"src":"A","duration":2}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 2000
+data modify storage test: asset.buff.types[{id:"native_speed_up"}].params.per_stack set value 3000
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_speed_up","count":1,"src":"B","duration":4}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 5000
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":2}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 3000
+data modify storage test: buff_runtime.arg set value {"op":"maintain","id":"native_speed_up","count":1,"src":"A","duration":4,"initial":0}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 6000
+data modify storage test: buff_runtime.arg set value {"op":"maintain","id":"native_speed_up","count":0,"src":"B","initial":0}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 3000
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute store success score #native_exists test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up
+? if score #native_exists test.buff.work matches 0
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:external_native 10000
+? if score #native_value test.buff.work matches 500
+execute as @a[tag=native_user,limit=1] at @s run attribute @s minecraft:movement_speed modifier remove test:external_native
+data modify storage test: asset.buff.types[{id:"native_speed_up"}].effects append value {"kind":"function","path":"test:buff/on/apply/speed_up","tag":false,"event":"apply"}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_speed_up","count":1}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 3000
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data remove storage test: asset.buff.types[{id:"native_speed_up"}]
+data modify storage test: asset.buff.types append value {"id":"native_jump_up","duration":20,"max_stacks":3,"stack_lifetime":"independent","params":{"per_stack":10},"effects":[{"kind":"function","path":"test:buff/on/apply/jump_up","tag":false,"event":"apply"},{"kind":"function","path":"test:buff/on/expire/jump_up","tag":false,"event":"expire"}]}
+execute as @a[tag=native_user,limit=1] at @s run attribute @s minecraft:jump_strength modifier add test:external_native 0.05 add_value
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_jump_up","count":1,"src":"A","duration":2}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up 100
+? if score #native_value test.buff.work matches 10
+data modify storage test: asset.buff.types[{id:"native_jump_up"}].params.per_stack set value 20
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_jump_up","count":1,"src":"B","duration":4}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up 100
+? if score #native_value test.buff.work matches 30
+data modify storage test: buff_runtime.arg set value {"op":"advance","step":2}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up 100
+? if score #native_value test.buff.work matches 20
+data modify storage test: buff_runtime.arg set value {"op":"maintain","id":"native_jump_up","count":1,"src":"A","duration":4,"initial":0}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up 100
+? if score #native_value test.buff.work matches 40
+data modify storage test: buff_runtime.arg set value {"op":"maintain","id":"native_jump_up","count":0,"src":"B","initial":0}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up 100
+? if score #native_value test.buff.work matches 20
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute store success score #native_exists test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up
+? if score #native_exists test.buff.work matches 0
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:external_native 10000
+? if score #native_value test.buff.work matches 500
+execute as @a[tag=native_user,limit=1] at @s run attribute @s minecraft:jump_strength modifier remove test:external_native
+data modify storage test: asset.buff.types[{id:"native_jump_up"}].effects append value {"kind":"function","path":"test:buff/on/apply/jump_up","tag":false,"event":"apply"}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_jump_up","count":1}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:jump_strength modifier value get test:jump_up 100
+? if score #native_value test.buff.work matches 20
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data remove storage test: asset.buff.types[{id:"native_jump_up"}]
+execute as @a[tag=native_user,limit=1] at @s run attribute @s minecraft:movement_speed modifier add test:speed_up 0.125 add_multiplied_total
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 10000
+? if score #native_value test.buff.work matches 1250
+execute as @a[tag=native_user,limit=1] at @s run attribute @s minecraft:movement_speed modifier remove test:speed_up
+data modify storage test: asset.buff.types append value {"id":"native_range","duration":20,"max_stacks":3,"stack_lifetime":"independent","params":{"per_stack":2000000000},"effects":[{"kind":"function","path":"test:buff/on/apply/speed_up","tag":false,"event":"apply"},{"kind":"function","path":"test:buff/on/expire/speed_up","tag":false,"event":"expire"}]}
+data modify storage test: buff_runtime.arg set value {"op":"grant","id":"native_range","count":1,"src":"old"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+execute as @a[tag=native_user,limit=1] at @s run function #oh_my_dat:please
+data modify storage probe: native_before set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+data modify storage test: buff_runtime.arg set value {op:"grant",id:"native_range",count:1,src:"new"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:0b,error:"out_of_range",events:[]}
+execute as @a[tag=native_user,limit=1] at @s run function #oh_my_dat:please
+execute store success score #native_changed test.buff.work run data modify storage probe: native_before set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state
+? if score #native_changed test.buff.work matches 0
+scoreboard players set #native_value test.buff.work -999
+execute store result score #native_value test.buff.work run attribute @a[tag=native_user,limit=1] minecraft:movement_speed modifier value get test:speed_up 1
+? if score #native_value test.buff.work matches 200000
+data modify storage test: buff_runtime.arg set value {"op":"clear"}
+execute as @a[tag=native_user,limit=1] at @s run function test:buff/events/submit
+? if data storage test: buff_runtime.result{ok:1b}
+data remove storage test: asset.buff.types[{id:"native_range"}]
+? unless data storage test: buff_queue.jobs[0]
+? unless data storage test: buff_frames.stack[0]

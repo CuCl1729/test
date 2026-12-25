@@ -1,0 +1,347 @@
+forceload add -16 -16 48 48
+WAIT 5
+PLAYER interval_a
+execute as @a[tag=interval_a] run function test:init/player
+gamemode spectator @a[tag=interval_a]
+teleport @a[tag=interval_a] 0 50 0 0 0
+scoreboard players set @a[tag=interval_a] test.status.hp.hi 1
+scoreboard players set @a[tag=interval_a] test.status.hp.lo 0
+execute as @a[tag=interval_a] run function test:status/hp/sync
+scoreboard players set @a[tag=interval_a] test.battle.id 0
+scoreboard players set @a[tag=interval_a] test.multi_shot 1
+PLAYER interval_b
+execute as @a[tag=interval_b] run function test:init/player
+gamemode spectator @a[tag=interval_b]
+teleport @a[tag=interval_b] 0 50 0 0 0
+scoreboard players set @a[tag=interval_b] test.status.hp.hi 1
+scoreboard players set @a[tag=interval_b] test.status.hp.lo 0
+execute as @a[tag=interval_b] run function test:status/hp/sync
+scoreboard players set @a[tag=interval_b] test.battle.id 0
+scoreboard players set @a[tag=interval_b] test.multi_shot 1
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 0
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:201,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_200
+? if data entity @e[tag=interval_200,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_200,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 20
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:202,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_201
+? if data entity @e[tag=interval_201,limit=1] data.periodic{interval_ticks:32}
+? if score @e[tag=interval_201,limit=1] test.device.timer matches 32
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 50
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:203,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_202
+? if data entity @e[tag=interval_202,limit=1] data.periodic{interval_ticks:20}
+? if score @e[tag=interval_202,limit=1] test.device.timer matches 20
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 99
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:204,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_203
+? if data entity @e[tag=interval_203,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_203,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 100
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:205,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_204
+? if data entity @e[tag=interval_204,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_204,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 150
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:206,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_205
+? if data entity @e[tag=interval_205,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_205,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 33
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:207,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:3,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_206
+? if data entity @e[tag=interval_206,limit=1] data.periodic{interval_ticks:41}
+? if score @e[tag=interval_206,limit=1] test.device.timer matches 41
+scoreboard players set @a[tag=interval_a] test.periodic.reduce -20
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:208,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_207
+? if data entity @e[tag=interval_207,limit=1] data.periodic{interval_ticks:48}
+? if score @e[tag=interval_207,limit=1] test.device.timer matches 48
+scoreboard players reset @a[tag=interval_a] test.periodic.reduce
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:209,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_208
+? if data entity @e[tag=interval_208,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_208,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 20
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:210,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_209
+? if data entity @e[tag=interval_209,limit=1] data.periodic{interval_ticks:32}
+? if score @e[tag=interval_209,limit=1] test.device.timer matches 32
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 90
+data remove entity @e[tag=interval_209,limit=1] data.chain
+execute as @e[tag=interval_209] at @s run function test:magic/periodic/fire_timer
+? if score @e[tag=interval_209,limit=1] test.device.timer matches 32
+? if score @e[tag=interval_209,limit=1] test.periodic.count matches 4
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 90
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:211,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_210
+? if data entity @e[tag=interval_210,limit=1] data.periodic{interval_ticks:4}
+? if score @e[tag=interval_210,limit=1] test.device.timer matches 4
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 0
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:212,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_211
+? if data entity @e[tag=interval_211,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_211,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 20
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:213,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_212
+? if data entity @e[tag=interval_212,limit=1] data.periodic{interval_ticks:32}
+? if score @e[tag=interval_212,limit=1] test.device.timer matches 32
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 50
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:214,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_213
+? if data entity @e[tag=interval_213,limit=1] data.periodic{interval_ticks:20}
+? if score @e[tag=interval_213,limit=1] test.device.timer matches 20
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 99
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:215,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_214
+? if data entity @e[tag=interval_214,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_214,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 100
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:216,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_215
+? if data entity @e[tag=interval_215,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_215,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 150
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:217,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_216
+? if data entity @e[tag=interval_216,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_216,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 33
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:218,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:3,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_217
+? if data entity @e[tag=interval_217,limit=1] data.periodic{interval_ticks:41}
+? if score @e[tag=interval_217,limit=1] test.device.timer matches 41
+scoreboard players set @a[tag=interval_a] test.periodic.reduce -20
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:219,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_218
+? if data entity @e[tag=interval_218,limit=1] data.periodic{interval_ticks:48}
+? if score @e[tag=interval_218,limit=1] test.device.timer matches 48
+scoreboard players reset @a[tag=interval_a] test.periodic.reduce
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:220,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_219
+? if data entity @e[tag=interval_219,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_219,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 20
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:221,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_220
+? if data entity @e[tag=interval_220,limit=1] data.periodic{interval_ticks:32}
+? if score @e[tag=interval_220,limit=1] test.device.timer matches 32
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 90
+data remove entity @e[tag=interval_220,limit=1] data.chain
+execute as @e[tag=interval_220] at @s run function test:magic/periodic/fire_timer
+? if score @e[tag=interval_220,limit=1] test.device.timer matches 32
+? if score @e[tag=interval_220,limit=1] test.periodic.count matches 4
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 90
+tag @e[tag=magic_emitter] add interval_seen
+data modify storage test: magic.player set value {uid:222,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/periodic/self_spawn
+tag @e[tag=magic_emitter,tag=!interval_seen] add interval_221
+? if data entity @e[tag=interval_221,limit=1] data.periodic{interval_ticks:4}
+? if score @e[tag=interval_221,limit=1] test.device.timer matches 4
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 0
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:223,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_222
+? if data entity @e[tag=interval_222,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_222,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 20
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:224,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_223
+? if data entity @e[tag=interval_223,limit=1] data.periodic{interval_ticks:32}
+? if score @e[tag=interval_223,limit=1] test.device.timer matches 32
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 50
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:225,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_224
+? if data entity @e[tag=interval_224,limit=1] data.periodic{interval_ticks:20}
+? if score @e[tag=interval_224,limit=1] test.device.timer matches 20
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 99
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:226,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_225
+? if data entity @e[tag=interval_225,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_225,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 100
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:227,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_226
+? if data entity @e[tag=interval_226,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_226,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 150
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:228,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_227
+? if data entity @e[tag=interval_227,limit=1] data.periodic{interval_ticks:2}
+? if score @e[tag=interval_227,limit=1] test.device.timer matches 2
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 33
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:229,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:3,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_228
+? if data entity @e[tag=interval_228,limit=1] data.periodic{interval_ticks:41}
+? if score @e[tag=interval_228,limit=1] test.device.timer matches 41
+scoreboard players set @a[tag=interval_a] test.periodic.reduce -20
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:230,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_229
+? if data entity @e[tag=interval_229,limit=1] data.periodic{interval_ticks:48}
+? if score @e[tag=interval_229,limit=1] test.device.timer matches 48
+scoreboard players reset @a[tag=interval_a] test.periodic.reduce
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:231,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_230
+? if data entity @e[tag=interval_230,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_230,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 20
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:232,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_231
+? if data entity @e[tag=interval_231,limit=1] data.periodic{interval_ticks:32}
+? if score @e[tag=interval_231,limit=1] test.device.timer matches 32
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 90
+data remove entity @e[tag=interval_231,limit=1] data.chain
+execute as @e[tag=interval_231] at @s run function test:magic/periodic/fire_timer
+? if score @e[tag=interval_231,limit=1] test.device.timer matches 32
+? if score @e[tag=interval_231,limit=1] test.periodic.count matches 4
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 90
+tag @e[tag=projectile] add interval_seen
+data modify storage test: magic.player set value {uid:233,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/projectile/cast
+tag @e[tag=projectile,tag=!interval_seen] add interval_232
+? if data entity @e[tag=interval_232,limit=1] data.periodic{interval_ticks:4}
+? if score @e[tag=interval_232,limit=1] test.device.timer matches 4
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 50
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:234,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_233
+? if data entity @e[tag=interval_233,limit=1] data.periodic{interval_ticks:20}
+? if score @e[tag=interval_233,limit=1] test.device.timer matches 20
+data remove entity @e[tag=interval_233,limit=1] data.chain
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 0
+tag @a[tag=interval_a] add downed
+execute as @e[tag=interval_233] at @s run function test:magic/place/tick
+? if score @e[tag=interval_233,limit=1] test.device.life matches 1200
+? if score @e[tag=interval_233,limit=1] test.device.timer matches 20
+? if score @e[tag=interval_233,limit=1] test.periodic.count matches 5
+tag @a[tag=interval_a] remove downed
+execute as @e[tag=interval_233] at @s run function test:magic/place/tick
+? if score @e[tag=interval_233,limit=1] test.device.life matches 1199
+? if score @e[tag=interval_233,limit=1] test.device.timer matches 19
+? if score @e[tag=interval_233,limit=1] test.periodic.count matches 5
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 50
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:235,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_234
+? if data entity @e[tag=interval_234,limit=1] data.periodic{interval_ticks:20}
+? if score @e[tag=interval_234,limit=1] test.device.timer matches 20
+scoreboard players set @a[tag=interval_b] test.periodic.reduce 0
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:236,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_b] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_235
+? if data entity @e[tag=interval_235,limit=1] data.periodic{interval_ticks:40}
+? if score @e[tag=interval_235,limit=1] test.device.timer matches 40
+scoreboard players set @a[tag=interval_a] test.periodic.reduce 50
+tag @e[tag=magic_device] add interval_seen
+data modify storage test: magic.player set value {uid:237,cast:1,place:{life:60},projectile:{behavior:[],speed:100,range:100,gravity:0},types:["projectile"],data:{},chain:[{link:"periodic",link_behavior:"emit",link_params:{interval:2,count:5,max_alive:3}}]}
+data modify storage test: chain_work.peek set from storage test: magic.player.chain[0]
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+tag @e[tag=magic_device,tag=!interval_seen] add interval_236
+? if data entity @e[tag=interval_236,limit=1] data.periodic{interval_ticks:20}
+? if score @e[tag=interval_236,limit=1] test.device.timer matches 20
+data modify storage test: magic.player set value {uid:999,cast:1,place:{life:60},chain:[{link:"on_timer",link_params:{seconds:3}}]}
+tag @e[tag=magic_device] add interval_seen
+execute as @a[tag=interval_a] at @s run function test:magic/place/put
+? if score @e[tag=magic_device,tag=!interval_seen,limit=1] test.device.timer matches 60

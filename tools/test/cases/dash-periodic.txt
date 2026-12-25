@@ -1,0 +1,62 @@
+forceload add -16 -16 48 32
+WAIT 5
+CHUNK minecraft:overworld -16 0
+CHUNK minecraft:overworld 0 0
+WAIT 2
+PLAYER dash_spell
+execute as @a[tag=dash_spell,limit=1] at @s run function test:init/player
+scoreboard players set @a[tag=dash_spell,limit=1] test.battle.id 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.hi 10
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.lo 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.hp_max.hi 10
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.magic_efficiency 100
+teleport @a[tag=dash_spell,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.hp.lo 0
+execute as @a[tag=dash_spell,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=dash_spell,limit=1] test.status.burnout 0
+scoreboard players set @a[tag=dash_spell,limit=1] test.magic.press -1000
+scoreboard players set #clock test.time 0
+data modify storage test: magic_recipe set value {build:["self","periodic","self","dash"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+scoreboard players operation #dash_compiled_cost test.temporary = #cost test.temporary
+data modify storage test: magic.player set from storage test: magic.loot.status
+execute store result storage test: magic.player.cost int 1 run scoreboard players get #dash_compiled_cost test.temporary
+data modify storage test: magic.player.uid set value 204
+? if score #dash_compiled_cost test.temporary matches 80
+scoreboard players set @a[tag=dash_spell,limit=1] test.periodic.reduce 95
+execute as @a[tag=dash_spell,limit=1] at @s run function test:magic/
+scoreboard players set @a[tag=dash_spell,limit=1] test.periodic.reduce 0
+? if score @a[tag=dash_spell,limit=1] test.status.mp.hi matches 0 if score @a[tag=dash_spell,limit=1] test.status.mp.lo matches 920
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+function test:tick
+WAIT 1
+? if entity @a[tag=dash_spell,limit=1,x=0,y=100,z=15,distance=..0.03]
+? if score @a[tag=dash_spell,limit=1] test.status.mp.hi matches 0 if score @a[tag=dash_spell,limit=1] test.status.mp.lo matches 920
+? unless entity @e[type=armor_stand,tag=magic_emitter]
+? unless entity @e[type=mannequin,tag=magic_dash_proxy]

@@ -1,0 +1,85 @@
+PLAYER rb_player
+execute as @a[tag=rb_player] run function test:init/player
+scoreboard players set @a[tag=rb_player] test.status.mp.hi 0
+scoreboard players set @a[tag=rb_player] test.status.mp.lo 1000
+scoreboard players set @a[tag=rb_player] test.status.burnout 50
+scoreboard players set #magic_uid test.time 7100
+data modify storage test: asset.action.recipes.rb_0 set value {"build":["self","heal"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_1 set value {"build":["aoe","fire"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_2 set value {"build":["projectile","water","atk"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_3 set value {"build":["projectile","aoe","metal","range"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_4 set value {"build":["continuous","projectile","fire"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_5 set value {"build":["projectile","homing","water"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_6 set value {"build":["place","periodic","projectile","wood"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_7 set value {"build":["projectile","on_land","aoe","earth"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_8 set value {"build":["place","on_recast","self","heal"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_9 set value {"build":["place","on_timer","aoe","fire"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_10 set value {"build":["place","on_touch","aoe","fire"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_11 set value {"build":["aoe","blast"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_12 set value {"build":["self","rb_unknown"],"settings":[]}
+data modify storage test: asset.action.recipes.rb_13 set value {"build":[],"settings":[]}
+data modify storage test: asset.magic.effects append value {id:"rb_custom",battle:0b,folder:"effect"}
+data modify storage test: asset.action.recipes.rb_custom set value {build:["self","rb_custom"],settings:[]}
+data modify storage test: rb_before set from storage test: asset.action.recipes
+data modify storage test: magic.player set value {sentinel:"keep"}
+data modify storage test: registry_work set value {sentinel:"keep"}
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_0"}
+? if score #rb_result test.temporary matches 1
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_1"}
+? if score #rb_result test.temporary matches 1
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_2"}
+? if score #rb_result test.temporary matches 1
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_3"}
+? if score #rb_result test.temporary matches 1
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_4"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_5"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_6"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_7"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_8"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_9"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_10"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_11"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_12"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_13"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_absent"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_custom"}
+? if score #rb_result test.temporary matches 0
+data remove storage test: asset.magic.effects[{id:"rb_custom"}].battle
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_custom"}
+? if score #rb_result test.temporary matches 1
+data modify storage test: asset.magic.effects[{id:"rb_custom"}].battle set value 0b
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_custom"}
+? if score #rb_result test.temporary matches 0
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_0"}
+? if score #rb_result test.temporary matches 1
+execute store result score #rb_result test.temporary run function test:magic/recipe/battle_allowed {recipe:"rb_absent"}
+? if score #rb_result test.temporary matches 0
+? if data storage test: magic.player{sentinel:"keep"}
+? if data storage test: registry_work{sentinel:"keep"}
+? if score @a[tag=rb_player,limit=1] test.status.mp.hi matches 0 if score @a[tag=rb_player,limit=1] test.status.mp.lo matches 1000
+? if score @a[tag=rb_player,limit=1] test.status.burnout matches 50
+? if score #magic_uid test.time matches 7100
+? unless entity @e[tag=projectile]
+? unless entity @e[tag=magic_device]
+execute store success score #rb_changed test.temporary run data modify storage test: rb_before set from storage test: asset.action.recipes
+? if score #rb_changed test.temporary matches 0
+execute store result score #rb_active test.temporary run function test:job/skill/is_active {job:"warrior",node:"cleave"}
+? if score #rb_active test.temporary matches 1
+execute store result score #rb_active test.temporary run function test:job/skill/is_active {job:"warrior",node:"rb_missing"}
+? if score #rb_active test.temporary matches 0
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {id:"rb_passive",kind:"stat_bonus"}
+execute store result score #rb_active test.temporary run function test:job/skill/is_active {job:"warrior",node:"rb_passive"}
+? if score #rb_active test.temporary matches 0
+execute store result score #rb_active test.temporary run function test:job/skill/is_active {job:"rb_missing",node:"cleave"}
+? if score #rb_active test.temporary matches 0

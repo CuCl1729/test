@@ -1,0 +1,50 @@
+forceload add 0 -16 48 16
+WAIT 5
+PLAYER packet_caster
+execute as @a[tag=packet_caster,limit=1] run function test:init/player
+gamemode spectator @a[tag=packet_caster,limit=1]
+scoreboard players set @a[tag=packet_caster,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=packet_caster,limit=1] test.status.hp.lo 0
+execute as @a[tag=packet_caster,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=packet_caster,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=packet_caster,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=packet_caster,limit=1] test.def.pene 13
+scoreboard players set @a[tag=packet_caster,limit=1] test.fire_resist.pene 5
+scoreboard players set @a[tag=packet_caster,limit=1] test.water_resist.pene 10
+scoreboard players set @a[tag=packet_caster,limit=1] test.wood_resist.pene 15
+scoreboard players set @a[tag=packet_caster,limit=1] test.metal_resist.pene 20
+scoreboard players set @a[tag=packet_caster,limit=1] test.earth_resist.pene 25
+scoreboard players set @a[tag=packet_caster,limit=1] test.physics_resist.pene 30
+data modify storage test: magic.player set value {types:["projectile"],effect:["fire"],projectile:{behavior:[],range:100,speed:100,gravity:0},data:{magic:{fire:{base:1000}}}}
+execute as @a[tag=packet_caster,limit=1] run function test:magic/prepare_damage
+execute as @a[tag=packet_caster,limit=1] positioned 20.0 60.0 0.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add packet_spell
+scoreboard players set #damage test.def.pene 99
+scoreboard players set #damage test.fire_resist.pene 99
+scoreboard players set #damage test.water_resist.pene 99
+scoreboard players set #damage test.wood_resist.pene 99
+scoreboard players set #damage test.metal_resist.pene 99
+scoreboard players set #damage test.earth_resist.pene 99
+scoreboard players set #damage test.physics_resist.pene 99
+scoreboard players set #damage test.physics_damage.hi 5
+scoreboard players set #damage test.physics_damage.lo 0
+execute as @e[tag=packet_spell] at @s run function test:projectile/move
+? if score #damage test.fire_damage.hi matches 0 if score #damage test.fire_damage.lo matches 1000
+? if score #damage test.physics_damage.hi matches 0 if score #damage test.physics_damage.lo matches 0
+? if score #damage test.def.pene matches 13
+? if score #damage test.fire_resist.pene matches 5
+? if score #damage test.water_resist.pene matches 10
+? if score #damage test.wood_resist.pene matches 15
+? if score #damage test.metal_resist.pene matches 20
+? if score #damage test.earth_resist.pene matches 25
+? if score #damage test.physics_resist.pene matches 30
+execute as @e[tag=packet_spell] run function test:magic/root/kill
+data modify storage test: magic.player set value {types:["projectile"],projectile:{behavior:[],range:100,speed:100,gravity:0},data:{action:{kind:"weapon",damage:{fire:{hi:0,lo:100},water:{hi:0,lo:200},wood:{hi:0,lo:300},metal:{hi:0,lo:400},earth:{hi:0,lo:500},physics:{hi:0,lo:600}}}}}
+execute as @a[tag=packet_caster,limit=1] run function test:action/weapon/prepare
+execute as @a[tag=packet_caster,limit=1] positioned 20.0 60.0 5.0 rotated 0 0 run function test:magic/projectile/cast
+tag @e[tag=projectile] add packet_weapon
+execute as @e[tag=packet_weapon] at @s run function test:projectile/move
+? if score #damage test.physics_damage.hi matches 0 if score #damage test.physics_damage.lo matches 600
+? if score #damage test.fire_damage.hi matches 0 if score #damage test.fire_damage.lo matches 100
+? if data entity @e[tag=packet_weapon,limit=1] data.action{kind:"weapon"}
+execute as @e[tag=packet_weapon] run function test:magic/root/kill

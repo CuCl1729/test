@@ -1,0 +1,235 @@
+# 魔法の回復・シールド: 量 = 詠唱者のステータス ref × percent ÷ 100 + flat × 100。自己・範囲・継続・ターン制・古い回復の移し替え・ロア
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER SMA
+WAIT 1
+PLAYER SMB
+WAIT 1
+execute as @a[tag=SMA,limit=1] run function test:init/player
+execute as @a[tag=SMB,limit=1] run function test:init/player
+execute as @a[tag=SMA,limit=1] run function #oh_my_dat:please
+execute as @a[tag=SMB,limit=1] run function #oh_my_dat:please
+teleport @a[tag=SMA,limit=1] 0.0 100.0 0.0 0 0
+teleport @a[tag=SMB,limit=1] 1.0 100.0 0.0 0 0
+# A: 神秘 30.00、防御 5.00、最大HP 100.00 / B: 神秘 10.00、防御 90.00、最大HP 100.00
+scoreboard players set @a[tag=SMA,limit=1] test.status.effect_damage 3000
+scoreboard players set @a[tag=SMA,limit=1] test.status.def.hi 0
+scoreboard players set @a[tag=SMA,limit=1] test.status.def.lo 500
+scoreboard players set @a[tag=SMA,limit=1] test.status.hp_max.hi 1
+scoreboard players set @a[tag=SMA,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[tag=SMA,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=SMA,limit=1] test.status.hp.lo 1000
+execute as @a[tag=SMA,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=SMB,limit=1] test.status.effect_damage 1000
+scoreboard players set @a[tag=SMB,limit=1] test.status.def.hi 0
+scoreboard players set @a[tag=SMB,limit=1] test.status.def.lo 9000
+scoreboard players set @a[tag=SMB,limit=1] test.status.hp_max.hi 1
+scoreboard players set @a[tag=SMB,limit=1] test.status.hp_max.lo 0
+scoreboard players set @a[tag=SMB,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=SMB,limit=1] test.status.hp.lo 1000
+execute as @a[tag=SMB,limit=1] run function test:status/hp/sync
+execute as @a[tag=SMA,limit=1] run function test:shield/clear
+execute as @a[tag=SMB,limit=1] run function test:shield/clear
+# the sheet values are the new form
+? if data storage test: asset.magic.effects[{id:"heal"}].params{ref:"effect_damage",percent:20,flat:0}
+? if data storage test: asset.magic.effects[{id:"shield"}].params.duration
+# amount, int ref: 3000 × 20% + 3 × 100 = 900
+data modify storage test: magic.player set value {heal:{ref:"effect_damage",percent:20,flat:3}}
+execute as @a[tag=SMA,limit=1] run function test:magic/effect/amounts
+? if score #heal_r test.big.hi matches 0 if score #heal_r test.big.lo matches 900
+? if score #shield_r test.big.hi matches 0 if score #shield_r test.big.lo matches 0
+# amount, big ref: hp_max 5億 × 150% = 7.5億 (hi 75000)
+scoreboard players set @a[tag=SMA,limit=1] test.status.hp_max.hi 50000
+data modify storage test: magic.player set value {heal:{ref:"hp_max",percent:150,flat:0}}
+execute as @a[tag=SMA,limit=1] run function test:magic/effect/amounts
+? if score #heal_r test.big.hi matches 75000 if score #heal_r test.big.lo matches 0
+scoreboard players set @a[tag=SMA,limit=1] test.status.hp_max.hi 1
+# a heal without ref (old data) gives 0, not a stale value
+data modify storage test: magic.player set value {heal:{power:3}}
+execute as @a[tag=SMA,limit=1] run function test:magic/effect/amounts
+? if score #heal_r test.big.hi matches 0 if score #heal_r test.big.lo matches 0
+# self cast heal: 1000 + 900
+data modify storage test: magic.player set value {magic_type:"self",effect:["heal"],heal:{ref:"effect_damage",percent:20,flat:3}}
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/self/cast
+? if score @a[tag=SMA,limit=1] test.status.hp.hi matches 0 if score @a[tag=SMA,limit=1] test.status.hp.lo matches 1900
+# self cast shield: def 500 × 100% + 2 × 100 = 700 for 7 s
+data modify storage test: magic.player set value {magic_type:"self",effect:["shield"],shield:{ref:"def",percent:100,flat:2,duration:7}}
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/self/cast
+? if score @a[tag=SMA,limit=1] test.status.shield.hi matches 0 if score @a[tag=SMA,limit=1] test.status.shield.lo matches 700
+? if score @a[tag=SMA,limit=1] test.shield.time matches 7
+# aoe from A: B gets A's def (500), not its own (9000); A gets it too
+data modify storage test: magic.player set value {magic_type:"aoe",effect:["shield"],aoe:{radius:4},shield:{ref:"def",percent:100,flat:0,duration:5}}
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/aoe/cast_body
+? if score @a[tag=SMB,limit=1] test.status.shield.hi matches 0 if score @a[tag=SMB,limit=1] test.status.shield.lo matches 500
+? if score @a[tag=SMB,limit=1] test.shield.time matches 5
+? if score @a[tag=SMA,limit=1] test.status.shield.lo matches 1200
+# aoe heal from A to B: A's effect_damage (3000 × 10% = 300), not B's
+data modify storage test: magic.player set value {magic_type:"aoe",effect:["heal"],aoe:{radius:4},heal:{ref:"effect_damage",percent:10,flat:0}}
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/aoe/cast_body
+? if score @a[tag=SMB,limit=1] test.status.hp.lo matches 1300
+# cap: max HP 100 (10000)
+data modify storage test: magic.player set value {magic_type:"aoe",effect:["shield"],aoe:{radius:4},shield:{ref:"def",percent:0,flat:500,duration:5}}
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/aoe/cast_body
+? if score @a[tag=SMB,limit=1] test.status.shield.hi matches 1 if score @a[tag=SMB,limit=1] test.status.shield.lo matches 0
+# continuous self: each pulse (period 20) adds the per-second amount
+execute as @a[tag=SMA,limit=1] run function test:shield/clear
+data modify storage test: magic.player set value {magic_type:"self",effect:["continuous","shield"],continuous:{period:20,duration:5,mp_per_second:0},shield:{ref:"def",percent:100,flat:0,duration:3}}
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/cont/self_spawn
+? if entity @e[tag=magic_sustain]
+execute as @e[tag=magic_sustain,limit=1] at @s run function test:magic/cont/self_tick
+? if score @a[tag=SMA,limit=1] test.status.shield.lo matches 500
+? if score @a[tag=SMA,limit=1] test.shield.time matches 3
+execute as @e[tag=magic_sustain,limit=1] at @s run function test:magic/cont/self_tick
+? if score @a[tag=SMA,limit=1] test.status.shield.lo matches 500
+scoreboard players set @e[tag=magic_sustain,limit=1] test.device.timer 0
+execute as @e[tag=magic_sustain,limit=1] at @s run function test:magic/cont/self_tick
+? if score @a[tag=SMA,limit=1] test.status.shield.lo matches 1000
+kill @e[tag=magic_sustain]
+# continuous scaling: 1 per second at period 1 gives exactly 1 over 20 pulses (carried per body)
+summon armor_stand 10 30 10 {Tags:["sm_probe"],Marker:1b,NoGravity:1b}
+scoreboard players set #sm_total test.temporary 0
+data modify storage test: magic.player set value {continuous:{period:1},shield:{ref:"def",percent:0,flat:0,duration:1}}
+scoreboard players set #shield_r test.big.hi 0
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+? if score #sm_total test.temporary matches 0
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+scoreboard players set #shield_r test.big.lo 1
+execute as @e[tag=sm_probe] run function test:magic/cont/scale {period:1}
+scoreboard players operation #sm_total test.temporary += #shield_r test.big.lo
+? if score #sm_total test.temporary matches 1
+kill @e[tag=sm_probe]
+# field (continuous + aoe + shield, period 10) owned by A: each pulse gives B half of A's per-second amount
+# (A's def 500 × 100% + 3 × 100 = 800 a second, 400 a pulse), not B's own def
+execute as @a[tag=SMA,limit=1] run function test:shield/clear
+execute as @a[tag=SMB,limit=1] run function test:shield/clear
+scoreboard players set @a[tag=SMA,limit=1] test.status.mp.hi 1
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["continuous","aoe","shield"]}
+function test:magic/recipe/compile
+data modify storage test: magic.player set from storage test: magic.loot.status
+data modify storage test: magic.player.continuous.period set value 10
+data modify storage test: magic.player.uid set value 5301
+execute as @a[tag=SMA,limit=1] at @s run function test:magic/dispatch
+? if entity @e[tag=magic_field]
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? if score @a[tag=SMB,limit=1] test.status.shield.hi matches 0 if score @a[tag=SMB,limit=1] test.status.shield.lo matches 400
+? if score @a[tag=SMB,limit=1] test.shield.time matches 30
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? if score @a[tag=SMB,limit=1] test.status.shield.lo matches 400
+scoreboard players set @e[tag=magic_field] test.device.timer 0
+execute as @e[tag=magic_field] at @s run function test:magic/field/tick
+? if score @a[tag=SMB,limit=1] test.status.shield.lo matches 800
+kill @e[tag=magic_field]
+# turn-based apply_self: shield from A's def
+execute as @a[tag=SMA,limit=1] run function test:shield/clear
+data modify storage test: magic.player set value {magic_type:"self",cost:0,prepaid:1b,effect:["shield"],shield:{ref:"def",percent:200,flat:0,duration:4}}
+execute as @a[tag=SMA,limit=1] at @s run function test:battle/action/skill_cast/apply_self
+? if score @a[tag=SMA,limit=1] test.status.shield.lo matches 1000
+? if score @a[tag=SMA,limit=1] test.shield.time matches 4
+# turn-based apply_aoe: B (tagged ally) gets A's amounts, both heal and shield. The battle path rebuilds A's
+# composed stats first (status/refresh), so A is back to the base 神秘 20.00 / 防御 2.50: heal 200 + 100, shield 250 + 100
+execute as @a[tag=SMB,limit=1] run function test:shield/clear
+scoreboard players set @a[tag=SMB,limit=1] test.status.hp.lo 1000
+execute as @a[tag=SMB,limit=1] run function test:status/hp/sync
+tag @a[tag=SMB] add cast_ally
+data modify storage test: magic.player set value {magic_type:"aoe",cost:0,prepaid:1b,effect:["heal","shield"],aoe:{radius:4},heal:{ref:"effect_damage",percent:10,flat:1},shield:{ref:"def",percent:100,flat:1,duration:6}}
+execute as @a[tag=SMA,limit=1] at @s run function test:battle/action/skill_cast/apply_aoe
+? if score @a[tag=SMB,limit=1] test.status.hp.lo matches 1300
+? if score @a[tag=SMB,limit=1] test.status.shield.lo matches 350
+? if score @a[tag=SMB,limit=1] test.shield.time matches 6
+? unless entity @a[tag=cast_ally]
+# item migration v4: old {power} heal in the root, a chained stage and an armor slot's magic
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{ver:3,cost:0,heal:{power:3},chain:[{link:"on_land",stage:{heal:{power:2}}},{link:"on_land",stage:{aoe:{radius:3}}}]},equip:{slot:"head",procs:[{event:"magic_cast",kind:"magic",magic:{heal:{power:1},chain:[{link:"on_land",stage:{heal:{power:1}}}]}},{event:"hp_low"}]}}}}
+function test:item/ver/upgrade
+? if data storage test: loot.item.components."minecraft:custom_data".test{ver:4}
+? if data storage test: loot.item.components."minecraft:custom_data".test.heal{ref:"effect_damage",percent:20,flat:0}
+? unless data storage test: loot.item.components."minecraft:custom_data".test.heal.power
+? if data storage test: loot.item.components."minecraft:custom_data".test.chain[0].stage.heal{ref:"effect_damage",percent:20,flat:0}
+? unless data storage test: loot.item.components."minecraft:custom_data".test.chain[1].stage.heal
+? if data storage test: loot.item.components."minecraft:custom_data".equip.procs[0].magic.heal{ref:"effect_damage",percent:20,flat:0}
+? if data storage test: loot.item.components."minecraft:custom_data".equip.procs[0].magic.chain[0].stage.heal{ref:"effect_damage",percent:20,flat:0}
+? unless data storage test: loot.item.components."minecraft:custom_data".equip.procs[1].magic
+# an item without heal is unchanged
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{ver:3,cost:0,aoe:{radius:3}}}}}
+function test:item/ver/upgrade
+? unless data storage test: loot.item.components."minecraft:custom_data".test.heal
+? unless data storage test: loot.item.components."minecraft:custom_data".test.chain
+# a chain without a heal stage gets no new element
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{ver:3,cost:0,chain:[{link:"on_land",stage:{aoe:{radius:3}}}]}}}}
+function test:item/ver/upgrade
+execute store result score #sm_len test.temporary run data get storage test: loot.item.components."minecraft:custom_data".test.chain
+? if score #sm_len test.temporary matches 1
+# lore
+data modify storage test: loot.item set value {components:{"minecraft:custom_data":{test:{cost:0,heal:{ref:"effect_damage",percent:20,flat:0},shield:{ref:"def",percent:100,flat:3,duration:10}}}}}
+function test:item/magic/set_lore
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"回復:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"神秘20%+0"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"シールド:"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:"防御力100%+3"}]
+? if data storage test: loot.item.components."minecraft:lore"[][{text:" 10秒"}]
+? unless data storage test: loot.item.components."minecraft:lore"[][{text:"回復量:"}]
+# crafted through the table: the element builds the sheet's params
+setblock 0 50 0 barrel
+data modify storage test: magic_table.build set value ["self","shield"]
+function test:magic/table/calc
+data modify storage test: ui_work.dlg set value {body:[]}
+function test:magic/table/preview
+? if data storage test: ui_work.dlg.body[-1].item.components."minecraft:custom_data".test.shield{ref:"def",percent:100,flat:3,duration:30}
+? if data storage test: ui_work.dlg.body[-1].item.components."minecraft:lore"[][{text:"防御力100%+3"}]

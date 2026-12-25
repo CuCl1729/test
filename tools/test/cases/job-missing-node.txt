@@ -1,0 +1,122 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER rt_a
+execute as @a[tag=rt_a,limit=1] run function test:init/player
+gamemode spectator @a[tag=rt_a,limit=1]
+teleport @a[tag=rt_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=rt_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=rt_a,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=rt_a,limit=1] test.status.burnout 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.base.magic_efficiency 100
+scoreboard players set @a[tag=rt_a,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=rt_a,limit=1] test.status.base.crit_rate 10000
+scoreboard players set @a[tag=rt_a,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=rt_a,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=rt_a,limit=1] test.physics_damage.bonus 100
+PLAYER rt_b
+execute as @a[tag=rt_b,limit=1] run function test:init/player
+gamemode spectator @a[tag=rt_b,limit=1]
+teleport @a[tag=rt_b,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=rt_b,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=rt_b,limit=1] test.status.hp.lo 0
+execute as @a[tag=rt_b,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=rt_b,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_b,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=rt_b,limit=1] test.status.burnout 0
+scoreboard players set @a[tag=rt_b,limit=1] test.status.base.magic_efficiency 100
+scoreboard players set @a[tag=rt_b,limit=1] test.status.base.effect_damage 10000
+scoreboard players set @a[tag=rt_b,limit=1] test.status.base.crit_rate 10000
+scoreboard players set @a[tag=rt_b,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=rt_b,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=rt_b,limit=1] test.physics_damage.bonus 100
+data modify storage test: asset.action.recipes.rt_shot set value {"build":["projectile","water"],"settings":[{"stage":{"projectile":{"range":12,"speed":100}},"cost":20}]}
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"rt_shot","label":"rt_shot","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"rt_shot"}}
+data modify storage test: asset.action.recipes.rt_beam_a set value {"build":["continuous","projectile","fire"],"settings":[{"stage":{"continuous":{"period":20,"duration":10,"mp_per_second":20},"projectile":{"range":4}},"cost":9999}]}
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"rt_beam_a","label":"rt_beam_a","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"rt_beam_a"}}
+data modify storage test: asset.action.recipes.rt_beam_b set value {"build":["continuous","projectile","water"],"settings":[{"stage":{"continuous":{"period":20,"duration":10,"mp_per_second":60},"projectile":{"range":4}},"cost":9999}]}
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"rt_beam_b","label":"rt_beam_b","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"rt_beam_b"}}
+? unless data entity @a[tag=rt_a,limit=1] SelectedItem
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? unless entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 1000
+execute as @a[tag=rt_a,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.rt_shot set value 1b
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? if entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 980
+? if score @a[tag=rt_a,limit=1] test.status.burnout matches 2
+? unless data entity @e[tag=projectile,limit=1] data.action
+execute positioned 0.0 100.0 4.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=100,z=4] add rt_target
+data merge entity @e[tag=rt_target,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=rt_target] test.status.hp.hi 1
+scoreboard players set @e[tag=rt_target] test.status.hp.lo 0
+execute as @e[tag=rt_target] run function test:status/hp/sync
+scoreboard players set @e[tag=rt_target] test.status.def.hi 0
+scoreboard players set @e[tag=rt_target] test.status.def.lo 0
+scoreboard players set @e[tag=rt_target] test.def.coefficient 100
+scoreboard players set @e[tag=rt_target] test.def.debuff 0
+scoreboard players set @e[tag=rt_target] test.fire_resist 0
+scoreboard players set @e[tag=rt_target] test.fire_resist.debuff 0
+scoreboard players set @e[tag=rt_target] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=rt_target] test.water_resist 0
+scoreboard players set @e[tag=rt_target] test.water_resist.debuff 0
+scoreboard players set @e[tag=rt_target] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=rt_target] test.wood_resist 0
+scoreboard players set @e[tag=rt_target] test.wood_resist.debuff 0
+scoreboard players set @e[tag=rt_target] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=rt_target] test.metal_resist 0
+scoreboard players set @e[tag=rt_target] test.metal_resist.debuff 0
+scoreboard players set @e[tag=rt_target] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=rt_target] test.earth_resist 0
+scoreboard players set @e[tag=rt_target] test.earth_resist.debuff 0
+scoreboard players set @e[tag=rt_target] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=rt_target] test.physics_resist 0
+scoreboard players set @e[tag=rt_target] test.physics_resist.debuff 0
+scoreboard players set @e[tag=rt_target] test.physics_damage_inc.bonus 100
+teleport @e[tag=projectile] @e[tag=rt_target,limit=1]
+execute as @e[tag=projectile] at @s run function test:projectile/move
+? if score @e[tag=rt_target,limit=1] test.status.hp.hi matches 0 if score @e[tag=rt_target,limit=1] test.status.hp.lo matches 9000
+? if score #damage test.status.crit_rate matches 0
+? unless data storage test: action_hit
+kill @e[tag=projectile]
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.lo 19
+scoreboard players set @a[tag=rt_a,limit=1] test.status.burnout 0
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? unless entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 19
+? if score @a[tag=rt_a,limit=1] test.status.burnout matches 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=rt_a,limit=1] test.status.mp.lo 1000
+tag @a[tag=rt_a,limit=1] add downed
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? unless entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 1000
+tag @a[tag=rt_a,limit=1] remove downed
+scoreboard players set @a[tag=rt_a,limit=1] test.battle.id 1
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? unless entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 1000
+scoreboard players set @a[tag=rt_a,limit=1] test.battle.id 0
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills[{id:"rt_shot"}].kind set value "stat_bonus"
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? unless entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 1000
+? unless data entity @a[tag=rt_a,limit=1] SelectedItem
+data modify storage test: asset.job.jobs[{id:"warrior"}].skills[{id:"rt_shot"}].kind set value "magic"
+data remove storage test: asset.job.jobs[{id:"warrior"}].skills[{id:"rt_shot"}]
+execute as @a[tag=rt_a,limit=1] at @s run function test:job/skill/use {job:"warrior",node:"rt_shot"}
+? unless entity @e[tag=projectile]
+? if score @a[tag=rt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=rt_a,limit=1] test.status.mp.lo matches 1000

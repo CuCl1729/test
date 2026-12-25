@@ -1,0 +1,175 @@
+execute store result score #material_count test.temporary run data get storage test: asset.action.materials
+? if score #material_count test.temporary matches 2
+? if data storage test: asset.action.materials[{id:"aoe_core",trigger:"right_click",recipe:"core_cone",multiplier_min:50,multiplier_max:150}]
+? if data storage test: asset.action.materials[{id:"poison_fang",trigger:"on_hit",buff:{id:"poison",stacks:1,chance:30}}]
+data modify storage test: asset.action.materials append value {id:"removed_material"}
+function test:init/asset/action/generated/materials
+execute store result score #material_count test.temporary run data get storage test: asset.action.materials
+? if score #material_count test.temporary matches 2
+? if data storage test: asset.action.materials[{id:"aoe_core",trigger:"right_click",recipe:"core_cone",multiplier_min:50,multiplier_max:150}]
+? if data storage test: asset.action.materials[{id:"poison_fang",trigger:"on_hit",buff:{id:"poison",stacks:1,chance:30}}]
+? unless data storage test: asset.action.materials[{id:"removed_material"}]
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER weapon_base
+execute as @a[tag=weapon_base,limit=1] run function test:init/player
+gamemode spectator @a[tag=weapon_base,limit=1]
+teleport @a[tag=weapon_base,limit=1] 0.0 50.0 0.0 0 0
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.hp.lo 0
+execute as @a[tag=weapon_base,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.base.crit_rate 0
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.base.crit_damage 15000
+tag @a[tag=weapon_base,limit=1] add attack_bonus_split
+data modify storage test: debug.rng.aoe_multiplier set value {mode:"value",value:125}
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+setblock 0 -64 0 barrel
+execute unless entity @e[tag=text] run summon text_display 20.0 50.0 0.0 {Tags:["text"],text:{text:""}}
+setblock 0 49 0 barrel
+summon armor_stand 0.5 49.0 0.5 {Tags:["forge_base"],Marker:1b,NoGravity:1b}
+data modify storage test: loot.context set value "give"
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"bone"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"wooden_sword"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+? unless data storage test: loot.item.components."minecraft:custom_data".test.aoe_attack
+? unless data storage test: loot.item.components."minecraft:custom_data".test.buff_on_hit[0]
+kill @e[type=item]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"bone"}}}}},{"Slot":20b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"aoe_core"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"wooden_sword"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+? if data storage test: loot.item.components."minecraft:custom_data".test{aoe_attack:1b}
+? if data storage test: loot.item.components."minecraft:custom_data".weapon[{type:"aoe_multiplier",value:125}]
+? if data storage test: loot.item.components."minecraft:custom_data".weapon[{type:"aoe_mp_cost",value:20}]
+? unless data storage test: loot.item.components."minecraft:custom_data".test.buff_on_hit[0]
+? unless data block 0 49 0 Items[{Slot:20b}]
+kill @e[type=item]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"bone"}}}}},{"Slot":20b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"poison_fang"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"wooden_sword"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+? unless data storage test: loot.item.components."minecraft:custom_data".test.aoe_attack
+? if data storage test: loot.item.components."minecraft:custom_data".test.buff_on_hit[{id:"poison",stacks:1,chance:30}]
+? unless data block 0 49 0 Items[{Slot:20b}]
+kill @e[type=item]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"bone"}}}}},{"Slot":20b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"aoe_core"}}}}},{"Slot":21b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"poison_fang"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"wooden_sword"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+? if data storage test: loot.item.components."minecraft:custom_data".test{aoe_attack:1b}
+? if data storage test: loot.item.components."minecraft:custom_data".weapon[{type:"aoe_multiplier",value:125}]
+? if data storage test: loot.item.components."minecraft:custom_data".weapon[{type:"aoe_mp_cost",value:20}]
+? if data storage test: loot.item.components."minecraft:custom_data".test.buff_on_hit[{id:"poison",stacks:1,chance:30}]
+? unless data block 0 49 0 Items[{Slot:20b}]
+? unless data block 0 49 0 Items[{Slot:21b}]
+kill @e[type=item]
+item replace entity @a[tag=weapon_base,limit=1] weapon.mainhand with wooden_sword[custom_data={"damage":{"physics":{"base":1000}},"weapon":[{"type":"reach","value":5},{"type":"aoe_angle","value":90},{"type":"aoe_multiplier","value":125},{"type":"aoe_mp_cost","value":20}],"test":{"aoe_attack":1b,"buff_on_hit":[{"id":"poison","stacks":1,"chance":30}]}}]
+execute as @a[tag=weapon_base,limit=1] run function test:cache/mainhand
+execute positioned 0.0 50.0 3.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!weapon_indexed,sort=nearest,limit=1,x=0,y=50,z=3] add weapon_front
+tag @e[tag=weapon_front] add weapon_indexed
+scoreboard players set @e[tag=weapon_front] test.status.hp.hi 1
+scoreboard players set @e[tag=weapon_front] test.status.hp.lo 0
+execute as @e[tag=weapon_front] run function test:status/hp/sync
+scoreboard players set @e[tag=weapon_front] test.status.def.hi 0
+scoreboard players set @e[tag=weapon_front] test.status.def.lo 0
+scoreboard players set @e[tag=weapon_front] test.def.coefficient 100
+scoreboard players set @e[tag=weapon_front] test.def.debuff 0
+execute positioned 6.0 50.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!weapon_indexed,sort=nearest,limit=1,x=6,y=50,z=0] add weapon_side
+tag @e[tag=weapon_side] add weapon_indexed
+scoreboard players set @e[tag=weapon_side] test.status.hp.hi 1
+scoreboard players set @e[tag=weapon_side] test.status.hp.lo 0
+execute as @e[tag=weapon_side] run function test:status/hp/sync
+scoreboard players set @e[tag=weapon_side] test.status.def.hi 0
+scoreboard players set @e[tag=weapon_side] test.status.def.lo 0
+scoreboard players set @e[tag=weapon_side] test.def.coefficient 100
+scoreboard players set @e[tag=weapon_side] test.def.debuff 0
+execute positioned 0.0 50.0 -3.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!weapon_indexed,sort=nearest,limit=1,x=0,y=50,z=-3] add weapon_back
+tag @e[tag=weapon_back] add weapon_indexed
+scoreboard players set @e[tag=weapon_back] test.status.hp.hi 1
+scoreboard players set @e[tag=weapon_back] test.status.hp.lo 0
+execute as @e[tag=weapon_back] run function test:status/hp/sync
+scoreboard players set @e[tag=weapon_back] test.status.def.hi 0
+scoreboard players set @e[tag=weapon_back] test.status.def.lo 0
+scoreboard players set @e[tag=weapon_back] test.def.coefficient 100
+scoreboard players set @e[tag=weapon_back] test.def.debuff 0
+execute positioned 0.0 50.0 9.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!weapon_indexed,sort=nearest,limit=1,x=0,y=50,z=9] add weapon_far
+tag @e[tag=weapon_far] add weapon_indexed
+scoreboard players set @e[tag=weapon_far] test.status.hp.hi 1
+scoreboard players set @e[tag=weapon_far] test.status.hp.lo 0
+execute as @e[tag=weapon_far] run function test:status/hp/sync
+scoreboard players set @e[tag=weapon_far] test.status.def.hi 0
+scoreboard players set @e[tag=weapon_far] test.status.def.lo 0
+scoreboard players set @e[tag=weapon_far] test.def.coefficient 100
+scoreboard players set @e[tag=weapon_far] test.def.debuff 0
+execute positioned 0.0 50.0 2.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!weapon_indexed,sort=nearest,limit=1,x=0,y=50,z=2] add weapon_busy
+tag @e[tag=weapon_busy] add weapon_indexed
+scoreboard players set @e[tag=weapon_busy] test.status.hp.hi 1
+scoreboard players set @e[tag=weapon_busy] test.status.hp.lo 0
+execute as @e[tag=weapon_busy] run function test:status/hp/sync
+scoreboard players set @e[tag=weapon_busy] test.status.def.hi 0
+scoreboard players set @e[tag=weapon_busy] test.status.def.lo 0
+scoreboard players set @e[tag=weapon_busy] test.def.coefficient 100
+scoreboard players set @e[tag=weapon_busy] test.def.debuff 0
+tag @e[tag=weapon_busy] add battle_member
+scoreboard players set @a[tag=weapon_base,limit=1] test.fire_damage.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.fire_resist.pene 0
+scoreboard players set @e[tag=weapon_indexed] test.fire_resist 0
+scoreboard players set @e[tag=weapon_indexed] test.fire_resist.debuff 0
+scoreboard players set @e[tag=weapon_indexed] test.fire_damage_inc.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.water_damage.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.water_resist.pene 0
+scoreboard players set @e[tag=weapon_indexed] test.water_resist 0
+scoreboard players set @e[tag=weapon_indexed] test.water_resist.debuff 0
+scoreboard players set @e[tag=weapon_indexed] test.water_damage_inc.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.wood_damage.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.wood_resist.pene 0
+scoreboard players set @e[tag=weapon_indexed] test.wood_resist 0
+scoreboard players set @e[tag=weapon_indexed] test.wood_resist.debuff 0
+scoreboard players set @e[tag=weapon_indexed] test.wood_damage_inc.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.metal_damage.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.metal_resist.pene 0
+scoreboard players set @e[tag=weapon_indexed] test.metal_resist 0
+scoreboard players set @e[tag=weapon_indexed] test.metal_resist.debuff 0
+scoreboard players set @e[tag=weapon_indexed] test.metal_damage_inc.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.earth_damage.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.earth_resist.pene 0
+scoreboard players set @e[tag=weapon_indexed] test.earth_resist 0
+scoreboard players set @e[tag=weapon_indexed] test.earth_resist.debuff 0
+scoreboard players set @e[tag=weapon_indexed] test.earth_damage_inc.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.physics_damage.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.physics_resist.pene 0
+scoreboard players set @e[tag=weapon_indexed] test.physics_resist 0
+scoreboard players set @e[tag=weapon_indexed] test.physics_resist.debuff 0
+scoreboard players set @e[tag=weapon_indexed] test.physics_damage_inc.bonus 100
+scoreboard players set @a[tag=weapon_base,limit=1] test.def.pene 0
+execute as @a[tag=weapon_base,limit=1] at @s run function test:action/weapon/use
+? if score @e[tag=weapon_front,limit=1] test.status.hp.hi matches 0 if score @e[tag=weapon_front,limit=1] test.status.hp.lo matches 8750
+? if score @a[tag=weapon_base,limit=1] test.status.mp.hi matches 0 if score @a[tag=weapon_base,limit=1] test.status.mp.lo matches 980
+? if score @e[tag=weapon_side,limit=1] test.status.hp.hi matches 1 if score @e[tag=weapon_side,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=weapon_back,limit=1] test.status.hp.hi matches 1 if score @e[tag=weapon_back,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=weapon_far,limit=1] test.status.hp.hi matches 1 if score @e[tag=weapon_far,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=weapon_busy,limit=1] test.status.hp.hi matches 1 if score @e[tag=weapon_busy,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=weapon_front] run function test:buff/load
+? if data storage test: buff_work.list[{id:"poison",stacks:1}]
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.mp.lo 19
+scoreboard players set @e[tag=weapon_front] test.status.hp.hi 1
+scoreboard players set @e[tag=weapon_front] test.status.hp.lo 0
+execute as @e[tag=weapon_front] run function test:status/hp/sync
+execute as @a[tag=weapon_base,limit=1] at @s run function test:action/weapon/use
+? if score @a[tag=weapon_base,limit=1] test.status.mp.hi matches 0 if score @a[tag=weapon_base,limit=1] test.status.mp.lo matches 19
+? if score @e[tag=weapon_front,limit=1] test.status.hp.hi matches 1 if score @e[tag=weapon_front,limit=1] test.status.hp.lo matches 0
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=weapon_base,limit=1] test.status.base.crit_rate 10000
+execute as @a[tag=weapon_base,limit=1] at @s run function test:action/weapon/use
+? if score @e[tag=weapon_front,limit=1] test.status.hp.hi matches 0 if score @e[tag=weapon_front,limit=1] test.status.hp.lo matches 8125
+? if score @a[tag=weapon_base,limit=1] test.status.crit_damage matches 15000

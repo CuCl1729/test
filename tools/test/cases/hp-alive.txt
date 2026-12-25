@@ -1,0 +1,256 @@
+forceload add -16 -16 16 16
+WAIT 5
+kill @e[tag=ha]
+summon armor_stand 0.0 50.0 0.0 {Tags:["ha","ha_dmg"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 2.0 50.0 0.0 {Tags:["ha","ha_hit"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 4.0 50.0 0.0 {Tags:["ha","ha_ext"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 6.0 50.0 0.0 {Tags:["ha","ha_reg"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 8.0 50.0 0.0 {Tags:["ha","ha_rev"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 10.0 50.0 0.0 {Tags:["ha","ha_con"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 12.0 50.0 0.0 {Tags:["ha","ha_mp"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 14.0 50.0 0.0 {Tags:["ha","ha_buf"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 16.0 50.0 0.0 {Tags:["ha","ha_t1"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 18.0 50.0 0.0 {Tags:["ha","ha_t2"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 20.0 50.0 0.0 {Tags:["ha","ha_t3"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 22.0 50.0 0.0 {Tags:["ha","ha_t4"],Marker:1b,NoGravity:1b,Invisible:1b}
+summon armor_stand 24.0 50.0 0.0 {Tags:["ha","ha_t5"],Marker:1b,NoGravity:1b,Invisible:1b}
+WAIT 1
+# damage/ past 0: HP 0, alive 0, kill tag
+scoreboard players set @e[tag=ha_dmg,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=ha_dmg,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_dmg,limit=1] test.water_resist 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_dmg,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_dmg,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_dmg,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_dmg,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 100
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_dmg,limit=1] test.status.hp.lo 1000
+execute as @e[tag=ha_dmg,limit=1] run function test:status/hp/sync
+? if score @e[tag=ha_dmg,limit=1] test.status.alive matches 1
+execute as @e[tag=ha_dmg,limit=1] run function test:damage/
+? if score @e[tag=ha_dmg,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_dmg,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=ha_dmg,limit=1] test.status.alive matches 0
+? if entity @e[tag=ha_dmg,tag=kill]
+# damage/ that leaves HP: alive stays 1, no kill
+scoreboard players set @e[tag=ha_hit,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=ha_hit,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_hit,limit=1] test.water_resist 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_hit,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_hit,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_hit,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_hit,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 1000
+scoreboard players set @e[tag=ha_hit,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_hit,limit=1] test.status.hp.lo 5000
+execute as @e[tag=ha_hit,limit=1] run function test:status/hp/sync
+execute as @e[tag=ha_hit,limit=1] run function test:damage/
+? if score @e[tag=ha_hit,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_hit,limit=1] test.status.hp.lo matches 4000
+? if score @e[tag=ha_hit,limit=1] test.status.alive matches 1
+? unless entity @e[tag=ha_hit,tag=kill]
+# enchant extra damage past 0: HP 0, not negative
+scoreboard players set @e[tag=ha_ext,limit=1] test.status.def.hi 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.status.def.lo 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.def.coefficient 100
+scoreboard players set @e[tag=ha_ext,limit=1] test.def.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.fire_resist 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.fire_resist.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.fire_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_ext,limit=1] test.water_resist 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.water_resist.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.water_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_ext,limit=1] test.wood_resist 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.wood_resist.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.wood_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_ext,limit=1] test.metal_resist 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.metal_resist.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.metal_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_ext,limit=1] test.earth_resist 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.earth_resist.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.earth_damage_inc.bonus 100
+scoreboard players set @e[tag=ha_ext,limit=1] test.physics_resist 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.physics_resist.debuff 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.physics_damage_inc.bonus 100
+scoreboard players set #damage test.def.pene 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.status.crit_damage 100
+scoreboard players set #damage test.fire_resist.pene 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_resist.pene 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_resist.pene 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_resist.pene 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_resist.pene 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.physics_resist.pene 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_ext,limit=1] test.status.hp.lo 100
+execute as @e[tag=ha_ext,limit=1] run function test:status/hp/sync
+execute as @e[tag=ha_ext,limit=1] run function test:enchant/extra_one {type:"fire",amount:500}
+? if score @e[tag=ha_ext,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_ext,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=ha_ext,limit=1] test.status.alive matches 0
+? if entity @e[tag=ha_ext,tag=kill]
+# regen from 0
+scoreboard players set @e[tag=ha_reg,limit=1] test.status.hp_max.hi 0
+scoreboard players set @e[tag=ha_reg,limit=1] test.status.hp_max.lo 1000
+scoreboard players set @e[tag=ha_reg,limit=1] test.status.hp_regene.hi 0
+scoreboard players set @e[tag=ha_reg,limit=1] test.status.hp_regene.lo 300
+scoreboard players set @e[tag=ha_reg,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_reg,limit=1] test.status.hp.lo 0
+execute as @e[tag=ha_reg,limit=1] run function test:status/hp/sync
+? if score @e[tag=ha_reg,limit=1] test.status.alive matches 0
+execute as @e[tag=ha_reg,limit=1] run function test:status/regene/hp
+? if score @e[tag=ha_reg,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_reg,limit=1] test.status.hp.lo matches 300
+? if score @e[tag=ha_reg,limit=1] test.status.alive matches 1
+# revive from 0, then a second revive is refused
+scoreboard players set @e[tag=ha_rev,limit=1] test.status.hp_max.hi 0
+scoreboard players set @e[tag=ha_rev,limit=1] test.status.hp_max.lo 1000
+scoreboard players set @e[tag=ha_rev,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_rev,limit=1] test.status.hp.lo 0
+execute as @e[tag=ha_rev,limit=1] run function test:status/hp/sync
+execute as @e[tag=ha_rev,limit=1] store result score #ha_rv test.temporary run function test:status/revive {percent:50}
+? if score #ha_rv test.temporary matches 1
+? if score @e[tag=ha_rev,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_rev,limit=1] test.status.hp.lo matches 500
+? if score @e[tag=ha_rev,limit=1] test.status.alive matches 1
+execute as @e[tag=ha_rev,limit=1] store result score #ha_rv test.temporary run function test:status/revive {percent:50}
+? if score #ha_rv test.temporary matches 0
+? if score @e[tag=ha_rev,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_rev,limit=1] test.status.hp.lo matches 500
+# consumable heal from 0
+scoreboard players set @e[tag=ha_con,limit=1] test.status.hp_max.hi 0
+scoreboard players set @e[tag=ha_con,limit=1] test.status.hp_max.lo 1000
+scoreboard players set @e[tag=ha_con,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_con,limit=1] test.status.hp.lo 0
+execute as @e[tag=ha_con,limit=1] run function test:status/hp/sync
+execute as @e[tag=ha_con,limit=1] run function test:consumable/heal {stat:"hp",percent:10,flat:1}
+? if score @e[tag=ha_con,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_con,limit=1] test.status.hp.lo matches 200
+? if score @e[tag=ha_con,limit=1] test.status.alive matches 1
+# MP heal on something without HP: no alive score appears
+scoreboard players set @e[tag=ha_mp,limit=1] test.status.mp_max.hi 0
+scoreboard players set @e[tag=ha_mp,limit=1] test.status.mp_max.lo 1000
+scoreboard players set @e[tag=ha_mp,limit=1] test.status.mp.hi 0
+scoreboard players set @e[tag=ha_mp,limit=1] test.status.mp.lo 0
+execute as @e[tag=ha_mp,limit=1] run function test:consumable/heal {stat:"mp",percent:10,flat:0}
+? if score @e[tag=ha_mp,limit=1] test.status.mp.hi matches 0 if score @e[tag=ha_mp,limit=1] test.status.mp.lo matches 100
+? unless score @e[tag=ha_mp,limit=1] test.status.alive matches -2147483648..
+? unless score @e[tag=ha_mp,limit=1] test.status.hp.hi matches -2147483648..
+# buff resource write to 0 and back
+scoreboard players set @e[tag=ha_buf,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_buf,limit=1] test.status.hp.lo 800
+execute as @e[tag=ha_buf,limit=1] run function test:status/hp/sync
+scoreboard players set #br_new test.big.hi 0
+scoreboard players set #br_new test.big.lo 0
+execute as @e[tag=ha_buf,limit=1] run function test:buff/resource/write {resource:"hp"}
+? if score @e[tag=ha_buf,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_buf,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=ha_buf,limit=1] test.status.alive matches 0
+scoreboard players set #br_new test.big.hi 0
+scoreboard players set #br_new test.big.lo 700
+execute as @e[tag=ha_buf,limit=1] run function test:buff/resource/write {resource:"hp"}
+? if score @e[tag=ha_buf,limit=1] test.status.alive matches 1
+# summoned enemy starts alive
+kill @e[tag=enemy,x=20,y=50,z=6,distance=..3]
+execute positioned 20 50 6 run function test:asset/enemy/spawn {id:"dummy",level:1}
+? if entity @e[tag=enemy,x=20,y=50,z=6,distance=..3,scores={test.status.hp.hi=1..,test.status.alive=1}]
+# tick line: HP written with /scoreboard, alive missing or stale
+scoreboard players set @e[tag=ha_t1,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_t1,limit=1] test.status.hp.lo 5
+scoreboard players set @e[tag=ha_t2,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_t2,limit=1] test.status.hp.lo 0
+scoreboard players set @e[tag=ha_t2,limit=1] test.status.alive 1
+scoreboard players set @e[tag=ha_t3,limit=1] test.status.hp.hi -1
+scoreboard players set @e[tag=ha_t3,limit=1] test.status.hp.lo 9950
+scoreboard players set @e[tag=ha_t3,limit=1] test.status.alive 0
+scoreboard players set @e[tag=ha_t4,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=ha_t4,limit=1] test.status.hp.lo 7
+scoreboard players set @e[tag=ha_t4,limit=1] test.status.alive 0
+scoreboard players set @e[tag=ha_t5,limit=1] test.status.mp.hi 0
+scoreboard players set @e[tag=ha_t5,limit=1] test.status.mp.lo 3
+? unless score @e[tag=ha_t1,limit=1] test.status.alive matches -2147483648..
+function test:tick
+? if score @e[tag=ha_t1,limit=1] test.status.alive matches 1
+? if score @e[tag=ha_t2,limit=1] test.status.alive matches 0
+? if score @e[tag=ha_t3,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_t3,limit=1] test.status.hp.lo matches 0
+? if score @e[tag=ha_t3,limit=1] test.status.alive matches 0
+? if score @e[tag=ha_t4,limit=1] test.status.alive matches 1
+? unless score @e[tag=ha_t5,limit=1] test.status.alive matches -2147483648..
+kill @e[tag=ha]
+execute as @e[tag=enemy,x=20,y=50,z=6,distance=..3] on passengers run kill @s
+kill @e[tag=enemy,x=20,y=50,z=6,distance=..3]

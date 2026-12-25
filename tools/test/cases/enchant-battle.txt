@@ -1,0 +1,111 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER eb_a
+execute as @a[tag=eb_a,limit=1] run function test:init/player
+execute as @a[tag=eb_a,limit=1] run function #oh_my_dat:please
+teleport @a[tag=eb_a,limit=1] 0.5 50.0 0.5 0 0
+tag @a[tag=eb_a] add battle_member
+scoreboard players set @a[tag=eb_a] test.battle.id 77
+scoreboard players set @a[tag=eb_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=eb_a,limit=1] test.status.mp.lo 1000
+execute store result score #eb_id test.temporary run scoreboard players get @a[tag=eb_a,limit=1] OhMyDatID
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+data modify storage test: debug.rng.crit set value {mode:"max"}
+execute positioned 0.5 50.0 3.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!eb_e,sort=nearest,limit=1,x=0,y=50,z=3] add eb_1
+tag @e[tag=eb_1] add eb_e
+execute positioned 0.5 50.0 5.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!eb_e,sort=nearest,limit=1,x=0,y=50,z=5] add eb_2
+tag @e[tag=eb_2] add eb_e
+execute positioned 0.5 50.0 12.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,tag=!eb_e,sort=nearest,limit=1,x=0,y=50,z=12] add eb_3
+tag @e[tag=eb_3] add eb_e
+data merge entity @e[tag=eb_1,limit=1] {NoGravity:1b,NoAI:1b}
+data merge entity @e[tag=eb_2,limit=1] {NoGravity:1b,NoAI:1b}
+data merge entity @e[tag=eb_3,limit=1] {NoGravity:1b,NoAI:1b}
+tag @e[tag=eb_e] add battle_member
+scoreboard players set @e[tag=eb_e] test.battle.id 77
+scoreboard players set @e[tag=eb_e] test.status.hp.hi 10
+scoreboard players set @e[tag=eb_e] test.status.hp.lo 0
+execute as @e[tag=eb_e] run function test:status/hp/sync
+# 通常攻撃の範囲+ I(倍率50%): 狙った相手に一番近い1体にも半分のダメージ。命中時の毒は両方に
+tag @e[tag=eb_1] add battle_target
+scoreboard players set #target_battle test.battle.id 77
+data modify storage test: battle_ench set value {dmg:0,mp:0,radius:0,targets:1,rate:50,range:0,heal:0,buff:[{id:"poison",stacks:1,chance:100}],extra:[]}
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.physics_damage.hi 2
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.status.crit_rate 0
+scoreboard players set #damage test.def.pene 0
+function test:enchant/battle_targets with storage test: battle_ench
+? if entity @e[tag=eb_2,tag=battle_target,tag=ench_extra]
+? unless entity @e[tag=eb_3,tag=battle_target]
+tag @a[tag=eb_a] add battle_attacker
+execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run function test:enchant/battle_target_hit {fn:"battle/action/attack_hit"}
+tag @a remove battle_attacker
+? if score #damage test.physics_damage.hi matches 2 if score #damage test.physics_damage.lo matches 0
+scoreboard players operation #eb_d1 test.temporary = @e[tag=eb_1,limit=1] test.status.hp.hi
+scoreboard players operation #eb_d1 test.temporary *= #10000 test.constant
+scoreboard players operation #eb_d1 test.temporary += @e[tag=eb_1,limit=1] test.status.hp.lo
+scoreboard players operation #eb_d2 test.temporary = @e[tag=eb_2,limit=1] test.status.hp.hi
+scoreboard players operation #eb_d2 test.temporary *= #10000 test.constant
+scoreboard players operation #eb_d2 test.temporary += @e[tag=eb_2,limit=1] test.status.hp.lo
+scoreboard players set #eb_full test.temporary 100000
+scoreboard players operation #eb_full test.temporary -= #eb_d1 test.temporary
+scoreboard players set #eb_half test.temporary 100000
+scoreboard players operation #eb_half test.temporary -= #eb_d2 test.temporary
+? if score #eb_full test.temporary matches 1..
+scoreboard players operation #eb_half test.temporary *= #2 test.constant
+scoreboard players operation #eb_half test.temporary -= #eb_full test.temporary
+? if score #eb_half test.temporary matches -2..2
+? if score @e[tag=eb_3,limit=1] test.status.hp.hi matches 10 if score @e[tag=eb_3,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=eb_2,limit=1] run function #oh_my_dat:please
+execute store result score #eb_c test.temporary run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}].units[0].caster
+? if score #eb_c test.temporary = #eb_id test.temporary
+? unless data storage test: buff_from
+tag @e remove ench_extra
+tag @e remove battle_target
+data remove storage test: battle_ench
+# 防具の枠の魔法(投射): 範囲+ と命中時の毒
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","fire"]}
+function test:magic/recipe/compile
+data remove storage test: ench_work
+data modify storage test: ench_work.item set value {id:"minecraft:nether_star",count:1,components:{"minecraft:custom_data":{test:{right_click:1b,magic:1b,cost:10}}}}
+data modify storage test: ench_work.item.components."minecraft:custom_data".test merge from storage test: magic.loot.status
+data modify storage test: ench_work.list set value [{id:"spread",lv:1},{id:"venom",lv:3}]
+function test:enchant/compute
+function test:enchant/apply_magic
+scoreboard players set @e[tag=eb_e] test.status.hp.hi 10
+scoreboard players set @e[tag=eb_e] test.status.hp.lo 0
+execute as @e[tag=eb_e] run function test:status/hp/sync
+execute as @e[tag=eb_e] run function test:buff/clear {reason:"reset"}
+tag @e[tag=eb_1] add battle_target
+data modify storage test: magic.player set from storage test: loot.item.components."minecraft:custom_data".test
+execute as @a[tag=eb_a,limit=1] at @s run function test:battle/action/skill_cast/apply_projectile
+scoreboard players operation #pv44 test.temporary = @e[tag=eb_1,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=eb_1,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..99999
+scoreboard players operation #pv44 test.temporary = @e[tag=eb_2,limit=1] test.status.hp.hi
+scoreboard players operation #pv44 test.temporary *= #10000 test.constant
+scoreboard players operation #pv44 test.temporary += @e[tag=eb_2,limit=1] test.status.hp.lo
+? if score #pv44 test.temporary matches ..99999
+? if score @e[tag=eb_3,limit=1] test.status.hp.hi matches 10 if score @e[tag=eb_3,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=eb_2,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"poison"}]
+? unless data storage test: buff_from
+? unless data storage test: buff_from_stack[0]
+? unless entity @e[tag=ench_extra]
+data remove storage test: debug.rng.buff_chance
+data remove storage test: debug.rng.crit
+kill @e[tag=eb_e]

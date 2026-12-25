@@ -1,0 +1,100 @@
+# 魔術師・大魔導士・血魔術師のスキル: 回復、反動0、味方へのバフ、クールダウン、ユニークスキルの印
+forceload add -16 -16 32 32
+execute in test:turn run forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER A
+PLAYER B
+PLAYER C
+WAIT 1
+execute as @a[tag=A,limit=1] run function test:init/player
+execute as @a[tag=B,limit=1] run function test:init/player
+execute as @a[tag=C,limit=1] run function test:init/player
+teleport @a[tag=A,limit=1] 0.0 100.0 0.0 0 0
+teleport @a[tag=B,limit=1] 0.0 100.0 4.0 180 0
+teleport @a[tag=C,limit=1] 0.0 100.0 8.0 180 0
+# A: mage Lv.10 with every point it needs
+execute as @a[tag=A,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage merge value {level:10,skill_point:20}
+execute as @a[tag=A,limit=1] run function test:job/skill/unlock {job:"mage",node:"wellspring"}
+execute as @a[tag=A,limit=1] run function test:job/skill/unlock {job:"mage",node:"cooldown"}
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage.skills{wellspring:1b,cooldown:1b}
+# 魔力の泉: MP 30% back, then a 60 s cooldown
+scoreboard players set @a[tag=A,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=A,limit=1] test.status.mp.lo 0
+execute as @a[tag=A,limit=1] run function test:job/skill/use {job:"mage",node:"wellspring"}
+scoreboard players operation #m1 test.temporary = @a[tag=A,limit=1] test.status.mp.lo
+? unless score #m1 test.temporary matches 0
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage.cd.wellspring
+scoreboard players set @a[tag=A,limit=1] test.status.mp.lo 0
+execute as @a[tag=A,limit=1] run function test:job/skill/use {job:"mage",node:"wellspring"}
+? if score @a[tag=A,limit=1] test.status.mp.lo matches 0
+# 冷静: burnout to 0
+scoreboard players set @a[tag=A,limit=1] test.status.burnout 50
+execute as @a[tag=A,limit=1] run function test:job/skill/use {job:"mage",node:"cooldown"}
+? if score @a[tag=A,limit=1] test.status.burnout matches 0
+# A: archmage, 守りの結界 on everyone within 8 (B at 4, C at 8)
+execute as @a[tag=A,limit=1] run function test:job/unlock {id:"archmage"}
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.archmage merge value {level:10,skill_point:20}
+execute as @a[tag=A,limit=1] run function test:job/skill/unlock {job:"archmage",node:"wisdom"}
+execute as @a[tag=A,limit=1] run function test:job/skill/unlock {job:"archmage",node:"barrier"}
+execute as @a[tag=A,limit=1] run function test:job/skill/unlock {job:"archmage",node:"split"}
+execute as @a[tag=A,limit=1] at @s run function test:job/skill/use {job:"archmage",node:"barrier"}
+execute as @a[tag=B,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}]
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}]
+# 分裂弾 is a passive: the mark is set, and it can't be used
+? if score @a[tag=A,limit=1] test.job.split matches 1
+execute store result score #t test.temporary run function test:job/skill/is_active {job:"archmage",node:"split"}
+? if score #t test.temporary matches 0
+# C: blood mage (mage Lv.5), 鼓舞の血 on the ally it looks at
+execute as @a[tag=C,limit=1] run function test:job/unlock {id:"mage"}
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.mage merge value {level:5}
+execute as @a[tag=C,limit=1] run function test:job/unlock {id:"blood_mage"}
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage merge value {level:10,skill_point:20}
+execute as @a[tag=C,limit=1] run function test:job/skill/unlock {job:"blood_mage",node:"vitality"}
+execute as @a[tag=C,limit=1] run function test:job/skill/unlock {job:"blood_mage",node:"war_blood"}
+execute as @a[tag=C,limit=1] run function test:job/skill/unlock {job:"blood_mage",node:"blood_pact"}
+? if score @a[tag=C,limit=1] test.job.blood_rate matches 100
+# looking away: nobody, no cooldown
+teleport @a[tag=C,limit=1] 0.0 100.0 8.0 0 0
+execute as @a[tag=C,limit=1] at @s run function test:job/skill/use {job:"blood_mage",node:"war_blood"}
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage.cd.war_blood
+# looking at B
+teleport @a[tag=C,limit=1] 0.0 100.0 8.0 180 0
+execute as @a[tag=C,limit=1] at @s run function test:job/skill/use {job:"blood_mage",node:"war_blood"}
+execute as @a[tag=B,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[1]
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage.cd.war_blood
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}]
+# turn-based cooldown: 60 s = 6 own turns, counted from the next one
+scoreboard players set @a[tag=A,limit=1] test.battle.id 9
+scoreboard players set @a[tag=A,limit=1] test.job.turns 5
+execute as @a[tag=A,limit=1] run function test:job/skill/load_entry {job:"mage",node:"wellspring"}
+execute as @a[tag=A,limit=1] run function test:job/skill/cd/start
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.cd_turn.mage{wellspring:12}
+scoreboard players set @a[tag=A,limit=1] test.job.turns 11
+execute as @a[tag=A,limit=1] store result score #t test.temporary run function test:job/skill/cd/check
+? if score #t test.temporary matches 0
+scoreboard players set @a[tag=A,limit=1] test.job.turns 12
+execute as @a[tag=A,limit=1] store result score #t test.temporary run function test:job/skill/cd/check
+? if score #t test.temporary matches 1
+execute as @a[tag=A,limit=1] run function test:job/skill/cd/battle_end
+execute as @a[tag=A,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.cd_turn
+scoreboard players set @a[tag=A,limit=1] test.battle.id 0
+# abandoning a job clears its unique mark
+execute as @a[tag=C,limit=1] run function #oh_my_dat:please
+execute as @a[tag=C,limit=1] run function test:job/abandon/run {job:"blood_mage"}
+? if score @a[tag=C,limit=1] test.job.blood_rate matches 0

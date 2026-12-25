@@ -1,0 +1,52 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER settings_owner
+execute as @a[tag=settings_owner,limit=1] run function test:init/player
+scoreboard players set @a[tag=settings_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=settings_owner,limit=1] test.status.mp.lo 1000
+setblock 0 49 0 barrel
+summon armor_stand 0.0 49.0 0.0 {Tags:["settings_crafter"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_recipe.build set value ["place","periodic","projectile","water"]
+data modify storage test: magic_recipe.settings set value [{"stage":{"place":{"life":30}},"cost":20,"link":{"params":{"interval":0.5,"count":3},"cost":10}},{"stage":{"projectile":{"range":8},"data":{"magic":{"water":{"base":1234}}}},"cost":9999}]
+data modify storage test: settings_input set from storage test: magic_recipe.settings
+execute as @a[tag=settings_owner,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+execute store success score #settings_diff test.temporary run data modify storage test: settings_input set from storage test: magic_recipe.settings
+? if score #settings_diff test.temporary matches 0
+? if data storage test: magic.loot.status.place{life:30}
+? if data storage test: magic.loot.status.chain[{link:"periodic",link_params:{interval:0.5d,count:3},stage:{projectile:{range:8},data:{magic:{water:{base:1234}}}}}]
+? if score #cost test.temporary matches 30
+? unless data storage test: magic.loot.status.data.magic.water
+? if data storage test: asset.magic.effects[{id:"water",params:{base:1000}}]
+data modify storage test: magic_recipe.build set value ["place","periodic","projectile","periodic","aoe","earth"]
+data modify storage test: magic_recipe.settings set value [{"cost":20,"link":{"params":{"interval":0.5,"count":3},"cost":10}},{"stage":{"projectile":{"range":9}},"cost":8888,"link":{"params":{"interval":1.5,"count":2},"cost":7777}},{"stage":{"aoe":{"radius":3},"data":{"magic":{"earth":{"base":4567}}}},"cost":9999}]
+data modify storage test: settings_input set from storage test: magic_recipe.settings
+execute as @a[tag=settings_owner,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+execute store success score #settings_diff test.temporary run data modify storage test: settings_input set from storage test: magic_recipe.settings
+? if score #settings_diff test.temporary matches 0
+? if score #cost test.temporary matches 30
+data modify storage test: settings_child set from storage test: magic.loot.status.chain[0]
+? if data storage test: settings_child{link:"periodic",link_params:{interval:0.5d,count:3},stage:{projectile:{range:9}}}
+data modify storage test: settings_child set from storage test: magic.loot.status.chain[1]
+? if data storage test: settings_child{link:"periodic",link_params:{interval:1.5d,count:2},stage:{aoe:{radius:3},data:{magic:{earth:{base:4567}}}}}
+data modify storage test: magic_recipe.build set value ["continuous","projectile","periodic","aoe","metal"]
+data modify storage test: magic_recipe.settings set value [{"stage":{"continuous":{"period":2,"duration":7,"mp_per_second":37},"projectile":{"range":12}},"cost":999,"link":{"params":{"interval":0.2,"count":4},"cost":555}},{"stage":{"aoe":{"radius":2}},"cost":8888}]
+data modify storage test: settings_input set from storage test: magic_recipe.settings
+execute as @a[tag=settings_owner,limit=1] run function test:magic/recipe/compile
+? if score #stage_invalid test.temporary matches 0
+execute store success score #settings_diff test.temporary run data modify storage test: settings_input set from storage test: magic_recipe.settings
+? if score #settings_diff test.temporary matches 0
+? if score #cost test.temporary matches 0
+? if data storage test: magic.loot.status{continuous:{period:2,duration:7,mp_per_second:37},projectile:{range:12},upkeep:37}
+data modify storage test: settings_child set from storage test: magic.loot.status.chain[0]
+? if data storage test: settings_child{link:"periodic",link_params:{interval:0.2d,count:4},stage:{aoe:{radius:2}}}
+data modify storage test: magic_table.build set value ["aoe","water"]
+function test:magic/table/calc
+? unless data storage test: magic_recipe.settings
+? if score #stage_invalid test.temporary matches 0
+? if score #cost test.temporary matches 130
+? if data storage test: magic.loot.status{aoe:{radius:5},data:{magic:{water:{base:1000}}}}
+? unless data storage test: magic.loot.status.upkeep
+? unless data storage test: magic.loot.status.continuous
+? if score @a[tag=settings_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=settings_owner,limit=1] test.status.mp.lo matches 1000

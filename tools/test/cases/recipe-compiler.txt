@@ -1,0 +1,207 @@
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER recipe_owner
+execute as @a[tag=recipe_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=recipe_owner,limit=1]
+scoreboard players set @a[tag=recipe_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=recipe_owner,limit=1] test.status.mp.lo 1000
+setblock 0 49 0 barrel
+summon armor_stand 0.0 49.0 0.0 {Tags:["recipe_crafter"],Marker:1b,NoGravity:1b}
+data modify storage test: magic_table.build set value ["self","atk_up"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["self","atk_up"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["aoe","water","atk"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["aoe","water","atk"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["atk","projectile","earth"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["atk","projectile","earth"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["place","periodic","projectile","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["place","periodic","projectile","wood"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["place","periodic","projectile","periodic","aoe","metal"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["place","periodic","projectile","periodic","aoe","metal"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["continuous","projectile","on_land","aoe","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["continuous","projectile","on_land","aoe","water"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["continuous","projectile","periodic","continuous","aoe","wood"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["continuous","projectile","periodic","continuous","aoe","wood"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["fire"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 1
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["fire"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 1
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["place"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 1
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["place"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 1
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["self","projectile","water"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 1
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["self","projectile","water"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 1
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic_table.build set value ["self","atk_up"]
+function test:magic/table/calc
+? if score #stage_invalid test.temporary matches 0
+data modify storage test: recipe_expected set from storage test: magic.loot.status
+scoreboard players operation #recipe_cost test.temporary = #cost test.temporary
+data modify storage test: magic_recipe.build set value ["self","atk_up"]
+data modify storage test: recipe_input set from storage test: magic_recipe.build
+data modify storage test: magic.loot.status.data.action set value {kind:"weapon",damage:{physics:9999}}
+execute as @a[tag=recipe_owner,limit=1] run function test:magic/recipe/compile
+? if data storage test: magic.loot.status
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_expected set from storage test: magic.loot.status
+? if score #recipe_diff test.temporary matches 0
+? if score #cost test.temporary = #recipe_cost test.temporary
+? if score #stage_invalid test.temporary matches 0
+? unless data storage test: magic.loot.status.data.action
+execute store success score #recipe_diff test.temporary run data modify storage test: recipe_input set from storage test: magic_recipe.build
+? if score #recipe_diff test.temporary matches 0
+? if score @a[tag=recipe_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=recipe_owner,limit=1] test.status.mp.lo matches 1000

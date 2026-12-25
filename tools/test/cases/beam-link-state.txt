@@ -1,0 +1,222 @@
+data modify storage test: asset.config.magic_root_limit set value 256
+forceload add -16 -16 32 32
+WAIT 5
+PLAYER state_owner
+execute as @a[tag=state_owner,limit=1] run function test:init/player
+gamemode spectator @a[tag=state_owner,limit=1]
+teleport @a[tag=state_owner,limit=1] 0 50 0
+scoreboard players set @a[tag=state_owner,limit=1] test.status.hp.hi 1
+scoreboard players set @a[tag=state_owner,limit=1] test.status.hp.lo 0
+execute as @a[tag=state_owner,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=state_owner,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=state_owner,limit=1] test.status.mp.lo 1000
+scoreboard players set @a[tag=state_owner,limit=1] test.multi_shot 1
+scoreboard players set @a[tag=state_owner,limit=1] test.periodic.reduce 50
+function test:magic/root/begin {id:700,max_alive:8}
+function test:magic/root/hold {id:700}
+data modify storage test: magic.player set value {"uid":700,"cast":700,"root":{"id":700,"child":0},"chain":[{"link":"periodic","link_params":{"interval":2,"count":2},"stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}
+execute as @a[tag=state_owner,limit=1] run function test:magic/beam/link/init
+? if data storage test: magic.player.beam_link{interval_ticks:20,count:2,states:[]}
+scoreboard players set @a[tag=state_owner,limit=1] test.periodic.reduce 0
+scoreboard players set #beam_count test.temporary 5
+scoreboard players set #damage test.fire_damage.hi 12
+scoreboard players set #damage test.fire_damage.lo 3456
+scoreboard players set #beam_link_delta test.temporary 19
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+scoreboard players set #beam_index test.temporary 1
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 5.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 0
+? if data storage test: link_work.states[{index:0,timer:1,count:2}]
+? if data storage test: link_work.states[{index:1,timer:1,count:2}]
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 0
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 0
+? if data storage test: link_work.states[{index:0,timer:1,count:2}]
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+scoreboard players set #beam_index test.temporary 1
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 5.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 2
+? if data storage test: link_work.states[{index:0,timer:20,count:1}]
+? if data storage test: link_work.states[{index:1,timer:20,count:1}]
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: beam_events[0]
+? if data storage test: assert_path_probe{x:1.25d,y:50.0d,z:8.5d,yaw:90.0f,pitch:-10.0f,uid:700,cast:700}
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: beam_events[1]
+? if data storage test: assert_path_probe{x:5.25d,y:50.0d,z:8.5d}
+? if data storage test: magic.player{uid:700,cast:700}
+? if score #beam_count test.temporary matches 5
+? if score #damage test.fire_damage.hi matches 12 if score #damage test.fire_damage.lo matches 3456
+? if data storage test: magic_roots[{id:700,remaining:256}]
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+function test:magic/beam/link/drain
+? if data storage test: magic_roots[{id:700,remaining:254,alive:2,refs:3}]
+? if score @a[tag=state_owner,limit=1] test.status.mp.hi matches 0 if score @a[tag=state_owner,limit=1] test.status.mp.lo matches 1000
+data modify storage test: magic.player set from storage test: state_parent
+scoreboard players set #beam_link_delta test.temporary 100
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+scoreboard players set #beam_index test.temporary 1
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 5.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 2
+? if data storage test: link_work.states[{index:0,timer:20,count:0}]
+? if data storage test: link_work.states[{index:1,timer:20,count:0}]
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+function test:magic/beam/link/drain
+? if data storage test: magic_roots[{id:700,remaining:252,alive:4,refs:5}]
+data modify storage test: magic.player set from storage test: state_parent
+scoreboard players set #beam_link_delta test.temporary 100
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+scoreboard players set #beam_index test.temporary 1
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 0
+scoreboard players set @a[tag=state_owner,limit=1] test.periodic.reduce 100
+function test:magic/root/begin {id:701,max_alive:1}
+function test:magic/root/hold {id:701}
+data modify storage test: magic.player set value {"uid":701,"cast":701,"root":{"id":701,"child":0},"chain":[{"link":"periodic","link_params":{"interval":2,"count":1},"stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}
+execute as @a[tag=state_owner,limit=1] run function test:magic/beam/link/init
+? if data storage test: magic.player.beam_link{interval_ticks:2,count:1}
+summon armor_stand 20 50 20 {Tags:["state_occupier"],Marker:1b,NoGravity:1b}
+execute as @e[tag=state_occupier] run function test:magic/root/retain {id:701,child:1,source:0}
+scoreboard players set #beam_link_delta test.temporary 2
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned 1.25 50 8.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 1
+? if data storage test: link_work.states[{index:0,timer:2,count:0}]
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+function test:magic/beam/link/drain
+? if data storage test: magic_roots[{id:701,remaining:256,alive:1,refs:2}]
+function test:magic/root/begin {id:702,max_alive:8}
+function test:magic/root/hold {id:702}
+data modify storage test: magic.player set value {"uid":702,"cast":702,"root":{"id":702,"child":0},"chain":[{"link":"on_land","link_params":{"interval":2,"count":2},"stage":{"type_flags":{"continuous":1b,"aoe":1b},"types":["continuous","aoe"],"effect":[],"continuous":{"duration":10,"period":20},"aoe":{"radius":1},"data":{}}}]}
+execute as @a[tag=state_owner,limit=1] run function test:magic/beam/link/init
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-1,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -0.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+scoreboard players set #beam_index test.temporary 1
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-1,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -0.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 2
+data remove storage test: assert_path_probe
+data modify storage test: assert_path_probe set from storage test: beam_events[0]
+? if data storage test: assert_path_probe{x:-0.5d,y:50.0d,z:4.5d,dimension:"minecraft:overworld"}
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-1,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -0.6 50.1 4.4 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 0
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-2,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -1.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 1
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+execute as @a[tag=state_owner,limit=1] positioned -1.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 0
+? unless data storage test: link_work.states[{index:0}].last_wall
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-2,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -1.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 1
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 0
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-3,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -2.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 0
+? if data storage test: link_work.states[{index:0}].last_wall{x:-2,y:50,z:5}
+data modify storage test: magic.player.beam_link.states set from storage test: link_work.states
+data modify storage test: state_parent set from storage test: magic.player
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @a[tag=state_owner,limit=1] at @s run function test:magic/beam/link/frame
+scoreboard players set #beam_index test.temporary 0
+data remove storage test: link_work.wall
+data modify storage test: link_work.wall set value {"x":-3,"y":50,"z":5}
+execute as @a[tag=state_owner,limit=1] positioned -2.5 50 4.5 rotated 90 -10 run function test:magic/beam/link/capture
+execute store result score #state_events test.temporary run data get storage test: beam_events
+? if score #state_events test.temporary matches 1
+? if data storage test: magic_roots[{id:702,remaining:256,refs:1,alive:0}]
+summon armor_stand 8 50 8 {Tags:["state_auto"],Marker:1b,NoGravity:1b}
+scoreboard players operation @e[tag=state_auto] test.owner = @a[tag=state_owner,limit=1] OhMyDatID
+scoreboard players operation #state_owner_id test.temporary = @a[tag=state_owner,limit=1] OhMyDatID
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @e[tag=state_auto] at @s run function test:magic/beam/link/frame
+execute store result score #state_meta_owner test.temporary run data get storage test: link_work.meta.owner
+? if score #state_meta_owner test.temporary = #state_owner_id test.temporary
+? if data storage test: link_work.meta{dimension:"minecraft:overworld"}
+execute as @e[tag=state_auto] run function #oh_my_dat:please
+scoreboard players set #beam_link_delta test.temporary 1
+execute as @e[tag=state_auto] at @s run function test:magic/beam/link/frame
+execute store result score #state_meta_owner test.temporary run data get storage test: link_work.meta.owner
+? if score #state_meta_owner test.temporary = #state_owner_id test.temporary
+? if data storage test: link_work.meta{dimension:"minecraft:overworld"}
+data modify storage test: state_compare set value {x:-1,y:50,z:5}
+execute store success score #state_changed test.temporary run data modify storage test: state_compare set value {x:-1,y:50,z:5}
+? if score #state_changed test.temporary matches 0
+execute store success score #state_changed test.temporary run data modify storage test: state_compare set value {x:-2,y:50,z:5}
+? if score #state_changed test.temporary matches 1

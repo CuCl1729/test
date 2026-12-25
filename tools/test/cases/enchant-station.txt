@@ -1,0 +1,96 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER es_a
+# 作るボタンを押した人(test:station/run_craft が付ける印)。ここでは作る関数を直接呼ぶので先に付けておく
+tag @a[tag=es_a,limit=1] add station_user
+execute as @a[tag=es_a,limit=1] run function test:init/player
+teleport @a[tag=es_a,limit=1] 2.5 51.0 1.5 0 0
+setblock 2 50 0 minecraft:barrel
+xp set @a[tag=es_a,limit=1] 0 points
+xp set @a[tag=es_a,limit=1] 10 levels
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 3
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+# 2個付く目、種類はどちらも威力+ → 威力+ II
+data modify storage test: debug.rng.enchant_count set value {mode:"value",value:61}
+data modify storage test: debug.rng.enchant_pick set value {mode:"value",value:1}
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[{id:"power",lv:2}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[1]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench{dmg:20}
+? if data block 2 50 0 Items[{Slot:9b,components:{"minecraft:enchantment_glint_override":1b}}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:lore"[{text:"威力+"}]
+? if data block 2 50 0 Items[{Slot:10b,count:2}]
+execute store result score #es_lv test.temporary run xp query @a[tag=es_a,limit=1] levels
+? if score #es_lv test.temporary matches 5
+? if data block 2 50 0 Items[{Slot:26b}].components."minecraft:lore"[{text:"経験値 Lv5"}]
+# 2回目は断られ、何も払わない
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:10b,count:2}]
+execute store result score #es_lv test.temporary run xp query @a[tag=es_a,limit=1] levels
+? if score #es_lv test.temporary matches 5
+# 上限で止まる: 威力+ の上限は5。3個付く目で、レベル3
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: debug.rng.enchant_count set value {mode:"value",value:100}
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[{id:"power",lv:3}]
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# 経験値が足りなければ何も払わない
+data remove block 2 50 0 Items[{Slot:9b}]
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:enchant/craft
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# 魔法アイテム(つないだ2段目まで焼き込む)。範囲+ III
+xp set @a[tag=es_a,limit=1] 10 levels
+data remove block 2 50 0 Items[{Slot:9b}]
+data remove storage test: magic.loot
+data modify storage test: magic_recipe set value {build:["projectile","fire","on_land","aoe","fire"]}
+function test:magic/recipe/compile
+? unless data storage test: magic.loot{invalid:1b}
+data remove storage test: loot.item
+data modify storage test: loot.item set value {id:"minecraft:nether_star",count:1,Slot:9b,components:{"minecraft:custom_data":{test:{right_click:1b,magic:1b}}}}
+data modify storage test: loot.item.components."minecraft:custom_data".test merge from storage test: magic.loot.status
+data modify storage test: loot.item.components."minecraft:custom_data".test.cost set value 100
+data modify storage test: es_magic set from storage test: loot.item
+data modify block 2 50 0 Items append from storage test: loot.item
+execute store result score #es_r0 test.temporary run data get block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.chain[0].stage.aoe.radius
+data modify storage test: debug.rng.enchant_pick set value {mode:"value",value:60}
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[{id:"spread",lv:3}]
+execute store result score #es_r1 test.temporary run data get block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.chain[0].stage.aoe.radius
+scoreboard players add #es_r0 test.temporary 3
+? if score #es_r1 test.temporary = #es_r0 test.temporary
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.chain[0].stage.data.ench{targets:3,rate:50}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.data.ench{targets:3}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test{cost:100}
+# MP節約 III(24%減): 100 → 76
+xp set @a[tag=es_a,limit=1] 10 levels
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: es_magic
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: debug.rng.enchant_pick set value {mode:"value",value:40}
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test{cost:76}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:lore"[{text:"消費MP:"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:lore"[{text:"MP節約"}]
+data remove storage test: debug.rng.enchant_count
+data remove storage test: debug.rng.enchant_pick
+setblock 2 50 0 minecraft:air

@@ -1,0 +1,38 @@
+execute in test:action run forceload add -16 -16 16 16
+WAIT 5
+CHUNK test:action 0 0
+WAIT 5
+# 毒: the caster's atk 10% + 1 every 5 s, 3 stacks / 猛毒: atk 20% + 2 every 3 s, 5 stacks
+? if data storage test: asset.buff.types[{id:"poison",max_stacks:3,interval:5,duration:30}]
+? if data storage test: asset.buff.types[{id:"venom",label:"猛毒",kind:"debuff",max_stacks:5,interval:3,duration:30}]
+# goblin lost its poison on hit; dummy keeps it
+? unless data storage test: asset.enemy.goblin.data.buff_on_hit[{id:"poison"}]
+? if data storage test: asset.enemy.dummy.data.buff_on_hit[{id:"poison"}]
+# a dummy with atk 50 poisons itself (buff/apply: the caster is the target)
+execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+scoreboard players set @e[tag=dummy,limit=1] test.status.base.atk.hi 0
+scoreboard players set @e[tag=dummy,limit=1] test.status.base.atk.lo 5000
+scoreboard players set @e[tag=dummy,limit=1] test.status.atk.hi 0
+scoreboard players set @e[tag=dummy,limit=1] test.status.atk.lo 5000
+? if score @e[tag=dummy,limit=1] test.status.hp.hi matches 10
+? if score @e[tag=dummy,limit=1] test.status.hp.lo matches 0
+execute as @e[tag=dummy,limit=1] run function test:buff/apply {id:"poison",stacks:1}
+scoreboard players set #buff_step test.buff.work 4
+execute as @e[tag=dummy,limit=1] run function test:buff/step
+? if score @e[tag=dummy,limit=1] test.status.hp.hi matches 10
+? if score @e[tag=dummy,limit=1] test.status.hp.lo matches 0
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=dummy,limit=1] run function test:buff/step
+# 50 x 10% + 1 = 6 -> 600 internal: 100000 - 600 = 99400
+? if score @e[tag=dummy,limit=1] test.status.hp.hi matches 9
+? if score @e[tag=dummy,limit=1] test.status.hp.lo matches 9400
+execute as @e[tag=dummy,limit=1] run function test:buff/clear {reason:"test"}
+# 猛毒 at the same atk: 50 x 20% + 2 = 12 -> 1200, every 3 s
+execute as @e[tag=dummy,limit=1] run function test:buff/apply {id:"venom",stacks:1}
+scoreboard players set #buff_step test.buff.work 2
+execute as @e[tag=dummy,limit=1] run function test:buff/step
+? if score @e[tag=dummy,limit=1] test.status.hp.lo matches 9400
+scoreboard players set #buff_step test.buff.work 1
+execute as @e[tag=dummy,limit=1] run function test:buff/step
+? if score @e[tag=dummy,limit=1] test.status.hp.hi matches 9
+? if score @e[tag=dummy,limit=1] test.status.hp.lo matches 8200

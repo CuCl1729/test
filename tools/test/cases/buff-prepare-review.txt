@@ -1,0 +1,66 @@
+CHUNK minecraft:overworld 0 0
+WAIT 2
+summon armor_stand 1.5 70.0 0.5 {Tags:["bp_review_source"],Marker:1b,NoGravity:1b}
+summon armor_stand 2.5 70.0 0.5 {Tags:["bp_review_target"],Marker:1b,NoGravity:1b}
+scoreboard players set @e[tag=bp_review_source] test.status.base.atk.hi 1
+scoreboard players set @e[tag=bp_review_source] test.status.base.atk.lo 0
+scoreboard players set @e[tag=bp_review_source] test.buff.flat.atk.hi 0
+scoreboard players set @e[tag=bp_review_source] test.buff.flat.atk.lo 500
+scoreboard players set @e[tag=bp_review_source] test.buff.atk.hi 0
+scoreboard players set @e[tag=bp_review_source] test.buff.atk.lo 9000
+scoreboard players set @e[tag=bp_review_source] test.buff.m.atk 9000
+scoreboard players set @e[tag=bp_review_source] test.status.atk.hi 99
+scoreboard players set @e[tag=bp_review_source] test.status.atk.lo 9999
+scoreboard players set @e[tag=bp_review_source] test.status.base.hp_max.hi 2
+scoreboard players set @e[tag=bp_review_source] test.status.base.hp_max.lo 0
+scoreboard players set @e[tag=bp_review_source] test.buff.flat.hp_max.hi 0
+scoreboard players set @e[tag=bp_review_source] test.buff.flat.hp_max.lo 1000
+scoreboard players set @e[tag=bp_review_source] test.status.hp.hi 1
+scoreboard players set @e[tag=bp_review_source] test.status.hp.lo 2345
+execute as @e[tag=bp_review_source] run function test:status/hp/sync
+execute as @e[tag=bp_review_source,limit=1] run function #oh_my_dat:please
+execute as @e[tag=bp_review_target,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.prepare_marker set value 555
+data modify storage test: buff_work set value {review:"keep",pending:[{id:"guard",stacks:2}]}
+data modify storage test: buff_ledger set value {review:"keep"}
+data modify storage test: buff_event set value {review:"outer",target:987}
+data modify storage test: asset.buff.types append value {id:"bp_review",duration:12,max_stacks:3,stack_lifetime:"independent",interval:3,timers:[2],params:{amount:45},effects:[{kind:"stat",stat:"atk",mode:"add",terms:[{stat:"hp_max",percent:1000},{stat:"atk",percent:2000}],flat:10000,sign:1,max:100000,reference_flat:0b},{kind:"stat",stat:"atk",mode:"m",terms:[],flat:2000,sign:1,max:1000,reference_flat:0b},{kind:"heal",resource:"mp",terms:[],flat:55,event:"timer"},{kind:"damage",resource:"hp",terms:[{stat:"hp",percent:1000}],flat:0,type:"true",event:"interval"},{kind:"function",path:"test:buff/on/apply/atk_up",tag:0b,event:"apply"},{kind:"function",path:"test:buff/on/apply/atk_up",tag:0b,event:"apply"}]}
+data modify storage test: buff_prepare.arg set value {id:"bp_review",caster:0,last_refs:{atk:1,hp_max:1,hp:1}}
+execute store result storage test: buff_prepare.arg.caster int 1 run scoreboard players get @e[tag=bp_review_source,limit=1] OhMyDatID
+execute as @e[tag=bp_review_target,limit=1] store result score #bp_review_return test.buff.work run function test:buff/prepare
+? if score #bp_review_return test.buff.work matches 1
+? if data storage test: buff_prepare.result{ok:1b,refs:{atk:{hi:1,lo:500},hp_max:{hi:2,lo:1000},hp:{hi:1,lo:2345}},duration:12,max_stacks:3,policy:"independent",interval:3,timers:[2],params:{amount:45}}
+? if data storage test: buff_prepare.result.eff.effects[{row:0,kind:"stat",value:{hi:1,lo:4200},reference_flat:0b}]
+? if data storage test: buff_prepare.result.eff.effects[{row:1,mode:"m",value:1000,max:1000}]
+? if data storage test: buff_prepare.result.eff.effects[{row:2,kind:"heal",resource:"mp",event:"timer",value:{hi:0,lo:55}}]
+? if data storage test: buff_prepare.result.eff.effects[{row:3,kind:"damage",type:"true",value:{hi:0,lo:1234}}]
+? if data storage test: buff_prepare.result.eff.effects[{row:4,kind:"function"}]
+? if data storage test: buff_prepare.result.eff.effects[{row:5,kind:"function"}]
+? unless data storage test: buff_prepare.result.eff.effects[6]
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test{prepare_marker:555}
+? if data storage test: buff_work{review:"keep",pending:[{id:"guard",stacks:2}]}
+? if data storage test: buff_ledger{review:"keep"}
+? if data storage test: buff_event{review:"outer",target:987}
+? if score @e[tag=bp_review_source,limit=1] test.status.atk.hi matches 99 if score @e[tag=bp_review_source,limit=1] test.status.atk.lo matches 9999
+? unless data storage test: buff_prepare.work
+data modify storage test: probe_prepare_saved set from storage test: buff_prepare.result
+scoreboard players set @e[tag=bp_review_source] test.status.base.atk.hi 2
+scoreboard players set @e[tag=bp_review_source] test.status.base.atk.lo 0
+data modify storage test: asset.buff.types[{id:"bp_review"}].effects[0].flat set value 999
+? if data storage test: probe_prepare_saved.eff.effects[{row:0,value:{hi:1,lo:4200},flat:10000}]
+? if data storage test: buff_prepare.arg.last_refs{atk:1,hp_max:1,hp:1}
+? if data storage test: asset.buff.types[{id:"bp_review"}].effects[{flat:999}]
+data modify storage test: buff_prepare.arg set value {id:"bp_review",caster:-1,last_refs:{atk:400,hp_max:1000,hp:500}}
+execute as @e[tag=bp_review_target,limit=1] run function test:buff/prepare
+? if data storage test: buff_prepare.result.eff.effects[{row:0,value:{hi:0,lo:1179}}]
+? if data storage test: buff_prepare.result.eff.effects[{row:3,value:{hi:0,lo:50}}]
+data modify storage test: buff_prepare.arg set value {id:"missing",caster:-1}
+execute as @e[tag=bp_review_target,limit=1] store result score #bp_review_return test.buff.work run function test:buff/prepare
+? if score #bp_review_return test.buff.work matches 0
+? if data storage test: buff_prepare.result{ok:0b,error:"unknown_buff"}
+? unless data storage test: buff_prepare.result.eff
+? unless data storage test: buff_prepare.result.refs
+kill @e[tag=bp_review_source]
+kill @e[tag=bp_review_target]
+data remove storage test: asset.buff.types[{id:"bp_review"}]
+data remove storage test: probe_prepare_saved
