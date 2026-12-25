@@ -28,6 +28,7 @@ execute store result score #crit_roll test.temporary run function test:rng/roll 
 scoreboard players set #crit_hit test.temporary 0
 execute if score #crit_roll test.temporary <= #damage test.status.crit_rate run scoreboard players set #crit_hit test.temporary 1
 execute if score #crit_hit test.temporary matches 1 run function test:damage/crit
+# ほかの倍率と独立に掛かる倍率(別枠乗算)を足すならここ: #big_p に % を入れて test:damage/set/scale {who:"#victim"}
 
 # 防御の通過倍率(test:damage/def_rate に計算の説明がある)
 function test:damage/def_rate
