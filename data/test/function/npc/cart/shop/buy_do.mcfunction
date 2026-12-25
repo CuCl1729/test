@@ -6,7 +6,7 @@
 #   macro {kind, id, count, buy}
 #       品物
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/buy_load
 
 $scoreboard players set #bb test.temporary $(buy)

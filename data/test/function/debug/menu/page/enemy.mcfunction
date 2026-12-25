@@ -8,5 +8,5 @@ data modify storage test: debug_work.cmds set value []
 data modify storage test: debug_work.enemy_queue set from storage test: asset.enemy_ids
 function test:debug/menu/enemy_loop
 # 召喚とエッグを2列で並べるので、これは最後に置く
-function test:debug/menu/btn_tip {label:"近くの湧き場所を消す",cmd:"function test:debug/remove_spawn",tip:"エッグは両マップに置く"}
+function test:debug/menu/btn/tip {label:"近くの湧き場所を消す",cmd:"function test:debug/remove_spawn",tip:"エッグは両マップに置く"}
 return run function test:debug/menu/show

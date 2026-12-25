@@ -12,7 +12,7 @@ function test:status/level_up
 execute if score @s test.status.level matches 1.. unless score @s test.level_bonus.level = @s test.status.level run function test:job/refresh_bonus
 
 # ターン制のマップ(test:turn とその戦闘用アリーナ test:arena)にいる間は毎秒の回復を止める
-# (回復魔法が意味を持たなくなるため)。代わりにbattle/turn_start_playerで
+# (回復魔法が意味を持たなくなるため)。代わりにbattle/turn/start_playerで
 # 手番が回ってくるたびに1回だけ回復させる。ダウン中も回復しない(蘇生でだけ起き上がるように)
 execute unless entity @s[tag=downed] unless dimension test:turn unless dimension test:arena run function test:status/regene/hp
 execute unless entity @s[tag=downed] unless dimension test:turn unless dimension test:arena run function test:status/regene/mp

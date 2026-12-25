@@ -9,7 +9,7 @@
 #   function test:battle/enemy_ai/gimmick/heal
 #   function test:consumable/effect/heal_hp
 #   function test:consumable/effect/heal_mp
-#   function test:enchant/kill_heal
+#   function test:enchant/hit/kill_heal
 #   function test:job/skill/handler/restore
 #   function test:status/revive
 

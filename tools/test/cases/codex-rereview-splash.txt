@@ -12,6 +12,6 @@ scoreboard players set @e[tag=rr_extra] test.status.hp.lo 1000
 execute as @e[tag=rr_extra] run function test:status/hp/sync
 scoreboard players set #target_battle test.battle.id 1
 ? in test:arena as @e[tag=battle_target,tag=!ench_extra,limit=1] if entity @s[tag=rr_other]
-execute in test:arena positioned 0.5 100.0 0.5 run function test:enchant/battle_targets {targets:1,rate:50}
+execute in test:arena positioned 0.5 100.0 0.5 run function test:enchant/battle/targets {targets:1,rate:50}
 ? if entity @e[tag=rr_extra,tag=ench_extra,tag=battle_target]
 

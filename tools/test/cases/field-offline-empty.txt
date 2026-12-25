@@ -21,19 +21,19 @@ execute as @a[tag=cleanup_b,limit=1] run function test:buff/apply {id:"atk_up",s
 summon armor_stand 0 50 0 {Tags:["cleanup_901"],Marker:1b,NoGravity:1b}
 scoreboard players set @e[tag=cleanup_901] test.magic.eid 901
 data modify storage test: field_work set value {fid:901,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100},{id:"poison",stacks:1,chance:100}]}
-execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/enter_check {e:1001}
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/member/enter_check {e:1001}
 data modify entity @e[tag=cleanup_901,limit=1] data.members set from storage test: field_work.keep
 ? if data entity @e[tag=cleanup_901,limit=1] data.members[{e:1001,player:1b}]
 summon armor_stand 0 50 0 {Tags:["cleanup_902"],Marker:1b,NoGravity:1b}
 scoreboard players set @e[tag=cleanup_902] test.magic.eid 902
 data modify storage test: field_work set value {fid:902,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
-execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/enter_check {e:1001}
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/member/enter_check {e:1001}
 data modify entity @e[tag=cleanup_902,limit=1] data.members set from storage test: field_work.keep
 ? if data entity @e[tag=cleanup_902,limit=1] data.members[{e:1001,player:1b}]
 summon armor_stand 0 50 0 {Tags:["cleanup_903"],Marker:1b,NoGravity:1b}
 scoreboard players set @e[tag=cleanup_903] test.magic.eid 903
 data modify storage test: field_work set value {fid:903,secs:10,one:{e:1002},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
-execute as @a[tag=cleanup_b,limit=1] run function test:magic/field/enter_check {e:1002}
+execute as @a[tag=cleanup_b,limit=1] run function test:magic/field/member/enter_check {e:1002}
 data modify entity @e[tag=cleanup_903,limit=1] data.members set from storage test: field_work.keep
 ? if data entity @e[tag=cleanup_903,limit=1] data.members[{e:1002,player:1b}]
 ? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1500
@@ -73,7 +73,7 @@ execute as @a[tag=cleanup_b,limit=1] run function test:buff/load
 summon armor_stand 0 50 0 {Tags:["cleanup_905"],Marker:1b,NoGravity:1b}
 scoreboard players set @e[tag=cleanup_905] test.magic.eid 905
 data modify storage test: field_work set value {fid:905,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
-execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/enter_check {e:1001}
+execute as @a[tag=cleanup_a,limit=1] run function test:magic/field/member/enter_check {e:1001}
 data modify entity @e[tag=cleanup_905,limit=1] data.members set from storage test: field_work.keep
 ? if data entity @e[tag=cleanup_905,limit=1] data.members[{e:1001,player:1b}]
 ? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1000
@@ -82,7 +82,7 @@ data modify storage test: field_work.fid set value 905
 data modify storage test: field_work.members set from entity @e[tag=cleanup_905,limit=1] data.members
 data modify storage test: field_work.inside set value []
 data modify storage test: field_work.keep set value []
-function test:magic/field/leave_loop
+function test:magic/field/leave/loop
 data modify entity @e[tag=cleanup_905,limit=1] data.members set from storage test: field_work.keep
 ? if data storage test: field_cleanup[{e:1001}].pending[{fid:905}]
 ? if entity @e[tag=cleanup_905]
@@ -94,7 +94,7 @@ execute as @a[tag=cleanup_a,limit=1] run function test:buff/load
 ? unless data storage test: field_cleanup[0]
 execute as @e[tag=cleanup_905] run function test:magic/field/end
 data modify storage test: field_work set value {fid:906,secs:10,one:{e:1001},members:[],keep:[],pending:[{id:"atk_up",stacks:1,chance:100}]}
-execute as @a[tag=cleanup_a] run function test:magic/field/enter_check {e:1001}
+execute as @a[tag=cleanup_a] run function test:magic/field/member/enter_check {e:1001}
 ? if score @a[tag=cleanup_a,limit=1] test.status.atk.hi matches 1 if score @a[tag=cleanup_a,limit=1] test.status.atk.lo matches 1000
 data modify storage test: field_cleanup set value [{e:1001,pending:[]}]
 data modify storage test: field_work.fid set value 906

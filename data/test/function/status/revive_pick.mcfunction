@@ -15,7 +15,7 @@
 #   function test:job/skill/handler/revive
 
 tag @a remove revive_target
-execute if score @s test.battle.id matches 1.. run return run function test:status/revive_pick_battle
+execute if score @s test.battle.id matches 1.. run return run function test:status/revive/pick_battle
 
 tag @s add revive_user
 $execute at @s as @a[tag=downed,tag=!revive_user,distance=..$(radius),sort=nearest,limit=1] run tag @s add revive_target

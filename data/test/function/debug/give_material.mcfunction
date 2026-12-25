@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       素材のid
-# @within function test:debug/give_materials_loop
+# @within function test:debug/give_materials/loop
 
 $execute if data storage test: asset.material.$(id){role:"pattern"} run return run function test:item/material/give {id:"$(id)",count:1}
 $function test:item/material/give {id:"$(id)",count:20}

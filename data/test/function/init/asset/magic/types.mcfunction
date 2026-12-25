@@ -19,7 +19,7 @@
 # effect_categories: このタイプと組み合わせられる効果のcategory一覧(効果選択UIの出し分けに使う)
 # after:            (role:"link" のみ)つなぎの前に置ける形態の一覧。どれでもなければ段の決まりに反する。
 #                   形態は前の段の magic_type。ただし継続と組んだ段は別の形態(投射 → beam、範囲 → field、
-#                   自己 → self_sustain)として見る(test:magic/crafter/stage_link)
+#                   自己 → self_sustain)として見る(test:magic/crafter/stage/link)
 # battle:           0b ならターン制の戦闘のタイプ選択に出さない
 # projectile_events: 投射体が起こすイベントのうち、このタイプが独自に処理するもの(省略可)
 #                    宣言したイベントは test:projectile/on/<event>/<id> が呼ばれる。
@@ -28,7 +28,7 @@
 #                   storage test: magic.loot.name へ丸ごとコピーする形なので、既に整形済みのcompoundにしておく)
 # folder:           アセット関数の置き場所(test:asset/magic/<folder>/<id>)。タイプは常に"type"だが、
 #                   効果のレジストリと同じ形にしておくことで、要素id→呼び出す関数の解決を
-#                   タイプ/効果どちらでも同じ経路(test:magic/crafter/build_effect_entry)で行える
+#                   タイプ/効果どちらでも同じ経路(test:magic/crafter/build_effect/entry)で行える
 # @within function test:init/asset/
 
 data remove storage test: asset.magic.types

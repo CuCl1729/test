@@ -5,4 +5,4 @@
 
 data modify storage test: debug_work.give_queue set value []
 data modify storage test: debug_work.give_queue set from storage test: asset.pickaxe_ids
-function test:debug/give_pickaxes_loop
+function test:debug/give_pickaxes/loop

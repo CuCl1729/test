@@ -5,4 +5,4 @@
 # @within function test:machine/run
 
 data modify storage test: machine_work.push_queue set from storage test: machine_work.outputs
-function test:machine/port/out/push_loop
+function test:machine/port/out/push/loop

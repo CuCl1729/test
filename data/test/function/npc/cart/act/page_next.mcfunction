@@ -5,7 +5,7 @@
 #   macro {cart}
 #       トロッコの持ち主の番号
 # @within
-#   function test:npc/cart/click_act
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/click/act
+#   function test:npc/cart/populate/role
 
 $execute as @e[type=chest_minecart,tag=npc_cart] if score @s test.npc.cart_owner matches $(cart) run scoreboard players add @s test.npc.cart_page 1

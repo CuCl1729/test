@@ -9,6 +9,6 @@ execute store result score #radial_base test.temporary run function test:rng/rol
 scoreboard players set #radial_circle test.temporary 360000
 scoreboard players set @s test.repeat 0
 data modify storage test: out set value 0.0f
-function test:projectile/radial_loop
+function test:projectile/radial/loop
 
 

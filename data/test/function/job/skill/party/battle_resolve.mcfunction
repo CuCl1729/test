@@ -4,8 +4,8 @@
 # @context 手番のプレイヤー
 # @within
 #   function test:battle/action/job_skill/handler/party_buff
-#   function test:battle/ui/target_confirm
-#   function test:battle/ui/target_minecart_resolve
+#   function test:battle/ui/target/confirm
+#   function test:battle/ui/target/minecart_resolve
 scoreboard players set @s test.battle.pending_target_action 0
 data remove entity @n[tag=battle_marker,distance=..64] data.turn.pick_ally
 function #oh_my_dat:please

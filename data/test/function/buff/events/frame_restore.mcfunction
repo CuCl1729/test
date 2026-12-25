@@ -2,7 +2,7 @@
 # 内部。積みの一番上の入り口の状態を戻す(積みは外さない。外すのは呼び出した側)。
 # 実体の状態(得点・正本・タグ)は戻さない。入れ子が変えたものを取り消してはいけない
 # @within
-#   function test:buff/events/fire_at
+#   function test:buff/events/fire/at
 #   function test:buff/events/submit
 
 data remove storage test: buff_work

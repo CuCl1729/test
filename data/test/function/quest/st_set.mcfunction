@@ -6,7 +6,7 @@
 # @within
 #   function test:quest/advance
 #   function test:quest/complete
-#   function test:quest/hit
+#   function test:quest/hit/hit
 #   function test:quest/start
 
 $execute if data storage test: asset.quest.$(id){main:1b} run return run data modify storage test: story.quest.$(id) set from storage test: quest_work.st

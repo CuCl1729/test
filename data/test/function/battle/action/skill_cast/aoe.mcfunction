@@ -3,7 +3,7 @@
 # @context 詠唱者(手番)
 # @within
 #   function test:battle/action/skill_cast/projectile
-#   function test:battle/ui/skill_cast_dispatch
+#   function test:battle/ui/skill/cast_dispatch
 
 function #oh_my_dat:please
 execute store result score #cast_ok test.temporary run function test:battle/action/skill_cast/build

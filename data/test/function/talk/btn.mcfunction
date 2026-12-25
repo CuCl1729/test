@@ -12,7 +12,7 @@
 #   function test:talk/generated/node/elder_village
 #   function test:talk/generated/node/elder_village2
 #   function test:talk/generated/node/herb_offer
-#   function test:talk/skip_resume
+#   function test:talk/skip/resume
 
 scoreboard players operation #tv test.temporary = @s test.talk_seq
 scoreboard players operation #tv test.temporary *= #10 test.constant
@@ -20,4 +20,4 @@ $scoreboard players add #tv test.temporary $(i)
 $data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.talk.opts.o$(i) set value "$(node)"
 $data modify storage test: talk_work.b set value {v:0,label:"$(label)"}
 execute store result storage test: talk_work.b.v int 1 run scoreboard players get #tv test.temporary
-execute unless entity @s[tag=talk_skipping] run function test:talk/btn_show with storage test: talk_work.b
+execute unless entity @s[tag=talk_skipping] run function test:talk/btn/show with storage test: talk_work.b

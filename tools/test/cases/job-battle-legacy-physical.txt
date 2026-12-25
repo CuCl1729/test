@@ -162,7 +162,7 @@ execute as @a[tag=bt_a,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_a,limit=1] test.battle.id matches 1
 ? as @a[tag=bt_a,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=1}] add bt_marker_a
-execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=1},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.lo 0
@@ -184,7 +184,7 @@ execute as @a[tag=bt_b,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_b,limit=1] test.battle.id matches 2
 ? as @a[tag=bt_b,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=2}] add bt_marker_b
-execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=2},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.lo 0
@@ -229,7 +229,7 @@ data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.w
 scoreboard players set @a[tag=bt_a,limit=1] test.status.atk.hi 0
 scoreboard players set @a[tag=bt_a,limit=1] test.status.atk.lo 1000
 scoreboard players set @a[tag=bt_a,limit=1] test.status.crit_rate 0
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill_cast {job:"warrior",node:"cleave"}
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill/cast {job:"warrior",node:"cleave"}
 ? if score @e[tag=bt_a1,limit=1] test.status.hp.hi matches 0 if score @e[tag=bt_a1,limit=1] test.status.hp.lo matches 8500
 ? if score @e[tag=bt_a2,limit=1] test.status.hp.hi matches 0 if score @e[tag=bt_a2,limit=1] test.status.hp.lo matches 8500
 ? if score @a[tag=bt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bt_a,limit=1] test.status.mp.lo matches 990

@@ -6,7 +6,7 @@
 # @context 投射体
 # @within
 #   function test:projectile/burst
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 #   function test:projectile/on/hit_entity/on_land
 
 data modify storage test: magic_buff.src set value []

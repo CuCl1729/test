@@ -12,8 +12,8 @@
 # (= 未定義の組み合わせは黙って既定動作に落ちず、必ず弾かれる)
 # @within
 #   function test:magic/chain/form
-#   function test:magic/crafter/stage_combo
-#   function test:magic/crafter/stage_link
+#   function test:magic/crafter/stage/combo
+#   function test:magic/crafter/stage/link
 #   function test:magic/dispatch
 
 scoreboard players set #combo_found test.temporary 0

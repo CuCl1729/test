@@ -12,7 +12,7 @@
 $execute store result score #scale_ok test.buff.work run function test:status/gear {status:"$(from)"}
 execute if score #scale_ok test.buff.work matches 0 run return 0
 
-$execute store result score #scale_ok test.buff.work run function test:status/passive_base {status:"$(from)"}
+$execute store result score #scale_ok test.buff.work run function test:status/passive/base {status:"$(from)"}
 execute if score #scale_ok test.buff.work matches 0 run return 0
 
 $execute if data storage test: asset.big_stat.$(from) run scoreboard players operation #a test.big.hi = #passive_p test.big.hi

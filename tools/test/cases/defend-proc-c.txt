@@ -37,7 +37,7 @@ execute as @a[tag=df_a,limit=1] at @s run function test:attack/damage
 ? if entity @a[tag=df_a,tag=equip_proc.attack_hit,tag=equip_proc_queued]
 WAIT 5
 ? if entity @a[tag=df_a,tag=equip_proc.attack_hit,tag=equip_proc_queued]
-execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,limit=1] test.battle.acting matches 1
 ? if score @a[tag=df_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
 execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please
@@ -45,7 +45,7 @@ execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please
 ? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.proc_count.k_dmg
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.procs[{key:"k_hit"}]
 scoreboard players set @a[tag=df_a,limit=1] test.battle.chat_select 4
-execute as @a[tag=df_a,limit=1] at @s run function test:battle/ui/chat_select
+execute as @a[tag=df_a,limit=1] at @s run function test:battle/ui/chat/select
 ? if score @a[tag=df_a,limit=1] test.battle.chat_select matches 0
 # the stale attack_hit ran at the defend's turn_end
 execute as @a[tag=df_a,limit=1] run function #oh_my_dat:please

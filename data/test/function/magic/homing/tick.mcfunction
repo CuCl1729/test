@@ -9,7 +9,7 @@
 #   macro {delay_ticks}
 # @within
 #   function test:magic/beam/auto_tick
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 execute store result score #homing_has test.temporary run function test:magic/homing/look
 
 $execute if score #homing_has test.temporary matches 0 run function test:magic/homing/acquire {radius:$(radius)}

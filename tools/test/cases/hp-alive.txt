@@ -165,7 +165,7 @@ scoreboard players set #damage test.physics_damage.lo 0
 scoreboard players set @e[tag=ha_ext,limit=1] test.status.hp.hi 0
 scoreboard players set @e[tag=ha_ext,limit=1] test.status.hp.lo 100
 execute as @e[tag=ha_ext,limit=1] run function test:status/hp/sync
-execute as @e[tag=ha_ext,limit=1] run function test:enchant/extra_one {type:"fire",amount:500}
+execute as @e[tag=ha_ext,limit=1] run function test:enchant/hit/extra_one {type:"fire",amount:500}
 ? if score @e[tag=ha_ext,limit=1] test.status.hp.hi matches 0 if score @e[tag=ha_ext,limit=1] test.status.hp.lo matches 0
 ? if score @e[tag=ha_ext,limit=1] test.status.alive matches 0
 ? if entity @e[tag=ha_ext,tag=kill]

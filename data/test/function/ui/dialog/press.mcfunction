@@ -16,4 +16,4 @@ execute unless score #ui_v test.temporary = @s test.ui.dialog.seq run return fai
 
 function #oh_my_dat:please
 execute store result storage test: ui_work.press.i int 1 run scoreboard players remove #ui_n test.temporary 1
-return run function test:ui/dialog/press_pick with storage test: ui_work.press
+return run function test:ui/dialog/press/pick with storage test: ui_work.press

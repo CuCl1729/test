@@ -7,7 +7,7 @@
 #   macro {id, count}
 #       組み立てに使うアイテムのidと個数
 # @within
-#   function test:debug/menu/casing_button_add
+#   function test:debug/menu/casing_button/add
 #   function test:debug/menu/page/machine
 
 scoreboard players set #machine_built test.temporary 0

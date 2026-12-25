@@ -12,11 +12,11 @@
 # @input
 #   macro {event}
 #       hit_entity | hit_block | expire
-# @within function test:projectile/move_body
+# @within function test:projectile/move/body
 
 scoreboard players set #event_result test.temporary 0
 
 $data modify storage test: registry_work.event set value "$(event)"
 
 function test:magic/registry/queue_types
-function test:projectile/event_loop
+function test:projectile/event/loop

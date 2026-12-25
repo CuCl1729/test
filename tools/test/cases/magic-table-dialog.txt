@@ -108,7 +108,7 @@ function test:tick
 ? if data storage test: ui_work.dlg.body[0].contents{text:"作った: "}
 # 外す: build three, open the list, drop the 2nd
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","fire","fire"]
-execute as @a[tag=P,limit=1] at @s run function test:magic/table/drop_list
+execute as @a[tag=P,limit=1] at @s run function test:magic/table/drop/list
 ? if data storage test: ui_work.dlg{title:"外す要素",exit_action:{label:"戻る"}}
 ? if data storage test: ui_work.dlg.actions[1].label{text:"× \uE021 火炎"}
 ? if data storage test: ui_work.dlg{columns:4}

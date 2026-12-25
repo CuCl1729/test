@@ -6,9 +6,9 @@
 #   macro {id}
 #       研究のid
 # @within
-#   function test:debug/research_all_loop
+#   function test:debug/research_all/loop
 #   function test:research/try
 
 $data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done.$(id) set value 1b
 $data modify storage test: research_work.uq set from storage test: asset.research.$(id).unlock
-function test:research/grant_loop
+function test:research/grant/loop

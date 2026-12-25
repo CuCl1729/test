@@ -1,8 +1,8 @@
 #> test:battle/action/skill_cast/projectile
 # 対象を決定してからtest:battle/action/skill_cast/projectile_resolveへ進む
-# (アイテム式は効果選択トロッコの確定時に対象決定済みなのでここを経由しない。test:battle/ui/skill_effect_cast参照)
+# (アイテム式は効果選択トロッコの確定時に対象決定済みなのでここを経由しない。test:battle/ui/skill_effect/cast参照)
 # @context 詠唱者
-# @within function test:battle/ui/skill_cast_dispatch
+# @within function test:battle/ui/skill/cast_dispatch
 
 # 範囲タイプと組み合わせている場合は対象を選ばず、範囲側の処理(敵全員)へ回す
 function #oh_my_dat:please
@@ -21,4 +21,4 @@ execute if entity @s[type=player] if score #enemy_count test.temporary matches 1
 
 execute if entity @s[type=player] if score #enemy_count test.temporary matches 2.. run scoreboard players set @s test.battle.target_max 1
 execute if entity @s[type=player] if score #enemy_count test.temporary matches 2.. run scoreboard players set @s test.battle.pending_target_action 2
-execute if entity @s[type=player] if score #enemy_count test.temporary matches 2.. run function test:battle/ui/target_select
+execute if entity @s[type=player] if score #enemy_count test.temporary matches 2.. run function test:battle/ui/target/select

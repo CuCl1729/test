@@ -112,5 +112,5 @@ execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/a
 ? if items entity @a[tag=mobility_battle_user,limit=1] hotbar.* *[custom_data~{test:{battle_action:"attack"}}]
 execute as @a[tag=mobility_battle_user,limit=1] at @s run function #oh_my_dat:please
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect set value {}
-execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/ui/skill_effect_toggle {id:"jump_up",max:4}
+execute as @a[tag=mobility_battle_user,limit=1] at @s run function test:battle/ui/skill_effect/toggle {id:"jump_up",max:4}
 ? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect.jump_up

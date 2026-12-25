@@ -34,5 +34,5 @@ scoreboard players operation #hp_ratio test.temporary /= #hp_m_i test.temporary
 # 商がとても大きいとき(最大HPがごく小さい)は、桁を足しても32bitに収まるよう止める
 execute if score #hp_ratio test.temporary matches 10001.. run scoreboard players set #hp_ratio test.temporary 10000
 scoreboard players operation #hp_c_i test.temporary %= #hp_m_i test.temporary
-function test:status/hp_ratio_digit
-execute if score #hp_digits test.temporary matches 2 run function test:status/hp_ratio_digit
+function test:status/hp_ratio/digit
+execute if score #hp_digits test.temporary matches 2 run function test:status/hp_ratio/digit

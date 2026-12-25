@@ -4,7 +4,7 @@
 # 付与者として storage test: buff_runtime.arg に書く
 # @context 受け手
 # @within
-#   function test:buff/apply_queue_entry
+#   function test:buff/apply/queue_entry
 #   function test:buff/apply_source
 execute unless data storage test: buff_from.caster run return run function test:buff/from/self
 data modify storage test: buff_runtime.arg.caster set from storage test: buff_from.caster

@@ -8,7 +8,7 @@
 #   function test:talk/**
 
 function test:talk/begin {node:"shop_hello"}
-function test:talk/skip_stop
+function test:talk/skip/stop
 execute unless entity @s[tag=talk_skipping] run tellraw @s ""
 execute unless entity @s[tag=talk_skipping] run tellraw @s [{text:"[道具屋] ",color:"yellow"},{text:"いらっしゃい。品物は、こっちを見ると出るよ。",color:"white"}]
 function test:talk/finish

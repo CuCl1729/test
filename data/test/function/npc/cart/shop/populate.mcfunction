@@ -5,7 +5,7 @@
 # @input
 #   macro {npc, pid, shop}
 #       店員・持ち主の番号・店のid
-# @within function test:npc/cart/populate_role
+# @within function test:npc/cart/populate/role
 
 tag @s add cart_shop
 data modify storage test: cart_work.keep set value {s14:1b,s15:1b,s16:1b,s17:1b}

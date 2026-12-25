@@ -846,7 +846,7 @@ foreach ($r in $data.enemies) {
   $boss = Cell $r 'ボス'
   if ($boss -ne '' -and $boss -ne '1') { Add-Err $tab $n "「ボス」($boss) は 1 か空にしてください" }
   $e.boss = ($boss -eq '1')
-  # 行動回数: ターン制で1手番に何回動くか(空なら1。test:battle/enemy_again)
+  # 行動回数: ターン制で1手番に何回動くか(空なら1。test:battle/turn/enemy_again)
   $e.actions = Cell $r '行動回数'; if ($e.actions -eq '') { $e.actions = '1' }
   if (-not (Check-Int $tab $n '行動回数' $e.actions 1)) { $e.actions = '1' }
   elseif ([int]$e.actions -gt 5) { Add-Err $tab $n "「行動回数」($($e.actions)) は5以下にしてください"; $e.actions = '1' }
@@ -963,7 +963,7 @@ foreach ($id in $enemies.Keys) {
   $dp = New-Object System.Collections.Generic.List[string]
   $dp.Add("attack_element:`"$($e.element)`"")
   if ($e.buffs -ne '') { $dp.Add("buff_on_hit:[$($e.buffs)]") }
-  # 素材のドロップ: 1行が1回の抽選(test:battle/grant_reward が rng/roll で最小〜最大個を決める)。
+  # 素材のドロップ: 1行が1回の抽選(test:battle/reward/grant が rng/roll で最小〜最大個を決める)。
   # ルートテーブルは使わない(抽選を rng/roll に通すため)
   $mdrops = New-Object System.Collections.Generic.List[string]
   foreach ($d in $e.drops) { $mdrops.Add("{id:`"$($d.mat)`",min:$($d.min),max:$($d.max)}") }
@@ -1297,7 +1297,7 @@ foreach ($r in $data.combos) {
   if ($apply -eq 'link') {
     $links = @($req | Where-Object { $magicReg[$_].role -eq 'link' })
     if ($links.Count -ne 1) { Add-Err $tab $n "「適用」が つなぎ の行は、「必須要素」につなぎ(role:`"link`")の要素をちょうど1つ入れてください(今: $($links.Count) 個)"; continue }
-    # 継続と組んだ形は、投射→beam・範囲→field・自己→self_sustain として見る(magic/crafter/stage_link と同じ)
+    # 継続と組んだ形は、投射→beam・範囲→field・自己→self_sustain として見る(magic/crafter/stage/link と同じ)
     $rest = @($req | Where-Object { $_ -ne $links[0] })
     if ($rest -contains 'continuous') {
       $contForm = @{ projectile = 'beam'; aoe = 'field'; self = 'self_sustain' }
@@ -3172,7 +3172,7 @@ foreach ($id in $nodes.Keys) {
   if ($all) { $lines += 'execute unless function test:talk/party_ready run return run function test:talk/not_ready' }
   $lines += "function test:talk/begin {node:`"$id`"}"
   if ($next -ne '') { $lines += "data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.talk.next set value `"$next`"" }
-  else { $lines += 'function test:talk/skip_stop' }
+  else { $lines += 'function test:talk/skip/stop' }
   $lines += "execute unless entity @s[tag=talk_skipping] run tellraw $tgt `"`""
   $lines += "execute unless entity @s[tag=talk_skipping] run tellraw $tgt [$who$body]"
   if ($af -ne '') { $lines += "function $af" }
@@ -3213,11 +3213,11 @@ foreach ($nid in $npcs.Keys) {
 
 # asset.quest.<id> = {id, name, main, desc, last, reward?, stages:{s<段階>:{goal, count, desc}}}。状態はサブが oh_my_dat の test.quest.<id>、
 # メインが storage test: story.quest.<id>(= {state, stage, count})。段階を進めるのは test:quest/、どこで進むかは下のフック:
-#   kill   : test:quest/generated/kill(@s = 倒した敵。battle/grant_reward から)
+#   kill   : test:quest/generated/kill(@s = 倒した敵。battle/reward/grant から)
 #   reach  : test:quest/generated/reach(毎秒。両方のマップの範囲の中の人)
 #   deliver / talk: test:quest/generated/npc/<NPC>(その NPC に話しかけたとき、会話の前)
 $questDecls = New-Object System.Collections.Generic.List[string]
-$killLines = @('# 討伐の段階(test:battle/grant_reward から。報酬を受け取る人は tag=battle_reward_recipient)', '# @context 倒した敵', '')
+$killLines = @('# 討伐の段階(test:battle/reward/grant から。報酬を受け取る人は tag=battle_reward_recipient)', '# @context 倒した敵', '')
 $reachLines = @('# 場所に行く段階(毎秒。test:action・test:turn の両方で、範囲の中にいる人)', '')
 $npcHookLines = [ordered]@{}
 foreach ($q in $quests.Keys) {
@@ -3233,7 +3233,7 @@ foreach ($q in $quests.Keys) {
     switch ($goal) {
       'kill' {
         if (-not $enemies.Contains($target)) { Add-Err $tab $n "敵「$target」が「敵」タブにありません"; continue }
-        $killLines += "execute if entity @s[tag=$target] run function test:quest/kill_hit $hargs"
+        $killLines += "execute if entity @s[tag=$target] run function test:quest/hit/kill $hargs"
       }
       'reach' {
         $p = Parse-Ints $tab $n '対象' $target 6 '-20 0 -30 -10 5 -20'
@@ -3241,14 +3241,14 @@ foreach ($q in $quests.Keys) {
         if ($cnt -ne '1') { Add-Err $tab $n '場所に行く段階(reach)の「数」は1にしてください' }
         $x = [Math]::Min($p[0], $p[3]); $y = [Math]::Min($p[1], $p[4]); $z = [Math]::Min($p[2], $p[5])
         $sel = "x=$x,y=$y,z=$z,dx=$([Math]::Abs($p[3] - $p[0])),dy=$([Math]::Abs($p[4] - $p[1])),dz=$([Math]::Abs($p[5] - $p[2]))"
-        $reachLines += "execute in test:action as @a[$sel] run function test:quest/reach_hit $hargs"
-        $reachLines += "execute in test:turn as @a[$sel] run function test:quest/reach_hit $hargs"
+        $reachLines += "execute in test:action as @a[$sel] run function test:quest/hit/reach $hargs"
+        $reachLines += "execute in test:turn as @a[$sel] run function test:quest/hit/reach $hargs"
       }
       'talk' {
         if (-not $npcs.Contains($target)) { Add-Err $tab $n "NPC「$target」が「NPC」タブにありません"; continue }
         if ($cnt -ne '1') { Add-Err $tab $n '別の NPC と話す段階(talk)の「数」は1にしてください' }
         if (-not $npcHookLines.Contains($target)) { $npcHookLines[$target] = @() }
-        $npcHookLines[$target] += "function test:quest/talk_hit $hargs"
+        $npcHookLines[$target] += "function test:quest/hit/talk $hargs"
       }
       'deliver' {
         if ($target -notmatch '^([a-z0-9_]+):(.+)$') { Add-Err $tab $n "納品(deliver)の「対象」($target) は NPCのid:種類:id の形で書いてください"; continue }
@@ -3256,7 +3256,7 @@ foreach ($q in $quests.Keys) {
         if (-not $npcs.Contains($nid)) { Add-Err $tab $n "NPC「$nid」が「NPC」タブにありません"; continue }
         if ($null -eq $it) { continue }
         if (-not $npcHookLines.Contains($nid)) { $npcHookLines[$nid] = @() }
-        $npcHookLines[$nid] += "function test:quest/deliver_hit {id:`"$q`",stage:$s,need:$cnt,main:$main,pred:`"$(Esc $it.pred)`"}"
+        $npcHookLines[$nid] += "function test:quest/hit/deliver {id:`"$q`",stage:$s,need:$cnt,main:$main,pred:`"$(Esc $it.pred)`"}"
       }
       default { Add-Err $tab $n "「目標」($goal) は kill / deliver / talk / reach のどれかにしてください"; continue }
     }
@@ -3627,7 +3627,7 @@ function Get-ImpAccess([string]$rel) {
   if ($r -like 'init/*') { return @('# @within function test:init/**') }
   if ($r -like 'job/advancement/*') { return @('# @within', '#   function test:init/**', '#   function test:job/**', '#   function test:load', '#   function test:tick') }
   if ($r -like 'npc/*' -or $r -like 'shop/*' -or $r -like 'quest/generated/npc/*') { return @('# @within function test:npc/**') }
-  if ($r -like 'quest/*') { return @('# @within', '#   function test:battle/grant_reward', '#   function test:tick') }
+  if ($r -like 'quest/*') { return @('# @within', '#   function test:battle/reward/grant', '#   function test:tick') }
   if ($r -like 'talk/*') { return @('# @within', '#   function test:npc/**', '#   function test:quest/**', '#   function test:talk/**') }
   return @('# @public')
 }

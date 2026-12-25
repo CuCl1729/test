@@ -5,8 +5,8 @@
 #   macro {id}
 #       職業id
 # @within
-#   function test:job/ui/list_item
-#   function test:job/ui/list_open
+#   function test:job/ui/list/item
+#   function test:job/ui/list/open
 
 $execute unless data storage test: asset.job.jobs[{id:"$(id)"}].desc run return 0
 data modify storage test: ui_work.lines append value {text:""}

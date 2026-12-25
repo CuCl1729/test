@@ -19,6 +19,6 @@ function test:gather/drop/start with storage test: gather_work.t
 function test:gather/used with storage test: gather_work.t
 
 execute as @n[type=interaction,tag=gather_target] run tag @s add gather_used
-execute as @n[type=interaction,tag=gather_target] run function test:gather/look_after_of with entity @s data.gather
+execute as @n[type=interaction,tag=gather_target] run function test:gather/look/after_of with entity @s data.gather
 execute at @n[type=interaction,tag=gather_target] run playsound minecraft:block.grass.break block @a ~ ~0.5 ~ 1 1
 execute at @n[type=interaction,tag=gather_target] run particle minecraft:happy_villager ~ ~0.5 ~ 0.3 0.3 0.3 0 8

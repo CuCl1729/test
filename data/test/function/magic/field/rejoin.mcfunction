@@ -6,4 +6,4 @@
 # @within function test:tick
 execute unless score @s test.magic.eid matches 1.. run return 0
 execute store result storage test: field_work.rejoin.e int 1 run scoreboard players get @s test.magic.eid
-function test:magic/field/cleanup_drain with storage test: field_work.rejoin
+function test:magic/field/leave/cleanup_drain with storage test: field_work.rejoin

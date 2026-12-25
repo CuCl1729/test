@@ -4,5 +4,5 @@
 # @context 話しかけた人
 # @within function test:npc/**
 
-function test:quest/talk_hit {id:"patrol",stage:2,need:1,main:0b}
-function test:quest/talk_hit {id:"village",stage:1,need:1,main:1b}
+function test:quest/hit/talk {id:"patrol",stage:2,need:1,main:0b}
+function test:quest/hit/talk {id:"village",stage:1,need:1,main:1b}

@@ -7,11 +7,11 @@
 #       素材のid
 # @within
 #   function test:craft/custom/out/material
-#   function test:farm/harvest_yield
+#   function test:farm/harvest/yield
 #   function test:fish/token/give
 #   function test:gather/drop/row
 #   function test:item/material/give
-#   function test:machine/give_material
+#   function test:machine/run/give_material
 
 $execute unless data storage test: asset.material.$(id) run return 0
 

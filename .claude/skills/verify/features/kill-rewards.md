@@ -6,8 +6,8 @@ starts when a field enemy in `test:turn` touches the player.
 
 ## Sub-features
 
-- `kill-field` a real-time kill pays everyone within 32 blocks once (`reward/field_kill`).
-- `kill-battle` a turn-based kill pays the battle's members at the end of that turn (`battle/proc_all`).
+- `kill-field` a real-time kill pays everyone within 32 blocks once (`battle/reward/field_kill`).
+- `kill-battle` a turn-based kill pays the battle's members at the end of that turn (`battle/turn/proc_all`).
 - `kill-once` a battle kill is not paid again after the battle ends.
 - `kill-quest` the kill counts toward an active `kill` quest stage.
 

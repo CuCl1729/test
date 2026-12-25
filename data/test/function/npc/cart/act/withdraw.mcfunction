@@ -6,8 +6,8 @@
 #       金額
 # @within
 #   function test:npc/cart/act/withdraw_all
-#   function test:npc/cart/click_act
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/click/act
+#   function test:npc/cart/populate/role
 
 scoreboard players add @s test.money 0
 $execute unless score @s test.money matches $(n).. run return run tellraw @s {text:"残高が足りない",color:"red"}

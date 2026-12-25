@@ -15,7 +15,7 @@ data remove block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{button
 data remove block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{crafter_ui:1b}}}}]
 
 execute unless data entity @s data.station.mode run data modify entity @s data.station.mode set value 0
-function test:station/enter_mode_def with entity @s data.station
+function test:station/enter_mode/def with entity @s data.station
 
 data remove entity @s data.station.main
 data remove entity @s data.station.craft
@@ -41,4 +41,4 @@ execute if entity @s[tag=station_multi] unless data block ~ ~ ~ Items[{Slot:20b}
 # ボタン型のモードは、スロット26に作るボタンを置く
 execute if data storage test: station_work.mode.craft run data modify block ~ ~ ~ Items[{Slot:26}] merge value {id:"lime_stained_glass_pane",components:{custom_data:{test:{button:1b}}}}
 
-execute if data storage test: station_work.mode.enter run function test:station/run_enter with storage test: station_work.mode
+execute if data storage test: station_work.mode.enter run function test:station/run/enter with storage test: station_work.mode

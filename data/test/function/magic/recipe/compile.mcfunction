@@ -36,7 +36,7 @@ function test:magic/registry/reverse_loop
 # 段の検証(validate → queue_types)も reverse_dst を使うので、読む列は別の場所に移してから読む
 data modify storage test: registry_work.stage_seq set value []
 data modify storage test: registry_work.stage_seq set from storage test: registry_work.reverse_dst
-execute if data storage test: magic_recipe.build[0] run function test:magic/crafter/stage_loop
-execute if data storage test: magic_recipe.build[0] run function test:magic/crafter/stage_close
+execute if data storage test: magic_recipe.build[0] run function test:magic/crafter/stage/loop
+execute if data storage test: magic_recipe.build[0] run function test:magic/crafter/stage/close
 
-function test:magic/crafter/stage_assemble
+function test:magic/crafter/stage/assemble

@@ -4,7 +4,7 @@
 # @context トロッコ(実行位置も @s)
 # @within
 #   function test:npc/cart/cleanup
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/switch
 
 data modify storage test: cart_work.items set from entity @s Items

@@ -34,11 +34,11 @@ execute as @a[tag=bp_a,limit=1] at @s run function test:attack/damage
 ? in test:arena if entity @a[tag=bp_b,x=4.4,y=100.9,z=4.4,dx=0.2,dy=0.2,dz=0.2]
 ? in test:arena if entity @e[tag=bp_e1,x=2.4,y=100.9,z=10.4,dx=0.2,dy=0.2,dz=0.2,y_rotation=179..181]
 ? in test:arena if entity @e[tag=bp_e2,x=5.4,y=100.9,z=10.4,dx=0.2,dy=0.2,dz=0.2]
-execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
 ? if score @a[tag=bp_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
 # the chat menu no longer has 逃げる: 5 does nothing
 scoreboard players set @a[tag=bp_a,limit=1] test.battle.chat_select 5
-execute as @a[tag=bp_a,limit=1] at @s run function test:battle/ui/chat_select
+execute as @a[tag=bp_a,limit=1] at @s run function test:battle/ui/chat/select
 ? if score @a[tag=bp_a,limit=1] test.battle.id matches 1
 ? if score @a[tag=bp_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
 # B walks to the edge on A's turn: sent back to its spot, still in the battle

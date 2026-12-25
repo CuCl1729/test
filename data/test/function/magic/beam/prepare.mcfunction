@@ -7,7 +7,7 @@
 # @within
 #   function test:magic/beam/auto_tick
 #   function test:magic/beam/tick
-#   function test:magic/field/pulse_body
+#   function test:magic/field/pulse/body
 
 # action_hit は武器弾のパルスを跨いで持ち越さない。純粋な魔法のパルスならここで消したままになる
 data remove storage test: action_hit

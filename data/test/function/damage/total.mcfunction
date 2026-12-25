@@ -2,7 +2,7 @@
 # #victim の6属性のダメージを足して #total_damage(test.big.hi / lo)に入れ、見せる文字(100で割った整数、3桁ごとのカンマ)を
 # storage test: big.text に入れる
 # @within
-#   function test:battle/action/attack_hit
+#   function test:battle/action/attack/hit
 #   function test:battle/action/skill_cast/magic_hit
 #   function test:battle/enemy_ai/part/magic_hit
 #   function test:damage/display

@@ -4,8 +4,8 @@
 # @context 詠唱者(手番)
 # @within
 #   function test:battle/action/skill_cast/projectile
-#   function test:battle/ui/target_confirm
-#   function test:battle/ui/target_minecart_resolve
+#   function test:battle/ui/target/confirm
+#   function test:battle/ui/target/minecart_resolve
 
 function #oh_my_dat:please
 execute store result score #cast_ok test.temporary run function test:battle/action/skill_cast/build

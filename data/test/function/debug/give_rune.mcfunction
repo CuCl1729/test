@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       ルーンのid
-# @within function test:debug/give_runes_loop
+# @within function test:debug/give_runes/loop
 
 scoreboard players set #rune_built test.temporary 0
 $execute store result score #rune_built test.temporary run function test:item/rune/build {id:"$(id)"}

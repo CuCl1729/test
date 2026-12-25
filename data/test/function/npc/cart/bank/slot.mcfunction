@@ -6,7 +6,7 @@
 #       預ける枠
 # @within
 #   function test:npc/cart/bank/tick
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 $execute unless data entity @s Items[{Slot:$(slot)b}] run return 0
 $data modify storage test: cart_work.it set from entity @s Items[{Slot:$(slot)b}]

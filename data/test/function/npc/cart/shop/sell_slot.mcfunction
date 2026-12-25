@@ -5,7 +5,7 @@
 #   macro {slot, count, price}
 #       売る枠と、その品物の個数・売値
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:shop/generated/sell/general
 
 $execute store result score #sc test.temporary run data get entity @s Items[{Slot:$(slot)b}].count

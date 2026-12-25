@@ -3,7 +3,7 @@
 # enemy.data.ai(asset/enemy/<name>/.mcfunctionが宣言する。宣言が無くても攻撃と最低限の防御だけの
 # シンプルな敵として動く)を読んで候補と重みを組み立てる
 # @context 手番の敵
-# @within function test:battle/enemy_delay_resolve
+# @within function test:battle/turn/enemy_delay_resolve
 
 # HPの割合(%)。最大HPが内部で1億以上なら近似(test:status/hp_ratio)。最大HPが0以下なら100
 scoreboard players set #hp_ratio test.temporary 100
@@ -27,14 +27,14 @@ execute if score #defend_weight test.buff.work matches ..0 run scoreboard player
 data modify storage test: enemy_ai_work.candidates set value []
 data modify storage test: enemy_ai_work.gimmick_queue set value []
 execute if data entity @s data.ai.gimmicks[0] run data modify storage test: enemy_ai_work.gimmick_queue set from entity @s data.ai.gimmicks
-function test:battle/enemy_ai/gimmick_filter_loop
+function test:battle/enemy_ai/roll/gimmick_filter_loop
 
 # 合計重みを求める(攻撃+防御+ギミック)
 scoreboard players operation #total_weight test.buff.work = #attack_weight test.buff.work
 scoreboard players operation #total_weight test.buff.work += #defend_weight test.buff.work
 
 data modify storage test: enemy_ai_work.weight_sum_queue set from storage test: enemy_ai_work.candidates
-function test:battle/enemy_ai/sum_gimmick_weights_loop
+function test:battle/enemy_ai/roll/sum_gimmick_weights_loop
 
 execute if score #total_weight test.buff.work matches ..0 run scoreboard players set #total_weight test.buff.work 1
 
@@ -54,4 +54,4 @@ execute if score #roll test.buff.work <= #defend_weight test.buff.work run retur
 scoreboard players operation #roll test.buff.work -= #defend_weight test.buff.work
 
 data modify storage test: enemy_ai_work.dispatch_queue set from storage test: enemy_ai_work.candidates
-function test:battle/enemy_ai/dispatch_gimmick_loop
+function test:battle/enemy_ai/roll/dispatch_gimmick_loop

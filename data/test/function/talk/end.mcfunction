@@ -4,8 +4,8 @@
 # @within
 #   function test:talk/finish
 #   function test:talk/not_ready
-#   function test:talk/press_go
-#   function test:talk/range_check
+#   function test:talk/press/go
+#   function test:talk/range/check
 
 tag @s remove talking
 tag @s remove talk_skipping

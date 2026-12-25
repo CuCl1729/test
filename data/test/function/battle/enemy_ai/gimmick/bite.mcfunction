@@ -4,7 +4,7 @@
 # @input
 #   macro {element, power, buff, stacks}
 #       属性・威力(攻撃力の何%)・付けるバフ・段数
-# @within function test:battle/enemy_ai/act_gimmick
+# @within function test:battle/enemy_ai/roll/act_gimmick
 
 # damage/ の中で装備の効果が buff_work.pending を使うことがあるので、付けるものは別の場所に置く
 $data modify storage test: enemy_ai_work.hit_buff set value [{id:"$(buff)",stacks:$(stacks)}]

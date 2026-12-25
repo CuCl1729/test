@@ -80,7 +80,7 @@ execute as @a[tag=bt_a,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_a,limit=1] test.battle.id matches 1
 ? as @a[tag=bt_a,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=1}] add bt_marker_a
-execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn/start
 data modify storage test: asset.action.recipes.bt_shot set value {"build":["projectile","water"],"settings":[{"stage":{"projectile":{"range":8}},"cost":20}]}
 data modify storage test: asset.job.jobs[{id:"warrior"}].skills append value {"id":"bt_shot","label":"bt_shot","requires_level":1,"requires_nodes":[],"cost":1,"kind":"magic","params":{"recipe":"bt_shot"}}
 execute as @a[tag=bt_a,limit=1] run function #oh_my_dat:please
@@ -88,11 +88,11 @@ data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.w
 scoreboard players set @a[tag=bt_a,limit=1] test.job.split 1
 data modify storage test: debug.rng.split_target set value {mode:"min"}
 scoreboard players operation #mp0 test.temporary = @a[tag=bt_a,limit=1] test.status.mp.lo
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill_cast {job:"warrior",node:"bt_shot"}
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill/cast {job:"warrior",node:"bt_shot"}
 scoreboard players operation @a[tag=bt_a,limit=1] test.battle.target_select = @e[tag=bt_a2,limit=1] test.battle.turn_order
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/target_resolve
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/target/resolve
 scoreboard players set @a[tag=bt_a,limit=1] test.battle.target_select 999
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/target_resolve
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/target/resolve
 scoreboard players operation #mp0 test.temporary -= @a[tag=bt_a,limit=1] test.status.mp.lo
 ? if score #mp0 test.temporary matches 20
 scoreboard players operation #sum test.temporary = @e[tag=bt_a1,limit=1] test.status.hp.lo

@@ -28,7 +28,7 @@ scoreboard players set #lore_has_perf test.temporary 0
 execute if data storage test: lore_work.data.weapon[{type:"reach"}] run scoreboard players set #lore_has_perf test.temporary 1
 execute if data storage test: lore_work.data.damage run scoreboard players set #lore_has_perf test.temporary 1
 execute if data storage test: lore_work.data.magic_damage_bonus run scoreboard players set #lore_has_perf test.temporary 1
-execute if score #lore_has_perf test.temporary matches 1 run function test:item/weapon/lore/section_performance
+execute if score #lore_has_perf test.temporary matches 1 run function test:item/weapon/lore/section/performance
 
 # サブステータス
 execute if data storage test: lore_work.data.substatus[0] run function test:item/weapon/lore/header {title:"サブステータス"}
@@ -40,22 +40,22 @@ function test:item/weapon/lore/substatus_loop
 scoreboard players set #lore_has_special test.temporary 0
 execute if data storage test: lore_work.data.test{aoe_attack:1b} run scoreboard players set #lore_has_special test.temporary 1
 execute if data storage test: lore_work.data.test.buff_on_hit[0] run scoreboard players set #lore_has_special test.temporary 1
-execute if score #lore_has_special test.temporary matches 1 run function test:item/weapon/lore/section_special
+execute if score #lore_has_special test.temporary matches 1 run function test:item/weapon/lore/section/special
 
 # 防具・アクセサリーの自動発動の枠(イベントは作るときに抽選、魔法は魔法付与台で付ける)
-execute if data storage test: lore_work.data.equip.procs[0] run function test:item/weapon/lore/section_proc
+execute if data storage test: lore_work.data.equip.procs[0] run function test:item/weapon/lore/section/proc
 
 # ルーンのアイテム(能力)
-execute if data storage test: lore_work.data.test.rune run function test:item/weapon/lore/section_rune with storage test: lore_work.data.test
+execute if data storage test: lore_work.data.test.rune run function test:item/weapon/lore/section/rune with storage test: lore_work.data.test
 
 # 消耗品のアイテム(効果と、装備の枠に設定したときの使われ方)
-execute if data storage test: lore_work.data.test.consumable run function test:item/weapon/lore/section_consumable with storage test: lore_work.data.test
+execute if data storage test: lore_work.data.test.consumable run function test:item/weapon/lore/section/consumable with storage test: lore_work.data.test
 
 # 防具のシリーズ(セット効果)。宣言はasset.equip.sets
-execute if data storage test: lore_work.data.equip.set run function test:item/weapon/lore/section_set with storage test: lore_work.data.equip
+execute if data storage test: lore_work.data.equip.set run function test:item/weapon/lore/section/set with storage test: lore_work.data.equip
 
 # アクセサリーは着けるのではなく、インベントリに入れておくと効く(名前からは分からないので書いておく)
 execute if data storage test: lore_work.data.equip{slot:"accessory"} run function test:item/weapon/lore/accessory_note
 
 # エンチャント(エンチャント台で付けたもの。1件1行)
-execute if data storage test: lore_work.data.test.enchants[0] run function test:item/weapon/lore/section_enchant
+execute if data storage test: lore_work.data.test.enchants[0] run function test:item/weapon/lore/section/enchant

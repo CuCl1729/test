@@ -8,5 +8,5 @@
 data modify storage test: debug_work.dlg set value {title:"状態の表示",actions:[]}
 data modify storage test: debug_work.cmds set value []
 function test:debug/menu/btn {label:"自分",cmd:"function test:debug/inspect/self"}
-function test:debug/menu/btn_tip {label:"近くの対象",cmd:"function test:debug/inspect/nearest",tip:"16ブロック以内で最も近い、HPを持つプレイヤー以外"}
+function test:debug/menu/btn/tip {label:"近くの対象",cmd:"function test:debug/inspect/nearest",tip:"16ブロック以内で最も近い、HPを持つプレイヤー以外"}
 return run function test:debug/menu/show

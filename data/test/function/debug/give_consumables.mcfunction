@@ -6,5 +6,5 @@
 data modify storage test: debug_work.give_queue set value []
 data modify storage test: debug_work.give_queue set from storage test: asset.consumable_ids
 data modify storage test: loot.context set value "inventory"
-function test:debug/give_consumables_loop
+function test:debug/give_consumables/loop
 data remove storage test: loot.context

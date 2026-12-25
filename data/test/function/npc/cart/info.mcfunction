@@ -7,7 +7,7 @@
 # @within
 #   function test:npc/cart/bank/deposited
 #   function test:npc/cart/bank/populate
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/populate
 
 scoreboard players operation #owner test.temporary = @s test.npc.cart_owner
@@ -18,4 +18,4 @@ data modify storage test: cart_work.inf.npc set from storage test: cart_work.pop
 execute as @a[tag=npc_cart_info,limit=1] store result storage test: cart_work.inf.coins int 1 run function test:money/coins
 execute as @a[tag=npc_cart_info,limit=1] store result storage test: cart_work.inf.bank int 1 run scoreboard players get @s test.money
 tag @a remove npc_cart_info
-function test:npc/cart/info_put with storage test: cart_work.inf
+function test:npc/cart/info/put with storage test: cart_work.inf

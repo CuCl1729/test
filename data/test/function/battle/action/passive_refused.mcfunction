@@ -3,9 +3,9 @@
 # 行動の選び直しに戻す(手番は終えない。test:battle/action/no_target と同じ戻し方)
 # @context 手番のプレイヤー
 # @within
+#   function test:battle/action/job_skill/cast
 #   function test:battle/action/job_skill/handler/magic
 #   function test:battle/action/job_skill/magic/resolve
-#   function test:battle/action/job_skill_cast
 
 tellraw @s [{text:"使えないスキル",color:gray}]
 function test:battle/ui/cleanup

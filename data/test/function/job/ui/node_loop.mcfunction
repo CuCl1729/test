@@ -3,7 +3,7 @@
 # @context プレイヤー(please実行済み)
 # @within
 #   function test:job/ui/node_loop
-#   function test:job/ui/tree_need
+#   function test:job/ui/tree/need
 
 execute unless data storage test: job_work.ui_nq[0] run return 0
 data modify storage test: job_work.ui_n set value {job:"",id:""}

@@ -4,7 +4,7 @@
 # @input
 #   macro {element, power}
 #       属性・威力(攻撃力の何%)
-# @within function test:battle/enemy_ai/act_gimmick
+# @within function test:battle/enemy_ai/roll/act_gimmick
 
 $function test:battle/enemy_ai/part/strike {element:"$(element)",power:$(power),target:"one",label:"締めつけ",fn:"magic_hit"}
 

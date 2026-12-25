@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       要素id
-# @within function test:magic/table/el_btn
+# @within function test:magic/table/elements/btn
 
 execute unless function test:magic/table/near run return fail
 function #oh_my_dat:please

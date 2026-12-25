@@ -4,7 +4,7 @@
 # @input
 #   macro {mp_cost, percent, radius}
 #       このスキルのparams(radius はリアルタイム用で、ここでは使わない)
-# @within function test:battle/action/job_skill_dispatch
+# @within function test:battle/action/job_skill/dispatch
 
 $execute store result score #revive_found test.temporary run function test:status/revive_pick {radius:$(radius)}
 execute if score #revive_found test.temporary matches 0 run return run function test:battle/action/no_target

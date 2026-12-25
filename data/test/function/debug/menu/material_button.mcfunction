@@ -10,4 +10,4 @@
 data modify storage test: debug_work.ib set value {fn:"test:item/material/give",input:"count",ph:"$(count)",args:{}}
 $data modify storage test: debug_work.ib.args.id set value "$(id)"
 $data modify storage test: debug_work.ib.label set from storage test: asset.material.$(id).name
-function test:debug/menu/btn_in
+function test:debug/menu/btn/in

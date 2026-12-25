@@ -4,4 +4,4 @@
 # @within function test:gather/interact
 
 data modify storage test: farm_work.t set from entity @n[type=interaction,tag=gather_target] data.crop
-function test:farm/harvest_with with storage test: farm_work.t
+function test:farm/harvest/with with storage test: farm_work.t

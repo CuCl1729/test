@@ -13,14 +13,14 @@
 # @within
 #   function test:action/cast
 #   function test:attack/hit_buff
-#   function test:battle/action/attack_hit_buff
+#   function test:battle/action/attack/hit_buff
 #   function test:battle/action/skill_cast/apply_self
 #   function test:battle/action/skill_cast/prepare_damage
 #   function test:damage/
 
 # 防具の自動発動の魔法は、ここでは予約(タグ)だけしてtickで唱える(test:equip/proc/queue)。
 # 自動発動した魔法自身の magic_cast では予約しない(連鎖を防ぐ)。ターン制の戦闘中は、予約を手番の終わり
-# (test:battle/proc_all)に実行する
+# (test:battle/turn/proc_all)に実行する
 $execute if score @s test.equip.has_procs matches 1 unless entity @s[tag=equip_proc_casting] run function test:equip/proc/queue {event:"$(event)"}
 
 # セット効果を持っていない人では何もしない(ダメージ処理などの途中で個別ストレージの参照先を切り替えないため)
@@ -31,4 +31,4 @@ execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.eq
 
 # 効果の中でさらにイベントが起きても混ざらないよう、作業用の一覧はイベントごとに分ける
 $data modify storage test: equip_work.event_queue.$(event) set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.equip.effects
-$function test:equip/event_loop {event:"$(event)"}
+$function test:equip/event/loop {event:"$(event)"}

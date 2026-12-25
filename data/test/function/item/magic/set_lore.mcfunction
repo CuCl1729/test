@@ -1,7 +1,7 @@
 #> test:item/magic/set_lore
 # storage test: loot.item に組み立てた魔法アイテムへ、消費MP・タイプ・組み合わせたステータスのロアを追加する
 # @within
-#   function test:enchant/apply_magic
+#   function test:enchant/craft/apply_magic
 #   function test:item/magic/give
 #   function test:item/refresh/k/magic
 #   function test:magic/table/preview
@@ -30,12 +30,12 @@ execute if data storage test: loot.item.components.minecraft:custom_data.test.ho
 
 # タイプ名のロアはレジストリを走査して出す(組み合わせた場合は使ったタイプぶん並ぶ)
 data modify storage test: registry_work.lore_type_queue set from storage test: asset.magic.types
-function test:item/magic/set_lore_type_loop
+function test:item/magic/set_lore/type_loop
 
 # 付与するバフ/デバフの一覧
 data remove storage test: registry_work.lore_buff_queue
 execute if data storage test: loot.item.components.minecraft:custom_data.test.buff[0] run data modify storage test: registry_work.lore_buff_queue set from storage test: loot.item.components.minecraft:custom_data.test.buff
-function test:item/magic/set_lore_buff_loop
+function test:item/magic/set_lore/buff_loop
 
 execute if data storage test: loot.item.components.minecraft:custom_data.test.aoe.radius run data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:gray,text:"効果半径:"}]
 execute if data storage test: loot.item.components.minecraft:custom_data.test.aoe.radius run data modify entity @n[tag=text] text set value {color:aqua,type:"nbt",storage:"test:",nbt:"loot.item.components.minecraft:custom_data.test.aoe.radius"}
@@ -66,7 +66,7 @@ execute if data storage test: loot.item.components.minecraft:custom_data.test.da
 
 # 炎以外の属性ダメージ(水流/樹木/金属/大地)。レジストリを走査し、data.magic.<id>.baseが実在するものだけ1行足す
 data modify storage test: registry_work.lore_element_queue set from storage test: asset.magic.effects
-function test:item/magic/set_lore_element_loop
+function test:item/magic/set_lore/element_loop
 
 # 威力上昇は属性共通のdata.magic.atkに統合済み。無い場合だけ、旧版の属性別キー(data.magic.fire.atk)を表示する
 data modify storage test: registry_work.lore_atk set value {atk_id:"atk"}
@@ -84,4 +84,4 @@ execute if data storage test: loot.item.components.minecraft:custom_data.test.he
 execute if data storage test: loot.item.components.minecraft:custom_data.test.shield.ref run function test:item/magic/lore_amount {key:"shield",name:"シールド",color:"white"}
 
 # つないだ魔法の流れ(例: 投射 →着弾で→ 設置 →再使用で→ 範囲 爆風)
-function test:item/magic/set_lore_flow
+function test:item/magic/set_lore/flow

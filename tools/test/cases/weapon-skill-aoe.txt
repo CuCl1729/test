@@ -159,7 +159,7 @@ scoreboard players set @e[tag=bt_b2] test.physics_damage_inc.bonus 100
 execute as @a[tag=bt_a,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_a,limit=1] test.battle.id matches 1
 tag @e[tag=battle_marker,scores={test.battle.id=1}] add bt_marker_a
-execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=1},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.lo 0
@@ -186,7 +186,7 @@ data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_
 execute as @a[tag=bt_b,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_b,limit=1] test.battle.id matches 2
 tag @e[tag=battle_marker,scores={test.battle.id=2}] add bt_marker_b
-execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=2},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.lo 0
@@ -219,7 +219,7 @@ data modify storage test: ws_item.test.weapon_actions[-1].action.status set from
 data modify entity @e[tag=bt_marker_a,limit=1] data.turn.actor_weapon.item set from storage test: ws_item
 execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/skill_list/build
 scoreboard players set @a[tag=bt_a,limit=1] test.battle.active_skill_select 1
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/active_skill_resolve
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/active_skill/resolve
 scoreboard players operation #pv44 test.temporary = @e[tag=bt_a1,limit=1] test.status.hp.hi
 scoreboard players operation #pv44 test.temporary *= #10000 test.constant
 scoreboard players operation #pv44 test.temporary += @e[tag=bt_a1,limit=1] test.status.hp.lo

@@ -6,5 +6,5 @@
 tag @s add debug_farm_viewer
 execute store result score #farm_now test.temporary run time query gametime
 tellraw @s {text:"― 近くの魔法作物 ―",color:"gold"}
-execute at @s as @e[type=interaction,tag=magic_crop,distance=..16,sort=nearest] run function test:debug/farm_status_line with entity @s data.crop
+execute at @s as @e[type=interaction,tag=magic_crop,distance=..16,sort=nearest] run function test:debug/farm_status/line with entity @s data.crop
 tag @s remove debug_farm_viewer

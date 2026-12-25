@@ -3,7 +3,7 @@
 # 分裂する数(持ち主の multi_shot + 1)を #split_n に入れる
 # @context 投射体
 # @within
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 #   function test:projectile/split/entity
 execute if entity @s[tag=split_child] run return fail
 execute unless score @s test.owner = @s test.owner run return fail

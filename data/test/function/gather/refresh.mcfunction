@@ -11,5 +11,5 @@ scoreboard players set #gather_ready test.temporary 0
 $execute store result score #gather_ready test.temporary run data get storage test: gather_state.$(dim).$(point).ready_at
 $execute if score #gather_ready test.temporary <= #gather_now test.temporary if entity @s[tag=gather_used] run function test:gather/look with storage test: asset.gather.$(type)
 execute if score #gather_ready test.temporary <= #gather_now test.temporary run return run tag @s remove gather_used
-$execute unless entity @s[tag=gather_used] run function test:gather/look_after with storage test: asset.gather.$(type)
+$execute unless entity @s[tag=gather_used] run function test:gather/look/after with storage test: asset.gather.$(type)
 tag @s add gather_used

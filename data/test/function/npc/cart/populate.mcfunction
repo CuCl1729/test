@@ -6,7 +6,7 @@
 #   macro {npc}
 #       店員・銀行員の NPC id
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/repop
 #   function test:npc/cart/switch
 
@@ -18,5 +18,5 @@ $data modify storage test: cart_work.pop.shop set from storage test: asset.npc.$
 data modify storage test: cart_work.keep set value {}
 tag @s remove cart_shop
 tag @s remove cart_bank
-function test:npc/cart/populate_role with storage test: cart_work.pop
+function test:npc/cart/populate/role with storage test: cart_work.pop
 function test:npc/cart/fill with storage test: cart_work.pop

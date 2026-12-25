@@ -27,7 +27,7 @@ scoreboard players operation #er_d0 test.temporary /= #er_15 test.temporary
 # 武器の技に範囲・射程・MP・命中時の効果を入れる(つないだ後の段も)
 data modify storage test: attack.player set value {test:{ench:{dmg:0,mp:50,radius:2,range:5,targets:0,rate:100,heal:0,buff:[],extra:[{type:"fire",amount:100}]}}}
 data modify storage test: magic.player set value {aoe:{radius:3},projectile:{range:20},cost:10,data:{},chain:[{link:"on_land",stage:{aoe:{radius:4},data:{}}}]}
-function test:enchant/weapon_action
+function test:enchant/weapon/action
 ? if data storage test: magic.player{cost:5}
 ? if data storage test: magic.player.aoe{radius:5}
 ? if data storage test: magic.player.projectile{range:25}
@@ -97,7 +97,7 @@ data modify storage test: ench_work.item set value {id:"minecraft:nether_star",c
 data modify storage test: ench_work.item.components."minecraft:custom_data".test merge from storage test: magic.loot.status
 data modify storage test: ench_work.list set value [{id:"venom",lv:3}]
 function test:enchant/compute
-function test:enchant/apply_magic
+function test:enchant/craft/apply_magic
 ? if data storage test: loot.item.components."minecraft:custom_data".test.data.ench.buff[{id:"poison",chance:60}]
 data modify storage test: magic.player set from storage test: loot.item.components."minecraft:custom_data".test
 data modify storage test: magic.player.uid set value 5301

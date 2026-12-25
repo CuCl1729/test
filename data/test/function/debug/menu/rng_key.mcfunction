@@ -10,5 +10,5 @@
 data modify storage test: debug_work.rk set value {}
 $data modify storage test: debug_work.rk merge from storage test: asset.debug.rng[{key:"$(key)"}]
 $function test:debug/menu/rng_state {key:"$(key)"}
-function test:debug/menu/rng_key_build with storage test: debug_work.rk
+function test:debug/menu/rng_key/build with storage test: debug_work.rk
 return run function test:debug/menu/show

@@ -7,11 +7,11 @@
 #       クエスト
 # @within
 #   function test:quest/advance
-#   function test:quest/hit
+#   function test:quest/hit/hit
 #   function test:quest/start
 
 $function test:quest/st_get {id:"$(id)"}
 execute unless data storage test: quest_work.st{state:"active"} run return 0
 $data modify storage test: quest_work.na set value {id:"$(id)",stage:0}
 data modify storage test: quest_work.na.stage set from storage test: quest_work.st.stage
-function test:quest/notify_load with storage test: quest_work.na
+function test:quest/notify/load with storage test: quest_work.na

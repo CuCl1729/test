@@ -14,7 +14,7 @@ scoreboard players set #machine_ok test.temporary 0
 execute store result score #machine_ok test.temporary run function test:machine/fuel/is_fuel with storage test: machine_work.items[0]
 execute if score #machine_ok test.temporary matches 1 run function test:machine/port/fuel_in with storage test: machine_work.items[0]
 execute if score #machine_ok test.temporary matches 0 store result score #machine_ok test.temporary run function test:machine/input/accepts
-execute if score #machine_ok test.temporary matches 0 run function test:machine/eject with storage test: machine_work.items[0]
+execute if score #machine_ok test.temporary matches 0 run function test:machine/run/eject with storage test: machine_work.items[0]
 
 data remove storage test: machine_work.items[0]
 function test:machine/port/sort_item_loop

@@ -5,14 +5,14 @@ const flag = n => { const i = args.indexOf(n); return i >= 0 && !!args.splice(i,
 const scratch = flag('--scratch'), si = args.indexOf('--show'), show = si < 0 ? 4 : +args.splice(si, 2)[1];
 const [a, b, ...only] = args;
 const SCRATCH = /^SCORE \S+ #|^STORAGE test:\S* (\w+_work|buff_from|magic_buff|magic_blast|magic_revive|action_hit|registry_work|enemy_attack|smith|big|battle_ench|attack|magic_table|loot|magic)=/;
-// The game lists a player's attributes in any order
-const sorted = l => l.replace(/attributes:\[/g, '\0').split('\0').map((part, n) => {
+// The game lists a player's attributes and recipes in any order, and the arena's weather is a free roll
+const sorted = l0 => l0.replace(/(recipes|toBeDisplayed):\[([^\]]*)\]/g, (m, k, r) => k + ':[' + r.split(',').sort().join() + ']').replace(/attributes:\[/g, '\0').split('\0').map((part, n) => {
   if (!n) return part;
   let depth = 0, from = 0, i = 0; const items = [];
   for (; depth >= 0 && i < part.length; i++) { if ('[{'.includes(part[i])) depth++; else if (']}'.includes(part[i])) depth--; else if (part[i] === ',' && !depth) { items.push(part.slice(from, i)); from = i + 1; } }
   return 'attributes:[' + [...items, part.slice(from, i - 1)].sort().join() + part.slice(i - 1);
 }).join('');
-const read = (d, f) => { try { return fs.readFileSync(path.join(d, f), 'utf8').split(/\r?\n/).filter(l => l && !(scratch && SCRATCH.test(l)) && !l.startsWith('TIME_PROBE')).map(sorted); } catch { return ['MISSING FILE']; } };
+const read = (d, f) => { try { return fs.readFileSync(path.join(d, f), 'utf8').split(/\r?\n/).filter(l => l && !(scratch && SCRATCH.test(l)) && !/^TIME_PROBE|#battle_weather=/.test(l)).map(sorted); } catch { return ['MISSING FILE']; } };
 const names = only.length ? only : [...new Set([a, b].flatMap(d => fs.readdirSync(path.join(d, 'asserts'))))].map(f => f.slice(0, -4)).sort();
 let differ = 0;
 for (const s of names) for (const kind of ['asserts', 'dumps']) {

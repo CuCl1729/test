@@ -4,6 +4,6 @@
 # @input
 #   macro {cmd}
 #       コマンド(先頭の / なし)
-# @within function test:ui/dialog/press_pick
+# @within function test:ui/dialog/press/pick
 
 $return run $(cmd)

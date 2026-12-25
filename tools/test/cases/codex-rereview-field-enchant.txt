@@ -22,7 +22,7 @@ data modify storage test: ench_work.item set value {id:"minecraft:nether_star",c
 data modify storage test: ench_work.item.components."minecraft:custom_data".test merge from storage test: magic.loot.status
 data modify storage test: ench_work.list set value [{id:"venom",lv:3}]
 function test:enchant/compute
-function test:enchant/apply_magic
+function test:enchant/craft/apply_magic
 execute positioned 0.5 50.0 2.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
 tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=2] add ee_f
 data merge entity @e[tag=ee_f,limit=1] {NoGravity:1b,NoAI:1b}

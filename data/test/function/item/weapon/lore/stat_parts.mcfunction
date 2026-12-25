@@ -6,7 +6,7 @@
 #   macro {type, sign}
 #       ステータスの種類と符号("" / "+")
 # @within
-#   function test:item/weapon/lore/proc_rune_loop
+#   function test:item/weapon/lore/proc/rune_loop
 #   function test:item/weapon/lore/stat_line
 
 $data modify storage test: lore_work.def set from storage test: loot.table.stat_display[{type:"$(type)"}]

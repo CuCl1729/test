@@ -18,9 +18,9 @@ execute unless data storage test: magic.player run return 0
 scoreboard players set #battle_magic_ok test.temporary 1
 
 data modify storage test: battle_magic_check.types_queue set from storage test: asset.magic.types
-function test:magic/battle_allowed_type_loop
+function test:magic/battle_allowed/type_loop
 
 data modify storage test: battle_magic_check.effects_queue set from storage test: asset.magic.effects
-function test:magic/battle_allowed_effect_loop
+function test:magic/battle_allowed/effect_loop
 
 return run scoreboard players get #battle_magic_ok test.temporary

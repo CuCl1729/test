@@ -29,8 +29,8 @@ scoreboard players operation #machine_fuel_max test.temporary *= #100 test.const
 data modify storage test: machine_work.port_queue set from storage test: machine_work.inputs
 function test:machine/port/sort_loop
 
-execute if score #machine_pending test.temporary matches 0 if data entity @s data.machine.processing run function test:machine/progress
-execute if score #machine_pending test.temporary matches 0 unless data entity @s data.machine.processing run function test:machine/start
+execute if score #machine_pending test.temporary matches 0 if data entity @s data.machine.processing run function test:machine/run/progress
+execute if score #machine_pending test.temporary matches 0 unless data entity @s data.machine.processing run function test:machine/run/start
 
 function test:machine/port/out/place_all
 function test:machine/port/out/push_all

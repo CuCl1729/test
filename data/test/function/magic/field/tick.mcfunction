@@ -22,4 +22,4 @@ execute unless function test:magic/owner/find run return run function test:magic
 execute if entity @s[tag=field_follow_owner] at @a[tag=magic_owner,limit=1] run teleport @s ~ ~ ~
 tag @a remove magic_owner
 # 持ち主に付いていって動いたあとの位置で、周期の発動・中にいる人・効果を見る
-execute at @s run function test:magic/field/tick_at
+execute at @s run function test:magic/field/tick/at

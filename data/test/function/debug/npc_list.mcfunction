@@ -5,4 +5,4 @@
 
 tellraw @s {text:"― NPC ―",color:"gold"}
 data modify storage test: debug_work.give_queue set from storage test: asset.npc_ids
-function test:debug/npc_list_loop
+function test:debug/npc_list/loop

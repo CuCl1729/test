@@ -15,7 +15,7 @@ $execute store result score #cn$(i) test.temporary run data get storage test: cr
 $data modify storage test: craft_work.ca set value {i:$(i),v:""}
 data modify storage test: craft_work.ca.v set from storage test: craft_work.it.components."minecraft:custom_data".test.material.kind
 data modify storage test: craft_work.ca.v set from storage test: craft_work.it.components."minecraft:custom_data".test.essence.kind
-execute unless data storage test: craft_work.ca{v:""} run return run function test:craft/custom/cell_m with storage test: craft_work.ca
+execute unless data storage test: craft_work.ca{v:""} run return run function test:craft/custom/cell/m with storage test: craft_work.ca
 execute if data storage test: craft_work.it.components."minecraft:custom_data" run return run data modify storage test: craft_work.bad set value 1b
 data modify storage test: craft_work.ca.v set from storage test: craft_work.it.id
-function test:craft/custom/cell_v with storage test: craft_work.ca
+function test:craft/custom/cell/v with storage test: craft_work.ca

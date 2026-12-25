@@ -17,7 +17,7 @@ scoreboard objectives add test.magic.press dummy
 scoreboard objectives add test.magic.press_fresh dummy
 scoreboard objectives add test.ai.cd dummy
 scoreboard objectives add test.ai.windup dummy
-# ターン制で、この手番にあと何回動くか(シートの「行動回数」− 1。test:battle/enemy_again) / 行動パターンの次の手(test:battle/enemy_ai/pattern)
+# ターン制で、この手番にあと何回動くか(シートの「行動回数」− 1。test:battle/turn/enemy_again) / 行動パターンの次の手(test:battle/enemy_ai/pattern)
 scoreboard objectives add test.ai.actions dummy
 scoreboard objectives add test.ai.step dummy
 # ボスのボスバーの番号(test:boss/。#boss_next が最後に配った番号)
@@ -187,7 +187,7 @@ team modify test.dash nametagVisibility never
  scoreboard objectives add test.battle.turn_order dummy
 # 戦闘の参加者: 味方か敵の列の中の番号(0から)。立ち位置は test:battle/slot/tp が決める
  scoreboard objectives add test.battle.slot dummy
-# 逃げたプレイヤー: 離すまでに待った tick 数、その後は猶予の残り(負の tick 数から 0 へ数え上げる。test:battle/action/flee_wait)
+# 逃げたプレイヤー: 離すまでに待った tick 数、その後は猶予の残り(負の tick 数から 0 へ数え上げる。test:battle/action/flee/wait)
  scoreboard objectives add test.battle.flee_wait dummy
  scoreboard objectives add test.battle.current_turn dummy
  scoreboard objectives add test.battle.member_count dummy
@@ -195,7 +195,7 @@ team modify test.dash nametagVisibility never
 
  scoreboard objectives add test.battle.acting dummy
  scoreboard objectives add test.battle.enemy_delay dummy
-# 戦闘マーカー: プレイヤーの手番の残り時間(tick)。test:battle/turn_timer_tick
+# 戦闘マーカー: プレイヤーの手番の残り時間(tick)。test:battle/turn/timer_tick
  scoreboard objectives add test.battle.turn_timer dummy
 # プレイヤー: ログアウトするたびに増える。test:battle/rejoinがログインし直したときに戦闘の状態を整える
  scoreboard objectives add test.leave_game minecraft.custom:minecraft.leave_game
@@ -429,7 +429,7 @@ scoreboard objectives add test.vanilla_exp dummy
  scoreboard objectives add test.equip.has_effects dummy
 # 防具の自動発動の魔法(魔法付与台で付けたもの)を1つ以上着ていれば1。test:equip/eventの門番(has_effectsと同じ理由)
  scoreboard objectives add test.equip.has_procs dummy
-# しきい値型のイベント(HP低下時など)の枠に中身があれば1。tickで見張る人を絞る(test:equip/proc/watch_recalc)
+# しきい値型のイベント(HP低下時など)の枠に中身があれば1。tickで見張る人を絞る(test:equip/proc/watch/recalc)
  scoreboard objectives add test.equip.has_watch dummy
 
 # 機械(マーカー)の蓄えた燃料(×100。100で燃料の消費量100の処理1回分)、今の処理の進み具合(×100。筐体の処理速度ずつ増える)、

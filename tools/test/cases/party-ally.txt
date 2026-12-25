@@ -94,7 +94,7 @@ execute as @a[tag=bt_c,limit=1] run function #oh_my_dat:please
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked merge value {mage:1b,archmage:1b,blood_mage:1b}
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.archmage set value {level:10,exp:0,skill_point:0,skills:{barrier:1b}}
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage set value {level:10,exp:0,skill_point:0,skills:{war_blood:1b}}
-execute as @e[tag=bt_marker_a] at @s run function test:battle/turn_start
+execute as @e[tag=bt_marker_a] at @s run function test:battle/turn/start
 tag @a remove pa_actor
 tag @a remove pa_other
 execute as @a[tag=battle_member] if score @s test.battle.turn_order = @e[tag=bt_marker_a,limit=1] test.battle.current_turn run tag @s add pa_actor
@@ -102,7 +102,7 @@ tag @a[tag=battle_member,tag=!pa_actor] add pa_other
 ? if entity @a[tag=pa_actor]
 ? if entity @a[tag=pa_other]
 # war_blood: two allies, so the picker opens in ally mode and the turn waits
-execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/action/job_skill_cast {job:"blood_mage",node:"war_blood"}
+execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/action/job_skill/cast {job:"blood_mage",node:"war_blood"}
 ? if score @a[tag=pa_actor,limit=1] test.battle.pending_target_action matches 5
 ? if data entity @e[tag=bt_marker_a,limit=1] data.turn{pick_ally:1b}
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 1
@@ -113,11 +113,11 @@ execute as @a[tag=pa_actor,limit=1] run function #oh_my_dat:please
 ? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.pending_party
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 1
 # again, and pick the other player
-execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/action/job_skill_cast {job:"blood_mage",node:"war_blood"}
+execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/action/job_skill/cast {job:"blood_mage",node:"war_blood"}
 scoreboard players operation @a[tag=pa_actor,limit=1] test.battle.target_select = @a[tag=pa_other,limit=1] test.battle.turn_order
-execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/ui/target_resolve
+execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/ui/target/resolve
 scoreboard players set @a[tag=pa_actor,limit=1] test.battle.target_select 999
-execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/ui/target_resolve
+execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/ui/target/resolve
 execute as @a[tag=pa_other,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}]
 execute as @a[tag=pa_actor,limit=1] run function #oh_my_dat:please
@@ -129,10 +129,10 @@ execute as @a[tag=pa_actor,limit=1] run function #oh_my_dat:please
 # next player's turn: barrier (all) reaches both members
 scoreboard players set @e[tag=bt_marker_a] test.battle.acting 0
 scoreboard players operation @e[tag=bt_marker_a] test.battle.current_turn = @a[tag=pa_other,limit=1] test.battle.turn_order
-execute as @e[tag=bt_marker_a] at @s run function test:battle/turn_start
+execute as @e[tag=bt_marker_a] at @s run function test:battle/turn/start
 tag @a remove pa_actor
 execute as @a[tag=battle_member] if score @s test.battle.turn_order = @e[tag=bt_marker_a,limit=1] test.battle.current_turn run tag @s add pa_actor
-execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/action/job_skill_cast {job:"archmage",node:"barrier"}
+execute as @a[tag=pa_actor,limit=1] at @s run function test:battle/action/job_skill/cast {job:"archmage",node:"barrier"}
 execute as @a[tag=bt_a,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}]
 execute as @a[tag=bt_c,limit=1] run function #oh_my_dat:please
@@ -141,7 +141,7 @@ execute as @a[tag=bt_c,limit=1] run function #oh_my_dat:please
 execute as @a[tag=pa_actor] run function test:battle/ui/cleanup
 scoreboard players set @e[tag=bt_marker_a] test.battle.acting 0
 scoreboard players operation @e[tag=bt_marker_a] test.battle.current_turn = @a[tag=pa_other,limit=1] test.battle.turn_order
-execute as @e[tag=bt_marker_a] at @s run function test:battle/turn_start
+execute as @e[tag=bt_marker_a] at @s run function test:battle/turn/start
 tag @a remove pa_actor
 execute as @a[tag=battle_member] if score @s test.battle.turn_order = @e[tag=bt_marker_a,limit=1] test.battle.current_turn run tag @s add pa_actor
 ? if entity @a[tag=pa_actor]

@@ -7,7 +7,7 @@
 #       魔法作物のid(asset.magic_crop.<id>)
 # @within
 #   function test:craft/custom/out/magic_seed
-#   function test:farm/harvest_seed
+#   function test:farm/harvest/seed
 #   function test:farm/pop
 #   function test:item/magic_seed/give
 

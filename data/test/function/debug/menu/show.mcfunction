@@ -14,4 +14,4 @@ data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.debug_ui s
 data modify storage test: debug_work.cmds set value []
 scoreboard players enable @s test.ui.dialog.debug
 tag @s add debug_user
-return run function test:debug/menu/show_now with storage test: debug_work
+return run function test:debug/menu/show/now with storage test: debug_work

@@ -4,8 +4,8 @@
 #   macro {dim, x, y, z, id}
 #       test:debug/check_veins の一覧から、片方のマップの1か所に鉱脈のアマスタを置く
 # @within
-#   function test:debug/check_veins_differ
-#   function test:debug/check_veins_missing
+#   function test:debug/check_veins/differ
+#   function test:debug/check_veins/missing
 
 $execute unless data storage test: asset.vein.$(id) run return run tellraw @s [{text:"鉱脈「$(id)」はありません",color:gray}]
 $execute store result score #vein_ok test.temporary run function test:debug/vein_loaded {x:$(x),y:$(y),z:$(z)}

@@ -4,7 +4,7 @@
 # プレイヤー以外は0。戦闘中に手に行動UIを持っているときは、手番の始めに計算した値のまま(test:status/ui_in_hand)
 # @context 詠唱者
 # @within
-#   function test:battle/turn_start_player
+#   function test:battle/turn/start_player
 #   function test:magic/prepare_damage
 
 execute unless entity @s[type=player] run return run scoreboard players set @s test.magic.wand_bonus 0

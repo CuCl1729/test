@@ -10,7 +10,7 @@
 #       つなぎに保存された間隔(秒)
 # @within
 #   function test:magic/beam/link/init
-#   function test:magic/field/periodic_setup
+#   function test:magic/field/periodic/setup
 #   function test:magic/periodic/self_spawn
 #   function test:magic/place/put
 #   function test:magic/projectile/cast

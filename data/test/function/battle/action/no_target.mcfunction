@@ -3,7 +3,7 @@
 # 行動の選び直しに戻す(手番は終えない)
 # @context 手番のプレイヤー
 # @within
-#   function test:battle/action/item_use
+#   function test:battle/action/item/use
 #   function test:battle/action/job_skill/handler/revive
 #   function test:battle/action/job_skill/magic/projectile
 #   function test:battle/action/weapon_skill/cast

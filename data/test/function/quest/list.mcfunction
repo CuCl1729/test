@@ -9,7 +9,7 @@ function #oh_my_dat:please
 tellraw @s {text:"― クエスト ―",color:"gold"}
 scoreboard players set #ql_shown test.temporary 0
 data modify storage test: quest_work.lq set from storage test: asset.quest_ids
-function test:quest/list_loop
+function test:quest/list/loop
 execute if score #ql_shown test.temporary matches 0 run tellraw @s {text:" 受けているクエストは無い",color:"gray"}
 execute store result score #ql_coin test.temporary run function test:money/coins
 scoreboard players add @s test.money 0

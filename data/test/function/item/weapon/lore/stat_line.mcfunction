@@ -6,7 +6,7 @@
 #   macro {type, sign}
 #       ステータスの種類と符号("" / "+")
 # @within
-#   function test:item/weapon/lore/extra_main_loop
+#   function test:item/weapon/lore/extra_main/loop
 #   function test:item/weapon/lore/stat_entry_main
 #   function test:item/weapon/lore/substatus_loop
 
@@ -17,6 +17,6 @@ scoreboard players set #lore_grow test.temporary 0
 execute store result score #lore_grow test.temporary run data get storage test: lore_work.stat.grow
 execute if score #lore_grow test.temporary matches 1.. run data modify storage test: lore_work.line append value {text:" +",color:"gold"}
 execute if score #lore_grow test.temporary matches 1.. run data modify storage test: lore_work.n set from storage test: lore_work.stat.grow
-execute if score #lore_grow test.temporary matches 1.. run function test:item/weapon/lore/num_colored {color:"gold"}
+execute if score #lore_grow test.temporary matches 1.. run function test:item/weapon/lore/num/colored {color:"gold"}
 
 function test:item/weapon/lore/commit

@@ -21,12 +21,12 @@ scoreboard players set #rs_ok test.temporary 1
 scoreboard players set #rs_done test.temporary 0
 $execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done.$(id) run scoreboard players set #rs_done test.temporary 1
 
-execute if score #rs_done test.temporary matches 0 run function test:research/eval_cost with storage test: research_work.def
+execute if score #rs_done test.temporary matches 0 run function test:research/eval/cost with storage test: research_work.def
 execute if score #rs_done test.temporary matches 0 run data modify storage test: research_work.q set from storage test: research_work.def.pre
-execute if score #rs_done test.temporary matches 0 run function test:research/eval_pre_loop
+execute if score #rs_done test.temporary matches 0 run function test:research/eval/pre_loop
 execute if score #rs_done test.temporary matches 0 run data modify storage test: research_work.q set from storage test: research_work.def.scans
-execute if score #rs_done test.temporary matches 0 run function test:research/eval_scan_loop
+execute if score #rs_done test.temporary matches 0 run function test:research/eval/scan_loop
 execute if score #rs_done test.temporary matches 0 run data modify storage test: research_work.kq set from storage test: research_work.def.knowledge
-execute if score #rs_done test.temporary matches 0 run function test:research/eval_know_loop
+execute if score #rs_done test.temporary matches 0 run function test:research/eval/know_loop
 
-function test:research/eval_item with storage test: research_work.def
+function test:research/eval/item with storage test: research_work.def

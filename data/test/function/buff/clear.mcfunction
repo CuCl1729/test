@@ -5,11 +5,11 @@
 #   macro {reason}
 #       外す理由(今は使わない。呼び出し元の目印として受け取る)
 # @within
-#   function test:battle/end
-#   function test:battle/return_member
-#   function test:battle/return_member_defeated
+#   function test:battle/close/end
+#   function test:battle/close/return_member
+#   function test:battle/close/return_member_defeated
 #   function test:debug/reset_battle_state
-#   function test:status/downed_start
+#   function test:status/downed/start
 execute if entity @s[type=player] run function test:shield/clear
 data modify storage test: buff_runtime.arg set value {op:"clear"}
 return run function test:buff/op

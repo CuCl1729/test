@@ -6,9 +6,9 @@
 #   macro {cmd}
 #       押したときにそのプレイヤーとして実行するコマンド
 # @within
-#   function test:magic/table/el_btn
-#   function test:magic/table/filters
-#   function test:magic/table/kind_btn
+#   function test:magic/table/elements/btn
+#   function test:magic/table/filter/kind_btn
+#   function test:magic/table/filter/list
 
 $data modify storage test: ui_work.cmds append value {cmd:'$(cmd)'}
 function test:ui/dialog/num

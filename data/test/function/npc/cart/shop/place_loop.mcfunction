@@ -2,7 +2,7 @@
 # cart_work.sq の先頭から、スロット #slot(0〜13)に品物の見本を置く。#si = 品物の番号(店の items の何番目か)
 # @context 店のトロッコ
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/place_loop
 #   function test:npc/cart/shop/populate
 

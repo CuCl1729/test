@@ -5,6 +5,6 @@
     }
   },
   "rewards": {
-    "function": "test:battle/ui/skill_inventory_changed"
+    "function": "test:battle/ui/skill/inventory_changed"
   }
 }

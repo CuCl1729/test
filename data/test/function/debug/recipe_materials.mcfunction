@@ -4,4 +4,4 @@
 # @within function test:debug/menu/page/station
 
 data modify storage test: debug_work.give_queue set from storage test: asset.recipe_ids
-function test:debug/recipe_materials_loop
+function test:debug/recipe_materials/loop

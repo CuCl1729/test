@@ -4,7 +4,7 @@
 # @within
 #   function test:debug/menu
 #   function test:debug/menu/done
-#   function test:debug/menu/rng_key_build
+#   function test:debug/menu/rng_key/build
 
 data modify storage test: debug_work.dlg set value {title:"乱数",actions:[]}
 data modify storage test: debug_work.cmds set value []

@@ -2,13 +2,13 @@
 # チャットのクリックで行動を選択させる
 # @context 現在手番のプレイヤー
 # @within
-#   function test:battle/action/flee_refused
+#   function test:battle/action/flee/refused
 #   function test:battle/action/item
 #   function test:battle/action/mp_short
 #   function test:battle/action/no_target
 #   function test:battle/action/passive_refused
 #   function test:battle/action/skill_cast/refused
-#   function test:battle/open_player_turn
+#   function test:battle/turn/open_player_turn
 
 scoreboard players set @s test.battle.chat_select 0
 scoreboard players enable @s test.battle.chat_select

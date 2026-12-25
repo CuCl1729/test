@@ -5,4 +5,4 @@
 
 data modify storage test: enemy_ai_work.gimmick_queue set value []
 data modify storage test: enemy_ai_work.gimmick_queue append from entity @s data.ai.gimmicks[{interrupt:1b}]
-return run function test:battle/enemy_ai/interrupt_loop
+return run function test:battle/enemy_ai/interrupt/loop

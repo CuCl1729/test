@@ -7,6 +7,6 @@
 execute if score #bq_draining test.buff.work matches 1 run return 0
 execute unless data storage test: buff_queue.jobs[0] run return 0
 scoreboard players set #bq_draining test.buff.work 1
-function test:buff/events/drain_step
+function test:buff/events/drain/step
 scoreboard players set #bq_draining test.buff.work 0
 return 1

@@ -8,7 +8,7 @@
 #   function test:talk/**
 
 function test:talk/begin {node:"herb_wait"}
-function test:talk/skip_stop
+function test:talk/skip/stop
 execute unless entity @s[tag=talk_skipping] run tellraw @s ""
 execute unless entity @s[tag=talk_skipping] run tellraw @s [{text:"[薬師] ",color:"yellow"},{text:"ゴブリンを倒して、薬草を3つ持ってきてね。",color:"white"}]
 function test:talk/finish

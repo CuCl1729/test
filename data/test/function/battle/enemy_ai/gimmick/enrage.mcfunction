@@ -4,7 +4,7 @@
 # @input
 #   macro {buff, stacks}
 #       自分に付けるバフと段数
-# @within function test:battle/enemy_ai/act_gimmick
+# @within function test:battle/enemy_ai/roll/act_gimmick
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は怒りに震えている！",color:red}]
 

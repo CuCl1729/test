@@ -8,7 +8,7 @@
 #   function test:talk/**
 
 function test:talk/begin {node:"elder_patrol"}
-function test:talk/skip_stop
+function test:talk/skip/stop
 execute unless entity @s[tag=talk_skipping] run tellraw @s ""
 execute unless entity @s[tag=talk_skipping] run tellraw @s [{text:"[村長] ",color:"yellow"},{text:"村の外れを見てきてくれんか。",color:"white"}]
 function test:talk/generated/act/a1

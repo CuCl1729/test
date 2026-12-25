@@ -6,8 +6,8 @@
 # @context 手番のプレイヤー
 # @within
 #   function test:battle/action/skill
-#   function test:battle/ui/skill_hover_summon
-function test:battle/action/skill_category_count
+#   function test:battle/ui/hover/skill_summon
+function test:battle/action/skill/category_count
 data modify storage test: skill_list set value {out:[]}
 execute if score #has_magic test.temporary matches 1 run data modify storage test: skill_list.out append value {kind:"magic",label:"魔法…"}
 function test:battle/action/weapon_skill/list

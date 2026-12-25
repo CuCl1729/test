@@ -13,6 +13,6 @@ execute store result storage test: field_work.fid int 1 run scoreboard players g
 data modify storage test: field_work.members set from entity @s data.members
 data modify storage test: field_work.inside set value []
 data modify storage test: field_work.keep set value []
-function test:magic/field/leave_loop
+function test:magic/field/leave/loop
 
 function test:magic/root/kill

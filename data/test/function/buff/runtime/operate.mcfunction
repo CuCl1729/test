@@ -16,7 +16,7 @@
 # @context 効果を受ける側(recipient)
 # @within
 #   function test:buff/events/submit
-#   function test:buff/migrate_src
+#   function test:buff/migrate/src
 
 function #oh_my_dat:please
 

@@ -7,13 +7,13 @@
 #   macro {key, label, cmd}
 #       置き場所の名前 / ボタンの文字 / 実行するコマンド(先頭の / なし。' を含まない)
 # @within
-#   function test:debug/check_veins_differ
-#   function test:debug/check_veins_mine
-#   function test:debug/check_veins_missing
+#   function test:debug/check_veins/differ
+#   function test:debug/check_veins/mine
+#   function test:debug/check_veins/missing
 #   function test:debug/menu/done
 #   function test:debug/mine_load
-#   function test:debug/npc_list_show
-#   function test:debug/quest_list_line
+#   function test:debug/npc_list/show
+#   function test:debug/quest_list/line
 #   function test:debug/vein_loaded
 
 scoreboard players add #link_next test.debug.enabled 1
@@ -23,6 +23,6 @@ data modify storage test: debug.links[-1].id set from storage test: debug_work.l
 execute if data storage test: debug.links[500] run data remove storage test: debug.links[0]
 $data modify storage test: debug_work.lk.key set value "$(key)"
 $data modify storage test: debug_work.lk.label set value "$(label)"
-function test:debug/menu/link_make with storage test: debug_work.lk
+function test:debug/menu/link/make with storage test: debug_work.lk
 tag @s[type=player] add debug_user
 scoreboard players enable @s[type=player] test.ui.dialog.debug

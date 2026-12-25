@@ -4,5 +4,5 @@
 # @input
 #   macro {radius}
 #       起動する距離(ほかのキーも渡ってくるが使わない)
-# @within function test:projectile/move_body
+# @within function test:projectile/move/body
 $execute store success score #proj_touch test.temporary if entity @e[tag=enemy,tag=!battle_member,distance=..$(radius),scores={test.status.alive=1}]

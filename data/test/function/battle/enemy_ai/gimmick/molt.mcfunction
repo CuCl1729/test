@@ -4,7 +4,7 @@
 # @input
 #   macro {percent}
 #       回復量(最大HPの何%)
-# @within function test:battle/enemy_ai/act_gimmick
+# @within function test:battle/enemy_ai/roll/act_gimmick
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" は脱皮した！",color:dark_purple}]
 

@@ -8,7 +8,7 @@
 #       職業id
 # @within
 #   function test:debug/give_job_exp
-#   function test:job/grant_exp_entry
+#   function test:job/grant_exp/entry
 #   function test:job/level_up
 
 scoreboard players set #coefficient test.job.work 50

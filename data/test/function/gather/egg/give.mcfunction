@@ -5,6 +5,6 @@
 # @input
 #   macro {type}
 #       採取物のid
-# @within function test:debug/give_gather_eggs_loop
+# @within function test:debug/give_gather_eggs/loop
 $function test:gather/egg/build {type:"$(type)"}
 function test:loot/give

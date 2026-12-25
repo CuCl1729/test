@@ -1,9 +1,9 @@
 #> test:item/material/roll_drops
 # data.material_drops({id,min,max}の一覧。1件が1回の抽選)の個数を rng/roll で決め、
-# 1個以上のものを storage test: battle.temporary.material_hits に {id,count} で足す(test:battle/grant_reward が空にしてから呼ぶ)。
+# 1個以上のものを storage test: battle.temporary.material_hits に {id,count} で足す(test:battle/reward/grant が空にしてから呼ぶ)。
 # 個数は敵のレベル(#drop_lv)で 1レベルごとに asset.config.enemy_drop_per_level % 増える(#drop_pct)
 # @context 倒された敵
-# @within function test:battle/grant_reward
+# @within function test:battle/reward/grant
 
 execute store result score #drop_pct test.temporary run data get storage test: asset.config.enemy_drop_per_level
 scoreboard players operation #drop_x test.temporary = #drop_lv test.temporary

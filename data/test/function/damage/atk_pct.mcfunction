@@ -4,7 +4,7 @@
 #   macro {el}
 #       属性
 # @within
-#   function test:battle/action/attack_damage_enemy_element
+#   function test:battle/action/attack/damage_enemy_element
 #   function test:battle/action/job_skill/handler/damage_cone
 #   function test:battle/enemy_ai/part/strike_damage
 #   function test:job/skill/handler/damage_cone

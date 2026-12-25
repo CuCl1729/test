@@ -5,7 +5,7 @@
 # @input
 #   macro {x, y, z}
 #       原石の入っている搬入口(machine_work.ore_port)
-# @within function test:machine/start
+# @within function test:machine/run/start
 
 data modify entity @s data.machine.processing set from storage test: machine_work.take
 data remove entity @s data.machine.processing.Slot

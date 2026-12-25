@@ -13,7 +13,7 @@ data modify storage test: root_work.chain set from storage test: magic.player.ch
 data remove storage test: root_work.prev
 data modify storage test: root_work.prev set from storage test: magic.player.type_flags
 data remove storage test: root_work.found
-function test:magic/root/open_loop
+function test:magic/root/open/loop
 execute unless data storage test: root_work.found run return 0
 
 data modify storage test: root_work.begin set value {}

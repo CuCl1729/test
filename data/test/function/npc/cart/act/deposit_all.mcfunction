@@ -2,8 +2,8 @@
 # 持ち物の中のコインを全部、口座に入れる
 # @context [全部預ける] を取ったプレイヤー
 # @within
-#   function test:npc/cart/click_act
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/click/act
+#   function test:npc/cart/populate/role
 
 execute store result score #dc test.temporary run function test:money/coins
 execute if score #dc test.temporary matches 0 run return run tellraw @s {text:"コインを持っていない",color:"gray"}

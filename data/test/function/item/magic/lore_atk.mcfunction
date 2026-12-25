@@ -5,4 +5,4 @@
 #       威力上昇の要素id
 # @within function test:item/magic/set_lore
 $data modify storage test: registry_work.lore_atk.label set from storage test: asset.magic.effects[{id:"$(atk_id)"}].label
-function test:item/magic/lore_atk_line with storage test: registry_work.lore_atk
+function test:item/magic/lore_atk/line with storage test: registry_work.lore_atk

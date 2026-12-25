@@ -3,7 +3,7 @@
 # @context プレイヤー
 # @within
 #   function test:npc/cart/player
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 scoreboard players add @s test.npc.cart_lost 1
 execute if score @s test.npc.cart_lost matches 10.. run return run function test:npc/cart/remove_mine

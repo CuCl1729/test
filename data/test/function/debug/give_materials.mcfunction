@@ -6,4 +6,4 @@
 
 data modify storage test: debug_work.give_queue set value []
 data modify storage test: debug_work.give_queue set from storage test: asset.material_ids
-function test:debug/give_materials_loop
+function test:debug/give_materials/loop

@@ -28,12 +28,12 @@ data modify storage test: attack.player.weapon[-1].value set from storage test: 
 execute unless data storage test: attack.player.damage run data modify storage test: attack.player.damage set value {physics:{atk:100}}
 function test:attack/prepare_damage
 execute store result score #mp_p test.temporary run data get storage test: battle_wf.multiplier
-function test:enchant/weapon_damage_one {type:"fire"}
-function test:enchant/weapon_damage_one {type:"water"}
-function test:enchant/weapon_damage_one {type:"wood"}
-function test:enchant/weapon_damage_one {type:"metal"}
-function test:enchant/weapon_damage_one {type:"earth"}
-function test:enchant/weapon_damage_one {type:"physics"}
+function test:enchant/weapon/damage_one {type:"fire"}
+function test:enchant/weapon/damage_one {type:"water"}
+function test:enchant/weapon/damage_one {type:"wood"}
+function test:enchant/weapon/damage_one {type:"metal"}
+function test:enchant/weapon/damage_one {type:"earth"}
+function test:enchant/weapon/damage_one {type:"physics"}
 
 # 技の状態(1段目)。技の状態を持たない古い範囲攻撃は、右クリックと同じ扇の範囲
 execute if data storage test: battle_wf.action.status run data modify storage test: magic.player set from storage test: battle_wf.action.status
@@ -41,7 +41,7 @@ execute unless data storage test: battle_wf.action.status run data modify storag
 data remove storage test: magic.player.chain
 data remove storage test: magic.player.uid
 data modify storage test: magic.player.cost set from storage test: battle_wf.cost
-execute if data storage test: attack.player.test.ench run function test:enchant/weapon_action
+execute if data storage test: attack.player.test.ench run function test:enchant/weapon/action
 function test:action/weapon/snapshot
 execute unless function test:magic/battle_allowed run return run function test:battle/action/skill_cast/refused
 

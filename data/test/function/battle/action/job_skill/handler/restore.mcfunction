@@ -4,7 +4,7 @@
 # @input
 #   macro {resource, percent, flat}
 #       resource: hp | mp
-# @within function test:battle/action/job_skill_dispatch
+# @within function test:battle/action/job_skill/dispatch
 $data modify storage test: job_work.restore set value "$(resource)"
 execute if score @s test.job.blood_rate matches 1.. if data storage test: job_work{restore:"mp"} run function test:job/skill/blood_no_mp
 execute if score @s test.job.blood_rate matches 1.. if data storage test: job_work{restore:"mp"} run return run function test:battle/action/mp_short

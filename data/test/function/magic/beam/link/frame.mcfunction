@@ -3,7 +3,7 @@
 # 読み込み済みで、#beam_link_delta test.temporary に今回分の経過tickを入れてある(可視猶予中は0)。
 # ここで今回ぶんの積み荷(beam_events/link_work)だけを作り直す。magic.player やダメージ/ビームのカウンタには触らない
 # @context 持続ビームの実体(持ち主プレイヤー本人、または自動ビームの装甲立像)
-# @within function test:magic/beam/render_body
+# @within function test:magic/beam/render/body
 data modify storage test: beam_events set value []
 data modify storage test: link_work set value {}
 

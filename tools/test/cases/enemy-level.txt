@@ -37,7 +37,7 @@ execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spaw
 ? if entity @e[tag=goblin,limit=1,nbt={CustomName:{text:"Lv.11 ",extra:[{text:"ゴブリン",color:"dark_green"}]}}]
 # the name is the HP bar's first line; the vanilla name tag (hidden behind the bar) is off
 ? unless entity @e[tag=goblin,nbt={CustomNameVisible:1b}]
-execute as @e[tag=goblin] run function test:status/hp_display_tick
+execute as @e[tag=goblin] run function test:status/hp_display/tick
 ? if entity @e[type=text_display,tag=hp_display,nbt={text:{extra:[{text:"Lv.11 ",extra:[{text:"ゴブリン"}]}]}}]
 data modify storage test: tcase.a set from entity @e[type=text_display,tag=hp_display,limit=1] text.extra[0]
 ? if data storage test: tcase.a{text:"Lv.11 "}
@@ -129,11 +129,11 @@ function test:equip/drop/rare
 data remove storage test: debug.rng.equip_drop_rare
 # grant_reward hands the enemy's level to the drops (an enemy from before levels counts as 1)
 execute in test:action positioned 0.5 100 0.5 run function test:asset/enemy/spawn {id:"goblin",level:7}
-execute as @e[tag=goblin,limit=1] run function test:battle/grant_reward
+execute as @e[tag=goblin,limit=1] run function test:battle/reward/grant
 ? if data storage test: battle.temporary{level:7}
 ? if score #drop_lv test.temporary matches 7
 scoreboard players reset @e[tag=goblin] test.enemy.level
-execute as @e[tag=goblin,limit=1] run function test:battle/grant_reward
+execute as @e[tag=goblin,limit=1] run function test:battle/reward/grant
 ? if data storage test: battle.temporary{level:1}
 kill @e[tag=goblin]
 kill @e[type=text_display,tag=hp_display]

@@ -6,7 +6,7 @@
 # @within
 #   function test:battle/edge/check
 #   function test:battle/edge/reach
-#   function test:battle/enter_arena
+#   function test:battle/open/enter_arena
 #   function test:battle/rejoin
 
 scoreboard players operation #slot_x0 test.temporary = @s test.battle.arena

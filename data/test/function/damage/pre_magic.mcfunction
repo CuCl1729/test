@@ -21,7 +21,7 @@ function test:damage/pre_el {src:"magic.player.data.magic",el:"earth"}
 # にのみ加算する。未選択なら対応するダメージそのものが発生しない(神秘なしの属性にダメージを作らない)
 scoreboard players set #magic_atk_rate test.temporary 0
 execute store result score #magic_atk_rate test.temporary run data get storage test: magic.player.data.magic.atk
-execute unless score #magic_atk_rate test.temporary matches 0 run function test:damage/pre_magic_atk
+execute unless score #magic_atk_rate test.temporary matches 0 run function test:damage/pre_magic/atk
 
 scoreboard players operation #big_p test.temporary = #spell_multiplier test.temporary
 function test:damage/el_pct {who:"@s",el:"fire"}

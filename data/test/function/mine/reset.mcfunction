@@ -8,7 +8,7 @@
 #   macro {id, dim}
 #       鉱山のidとマップ(action / turn)
 # @within
-#   function test:debug/reset_mine_area
+#   function test:debug/reset_mine/area
 #   function test:mine/check_area
 
 execute store result score #mine_now test.temporary run time query gametime

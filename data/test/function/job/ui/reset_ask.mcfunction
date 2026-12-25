@@ -4,7 +4,7 @@
 # @input
 #   macro {job}
 #       職業id
-# @within function test:job/ui/tree_head
+# @within function test:job/ui/tree/head
 
 function #oh_my_dat:please
 $execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.$(job) run return run function test:job/ui/list

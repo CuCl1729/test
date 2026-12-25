@@ -13,17 +13,17 @@ scoreboard players operation @s test.level_bonus.level = #lv test.temporary
 scoreboard players remove #lv test.temporary 1
 execute if score #lv test.temporary matches ..-1 run scoreboard players set #lv test.temporary 0
 
-function test:status/level_bonus_big {stat:"atk"}
-function test:status/level_bonus_big {stat:"def"}
-function test:status/level_bonus_big {stat:"hp_max"}
-function test:status/level_bonus_big {stat:"mp_max"}
+function test:status/level_bonus/big {stat:"atk"}
+function test:status/level_bonus/big {stat:"def"}
+function test:status/level_bonus/big {stat:"hp_max"}
+function test:status/level_bonus/big {stat:"mp_max"}
 execute store result score @s test.level_bonus.crit_rate run data get storage test: asset.level_growth.crit_rate
 execute store result score @s test.level_bonus.crit_damage run data get storage test: asset.level_growth.crit_damage
 execute store result score @s test.level_bonus.effect_damage run data get storage test: asset.level_growth.effect_damage
 execute store result score @s test.level_bonus.magic_efficiency run data get storage test: asset.level_growth.magic_efficiency
 execute store result score @s test.level_bonus.divergence run data get storage test: asset.level_growth.divergence
-function test:status/level_bonus_big {stat:"hp_regene"}
-function test:status/level_bonus_big {stat:"mp_regene"}
+function test:status/level_bonus/big {stat:"hp_regene"}
+function test:status/level_bonus/big {stat:"mp_regene"}
 
 scoreboard players operation @s test.level_bonus.crit_rate *= #lv test.temporary
 scoreboard players operation @s test.level_bonus.crit_damage *= #lv test.temporary

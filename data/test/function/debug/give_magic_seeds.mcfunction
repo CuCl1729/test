@@ -4,4 +4,4 @@
 # @within function test:debug/menu/page/farm
 
 data modify storage test: debug_work.give_queue set from storage test: asset.magic_crop_ids
-function test:debug/give_magic_seeds_loop
+function test:debug/give_magic_seeds/loop

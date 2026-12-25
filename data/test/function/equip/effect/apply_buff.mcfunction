@@ -5,7 +5,7 @@
 # @input
 #   macro {id, stacks, chance}
 #       当たった相手(equip_event_target)に付与するバフ/デバフ
-# @within function test:equip/effect_dispatch
+# @within function test:equip/event/effect_dispatch
 
 $data modify storage test: buff_work.pending set value [{id:"$(id)",stacks:$(stacks),chance:$(chance)}]
 function test:buff/from/live

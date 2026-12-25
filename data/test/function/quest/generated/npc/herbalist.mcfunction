@@ -4,4 +4,4 @@
 # @context 話しかけた人
 # @within function test:npc/**
 
-function test:quest/deliver_hit {id:"herb",stage:2,need:3,main:0b,pred:"*[minecraft:custom_data~{test:{material:{kind:\"herb_leaf\"}}}]"}
+function test:quest/hit/deliver {id:"herb",stage:2,need:3,main:0b,pred:"*[minecraft:custom_data~{test:{material:{kind:\"herb_leaf\"}}}]"}

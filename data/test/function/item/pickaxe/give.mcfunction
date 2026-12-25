@@ -5,7 +5,7 @@
 # @input
 #   macro {id}
 #       ツルハシのid
-# @within function test:debug/give_pickaxes_loop
+# @within function test:debug/give_pickaxes/loop
 
 scoreboard players set #pickaxe_built test.temporary 0
 $execute store result score #pickaxe_built test.temporary run function test:item/pickaxe/build {id:"$(id)"}

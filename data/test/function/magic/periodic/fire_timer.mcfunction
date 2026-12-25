@@ -5,6 +5,6 @@
 # @within
 #   function test:magic/periodic/self_tick
 #   function test:magic/place/tick
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 execute store result score @s test.device.timer run data get entity @s data.periodic.interval_ticks
 function test:magic/periodic/fire

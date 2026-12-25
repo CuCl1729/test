@@ -9,7 +9,7 @@
 #   function test:battle/action/skill_cast/apply_projectile
 #   function test:magic/aoe/cast_body
 #   function test:magic/beam/prepare
-#   function test:magic/field/members
+#   function test:magic/field/member/members
 #   function test:projectile/prepare_buff
 
 data modify storage test: magic_buff.buff set value []

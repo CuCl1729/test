@@ -9,7 +9,7 @@
 #       本物の UUID(IntArray)
 # @within
 #   function test:buff/actor/resolve_one
-#   function test:buff/events/fire_at
+#   function test:buff/events/fire/at
 
 scoreboard players set #bi_match test.buff.work 0
 $execute if data entity @s {UUID:$(uuid)} run scoreboard players set #bi_match test.buff.work 1

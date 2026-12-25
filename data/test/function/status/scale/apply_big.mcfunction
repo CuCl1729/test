@@ -7,7 +7,7 @@
 #       加算先ステータス名
 # @within
 #   function test:consumable/heal
-#   function test:status/passive_big
+#   function test:status/passive/big
 scoreboard players operation #scale_acc test.big.hi = #passive_p test.big.hi
 scoreboard players operation #scale_acc test.big.lo = #passive_p test.big.lo
 $execute store result score #scale_ok test.buff.work run function test:status/scale/sum {to:"$(to)"}

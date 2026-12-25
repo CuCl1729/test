@@ -11,7 +11,7 @@ data modify storage test: smith.a set from block ~ ~ ~ Items[{Slot:9b}]
 data modify storage test: smith.m.kind set from block ~ ~ ~ Items[{Slot:10b}].components."minecraft:custom_data".test.material.kind
 function test:smith/read {key:"a"}
 scoreboard players set #sm_ok test.temporary 0
-function test:smith/modify_by with storage test: smith.m
+function test:smith/modify/by with storage test: smith.m
 execute if score #sm_ok test.temporary matches 0 run return run data remove storage test: smith
 function test:smith/write
 data modify block ~ ~ ~ Items[{Slot:9b}] set from storage test: loot.item

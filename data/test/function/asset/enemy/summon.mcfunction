@@ -12,7 +12,7 @@ data modify entity @n[tag=summoned] Tags append from storage test: enemy.Tags[]
 data modify entity @n[tag=summoned] data set from storage test: enemy.data
 
 # 名前(テキストコンポーネント。「Lv.N 」+ 定義の名前)を宣言していれば設定する(省略可。dummyは無名のまま)。
-# 頭上には HP バー(test:status/hp_display_render)の1行目として出す。バニラの名前札はバーに隠れるので出さない
+# 頭上には HP バー(test:status/hp_display/render)の1行目として出す。バニラの名前札はバーに隠れるので出さない
 execute if data storage test: enemy.name run data modify entity @n[tag=summoned] CustomName set from storage test: enemy.name
 
 scoreboard players operation @n[tag=summoned] test.status.atk.hi = #enemy test.status.atk.hi

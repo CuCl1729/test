@@ -4,7 +4,7 @@
 #    重み = weight + weight_rare × (レア度−1)、個数 = count + count_stage × 段階
 # 2. 副産物: asset.refine.<原石>.by を1行ずつ判定する(rng のキー refine_by。test:machine/by/loop)
 # @context 精錬炉のマーカー
-# @within function test:machine/finish
+# @within function test:machine/run/finish
 
 data modify storage test: machine_work.main set value []
 data modify storage test: machine_work.by set value []

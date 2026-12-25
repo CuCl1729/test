@@ -6,7 +6,7 @@
 #   macro {kind, id, count, buy, sell, slot, i, pid, npc}
 #       品物1つ
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/place_loop
 
 $function test:craft/custom/out/$(kind) {id:"$(id)"}

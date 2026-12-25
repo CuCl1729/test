@@ -5,10 +5,10 @@
 # @within
 #   function test:smith/fuse
 #   function test:smith/modify
-execute if data storage test: smith.cd.test.weapon_actions[0] run function test:smith/write_mirror
+execute if data storage test: smith.cd.test.weapon_actions[0] run function test:smith/write/mirror
 data remove storage test: smith.cd.test.buff_on_hit
 data modify storage test: smith.q set from storage test: smith.cd.test.specials
-function test:smith/write_hits_loop
+function test:smith/write/hits_loop
 data modify storage test: loot.item set from storage test: smith.a
 data modify storage test: loot.item.components."minecraft:custom_data" set from storage test: smith.cd
 execute if data storage test: smith.cd.test.weapon_actions[0] run data modify storage test: loot.item.components."minecraft:consumable" set value {consume_seconds:100000,animation:none}

@@ -7,4 +7,4 @@
 # @within function test:item/weapon/lore/render
 $data modify storage test: lore_work.extra_q set from storage test: lore_work.data.$(list)
 $data modify storage test: lore_work.extra_sign set value "$(sign)"
-function test:item/weapon/lore/extra_main_loop
+function test:item/weapon/lore/extra_main/loop

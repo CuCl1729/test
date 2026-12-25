@@ -5,9 +5,9 @@
 #   macro {id, source}
 #       ルート元帳の発生源ごとの同時生存数を用意して #root_source_alive test.temporary に入れる
 # @within
-#   function test:magic/root/burst_count_entry
-#   function test:magic/root/can_spawn_entry
-#   function test:magic/root/release_entry
+#   function test:magic/root/burst_count/entry
+#   function test:magic/root/can_spawn/entry
+#   function test:magic/root/release/entry
 #   function test:magic/root/retain
 scoreboard players set #root_source_alive test.temporary 0
 $execute unless data storage test: magic_roots[{id:$(id)}] run return 0

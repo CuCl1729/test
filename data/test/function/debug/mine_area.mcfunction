@@ -4,8 +4,8 @@
 #   macro {id}
 #       鉱山のid
 # @within
-#   function test:debug/check_veins_mine
-#   function test:debug/mine_load_loop
+#   function test:debug/check_veins/mine
+#   function test:debug/mine_load/loop
 
 $data modify storage test: debug_work.mine_area set from storage test: asset.mine.$(id).area
 $data modify storage test: debug_work.mine_area.id set value "$(id)"

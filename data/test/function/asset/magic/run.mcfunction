@@ -8,8 +8,8 @@
 #   function test:asset/magic/run
 #   function test:battle/action/skill_cast/build_effect_repeat
 #   function test:battle/action/skill_cast/build_type
-#   function test:magic/crafter/build_effect_dispatch
-#   function test:magic/crafter/stage_link
+#   function test:magic/crafter/build_effect/dispatch
+#   function test:magic/crafter/stage/link
 
 data modify storage test: registry_work.magic_args set value {}
 $execute if data storage test: asset.magic.types[{id:"$(id)"}] run data modify storage test: registry_work.magic_args set from storage test: asset.magic.types[{id:"$(id)"}].params

@@ -4,7 +4,7 @@
 # @within
 #   function test:buff/apply
 #   function test:buff/from/take
-#   function test:buff/migrate_src
+#   function test:buff/migrate/src
 function #oh_my_dat:please
 execute store result storage test: buff_runtime.arg.caster int 1 run scoreboard players get @s OhMyDatID
 data modify storage test: buff_runtime.arg.caster_uuid set from entity @s UUID

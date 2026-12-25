@@ -14,4 +14,4 @@
 $data modify storage test: ui_work.cmds append value {cmd:'$(cmd)'}
 function test:ui/dialog/num
 $data modify storage test: ui_work.btn.label set value "$(label)"
-function test:ui/dialog/btn_add with storage test: ui_work.btn
+function test:ui/dialog/btn/add with storage test: ui_work.btn

@@ -6,12 +6,12 @@
 #   macro {stage}
 #       今の段階(ほかのキーも渡ってくるが使わない)
 # @within
-#   function test:debug/farm_mature_one
+#   function test:debug/farm_mature/one
 #   function test:farm/grow
-#   function test:farm/plant_init
+#   function test:farm/plant/init
 #   function test:farm/reset
 
 data modify storage test: farm_work.look set value {block:"",age:0}
 data modify storage test: farm_work.look.block set from storage test: farm_work.def.block
 $data modify storage test: farm_work.look.age set from storage test: farm_work.def.ages[$(stage)]
-function test:farm/look_set with storage test: farm_work.look
+function test:farm/look/set with storage test: farm_work.look

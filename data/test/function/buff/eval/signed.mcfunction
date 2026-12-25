@@ -8,7 +8,7 @@
 #   function test:buff/layers/sum
 #   function test:buff/layers/sum_big
 #   function test:status/compose
-#   function test:status/compose_big
+#   function test:status/compose/big
 #   function test:status/gear/one
 scoreboard players set #be_signed test.buff.work 1
 function test:buff/eval/run

@@ -8,7 +8,7 @@
 #   function test:battle/action/skill_cast/projectile_resolve
 #   function test:battle/action/weapon_skill/fire
 #   function test:battle/first_strike/cast
-#   function test:equip/proc/cast_battle_projectile
+#   function test:equip/proc/cast_battle/projectile
 
 # リアルタイム専用の要素(battle:0b)は払う前に拒否する
 execute unless function test:magic/battle_allowed run return 0
@@ -36,8 +36,8 @@ execute if data storage test: magic.player.data.ench run data modify storage tes
 tag @s add battle_caster
 scoreboard players operation #target_battle test.battle.id = @s test.battle.id
 # 範囲+: 狙った相手に近い敵にも当てる
-execute if data storage test: magic.player.data.ench.targets unless data storage test: magic.player.data.ench{targets:0} run function test:enchant/battle_targets with storage test: magic.player.data.ench
-execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run function test:enchant/battle_target_hit {fn:"battle/action/skill_cast/magic_hit"}
+execute if data storage test: magic.player.data.ench.targets unless data storage test: magic.player.data.ench{targets:0} run function test:enchant/battle/targets with storage test: magic.player.data.ench
+execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run function test:enchant/battle/target_hit {fn:"battle/action/skill_cast/magic_hit"}
 tag @e remove battle_caster
 
 # 選んだデバフを対象へ付与する(投射タイプは攻撃系の効果しか組み合わせられないため味方向けは出てこない)

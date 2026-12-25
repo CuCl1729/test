@@ -6,12 +6,12 @@
 #   macro {from}
 #       cursor / inv
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:tick
 
 data modify storage test: cart_work.ui set value {act:"pane",cart:0,npc:""}
 $function test:npc/cart/click_read_$(from)
 clear @s *[minecraft:custom_data~{test:{shop_ui:{}}}]
 function #oh_my_dat:please
-function test:npc/cart/click_act with storage test: cart_work.ui
+function test:npc/cart/click/act with storage test: cart_work.ui
 function test:npc/cart/repop with storage test: cart_work.ui

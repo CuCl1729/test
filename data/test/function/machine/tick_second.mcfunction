@@ -18,7 +18,7 @@ function test:machine/load_def with entity @s data.machine
 execute unless data storage test: machine_work.def.core run return run function test:machine/status {label:"定義なし",color:"red"}
 
 execute store result score #machine_broken test.temporary run function test:machine/check_core with storage test: machine_work.def
-execute if score #machine_broken test.temporary matches 1 run return run function test:machine/broken
+execute if score #machine_broken test.temporary matches 1 run return run function test:machine/broken/run
 
 scoreboard players set #machine_viewer test.temporary 0
 execute if entity @a[distance=..16] run scoreboard players set #machine_viewer test.temporary 1

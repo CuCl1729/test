@@ -3,7 +3,7 @@
 # スニーク中は出さない(Shift+右クリックがトロッコに邪魔されず NPC に届き、会話できるように)。目線が10tick続けて外れたら片付ける
 # @context 店員・銀行員(tag=npc_counter)の6ブロック以内にいるプレイヤー(test:tick から毎tick。実行位置も @s)
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:tick
 
 function #oh_my_dat:please

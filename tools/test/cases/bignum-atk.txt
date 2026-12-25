@@ -104,13 +104,13 @@ scoreboard players set #amount test.job.work 300000
 scoreboard players set #level test.job.work 30000
 scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 0
 scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 5
-execute as @a[name=BigAtk,limit=1] run function test:job/recalc_bonus_growth_big {stat:"atk"}
+execute as @a[name=BigAtk,limit=1] run function test:job/recalc_bonus/growth_big {stat:"atk"}
 # job growth amount*level past 2^31
 ? if score @a[name=BigAtk,limit=1] test.job_bonus.atk.hi matches 900000 if score @a[name=BigAtk,limit=1] test.job_bonus.atk.lo matches 5
 data modify storage test: bat_saved set from storage test: asset.level_growth.atk
 data modify storage test: asset.level_growth.atk set value 123457
 scoreboard players set #lv test.temporary 40000
-execute as @a[name=BigAtk,limit=1] run function test:status/level_bonus_big {stat:"atk"}
+execute as @a[name=BigAtk,limit=1] run function test:status/level_bonus/big {stat:"atk"}
 # level growth*lv past 2^31
 ? if score @a[name=BigAtk,limit=1] test.level_bonus.atk.hi matches 493828 if score @a[name=BigAtk,limit=1] test.level_bonus.atk.lo matches 0
 data modify storage test: asset.level_growth.atk set from storage test: bat_saved
@@ -119,7 +119,7 @@ data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.b
 data modify storage test: job_work.passive_entry set value {bonus:[{stat:"atk",amount:300000000}]}
 scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.hi 200000
 scoreboard players set @a[name=BigAtk,limit=1] test.job_bonus.atk.lo 0
-execute as @a[name=BigAtk,limit=1] run function test:job/recalc_bonus_passive {job:"bat_job",id:"bat_p"}
+execute as @a[name=BigAtk,limit=1] run function test:job/recalc_bonus/passive {job:"bat_job",id:"bat_p"}
 # job passive atk bonus past 2^31
 ? if score @a[name=BigAtk,limit=1] test.job_bonus.atk.hi matches 230000 if score @a[name=BigAtk,limit=1] test.job_bonus.atk.lo matches 0
 data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.bat_job
@@ -127,13 +127,13 @@ data remove storage test: job_work.passive_entry
 scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.hi 214748
 scoreboard players set @a[name=BigAtk,limit=1] test.equip.atk_add.lo 3000
 data modify storage test: equip_work.entry set value {type:"atk_add",value:12.34}
-execute as @a[name=BigAtk,limit=1] run function test:equip/add_entry {type:"atk_add"}
-execute as @a[name=BigAtk,limit=1] run function test:equip/add_entry {type:"atk_add"}
+execute as @a[name=BigAtk,limit=1] run function test:equip/recalc/add_entry {type:"atk_add"}
+execute as @a[name=BigAtk,limit=1] run function test:equip/recalc/add_entry {type:"atk_add"}
 # equip atk_add sums past 2^31
 ? if score @a[name=BigAtk,limit=1] test.equip.atk_add.hi matches 214748 if score @a[name=BigAtk,limit=1] test.equip.atk_add.lo matches 5468
 data modify storage test: equip_work.entry set value {type:"crit_rate_add",value:1.5}
 scoreboard players set @a[name=BigAtk,limit=1] test.equip.crit_rate_add 7
-execute as @a[name=BigAtk,limit=1] run function test:equip/add_entry {type:"crit_rate_add"}
+execute as @a[name=BigAtk,limit=1] run function test:equip/recalc/add_entry {type:"crit_rate_add"}
 ? if score @a[name=BigAtk,limit=1] test.equip.crit_rate_add matches 157
 scoreboard players set @a[name=BigAtk,limit=1] test.status.atk.hi 987654
 scoreboard players set @a[name=BigAtk,limit=1] test.status.atk.lo 3210
@@ -199,7 +199,7 @@ execute as @e[tag=bat_e,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.effects[{value:{hi:-1,lo:9999}}]
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs{atk:{hi:12345,lo:6789}}
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs.hp
-execute as @e[tag=bat_e,limit=1] run function test:buff/migrate_big
+execute as @e[tag=bat_e,limit=1] run function test:buff/migrate_big/run
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[0].eff.refs{atk:{hi:12345,lo:6789}}
 scoreboard players set #buff_step test.buff.work 1
 execute as @e[tag=bat_e,limit=1] run function test:buff/step

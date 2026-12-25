@@ -6,7 +6,7 @@
 #   macro {obj, to}
 #       obj: スコアの名前(.hi / .lo を付けない)/ to: 入れる storage test: の中の場所
 # @within
-#   function test:battle/ui/target_display_line
+#   function test:battle/ui/target/display_line
 #   function test:debug/inspect/show
 #   function test:debug/trace/battle/turn_start
 #   function test:debug/trace/damage/result

@@ -36,7 +36,7 @@ scoreboard players set @a[tag=battle_member,scores={test.battle.id=900}] test.ba
 execute in test:arena run summon marker 0.5 100.0 0.5 {Tags:["cr_end"]}
 scoreboard players set @e[tag=cr_end] test.battle.id 900
 scoreboard players set @e[tag=cr_end] test.battle.arena 1
-execute as @e[tag=cr_end,limit=1] at @s run function test:battle/end
+execute as @e[tag=cr_end,limit=1] at @s run function test:battle/close/end
 WAIT 2
 ? if entity @e[tag=expiry_enemy,tag=kill,tag=!battle_reward_pending,limit=1]
 function test:tick

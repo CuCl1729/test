@@ -5,10 +5,10 @@
 #  確定処理で直前に書いた選択状態が消える不具合になった)
 # @within
 #   function test:battle/action/skill_cast/build
-#   function test:battle/ui/skill_effect_display
-#   function test:battle/ui/skill_effect_minecart_clear
-#   function test:battle/ui/skill_effect_minecart_populate
-#   function test:battle/ui/skill_effect_resolve
+#   function test:battle/ui/skill_effect/display
+#   function test:battle/ui/skill_effect/minecart_clear
+#   function test:battle/ui/skill_effect/minecart_populate
+#   function test:battle/ui/skill_effect/resolve
 
 data modify storage test: registry_work.reverse_src set from storage test: asset.magic.effects
 data remove storage test: registry_work.reverse_dst

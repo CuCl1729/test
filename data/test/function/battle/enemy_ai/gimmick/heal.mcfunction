@@ -5,8 +5,8 @@
 #   macro {percent}
 #       回復量(最大HPの何%)
 # @within
-#   function test:battle/enemy_ai/act_gimmick
 #   function test:battle/enemy_ai/gimmick/molt
+#   function test:battle/enemy_ai/roll/act_gimmick
 
 execute store result score #heal_before test.big.hi run scoreboard players get @s test.status.hp.hi
 execute store result score #heal_before test.big.lo run scoreboard players get @s test.status.hp.lo

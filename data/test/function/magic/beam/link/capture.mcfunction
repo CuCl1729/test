@@ -3,7 +3,7 @@
 # link_work.wall = 壁に当たった座標(当たっていなければ無い)。#beam_link_delta test.temporary = 今回分の経過tick。
 # 可視猶予中(delta<=0)や、着弾/一定間隔につながっていないビームは何もしない
 # @context 持続ビームの実体
-# @within function test:magic/beam/ray_end
+# @within function test:magic/beam/ray/end
 execute if score #beam_link_delta test.temporary matches ..0 run return 0
 execute unless data storage test: link_work.template.kind run return 0
 

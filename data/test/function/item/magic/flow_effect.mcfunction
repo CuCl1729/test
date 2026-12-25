@@ -3,7 +3,7 @@
 # @input
 #   macro {t}
 #       効果のid
-# @within function test:item/magic/flow_effect_loop
+# @within function test:item/magic/flow_effect/loop
 data modify storage test: registry_work.flow append value {text:" ",italic:false}
 data modify storage test: registry_work.flow append value {text:"",color:"white",italic:false}
 $data modify storage test: registry_work.flow[-1].text set from storage test: asset.magic.effects[{id:"$(t)"}].icon

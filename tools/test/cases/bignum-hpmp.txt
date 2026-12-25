@@ -101,42 +101,42 @@ scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1234567
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 8901
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 370370
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3669
-execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch/below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
 # max 12345678901 (r=30), hp 3703703669
 ? if entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1234567
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 8901
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 370370
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3670
-execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch/below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
 # max 12345678901 (r=30), hp 3703703670
 ? if entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1234567
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 8901
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 370370
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 3671
-execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch/below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
 # max 12345678901 (r=30), hp 3703703671
 ? unless entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1000000
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 299999
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 9999
-execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch/below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
 # max 10000000000 (r=0), hp 2999999999
 ? if entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1000000
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 300000
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 0
-execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch/below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
 # max 10000000000 (r=0), hp 3000000000
 ? unless entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.hi 1000000
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp_max.lo 0
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.hi 300000
 scoreboard players set @a[name=BigHp,limit=1] test.status.hp.lo 1
-execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch_below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
+execute as @a[name=BigHp,limit=1] at @s run function test:equip/proc/watch/below {stat:"hp",max:"hp_max",percent:30,id:"bhp_w"}
 # max 10000000000 (r=0), hp 3000000001
 ? unless entity @a[name=BigHp,limit=1,tag=equip_below.bhp_w]
 tag @a[name=BigHp,limit=1] remove equip_below.bhp_w
@@ -287,7 +287,7 @@ execute as @e[tag=bhp_e,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state{version:5}
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.effects[{value:{hi:12345,lo:6789}}]
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.refs{hp:{hi:98765,lo:4321},mp:{hi:-1,lo:9999},hp_max:{hi:200000,lo:0}}
-execute as @e[tag=bhp_e,limit=1] run function test:buff/migrate_big
+execute as @e[tag=bhp_e,limit=1] run function test:buff/migrate_big/run
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"bhp_heal"}].units[0].eff.effects[{value:{hi:12345,lo:6789}}]
 scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.hi 0
 scoreboard players set @e[tag=bhp_e,limit=1] test.status.hp.lo 1
@@ -308,7 +308,7 @@ execute positioned 3 50 0 run function test:asset/enemy/spawn {id:"bhp_big",leve
 ? if score @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.alive matches 1
 scoreboard players set @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp.hi 10000000
 scoreboard players set @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] test.status.hp.lo 1234
-execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] at @s run function test:status/hp_display_tick
+execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] at @s run function test:status/hp_display/tick
 # bar 3, text 1,000,000,012.34/3,000,000,000
 execute as @e[tag=enemy,x=3,y=50,z=0,distance=..2,limit=1] on passengers run data modify storage test: bhp_cmp set from entity @s text.extra[0]
 execute store success score #hp_ne test.temporary run data modify storage test: bhp_cmp set value {text:"■■■",color:"green"}

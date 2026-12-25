@@ -432,7 +432,7 @@ execute as @a[name=UpOn,limit=1] at @s run function test:buff/events/submit
 ? if score @a[name=UpOn,limit=1] test.buff.atk.hi matches 0 if score @a[name=UpOn,limit=1] test.buff.atk.lo matches 300
 ? if score @a[name=UpOn,limit=1] test.status.atk.hi matches 123 if score @a[name=UpOn,limit=1] test.status.atk.lo matches 5367
 # the old HP bar is redrawn from the moved HP
-execute as @e[tag=up_e,limit=1] at @s run function test:status/hp_display_tick
+execute as @e[tag=up_e,limit=1] at @s run function test:status/hp_display/tick
 ? as @e[tag=up_e,limit=1] on passengers if score @s test.hp_display.cur.hi matches 25 if score @s test.hp_display.cur.lo matches 0
 execute as @a[name=UpOff,limit=1] run function test:buff/apply {id:"atk_up",stacks:1}
 execute as @a[name=UpOff,limit=1] run function #oh_my_dat:please

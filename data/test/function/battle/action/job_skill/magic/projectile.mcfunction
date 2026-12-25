@@ -26,5 +26,5 @@ execute if score #enemy_count test.temporary matches 1 as @e[tag=battle_member,t
 execute if score #enemy_count test.temporary matches 1 run return run function test:battle/action/job_skill/magic/resolve
 
 scoreboard players set @s test.battle.target_max 1
-execute if score @s test.settings.battle_ui matches 1 run function test:battle/ui/target_select
-execute if score @s test.settings.battle_ui matches 2 run function test:battle/ui/target_minecart
+execute if score @s test.settings.battle_ui matches 1 run function test:battle/ui/target/select
+execute if score @s test.settings.battle_ui matches 2 run function test:battle/ui/target/minecart

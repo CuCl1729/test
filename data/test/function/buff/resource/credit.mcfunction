@@ -9,7 +9,7 @@ scoreboard players set #br_have test.buff.work 0
 data modify storage test: buff_resource.cands set from storage test: buff_event.units
 # 同じ術者が何度候補に出ても足し合わせは一度だけ(96段でも命令数が二乗に増えない)
 data modify storage test: buff_resource.seen set value []
-execute if data storage test: buff_resource.cands[0] run function test:buff/resource/credit_cand
+execute if data storage test: buff_resource.cands[0] run function test:buff/resource/credit/cand
 execute if score #br_have test.buff.work matches 0 run return 0
 
 data modify storage test: buff_resource.killer set value {}

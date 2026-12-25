@@ -10,5 +10,5 @@ execute if data storage test: mine_work.here{dim:""} run return run tellraw @s [
 
 scoreboard players set #mine_found test.temporary 0
 data modify storage test: mine_work.debug_queue set from storage test: asset.mine_ids
-function test:debug/reset_mine_loop
+function test:debug/reset_mine/loop
 execute if score #mine_found test.temporary matches 0 run tellraw @s [{text:"鉱山の中にいない",color:gray}]

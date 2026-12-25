@@ -4,7 +4,7 @@
 # @within
 #   function test:npc/cart/lost
 #   function test:npc/cart/player
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 execute as @e[type=chest_minecart,tag=npc_cart_mine] at @s run function test:npc/cart/cleanup
 data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.cart

@@ -7,7 +7,7 @@
 # @input
 #   macro {key, item, event}
 #       枠を見分けるキー / item: 使う消耗品のid / event: イベント
-# @within function test:equip/proc/run_entry
+# @within function test:equip/proc/run/entry
 
 $execute unless data storage test: asset.consumable.$(item) run return run function test:debug/log {msg:"自動使用: 消耗品「$(item)」の定義がありません"}
 

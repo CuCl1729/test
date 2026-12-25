@@ -5,6 +5,6 @@
 #       押されたトロッコの持ち主の番号と NPC id
 # @within
 #   function test:npc/cart/click
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 $execute as @e[type=chest_minecart,tag=npc_cart] if score @s test.npc.cart_owner matches $(cart) at @s run function test:npc/cart/populate {npc:"$(npc)"}

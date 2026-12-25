@@ -8,4 +8,4 @@
 function #oh_my_dat:please
 tellraw @s {text:"― クエスト(デバッグ) ―",color:"gold"}
 data modify storage test: debug_work.give_queue set from storage test: asset.quest_ids
-function test:debug/quest_list_loop
+function test:debug/quest_list/loop

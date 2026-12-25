@@ -8,9 +8,9 @@
 #       機械の種類
 # @within
 #   function test:debug/menu/machine_button
-#   function test:machine/broken
-#   function test:machine/place_fail
-#   function test:machine/place_locked
+#   function test:machine/broken/run
+#   function test:machine/place/fail
+#   function test:machine/place/locked
 
 $function test:machine/build_egg {id:"$(id)"}
 function test:loot/give

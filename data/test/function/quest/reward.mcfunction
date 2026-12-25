@@ -6,7 +6,7 @@
 #       クエスト
 # @within
 #   function test:quest/complete
-#   function test:quest/complete_main
+#   function test:quest/complete/main
 
 function #oh_my_dat:please
-$execute if data storage test: asset.quest.$(id).reward at @s run function test:quest/reward_run with storage test: asset.quest.$(id)
+$execute if data storage test: asset.quest.$(id).reward at @s run function test:quest/reward/run with storage test: asset.quest.$(id)

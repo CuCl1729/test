@@ -4,7 +4,7 @@
 # @context 銀行のトロッコ(test:npc/cart/cart_tick から毎tick。持ち主は tag=npc_cart_owner)
 # @within
 #   function test:npc/cart/cart_tick
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 execute store result score #bi test.temporary run data get entity @s Items
 execute if score #bi test.temporary matches ..9 run return 0

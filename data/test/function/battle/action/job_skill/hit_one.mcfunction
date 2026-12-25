@@ -7,5 +7,5 @@
 
 function test:damage/
 function test:damage/display {verb:" のスキル！ "}
-function test:battle/action/attack_hit_buff
-function test:enchant/battle_hit_fx
+function test:battle/action/attack/hit_buff
+function test:enchant/battle/hit_fx

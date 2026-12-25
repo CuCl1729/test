@@ -3,7 +3,7 @@
 # 自動発動の一覧(equip_work.procs)に "<部位>_<枠番号>" のキーを付けて足す。
 # - 魔法の枠(kind:"magic"。kindが無く魔法がある枠は、kindを足す前に作った装備の魔法の枠)
 # - アイテムの枠(kind:"item"。キーは回数のカウント test.equip.proc_count.<キー> に使う)
-# - ルーンの枠は常に効く能力なので足さない(test:equip/add_itemが能力として集計する)。空の枠も足さない
+# - ルーンの枠は常に効く能力なので足さない(test:equip/recalc/add_itemが能力として集計する)。空の枠も足さない
 # @input
 #   macro {part, idx}
 #       枠を見分けるキーの部位と枠番号

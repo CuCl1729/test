@@ -15,4 +15,4 @@ scoreboard players set #cc_changed test.temporary 1
 data modify storage test: craft_work.cmp set from storage test: craft_work.grid
 execute if data entity @s data.crafter.grid store success score #cc_changed test.temporary run data modify storage test: craft_work.cmp set from entity @s data.crafter.grid
 execute if score #cc_changed test.temporary matches 1 run scoreboard players set #cc_reeval test.temporary 1
-execute if score #cc_reeval test.temporary matches 1 run function test:craft/custom/eval_place
+execute if score #cc_reeval test.temporary matches 1 run function test:craft/custom/eval/place

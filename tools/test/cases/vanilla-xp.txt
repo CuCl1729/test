@@ -9,7 +9,7 @@ execute positioned 0.0 50.0 4.0 run function test:asset/enemy/spawn {id:"goblin"
 tag @e[tag=enemy,sort=nearest,limit=1,x=0,y=50,z=4] add vx_g
 ? if score @e[tag=vx_g,limit=1] test.vanilla_exp matches 5
 tag @a[tag=vx_a] add battle_reward_recipient
-execute as @e[tag=vx_g,limit=1] run function test:battle/grant_reward
+execute as @e[tag=vx_g,limit=1] run function test:battle/reward/grant
 tag @a remove battle_reward_recipient
 execute store result score #vx_p test.temporary run xp query @a[tag=vx_a,limit=1] points
 ? if score #vx_p test.temporary matches 5
@@ -17,7 +17,7 @@ execute store result score #vx_p test.temporary run xp query @a[tag=vx_a,limit=1
 execute positioned 0.0 50.0 8.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
 tag @e[tag=enemy,tag=!vx_g,sort=nearest,limit=1,x=0,y=50,z=8] add vx_d
 tag @a[tag=vx_a] add battle_reward_recipient
-execute as @e[tag=vx_d,limit=1] run function test:battle/grant_reward
+execute as @e[tag=vx_d,limit=1] run function test:battle/reward/grant
 tag @a remove battle_reward_recipient
 execute store result score #vx_p test.temporary run xp query @a[tag=vx_a,limit=1] points
 ? if score #vx_p test.temporary matches 5

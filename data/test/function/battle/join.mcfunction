@@ -2,7 +2,7 @@
 # @s を、最も近くの入り口マーカーの戦闘へ参加させ、対応するエリアへ転送する
 # @within
 #   function test:action/finish
-#   function test:battle/setup
+#   function test:battle/open/setup
 
 execute if entity @s[type=player] unless score @s test.settings.battle_ui matches 1.. run scoreboard players set @s test.settings.battle_ui 2
 
@@ -17,4 +17,4 @@ tag @s add battle_member
 execute if score #log_battle test.debug.enabled matches 1 run function test:debug/trace/battle/join
 
 # y座標は構造物の原点(y:100、test:battle/start参照)より1高い位置に着地させる(床が原点の1つ上に生成されるため)
-function test:battle/enter_arena
+function test:battle/open/enter_arena

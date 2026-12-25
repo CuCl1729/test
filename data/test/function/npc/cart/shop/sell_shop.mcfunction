@@ -5,7 +5,7 @@
 #   macro {shop}
 #       店のid(NPC の定義から)
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/sell_run
 
 $function test:shop/generated/sell/$(shop)

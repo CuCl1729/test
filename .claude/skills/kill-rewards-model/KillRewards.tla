@@ -1,7 +1,7 @@
 ---------------------------- MODULE KillRewards ----------------------------
 (* Kill rewards of the data pack (namespace test).                           *)
 (* Promise: every enemy that is killed and removed was paid exactly once     *)
-(* (test:battle/grant_reward: drops, exp, job exp, quest kill progress).     *)
+(* (test:battle/reward/grant: drops, exp, job exp, quest kill progress).     *)
 (*                                                                           *)
 (* One server tick is the fixed order of test:tick (tick.mcfunction), with   *)
 (* player-driven actions (advancement triggers) between ticks. Only what     *)
@@ -15,14 +15,14 @@ CONSTANTS
   Enemies,
   KillTagsPending,            \* damage/kill: battle_member enemy -> battle_reward_pending
   KillTagsBattleKilled,       \* damage/kill: battle_member enemy -> battle_killed
-  FieldKillSkipsMember,       \* tick: reward/field_kill selector has tag=!battle_member
-  FieldKillSkipsBattleKilled, \* tick: reward/field_kill selector has tag=!battle_killed
+  FieldKillSkipsMember,       \* tick: battle/reward/field_kill selector has tag=!battle_member
+  FieldKillSkipsBattleKilled, \* tick: battle/reward/field_kill selector has tag=!battle_killed
   AttackSkipsMember,          \* attack/damage: hit_apply selector has tag=!battle_member
-  MagicSkipsMember,           \* projectile/move_body + magic/aoe/apply (magic/hit) skip battle_member
+  MagicSkipsMember,           \* projectile/move/body + magic/aoe/apply (magic/hit) skip battle_member
   BuffStepBeforeProcAll,      \* battle/turn_end: buff/step runs before proc_all
   ProcAllBeforeCheckEnd,      \* battle/turn_end: proc_all runs before check_end
-  FlushPaysPending,           \* tick: battle/reward_flush pays kill + battle_reward_pending before kill @e[tag=kill]
-  EndSettlesBeforeReturn      \* battle/end: buff/clear and reward_flush for this battle run before the return_member lines
+  FlushPaysPending,           \* tick: battle/reward/flush pays kill + battle_reward_pending before kill @e[tag=kill]
+  EndSettlesBeforeReturn      \* battle/close/end: buff/clear and reward_flush for this battle run before the return_member lines
 
 VARIABLES
   pc,      \* phase of the tick
@@ -32,7 +32,7 @@ VARIABLES
   killT,   \* tag kill
   pend,    \* tag battle_reward_pending
   bkill,   \* tag battle_killed
-  paid     \* times test:battle/grant_reward ran with @s = this enemy
+  paid     \* times test:battle/reward/grant ran with @s = this enemy
 
 vars == <<pc, step, loc, up, killT, pend, bkill, paid>>
 
@@ -58,9 +58,9 @@ SwordCanHit(e) == loc[e] # "arena" \/ ~AttackSkipsMember
 MagicCanHit(e) == loc[e] # "arena" \/ ~MagicSkipsMember
 AnyCanHit(e)   == TRUE
 
-(* battle/end. Ending clears this battle's buffs (buff/clear); an expire damage row may kill a battle
+(* battle/close/end. Ending clears this battle's buffs (buff/clear); an expire damage row may kill a battle
    enemy at HP >= 1 (damage/kill tags it while it is still a battle_member). If EndSettlesBeforeReturn,
-   battle/end clears and runs reward_flush for this battle's battle_reward_pending enemies while the
+   battle/close/end clears and runs reward_flush for this battle's battle_reward_pending enemies while the
    members still hold the battle id. Then return_member (alive) / return_member_defeated (HP <= 0, HP reset
    to max) set the battle id to 0, remove battle_member and teleport into test:turn. *)
 EndBattle ==
@@ -124,11 +124,11 @@ TurnEnd ==
         /\ \/ \E e \in InArena : up[e] /\ Kill(e)
            \/ UNCHANGED <<up, killT, pend, bkill>>
         /\ UNCHANGED <<loc, paid>>
-     \/ /\ TE[step] = "proc"   \* battle/proc_all -> grant_reward for battle_reward_pending
+     \/ /\ TE[step] = "proc"   \* battle/turn/proc_all -> grant_reward for battle_reward_pending
         /\ paid' = [x \in Enemies |-> IF loc[x] = "arena" /\ pend[x] THEN paid[x] + 1 ELSE paid[x]]
         /\ pend' = [x \in Enemies |-> IF loc[x] = "arena" THEN FALSE ELSE pend[x]]
         /\ UNCHANGED <<loc, up, killT, bkill>>
-     \/ /\ TE[step] = "check"  \* battle/check_end -> end_victory when no battle enemy is at HP >= 1
+     \/ /\ TE[step] = "check"  \* battle/close/check_end -> end_victory when no battle enemy is at HP >= 1
         /\ IF \A e \in InArena : ~up[e] THEN EndBattle ELSE UNCHANGED <<loc, up, killT, pend, bkill, paid>>
   /\ IF step = 3 THEN pc' = "fieldai" /\ step' = 1 ELSE pc' = "turnend" /\ step' = step + 1
 
@@ -155,7 +155,7 @@ Poison ==
      \/ UNCHANGED <<up, killT, pend, bkill>>
   /\ UNCHANGED <<step, loc, paid>>
 
-(* tick line: execute as @e[tag=kill,tag=enemy,...] run function test:reward/field_kill *)
+(* tick line: execute as @e[tag=kill,tag=enemy,...] run function test:battle/reward/field_kill *)
 FieldPaid(e) ==
   /\ Live(e) /\ killT[e]
   /\ (loc[e] # "arena" \/ ~FieldKillSkipsMember)
@@ -166,7 +166,7 @@ FieldKill ==
   /\ pend' = [x \in Enemies |-> IF FieldPaid(x) THEN FALSE ELSE pend[x]]
   /\ UNCHANGED <<step, loc, up, killT, bkill>>
 
-(* tick line: execute as @e[tag=kill,tag=battle_reward_pending] run function test:battle/reward_flush.
+(* tick line: execute as @e[tag=kill,tag=battle_reward_pending] run function test:battle/reward/flush.
    A battle enemy killed outside turn_end (a buff expiring when a field is left) is paid to its battle's
    members before removal. grant_reward removes battle_reward_pending, so proc_all never pays it again.
    reward_flush pays the players whose battle id equals the enemy's. Once the battle ended (the enemy is in

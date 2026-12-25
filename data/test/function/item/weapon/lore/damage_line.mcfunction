@@ -4,7 +4,7 @@
 # @input
 #   macro {elem, icon, label, color}
 #       属性1つぶんの表示定義(loot.table.element_display)
-# @within function test:item/weapon/lore/section_performance
+# @within function test:item/weapon/lore/section/performance
 
 $execute unless data storage test: lore_work.data.damage.$(elem) run return 0
 

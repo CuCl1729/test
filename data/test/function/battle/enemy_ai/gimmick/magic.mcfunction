@@ -5,7 +5,7 @@
 # @input
 #   macro {element, power, target, label}
 #       属性(physics/fire/…)・威力(攻撃力の何%)・
-# @within function test:battle/enemy_ai/act_gimmick
+# @within function test:battle/enemy_ai/roll/act_gimmick
 
 $function test:battle/enemy_ai/part/strike {element:"$(element)",power:$(power),target:"$(target)",label:"$(label)",fn:"magic_hit"}
 

@@ -6,7 +6,7 @@
 #       店員
 # @within
 #   function test:npc/cart/act/sell
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 $function test:npc/cart/shop/sell_shop with storage test: asset.npc.$(npc)
 function test:npc/cart/give_slot {slot:14}

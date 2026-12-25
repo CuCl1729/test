@@ -4,7 +4,7 @@
 # @context 攻撃者(プレイヤー)
 # @within
 #   function test:attack/prepare
-#   function test:battle/action/attack_damage_player
+#   function test:battle/action/attack/damage_player
 #   function test:battle/action/weapon_skill/fire
 
 function test:damage/pre_attack
@@ -13,7 +13,7 @@ function test:status/refresh {status:"crit_damage"}
 
 scoreboard players operation #damage test.status.crit_rate = @s test.status.crit_rate
 
-# 会心ダメージは15000=150%で持っている。damage/crit_applyには÷100した値(150)を渡す
+# 会心ダメージは15000=150%で持っている。damage/crit/applyには÷100した値(150)を渡す
 # (プレイヤー自身のスコアは書き換えない。ステータス表示やターン制の計算がずれるため)
 scoreboard players operation #damage test.status.crit_damage = @s test.status.crit_damage
 scoreboard players operation #damage test.status.crit_damage /= #100 test.constant
@@ -40,4 +40,4 @@ scoreboard players operation #damage test.earth_damage.lo = @s test.earth_damage
 scoreboard players operation #damage test.physics_damage.hi = @s test.physics_damage.hi
 scoreboard players operation #damage test.physics_damage.lo = @s test.physics_damage.lo
 # 武器のエンチャントの威力+(武器の技も、ここで掛けた値を固定して使う)
-execute if data storage test: attack.player.test.ench.dmg unless data storage test: attack.player.test.ench{dmg:0} run function test:enchant/weapon_damage
+execute if data storage test: attack.player.test.ench.dmg unless data storage test: attack.player.test.ench{dmg:0} run function test:enchant/weapon/damage

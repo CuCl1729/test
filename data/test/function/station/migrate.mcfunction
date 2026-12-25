@@ -6,10 +6,10 @@
 #   function test:debug/menu/page/station
 #   function test:init/
 
-execute as @e[tag=weapon_forge] run function test:station/migrate_one {old:"weapon_forge",id:"smithy",mode:0}
-execute as @e[tag=equip_workshop] run function test:station/migrate_one {old:"equip_workshop",id:"smithy",mode:1}
-execute as @e[tag=weapon_upgrade] run function test:station/migrate_one {old:"weapon_upgrade",id:"enhance",mode:0}
-execute as @e[tag=equip_magic_station] run function test:station/migrate_one {old:"equip_magic_station",id:"enhance",mode:1}
-execute as @e[tag=crafter] run function test:station/migrate_one {old:"crafter",id:"magic",mode:0}
-execute as @e[tag=magic_research] run function test:station/migrate_one {old:"magic_research",id:"magic",mode:1}
-execute as @e[tag=job_station] run function test:station/migrate_one {old:"job_station",id:"job",mode:0}
+execute as @e[tag=weapon_forge] run function test:station/migrate/one {old:"weapon_forge",id:"smithy",mode:0}
+execute as @e[tag=equip_workshop] run function test:station/migrate/one {old:"equip_workshop",id:"smithy",mode:1}
+execute as @e[tag=weapon_upgrade] run function test:station/migrate/one {old:"weapon_upgrade",id:"enhance",mode:0}
+execute as @e[tag=equip_magic_station] run function test:station/migrate/one {old:"equip_magic_station",id:"enhance",mode:1}
+execute as @e[tag=crafter] run function test:station/migrate/one {old:"crafter",id:"magic",mode:0}
+execute as @e[tag=magic_research] run function test:station/migrate/one {old:"magic_research",id:"magic",mode:1}
+execute as @e[tag=job_station] run function test:station/migrate/one {old:"job_station",id:"job",mode:0}

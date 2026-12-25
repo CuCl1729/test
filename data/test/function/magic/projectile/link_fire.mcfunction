@@ -4,6 +4,6 @@
 # @context 次の段が「時間で・接触で・再使用で」の弾
 # @within
 #   function test:magic/place/recast
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 execute at @s run function test:magic/chain/next
 function test:projectile/kill

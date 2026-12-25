@@ -42,10 +42,10 @@ execute store result score #yaw test.temporary run data get entity @e[tag=magic_
 summon armor_stand 0 30 0 {Tags:["buff_probe"],Marker:1b,NoGravity:1b}
 data modify storage test: asset.buff.types append value {id:"probe_buff",name:"Probe",duration:100,max_stacks:1,refresh:"refresh",events:[]}
 data modify storage test: field_work set value {one:{e:123},members:[],keep:[],pending:[{id:"probe_buff",stacks:1}]}
-execute as @e[tag=buff_probe] run function test:magic/field/enter_check {e:123}
+execute as @e[tag=buff_probe] run function test:magic/field/member/enter_check {e:123}
 execute as @e[tag=buff_probe] run function test:buff/apply {id:"probe_buff",stacks:1}
 data modify storage test: field_work.rm set from storage test: field_work.keep[0].buff
-execute as @e[tag=buff_probe] run function test:magic/field/leave_remove_loop
+execute as @e[tag=buff_probe] run function test:magic/field/leave/remove_loop
 execute as @e[tag=buff_probe] run function test:buff/load
 ? if data storage test: buff_work.list[{id:"probe_buff"}]
 

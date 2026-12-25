@@ -1,7 +1,7 @@
 #> test:npc/cart/return_loop
 # cart_work.items を1件ずつ、持ち主(いなければその場)に落とす
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/return_items
 #   function test:npc/cart/return_loop
 

@@ -9,4 +9,4 @@
 # @within function test:buff/resource/apply
 data modify storage test: buff_resource.mq set from storage test: buff_event.units
 data modify storage test: buff_event.units set value []
-$execute if data storage test: buff_resource.mq[0] run function test:buff/resource/mitigate_unit {type:"$(type)",i:$(row)}
+$execute if data storage test: buff_resource.mq[0] run function test:buff/resource/mitigate/unit {type:"$(type)",i:$(row)}

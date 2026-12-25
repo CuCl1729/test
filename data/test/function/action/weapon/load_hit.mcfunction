@@ -9,7 +9,7 @@
 # @within
 #   function test:magic/aoe/cast_body
 #   function test:magic/beam/prepare
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 
 execute unless data storage test: action_hit{kind:"weapon"} run return 0
 

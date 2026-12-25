@@ -5,7 +5,7 @@
 #   macro {slot}
 #       スロット
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/sell_run
 
 $execute unless data entity @s Items[{Slot:$(slot)b}] run return 0

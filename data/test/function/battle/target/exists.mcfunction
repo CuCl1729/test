@@ -4,8 +4,8 @@
 # @context その戦闘の参加者(行動している人、選ばれた敵、戦闘マーカーのどれでもよい)
 # @within
 #   function test:battle/action/skill_cast/apply_projectile
-#   function test:battle/ui/target_resolve
-#   function test:equip/proc/cast_battle_projectile
+#   function test:battle/ui/target/resolve
+#   function test:equip/proc/cast_battle/projectile
 
 scoreboard players operation #target_battle test.battle.id = @s test.battle.id
 execute as @e[tag=battle_target] if score @s test.battle.id = #target_battle test.battle.id run return 1

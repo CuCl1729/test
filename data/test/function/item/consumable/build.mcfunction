@@ -5,7 +5,7 @@
 #   macro {id}
 #       消耗品のid
 # @within
-#   function test:battle/ui/item_minecart_populate_slot
+#   function test:battle/ui/item/minecart_populate_slot
 #   function test:craft/custom/out/consumable
 #   function test:debug/give_consumable
 

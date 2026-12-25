@@ -7,7 +7,7 @@
 # @within
 #   function test:magic/beam/auto_tick
 #   function test:magic/beam/tick
-#   function test:magic/field/pulse_body
+#   function test:magic/field/pulse/body
 $data modify storage test: ench_hit.k set value {p:"$(p)",n:0}
 $execute store result storage test: ench_hit.k.n int 1 run scoreboard players get @s $(obj)
-function test:enchant/src_key_set with storage test: ench_hit.k
+function test:enchant/src_key/set with storage test: ench_hit.k

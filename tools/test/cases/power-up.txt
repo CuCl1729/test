@@ -57,19 +57,19 @@ data modify storage test: loot.item.components.minecraft:lore set value []
 function test:item/magic/lore_atk {atk_id:"atk_mp"}
 ? if data storage test: loot.item.components.minecraft:lore[0][{text:"MP威力上昇:"}]
 # turn-based selection: choosing one kind of the group clears the others
-execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect_toggle {id:"atk",max:4}
-execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect_toggle {id:"atk",max:4}
+execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect/toggle {id:"atk",max:4}
+execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect/toggle {id:"atk",max:4}
 execute as @a[tag=P,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect{atk:2}
-execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect_toggle {id:"atk_hp",max:4}
+execute as @a[tag=P,limit=1] run function test:battle/ui/skill_effect/toggle {id:"atk_hp",max:4}
 execute as @a[tag=P,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect{atk:0,atk_hp:1}
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.select.effect{atk_mp:0,atk_def:0}
 # the table dims another kind of the group in the last stage, not the same kind
 data modify storage test: magic_table.cur set value {flags:{},conflict:{power:"atk"}}
 data modify storage test: magic_table.c set value {extra:[{color:"gray"},{color:"red"}]}
-function test:magic/table/el_conflict {id:"atk_hp",conflict:"power"}
+function test:magic/table/elements/conflict {id:"atk_hp",conflict:"power"}
 ? if data storage test: magic_table.c.extra[{color:"dark_gray"}]
 data modify storage test: magic_table.c set value {extra:[{color:"gray"},{color:"gold"}]}
-function test:magic/table/el_conflict {id:"atk",conflict:"power"}
+function test:magic/table/elements/conflict {id:"atk",conflict:"power"}
 ? unless data storage test: magic_table.c.extra[{color:"dark_gray"}]

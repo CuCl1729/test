@@ -1,14 +1,14 @@
 #> test:battle/action/skill_list/chat
 # 一覧を10件ずつチャットに出す。押すと
-# /trigger test.battle.active_skill_select set <番号>(1から)、ページ送りは 1000 + 行き先のページ(test:battle/ui/active_skill_resolve)
+# /trigger test.battle.active_skill_select set <番号>(1から)、ページ送りは 1000 + 行き先のページ(test:battle/ui/active_skill/resolve)
 # @context 手番のプレイヤー
 # @input
 #   macro {page}
 #       ページ(0から)
 # @within
 #   function test:battle/action/skill
-#   function test:battle/ui/active_skill_page
-#   function test:battle/ui/active_skill_resolve
+#   function test:battle/ui/active_skill/page
+#   function test:battle/ui/active_skill/resolve
 tellraw @s [{text:"使うスキルを選んでください",color:gold}]
 $scoreboard players set #slc_page test.temporary $(page)
 scoreboard players operation #slc_from test.temporary = #slc_page test.temporary

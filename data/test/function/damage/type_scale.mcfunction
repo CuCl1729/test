@@ -6,9 +6,9 @@
 #   macro {type}
 #       fire | water | wood | metal | earth | physics
 # @within
-#   function test:buff/resource/mitigate_unit
+#   function test:buff/resource/mitigate/unit
 #   function test:damage/apply_type
-#   function test:enchant/extra_one
+#   function test:enchant/hit/extra_one
 
 $scoreboard players operation #victim test.$(type)_resist = @s test.$(type)_resist
 $scoreboard players operation #victim test.$(type)_damage_inc.bonus = @s test.$(type)_damage_inc.bonus

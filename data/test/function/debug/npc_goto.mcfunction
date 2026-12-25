@@ -4,6 +4,6 @@
 # @input
 #   macro {id}
 #       NPC id
-# @within function test:debug/npc_list_show
+# @within function test:debug/npc_list/show
 
 $function test:debug/npc_goto_at with storage test: asset.npc.$(id)

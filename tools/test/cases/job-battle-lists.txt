@@ -162,7 +162,7 @@ execute as @a[tag=bt_a,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_a,limit=1] test.battle.id matches 1
 ? as @a[tag=bt_a,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=1}] add bt_marker_a
-execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=1},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.lo 0
@@ -184,7 +184,7 @@ execute as @a[tag=bt_b,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_b,limit=1] test.battle.id matches 2
 ? as @a[tag=bt_b,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=2}] add bt_marker_b
-execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=2},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.lo 0
@@ -237,14 +237,14 @@ execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/skill_list
 ? unless data entity @e[tag=bt_marker_a,limit=1] data.turn.active_skill_slot[{job:"warrior",node:"bt_passive"}]
 execute store result score #bt_list_count test.temporary run data get entity @e[tag=bt_marker_a,limit=1] data.turn.active_skill_slot
 ? if score #bt_list_count test.temporary matches 3
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill_cast {job:"warrior",node:"bt_beam"}
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill/cast {job:"warrior",node:"bt_beam"}
 ? if score @a[tag=bt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bt_a,limit=1] test.status.mp.lo matches 1000
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.current_turn matches 1
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 1
 ? unless score @a[tag=bt_a,limit=1] test.magic.beam matches 1
 ? unless entity @e[tag=projectile]
 scoreboard players set @a[tag=bt_a,limit=1] test.settings.battle_ui 2
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/skill_hover_summon
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/ui/hover/skill_summon
 ? as @a[tag=bt_a,limit=1] at @s if entity @e[tag=active_skill_minecart,distance=..8]
 ? if data entity @e[tag=bt_marker_a,limit=1] data.turn.active_skill_slot[{job:"warrior",node:"bt_shot"}]
 ? if data entity @e[tag=bt_marker_a,limit=1] data.turn.active_skill_slot[{job:"warrior",node:"bt_aoe"}]

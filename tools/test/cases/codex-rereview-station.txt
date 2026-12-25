@@ -20,9 +20,9 @@ PLAYER es_b
 teleport @a[tag=es_b,limit=1] 2.1 50.5 0.1
 xp set @a[tag=es_b,limit=1] 0 levels
 xp set @a[tag=es_a,limit=1] 10 levels
-execute positioned 2 50 0 run function test:enchant/button with storage test: asset.config
+execute positioned 2 50 0 run function test:enchant/craft/button with storage test: asset.config
 item replace entity @a[tag=es_a,limit=1] hotbar.0 from block 2 50 0 container.26
 data remove block 2 50 0 Items[{Slot:26b}]
-execute positioned 2 50 0 run function test:station/run_craft {craft:"enchant/craft"}
+execute positioned 2 50 0 run function test:station/run/craft {craft:"enchant/craft"}
 ? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[0]
 ? if data block 2 50 0 Items[{Slot:10b,count:2}]

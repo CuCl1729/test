@@ -33,17 +33,17 @@ scoreboard players set @a[tag=st_a,limit=1] test.status.hp.lo 0
 execute as @a[tag=st_a,limit=1] run function test:status/hp/sync
 scoreboard players set @a[tag=st_a,limit=1] test.status.def.hi 0
 scoreboard players set @a[tag=st_a,limit=1] test.status.def.lo 0
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
 execute as @a[tag=st_a,limit=1] at @s run function test:battle/action/defend
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
 # turn 1, action 1: 噛みつき hits and gives 猛毒
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 1
 ? unless score @a[tag=st_a,limit=1] test.status.hp.hi matches 100
 execute as @a[tag=st_a,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}].units[0]
 # action 2: 毒霧 on everyone, 猛毒 again
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 2
 execute as @a[tag=st_a,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}].units[1]
@@ -52,19 +52,19 @@ execute as @a[tag=st_a,limit=1] run function test:buff/remove {id:"venom"}
 execute as @a[tag=st_a,limit=1] run function #oh_my_dat:please
 ? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}]
 # turn 2: 噛みつき (100%) then 締めつけ (200%)
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
 execute as @a[tag=st_a,limit=1] at @s run function test:battle/action/defend
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
 scoreboard players operation #h0 test.temporary = @a[tag=st_a,limit=1] test.status.hp.hi
 scoreboard players operation #h0 test.temporary *= #10000 test.constant
 scoreboard players operation #h0 test.temporary += @a[tag=st_a,limit=1] test.status.hp.lo
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 3
 scoreboard players operation #h1 test.temporary = @a[tag=st_a,limit=1] test.status.hp.hi
 scoreboard players operation #h1 test.temporary *= #10000 test.constant
 scoreboard players operation #h1 test.temporary += @a[tag=st_a,limit=1] test.status.hp.lo
 execute as @a[tag=st_a,limit=1] run function test:buff/remove {id:"venom"}
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 4
 scoreboard players operation #h2 test.temporary = @a[tag=st_a,limit=1] test.status.hp.hi
 scoreboard players operation #h2 test.temporary *= #10000 test.constant
@@ -86,10 +86,10 @@ execute as @e[tag=serpent] run function test:status/hp/sync
 execute as @e[tag=serpent] run function test:buff/apply {id:"venom",stacks:1}
 execute as @e[tag=serpent,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}]
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
 execute as @a[tag=st_a,limit=1] at @s run function test:battle/action/defend
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 4
 ? if score @e[tag=serpent,limit=1] test.status.hp.hi matches 8
 ? if score @e[tag=serpent,limit=1] test.status.hp.lo matches 2500
@@ -97,15 +97,15 @@ execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
 execute as @e[tag=serpent,limit=1] run function #oh_my_dat:please
 ? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"venom"}]
 # action 2 goes back to the pattern (step 4 % 4 = 0: 噛みつき)
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 1
 # never again, even below 50%
 scoreboard players set @e[tag=serpent,limit=1] test.status.hp.hi 3
 execute as @e[tag=serpent] run function test:status/hp/sync
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
 execute as @a[tag=st_a,limit=1] at @s run function test:battle/action/defend
-execute as @e[tag=st_m] at @s run function test:battle/turn_start
-execute as @e[tag=st_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=st_m] at @s run function test:battle/turn/start
+execute as @e[tag=st_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 2
 ? if score @e[tag=serpent,limit=1] test.status.hp.hi matches 3
 # the old magic gimmick still hits through part/strike

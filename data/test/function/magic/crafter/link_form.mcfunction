@@ -5,8 +5,8 @@
 #   storage test: link_form {form, flags}
 #       form は段の magic_type、flags は段の要素の印({continuous:1b} など)
 # @within
-#   function test:magic/crafter/stage_link
-#   function test:magic/table/line
+#   function test:magic/crafter/stage/link
+#   function test:magic/table/line/list
 
 execute if data storage test: link_form.flags{continuous:1b} if data storage test: link_form{form:"projectile"} run data modify storage test: link_form.form set value "beam"
 execute if data storage test: link_form.flags{continuous:1b} if data storage test: link_form{form:"aoe"} run data modify storage test: link_form.form set value "field"

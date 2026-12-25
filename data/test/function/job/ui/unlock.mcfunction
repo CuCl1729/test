@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       職業id
-# @within function test:job/ui/list_item
+# @within function test:job/ui/list/item
 
 function #oh_my_dat:please
 execute if score @s test.battle.id matches 1.. run data modify storage test: ui_work.notice set value {text:"戦闘中はできない",color:"red"}

@@ -16,4 +16,4 @@ execute unless score #tseq test.temporary = @s test.talk_seq run return 0
 data modify storage test: talk_work.p set value {i:0,npc:""}
 execute store result storage test: talk_work.p.i int 1 run scoreboard players get #tp test.temporary
 data modify storage test: talk_work.p.npc set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.talk.npc
-function test:talk/press_go with storage test: talk_work.p
+function test:talk/press/go with storage test: talk_work.p

@@ -16,4 +16,4 @@ execute unless data storage test: magic.player.root run return run scoreboard pl
 execute unless data storage test: magic.player.root.source run data modify storage test: magic.player.root.source set value 0
 execute if data storage test: magic.player.root{child:0} run return run scoreboard players get #burst_count test.temporary
 
-return run function test:magic/root/burst_count_entry with storage test: magic.player.root
+return run function test:magic/root/burst_count/entry with storage test: magic.player.root

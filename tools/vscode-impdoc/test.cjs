@@ -75,7 +75,7 @@ const applyPlan = (plan, newId) => {
   const gen = core.renamePlan(all, 'test:init/asset/enemy/generated/enemies', 'test:init/asset/enemy/generated/foes');
   assert.ok(gen.leftovers.some(l => l.reason.startsWith('自動生成')));
   assert.ok(!gen.edits.some(e => core.isGenerated(all.find(f => f.path === e.path).text)), 'generated files are not edited');
-  const mac = core.renamePlan(all, 'test:battle/ui/active_skill_minecart_resolve', 'test:battle/ui/x');
+  const mac = core.renamePlan(all, 'test:battle/ui/active_skill/minecart_resolve', 'test:battle/ui/x');
   assert.ok(mac.leftovers.some(l => l.reason === 'マクロで組み立てる呼び出し'));
 }
 // (4) ほかのパック: 名前空間 test 以外の文字列、自動生成の印を変える

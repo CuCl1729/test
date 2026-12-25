@@ -82,11 +82,11 @@
 
 | 文字コード | 用途 | 色 | 使っている所 | 絵 |
 |---|---|---|---|---|
-| U+E070 | 射程 | white | `item/weapon/lore/section_performance` | 矢 |
-| U+E071 | 魔法ダメージ | light_purple | `item/weapon/lore/section_performance` | 杖と光 |
-| U+E072 | 範囲攻撃 | gold | `item/weapon/lore/special_aoe`、`special_actions_loop` | 広がる波(扇) |
+| U+E070 | 射程 | white | `item/weapon/lore/section/performance` | 矢 |
+| U+E071 | 魔法ダメージ | light_purple | `item/weapon/lore/section/performance` | 杖と光 |
+| U+E072 | 範囲攻撃 | gold | `item/weapon/lore/special/aoe`、`special_actions_loop` | 広がる波(扇) |
 | U+E073 | セット効果 | gold | `item/weapon/lore/set_desc_loop` | 4つそろった部位 |
-| U+E074 | 自動発動 | light_purple | `item/weapon/lore/section_proc` | 回る矢印 |
+| U+E074 | 自動発動 | light_purple | `item/weapon/lore/section/proc` | 回る矢印 |
 | U+E075 | アクセサリーの注記 | aqua | `item/weapon/lore/accessory_note` | 宝石 |
 | U+E076 | ツルハシのランク | gray | `item/pickaxe/lore` | ツルハシ |
 | U+E077 | 回復・蘇生 | green | `consumable/lore/heal`、`revive`、魔法の効果「回復」 | 十字 |

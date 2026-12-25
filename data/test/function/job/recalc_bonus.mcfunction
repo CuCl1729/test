@@ -5,7 +5,7 @@
 # @context 対象プレイヤー(please実行済みであること)
 # @within
 #   function test:init/player
-#   function test:job/grant_exp_all
+#   function test:job/grant_exp/all
 #   function test:job/refresh_bonus
 #   function test:job/unlock
 
@@ -49,4 +49,4 @@ tag @s remove job_zero.mp_regene
 
 data modify storage test: job_work.recalc_queue set from storage test: asset.job.jobs
 
-function test:job/recalc_bonus_loop
+function test:job/recalc_bonus/loop

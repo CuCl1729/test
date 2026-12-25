@@ -3,7 +3,7 @@
 # @context 銀行のトロッコ
 # @within
 #   function test:npc/cart/bank/tick
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 execute store result storage test: money_work.n int 1 run scoreboard players get #bd test.temporary
 execute as @a[tag=npc_cart_owner,limit=1] run function test:money/add with storage test: money_work

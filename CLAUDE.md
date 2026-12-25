@@ -132,7 +132,7 @@ There isn't any — verification is manual, in-game:
   wipes and rebuilds the `class`/`asset` storage roots, then `init/scoreboard` → `init/class` →
   `init/asset/` → `init/set_table`) → `oh_my_dat:sys/load`.
 - `test:tick` is a flat dispatcher: one line per subsystem, each gated by a tag/dimension/condition
-  check (e.g. `execute as @e[tag=enemy] ... run function test:status/hp_display_tick`). When adding a
+  check (e.g. `execute as @e[tag=enemy] ... run function test:status/hp_display/tick`). When adding a
   new per-tick subsystem, add one gated line here rather than hooking into another subsystem's file.
 - A separate 1-second clock lives inside `tick.mcfunction` (`#clock test.time`) and drives
   `test:buff/tick_second_all` — buff/debuff durations are tracked in seconds, not ticks.
@@ -145,7 +145,7 @@ Four custom flat dimensions under `data/test/dimension/`, each a distinct game a
   (`battle/field_ai/`) and trigger `test:battle/start` on contact.
 - `test:arena` — void dimension holding up to 4 battle instances at fixed offsets
   (`(0,100,0)`, `(500,100,0)`, `(1000,100,0)`, `(1500,100,0)`), each tracked by a `battle_marker` entity that
-  owns that instance's turn order/state. `test:battle/setup` claims a free slot and builds the arena;
+  owns that instance's turn order/state. `test:battle/open/setup` claims a free slot and builds the arena;
   `battle/tick` → `turn_start_actor`/`turn_start_enemy` → the acting side's action → `turn_end` is the
   per-battle loop.
 - `test:action` — the other player-controlled real-time area (weapon/skill use outside turn-based
@@ -172,7 +172,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   its tags right after `kill @e[tag=kill]`, and nothing picks the body up again.
   `data` carries `buff_on_hit`, `material_drops` (`[{id, min, max}]` from the 敵 rows of ドロップ; one roll per
   entry, see rewards under "Battle/combat pipeline"), `attack_element` (the
-  normal attack's element, from the sheet's 攻撃属性; `battle/action/attack_damage_enemy`), `equip_drops`,
+  normal attack's element, from the sheet's 攻撃属性; `battle/action/attack/damage_enemy`), `equip_drops`,
   `ai_field_enabled`, `ai` (weighted attack/defend/gimmick behavior read by
   `battle/enemy_ai/decide.mcfunction`). `dummy` is intentionally kept static (a balance-testing
   mannequin, no `ai`/`ai_field_enabled`); new behaviors go on new enemies like `goblin`, not on `dummy`.
@@ -181,7 +181,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   tab (% of the level-1 value per level, the same for every enemy), copied into each enemy by the generator so a
   per-enemy override column can be added there later. At level ≥ 2, `asset/enemy/grow` multiplies HP, MP, atk, def
   (`big/mul_pct`), exp and vanilla exp by 100 + growth × (level − 1) %; crit, resists and def coefficient stay. The name
-  becomes `["Lv.N ", <name>]` and is shown as the first line of the HP bar (`status/hp_display_render`); the vanilla
+  becomes `["Lv.N ", <name>]` and is shown as the first line of the HP bar (`status/hp_display/render`); the vanilla
   name tag is off, because the bar sits on top of it. Drops: `grant_reward` puts the level (1 for an enemy without one) in `#drop_lv` and
   `battle.temporary.level`. Material counts get +`enemy_drop_per_level` % per level, with the fraction rolled
   (`item/material/level_count`, rng `material_level`, capped at 64). Equipment rarity is `equip/drop/rare`: one roll
@@ -192,7 +192,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     the HP % (`status/hp_ratio`). Viewers are the same battle's members in turn-based battle, players within 32 in
     `test:action`, nobody in the `test:turn` field. Bossbars are saved with the world and can't be listed, so `boss/bar_gc`
     removes every recorded bar whose boss isn't loaded, once a second.
-  - Turns: `turn_start_enemy` sets `test.ai.actions` = 行動回数 − 1. `turn_end` returns early through `battle/enemy_again`
+  - Turns: `turn_start_enemy` sets `test.ai.actions` = 行動回数 − 1. `turn_end` returns early through `battle/turn/enemy_again`
     while it is ≥ 1, the enemy is alive and a player of that battle is alive: it re-arms `enemy_delay` and the same enemy
     acts again. The buff step, `proc_all` and `check_end` run once, after the last action.
   - Pattern: `enemy_ai/decide` skips the roll for an enemy with `data.ai.pattern` and runs step `test.ai.step` (`attack`,
@@ -259,7 +259,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `buff/from/push` then `execute as <caster> run function test:buff/from/set` when the caster may be absent) and always
     closes it with `buff/from/end`, which restores the outer scope, so nested scopes don't wipe each other. Today that
     is `attack/damage`, `projectile/move` (`move_body` sets it),
-    `magic/aoe/cast_body`, the beam ticks, `magic/field/members`, the battle `skill_cast/apply_*` and
+    `magic/aoe/cast_body`, the beam ticks, `magic/field/member/members`, the battle `skill_cast/apply_*` and
     `attack_hit_buff`, the `curse` / `rally` gimmicks and `equip/effect/apply_buff`. A projectile can hit after its owner
     has left, so `magic/projectile/cast` stores a snapshot with `last_refs` (`buff/from/snap`) as `data.buff_from`.
     User functions run from a buff event never inherit it.
@@ -268,13 +268,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     Past `max_stacks` the oldest stacks are pushed out (their `expire` runs before the new `apply`). `.test.buff` is only
     a display copy. Saves from before the ledger are converted once by `buff/migrate`. It writes straight to the
     ledger (no apply events) and keeps each buff's elapsed time, next interval and pending timers. A version 2–4 ledger
-    (from before the current big stats) is converted once by `buff/migrate_big`, called from `buff/migrate`. It turns each
+    (from before the current big stats) is converted once by `buff/migrate_big/run`, called from `buff/migrate`. It turns each
     frozen big-stat add value, each heal/damage row value and `refs` (big stats and the current hp/mp) into `{hi, lo}`. Making another stat big bumps the version.
   - Stats: `status/compose` = (passive + Σadd) × (1 + Σm), passive = gear cache + job + level bonus (`status/passive`).
     `buff/runtime/commit_one` writes `test.buff.<stat>`, `test.buff.m.<stat>` and the effective `test.status.<stat>`.
   - Events are queued and drained FIFO outside operations (`buff/events/`), one call per event and row with the
     stack count and per-stack values. Buff HP damage records the source with the most damage (`.test.buff_killer`) and
-    goes through `damage/kill`; a battle enemy it kills outside `turn_end` is paid by `battle/reward_flush` in `tick`.
+    goes through `damage/kill`; a battle enemy it kills outside `turn_end` is paid by `battle/reward/flush` in `tick`.
   - `speed_up` / `jump_up` are named attribute modifiers set from the ledger total (`buff/native/reconcile`).
 - **Shields** (`shield/`, players only): one pool per player, `test.status.shield.hi/.lo` (big) and `test.shield.time`
   (seconds). `shield/add` (amount in `#b`, seconds in `#shield_sec`) adds to the pool, caps it at max HP ×
@@ -288,12 +288,12 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `bonus:[{stat, amount}]` from the 職業スキル tab's params, plus `lore` for the tree). `job/refresh_bonus` also rebuilds
   the stats; it runs on acquiring a passive, on `/reload` (`test:load`) and on login (`tick`). Passives never enter
   `test.job.skill_order`, the list the skill bundle and the battle skill lists are built from. Those lists and the
-  entry points (`job/skill/use`, `battle/action/job_skill_cast`) still skip or refuse any node whose current kind is
+  entry points (`job/skill/use`, `battle/action/job_skill/cast`) still skip or refuse any node whose current kind is
   `stat_bonus` (`job/skill/is_active`), so a sheet change or an old marker item can't cast one. `job/skill/use` also
   refuses a node the player no longer has.
 - **Unique skills** (`passive:1b` job skills): a kind with a primitive file in `job/skill/passive/` (or a composite
   kind grouping multiple primitives in `job_passive_effects` / ユニークスキル効果, emitted as `effects:[{kind,params}]`
-  and run in order by `job/recalc_trait_effect_loop`) is a rule change, not an action (`is_active` is 0). `recalc_bonus`
+  and run in order by `job/recalc_bonus/trait_effect_loop`) is a rule change, not an action (`is_active` is 0). `recalc_bonus`
   zeroes the marks and calls each acquired skill's effect(s):
   - `split` 分裂弾 sets `test.job.split`. A projectile of that owner that hits an enemy or a block (not at range end) becomes
     `multi_shot + 1` children (`projectile/split/`): a `magic_fan_angle` fan around the flight (enemy) or the way back
@@ -307,14 +307,14 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `status/mp/short` prints the shortage (HP or MP).
   - `stat_scale` (`from`, `to`, `rate` in integer %, `1..200000`) appends `{from, to, rate}` to the player's
     oh_my_dat `.test.job.scales` and tags `job_stat_scale` (both cleared in `recalc_bonus`). `status/passive` /
-    `status/passive_big` compute the base passive `P_base` (`status/passive_base*`, gear + job + level without scales
+    `status/passive/big` compute the base passive `P_base` (`status/passive/base*`, gear + job + level without scales
     or buffs), then `status/scale/` adds `floor(P_base(from) × rate / 100)` once per matching rule into `P` (refreshing
     `status/gear` for `from` first so update order does not matter; never chains/loops, and sees pre-zero `mp_max`).
     Reusable both directly from the `職業スキル` sheet and inside `job_passive_effects` composite definitions.
   - `blood_pact` 血の契約 is defined in `job_passive_effects` as `blood_cost` (`rate=100`) + `stat_scale`
     (`from=mp_regene; to=hp_regene; rate=100`).
   - `stat_zero` (`stat`) tags `job_zero.<stat>` (removed in `recalc_bonus`); `status/compose` / `compose_big` then pin that
-    stat's published value at 0 (`status/zero`), whatever gear, jobs or buffs add. `stat_scale` still reads the value
+    stat's published value at 0 (`status/compose/zero`), whatever gear, jobs or buffs add. `stat_scale` still reads the value
     before zeroing.
   - The 分裂弾 node is the composite `arcane_split` = `split` + `stat_zero` (`stat=divergence`): burnout no longer decays
     by itself (that decay only runs in real time anyway).
@@ -340,7 +340,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   `test.level_bonus.level` (the level it was built for) differs from the current level, so a multi-level jump is built
   once at the final level and players from before the feature get it too. It never heals HP/MP.
 - **Jobs dialog** (`job/ui/`, menu button ジョブ; see "Player dialogs"). There is no Job station any more; `station/tick`
-  removes a leftover one with its barrel (`station/job_gone`).
+  removes a leftover one with its barrel (`station/gone/job`).
   - `list` shows one button per job: `<名前> Lv.N` (job color; tooltip: skill points) opens `tree {job}`, a locked one is
     `<名前>(未解放)` (yellow when `job/requires_check` passes, else gray; tooltip: the required jobs) and unlocks it
     (`unlock` → `job/unlock`).
@@ -367,7 +367,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   silently destroys sibling keys other effects already wrote (this was a real bug: an atk-boost effect
   overwriting a fire effect's sibling key in the same compound).
 - **威力上昇** `atk` / `atk_hp` / `atk_mp` / `atk_def` add `per_stack` % of the caster's atk / hp_max / mp_max / def
-  (`data.magic.atk_id`, read by `damage/pre_magic_atk`). They share `conflict:"power"`: two in one stage make it invalid
+  (`data.magic.atk_id`, read by `damage/pre_magic/atk`). They share `conflict:"power"`: two in one stage make it invalid
   (`magic/conflict/mark` → 不正な組み合わせです), the 魔法台 dims the others, and the battle selection keeps one.
 - **回復 `heal` / シールド `shield`** (self and aoe forms, battle too) share one amount: the caster's current composed
   `test.status.<ref>` × `percent` ÷ 100 + `flat` × 100 (params `{ref, percent, flat}`, shield also `duration` seconds;
@@ -401,7 +401,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     - The carrier holds `data.chain` / `data.uid` and `test.owner`. A projectile tagged `on_land` uses
       `projectile/on/<event>/on_land`. A device is an armor stand `tag=magic_device`, made by `magic/place/put`
       and run by `tick` → `magic/place/tick` (life, owner present, timer, touch).
-    - A projectile can also carry `on_timer` / `on_touch` / `on_recast` (`magic/projectile/cast`). `projectile/move_body`
+    - A projectile can also carry `on_timer` / `on_touch` / `on_recast` (`magic/projectile/cast`). `projectile/move/body`
       checks the timer and enemies within `radius` before its hit check. When one fires, `magic/projectile/link_fire`
       starts the next stage at the projectile's position and flight direction and removes it. A projectile that hits
       or runs out of range first fizzles, and so does its own AoE.
@@ -620,11 +620,11 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     inventory change. It sums the 4 armor slots, up to `asset.config.accessory_limit` accessories anywhere
     in the inventory, and 2-piece set bonuses into `test.equip.<type>` (×100). `status/update` just adds
     those, and resistances are written straight into `test.<element>_resist`. A new stat type needs its
-    `test.equip.<type>` objective (and a reset line in `equip/reset`).
+    `test.equip.<type>` objective (and a reset line in `equip/recalc/reset`).
   - 4-piece set effects are declared per series as `{event, kind, params, desc}`. They are generated into
     `init/asset/equip/generated/sets` from the sheet's 4部位効果 tab. `test:equip/event {event}` is fired at fixed hook points:
     - `magic_cast`: in `magic/` and turn-based `skill_cast/prepare_damage`
-    - `attack_hit`: in `attack/hit_buff` and `battle/action/attack_hit_buff`; the target is tagged
+    - `attack_hit`: in `attack/hit_buff` and `battle/action/attack/hit_buff`; the target is tagged
       `equip_event_target`
     - `damaged`: at the end of `damage/`
 
@@ -651,16 +651,16 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     equipment is given (`return_loop`), because `loot/give` reuses `loot.item`.
   - Runes: `asset.rune.<id> = {item, name, status}`, item marked `custom_data.test.rune`, built by
     `item/rune/build {id}`. The status is copied into the slot at insert time (later definition changes
-    don't alter existing gear) and summed in `equip/add_item` through the substatus `entry_queue`.
+    don't alter existing gear) and summed in `equip/recalc/add_item` through the substatus `entry_queue`.
   - Consumables: `asset.consumable.<id> = {item, name, every, effect:{kind, params}}`, item marked
     `custom_data.test.consumable`, built by `item/consumable/build {id}`. `test:consumable/use {id}`
     (@s = user) runs `consumable/effect/<kind>` with `params` and is independent of slots; the turn-based
-    item action (`battle/action/item_use`) uses it too. Both callers ask `consumable/can_use {id}` first and
+    item action (`battle/action/item/use`) uses it too. Both callers ask `consumable/can_use {id}` first and
     don't spend the item when it returns 0 (e.g. `revive` with nobody to revive). All strengths live in
     `params`, never in the effect function.
     HP/MP healing goes through `consumable/heal {stat, percent, flat}` (max × percent ÷ 100 + flat × 100;
     `flat` uses the lore's units, the scores are ×100), clamped to the max.
-  - Magic and item slots are collected by `equip/add_item` → `equip/proc/collect_loop` into
+  - Magic and item slots are collected by `equip/recalc/add_item` → `equip/proc/collect_loop` into
     `test.equip.procs` (oh_my_dat), each tagged with a `key` `"<part>_<index>"` (`head_0`, `acc1_2`, …).
     Rune and empty slots are not collected. `test.equip.has_procs` gates `equip/event`.
   - Events only **queue** (tags `equip_proc.<event>` + `equip_proc_queued` via `equip/proc/queue`), never
@@ -668,7 +668,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     (`cast` / `use_item`). So an AoE hitting many targets counts once. Casts from a slot don't re-queue
     `magic_cast` (`equip_proc_casting` tag).
   - In turn-based battle (`test.battle.id` ≥ 1) `tick` doesn't run the queue; `battle/turn_end` →
-    `battle/proc_all` runs it right after each action (before `check_end`, without using a turn), and also
+    `battle/turn/proc_all` runs it right after each action (before `check_end`, without using a turn), and also
     checks `below` events there. Magic slots go through `equip/proc/cast_battle`, which reuses the turn-based
     magic core (`skill_cast/apply_{projectile,aoe,self}`) with an automatic target: the enemy that was hit
     (`equip_proc_target`, tagged by `queue` from `equip_event_target`) or else the nearest one. Leaving a
@@ -684,8 +684,8 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     - `below:{stat, max, percent}`: a threshold event, fired once when `test.status.<stat>`×100 drops below
       `test.status.<max>`×percent and re-armed once it's back at or above (`hp_low` is
       `{stat:"hp",max:"hp_max",percent:30}`; an `mp_low` would be one more line). `recalc` →
-      `equip/proc/watch_recalc` tags the player `equip_watch.<id>` for each such event that has a filled
-      slot and sets `test.equip.has_watch`; `tick` → `equip/proc/watch_check` → `watch_below` compares
+      `equip/proc/watch/recalc` tags the player `equip_watch.<id>` for each such event that has a filled
+      slot and sets `test.equip.has_watch`; `tick` → `equip/proc/watch/check` → `watch_below` compares
       every tick (HP also drops from poison etc., so not inside `damage/`). The tag `equip_below.<id>`
       blocks repeats while below the line.
 - **Mining** (pickaxes, mines, veins, ores). Players are in adventure mode, so terrain can't be broken; only
@@ -773,7 +773,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     spot is the bottom center, so the marker (armor_stand, `tag=machine`,
     `data.machine = {id, processing?, label, casing, ghost}`, number `test.machine.id`) moves one block up to
     the core's center, and the core is placed if it is in `test:factory` and its own block is air; otherwise
-    the egg is returned (機械は工場の中の空いた所に置く). Before that, `trigger/place` → `machine/place_locked` returns the egg
+    the egg is returned (機械は工場の中の空いた所に置く). Before that, `trigger/place` → `machine/place/locked` returns the egg
     (未研究) unless the placer has `test.unlock.machine.<id>` (see "Research"; `debug/spawn_machine` skips it). Outside the factory (adventure) the egg can't even be
     used on a block. A `text_display` passenger (`machine_label`) shows
     `<name> [<state>] 燃料 <n>`.
@@ -956,13 +956,13 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - The body, top to bottom:
     - the last action's result, and a preview item (`magic/table/preview`, hover for the lore)
     - the build: one column per stage, stages left to right with the link's icon between them on the first row
-      (`magic/table/line` → `stage_add` / `stage_link` → `row_loop`). Icons only, the name in the hover; a repeated
+      (`magic/table/line/list` → `stage_add` / `stage_link` → `row_loop`). Icons only, the name in the hover; a repeated
       element shows once as `×n`. Every row is padded to the column widths with `asset.magic.pad[n]` (n dots), because
       a plain_message centers each line
     - whether it can be made
-    - the filters, clickable body text (`magic/table/filters`): `[すべて]`, then one `[<icon>]` per kind (hover: the kind
-      and its desc; `magic/table/filter {k}`, oh_my_dat `test.magic_table.filter`; the chosen one is yellow)
-    - every known element as a plate button (`magic/table/elements` → `el_btn`), kind by kind in `asset.magic.kinds`
+    - the filters, clickable body text (`magic/table/filter/list`): `[すべて]`, then one `[<icon>]` per kind (hover: the kind
+      and its desc; `magic/table/filter/do {k}`, oh_my_dat `test.magic_table.filter`; the chosen one is yellow)
+    - every known element as a plate button (`magic/table/elements/list` → `el_btn`), kind by kind in `asset.magic.kinds`
       order (only the chosen kind when filtered), a new row per kind. A press adds it at the end; the hover is the name,
       the element's `desc` (the 魔法の数値 tab's 説明) and its kind. What can't attach now is dark gray but still clickable:
       a link whose `after` misses the last stage's form (`magic_table.form`, from the walk in `line`), and a 2nd delivery
@@ -977,7 +977,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   - Every button first checks for a table within 6 (`magic/table/near`). 作成する drops the item at the player's feet
     (`loot.context` "give") and empties the build.
   - There is no naming slot: players rename the made magic on an anvil.
-  - A table from the barrel days is re-entered by `station/mode_gone` (its `main` is not `magic/table/tick`); `enter`
+  - A table from the barrel days is re-entered by `station/gone/mode` (its `main` is not `magic/table/tick`); `enter`
     drops whatever was in slot 23 (the old naming book) on top of the barrel and removes the old `data.crafter_ui`.
 - **Research** (`research/`, a Dialog `research/ui/` opened from the player menu, see "Player dialogs"). Players scan things to gain
   knowledge, then research entries that unlock content. Everything is per player, in oh_my_dat:
@@ -1006,9 +1006,9 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `storage test: ui_work.notice`) on top.
   - Unlocks, `path` per kind: `magic` → `test.magic.known.<id>` (the old 習得, so the magic crafter and battle
     lists are unchanged), `crop` → `test.unlock.crop.<id>` (checked by `farm/plant`), `machine` →
-    `test.unlock.machine.<id>` (checked by `machine/place_locked`), `recipe` → `test.unlock.recipe.<id>`. **When
+    `test.unlock.machine.<id>` (checked by `machine/place/locked`), `recipe` → `test.unlock.recipe.<id>`. **When
     the custom crafter is built, it must read `test.unlock.recipe` and only allow unlocked recipes.**
-  - Migration: every magic element has a research row (cost 1, no conditions). `research/sync_known` runs once per
+  - Migration: every magic element has a research row (cost 1, no conditions). `research/sync/known` runs once per
     player (called when the list opens; skipped once `test.research.migrated` is set, which it sets at the end)
     and marks done every research that has at least one unlock and **all** of whose unlocks are already
     recorded, so elements learned before research existed show as [済]. A research that is only partly
@@ -1033,7 +1033,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     (`station/enter_mode` clears UI items, copies the mode's function, sets the title `name [label]`, puts the
     mode button in slot 20 and, for `craft` modes, the lime button in slot 26, then runs `enter`), then
     run the mode: a `craft` mode is called when the slot-26 button is taken; a `main` mode runs every tick.
-    `station/run_craft` tags whoever holds the taken button (cursor, inventory or off hand) `station_user` for the
+    `station/run/craft` tags whoever holds the taken button (cursor, inventory or off hand) `station_user` for the
     call, and a craft pays XP from and messages that player, never `@p`.
   - Taking the slot-20 button cycles modes (`station/next_mode`), refused while the barrel holds anything
     but UI items. UI items must carry one of the markers `station_ui` / `button` / `crafter_ui`:
@@ -1063,7 +1063,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     `asset.enchant_pool.<weapon|magic> = [{id, upto}]` and `asset.enchant_total`. The cost and the count weights are
     constants (`enchant_material`, `enchant_material_count`, `enchant_xp_levels`, `enchant_count_1..3`).
   - The station: slot 9 is a weapon (`custom_data.base_status`) or a magic item (`custom_data.test.magic`), slot 10
-    the material, slot 26 the button. `enchant/button` re-places the button with the cost in its lore.
+    the material, slot 26 the button. `enchant/craft/button` re-places the button with the cost in its lore.
   - `enchant/craft`:
     1. Refuses an item that already has `test.enchants`, and refuses a shortage without paying anything.
     2. Rolls the count (rng `enchant_count`) and the kinds (rng `enchant_pick`). A duplicate levels up to `max`.
@@ -1073,10 +1073,10 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 
     Items keep the summary, so a later sheet change doesn't alter an enchanted item.
   - **Weapons** keep `test.enchants` and `test.ench`, read at use time, because fusion can change levels:
-    - `attack/prepare_damage` → `enchant/weapon_damage` applies the damage percentage.
-    - `action/weapon/use` → `enchant/weapon_action` writes radius, range, MP and hit effects into the action's
+    - `attack/prepare_damage` → `enchant/weapon/damage` applies the damage percentage.
+    - `action/weapon/use` → `enchant/weapon/action` writes radius, range, MP and hit effects into the action's
       `magic.player` (all stages).
-  - **Magic items** are enchanted once and never fused, so `enchant/apply_magic` bakes the effects into every stage:
+  - **Magic items** are enchanted once and never fused, so `enchant/craft/apply_magic` bakes the effects into every stage:
     - the root and each `chain[].stage` get `magic_damage_bonus`, `aoe.radius`, `projectile.range` and
       `continuous.mp_per_second`
     - `cost` and `upkeep` are reduced
@@ -1091,23 +1091,23 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     The scopes that set `buff_from` also set `ench`:
     - from the weapon's `test.ench`: `attack/damage`
     - from the stage's `data.ench`: the projectile's data, `magic/aoe/cast_body`, the beam ticks and
-      `magic/field/pulse_body`
+      `magic/field/pulse/body`
 
     Field and beam pulses also set `buff_from.ench_src` (`enchant/src_key`: `ef`/`ea` + the source's
     `test.magic.eid`, `eb` + the player's id). Their on-hit buffs then go through `buff/apply_source` with that key, so
     repeated pulses never add stacks and only keep the time (`enchant/hit_buff_src_*`). A field also records whoever
-    its pulse gave such a buff as a member with `ench:[…]` (`magic/field/ench_member`). Leaving, the field's end and
+    its pulse gave such a buff as a member with `ench:[…]` (`magic/field/member/ench_member`). Leaving, the field's end and
     the offline cleanup then remove the `ef<fid>` units too.
   - **Turn-based battle**: only weapons and equipment-proc magic carry enchants. Battle magic is built from the
     selection UI or job recipes, not from items.
     - `attack_resolve` puts the turn weapon's `test.ench` in `storage test: battle_ench`. `attack_hit` →
-      `enchant/battle_hit_fx` runs its hit effects with the attacker as caster. Weapon skills apply the enchant the
-      way a right click does (`enchant/weapon_action`, `data.ench`).
+      `enchant/battle/hit_fx` runs its hit effects with the attacker as caster. Weapon skills apply the enchant the
+      way a right click does (`enchant/weapon/action`, `data.ench`).
     - `skill_cast/apply_projectile` / `apply_aoe` open one caster scope over all hits, with the proc magic's
       `data.ench`; `skill_cast/magic_hit` calls `enchant/hit`.
-    - 範囲+ in battle (single-target normal attack and projectile magic): `enchant/battle_targets` tags `targets`
+    - 範囲+ in battle (single-target normal attack and projectile magic): `enchant/battle/targets` tags `targets`
       more enemies of the same battle, nearest to the chosen target first, as `battle_target` + `ench_extra`.
-      `enchant/battle_target_hit {fn}` scales `#damage` to `rate` % for those and restores it afterwards.
+      `enchant/battle/target_hit {fn}` scales `#damage` to `rate` % for those and restores it afterwards.
 - **Smithing** (`smith/`, station `smith` 鍛冶台; slot 9 the weapon, slot 10 a material or a 2nd weapon, slot 26 the button):
   - Weapon data it relies on:
     - `custom_data.rare` (written at creation since this feature)
@@ -1123,7 +1123,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     - `element`: one element, each damage field keeping the highest value of the old elements
     - `reroll`: keeps the total `grow`, redistributes it with rng `substatus_regrow`, value = table × (1 + grow)
     - a special material: adds its effect, or raises its level up to the sheet's 上限. A right-click one adds another
-      action, built like the 工房 does on a blank item (`smith/special_action`).
+      action, built like the 工房 does on a blank item (`smith/modify/special_action`).
 
     When nothing would change it refuses without consuming anything.
   - 合成 (`smith/fuse`, constant `fuse_xp_levels`; the 2nd weapon is consumed):
@@ -1163,7 +1163,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
     re-evaluates: same recipe and enough → each cell loses `need`; otherwise (inputs pulled in the same tick)
     `reclaim` takes the result back with `clear <pred> <count>` (26.3's `clear` also reaches the cursor) and then
     from dropped items nearby. Items a player puts into slot 16 are handed back. A broken barrel's unclaimed
-    result is killed in `station/no_barrel` (`drop_kill`).
+    result is killed in `station/gone/no_barrel` (`drop_kill`).
   - Eggs carry `custom_data.test.egg:"machine:<id>"` / `"station:<id>"` (`machine/build_egg`,
     `station/build_egg`) so `pred` can tell them apart. The factory key and scanner are built by
     `item/factory_key/build` / `item/scanner/build`.
@@ -1224,10 +1224,10 @@ generic driver — it means adding a declaration plus a small per-id handler fun
   {id, name, main, desc, last, reward?, stages:{s<n>:{goal, count, desc}}}`.
   - State `{state: none|active|done, stage, count}`: subs in oh_my_dat `test.quest.<id>` (per player), mains in
     `storage test: story.quest.<id>` (shared). Read and written via `quest/st_get` / `st_set`.
-  - `quest/hit {id,stage,need,add}` → `advance` → `complete`, which runs the reward action, for everyone on a main
+  - `quest/hit/hit {id,stage,need,add}` → `advance` → `complete`, which runs the reward action, for everyone on a main
     quest (`complete_main`, which then points oh_my_dat back at @s). `notify` shows `名前: 説明 1/3` with a sound.
   - Where stages advance (generated hooks):
-    - `kill`: `quest/generated/kill`, from `battle/grant_reward`, so it works in and out of battle. A sub counts for
+    - `kill`: `quest/generated/kill`, from `battle/reward/grant`, so it works in and out of battle. A sub counts for
       every recipient, a main once.
     - `deliver` / `talk`: `quest/generated/npc/<npc>`, before the dialogue; a delivery `clear`s the items.
     - `reach`: `quest/generated/reach` every second, in both maps.
@@ -1280,28 +1280,28 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
 - Stats are recalculated with `status/refresh {status}`, which skips non-players and players holding a
   battle UI item in the main hand (`status/ui_in_hand`: `battle_action` / `active_skill` / `battle_item_pick`).
   `equip/recalc` uses the same check, so armor changed outside your own action applies at
-  once. `battle/turn_start_player` rebuilds everything (`equip/rebuild_status`) and the wand bonus while the
+  once. `battle/turn/start_player` rebuilds everything (`equip/rebuild_status`) and the wand bonus while the
   real weapon is still in hand. Use `status/refresh` instead of `status/update` in anything a battle action
   can reach.
 - Wand bonus: `magic/wand_bonus` sums `magic_damage_bonus` from both hands' custom_data into
   `test.magic.wand_bonus`, added by `magic/prepare_damage`.
-- Every action ends in `battle/turn_end`, which runs `battle/proc_all` (equipment slots, then rewards) before
+- Every action ends in `battle/turn_end`, which runs `battle/turn/proc_all` (equipment slots, then rewards) before
   `check_end`. Rewards are paid per kill: `damage/kill` tags a battle enemy `battle_reward_pending`
-  (it's deleted at the end of that tick) and `proc_all` → `battle/grant_reward` pays everyone tagged
+  (it's deleted at the end of that tick) and `proc_all` → `battle/reward/grant` pays everyone tagged
   `battle_reward_recipient`. `grant_reward` rolls drops once per enemy (material counts via
   `item/material/roll_drops`, rng key `material_drop`; whether each equipment drops via
   `equip/drop/roll_all`, key `equip_drop`) into `battle.temporary.{material_hits,equip_hits}` and logs them
-  (`battle/drop_log`); `grant_reward_to_player` only hands them out, so everyone gets the same materials and
+  (`battle/reward/drop_log`); `grant_reward_to_player` only hands them out, so everyone gets the same materials and
   the same equipment ids (only each piece's rarity/substats are rolled per player in `equip/drop/give`).
-  Returning from a battle (`return_member*`) clears buffs and `turn_order`. Before that, `battle/end` clears this
+  Returning from a battle (`return_member*`) clears buffs and `turn_order`. Before that, `battle/close/end` clears this
   battle's buffs and runs `reward_flush` for its pending enemies while the members still hold the battle id. An enemy
   killed by a buff's expire damage at the battle's end is paid that way, on victory, defeat or flee alike.
   A battle enemy killed outside `turn_end` (a buff ending when a field is left) is paid to that battle's members by
-  `battle/reward_flush`, one `tick` line before the kill line.
+  `battle/reward/flush`, one `tick` line before the kill line.
   Kills outside battle (test:action, field first strikes) are paid by one `tick` line before the kill line →
-  `reward/field_kill` (everyone within 32 blocks; `dummy` excluded), never mid-damage.
+  `battle/reward/field_kill` (everyone within 32 blocks; `dummy` excluded), never mid-damage.
   `grant_reward_to_player` also gives the enemy's vanilla XP points (`test.vanilla_exp`, sheet column バニラ経験値;
-  `battle/grant_vanilla_exp`), which pay for enchants.
+  `battle/reward/vanilla_exp`), which pay for enchants.
 - Player actions: 攻撃 / スキル / アイテム (`action/item` chat list or `ui/item_hover_*` minecart →
   `action/item_use` → `consumable/use`) / 防御. There is no 逃げる button: a player flees by walking to the floor's
   edge on their own turn (see "Standing places" below). An action with no valid target (`action/no_target`) re-shows the menu
@@ -1336,7 +1336,7 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   (`edge/reach`), the current actor flees (`battle/action/flee`: the turn is used, refused while a living boss is in the
   battle); anyone else, or a refused flee, goes back to the slot (今は逃げられない).
   A player who fled is protected from field contact (`field_ai/chase_step` skips `flee_safe`) for the constant `flee_grace`
-  seconds (`tick` → `battle/action/flee_wait`). When the flee ends the battle, `flee_move` first waits until the spot is loaded,
+  seconds (`tick` → `battle/action/flee/wait`). When the flee ends the battle, `flee_move` first waits until the spot is loaded,
   then moves them 10 or 8 blocks away from the nearest enemy in the first of 8 directions with ground (`flee_dir`).
 - **First strike** (`battle/first_strike/`). The field hit that starts a battle (`action/finish` in `test:turn`, with
   `equip_proc_queued`) first runs the queued equipment procs with the turn-based math (`run` → `equip/proc/run` →
@@ -1391,7 +1391,7 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   never overlap each other. Text lines of neighbouring body parts are 18 dots apart (spacing 10, padding 4), so only a
   plate sticking out more than that overlaps them. `node tools/icons/build.cjs` regenerates the PNG, the fonts, `pack.mcmeta`
   and `init/asset/icon/generated/magic_plates` (`asset.magic.plate.<element> = {frame, icon, w}`, read by
-  `magic/table/el_btn`; rows wrap at 192 dots); `--install`
+  `magic/table/elements/btn`; rows wrap at 192 dots); `--install`
   copies the pack to `versions/1.20.5/resourcepacks/resources`. Never edit the generated files. `tools/icons/ICON-MAP.md`
   lists every code point and where it is used. Without the pack, the icons show as boxes.
   `node tools/dialog-mock/serve.cjs` opens a local page for drafting the 魔法台 screen (parts placed only where a

@@ -5,7 +5,7 @@
 # @within
 #   function test:battle/action/skill_cast/apply_aoe
 #   function test:battle/action/skill_cast/split_hit_one
-#   function test:battle/ui/skill_cast_dispatch
+#   function test:battle/ui/skill/cast_dispatch
 
 # 魔法のルートは会心が出ない仕様(剣・職業スキルだけ会心がある)。武器の技(武器のルート、#battle_route 1)は
 # 武器の会心率・会心ダメージのまま(test:battle/action/skill_cast/prepare_damage が武器の控えから入れてある)
@@ -19,7 +19,7 @@ tellraw @a[distance=..64] ["",{selector:"@e[tag=battle_caster,limit=1]"},{text:"
 execute if entity @s[tag=enemy,scores={test.status.alive=0}] run tellraw @a[distance=..64] ["",{selector:"@s"},{text:"を倒した！",color:gold}]
 
 # 武器の技は、武器の命中時のバフと防具の attack_hit も通常攻撃と同じく出す(攻撃した人は battle_attacker)
-execute if score #battle_route test.temporary matches 1 run function test:battle/action/attack_hit_buff
+execute if score #battle_route test.temporary matches 1 run function test:battle/action/attack/hit_buff
 
 # エンチャントの命中時の効果(防具の枠の魔法・武器の技。付与者の場面は apply_projectile / apply_aoe が開く)
 execute if data storage test: buff_from.ench run function test:enchant/hit

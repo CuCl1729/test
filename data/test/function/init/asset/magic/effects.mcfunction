@@ -14,7 +14,7 @@
 # category:      効果の系統。選択中のタイプのeffect_categoriesに含まれるものだけUIに出す
 # requires_type: 指定したタイプが選ばれているときだけUIに出す(省略可)
 # conflict:      競合グループ(省略可)。同じグループの別の要素とは同じ段に入れられない(test:magic/conflict/mark)
-# stat:          威力上昇の仲間が見るステータス(test:damage/pre_magic_atk)
+# stat:          威力上昇の仲間が見るステータス(test:damage/pre_magic/atk)
 # folder:        アセット関数の置き場所(test:asset/magic/<folder>/<id>)
 # name:          アイテム名に使う雰囲気名フラグメント(省略可。test:magic/build_nameがそのまま
 #                storage test: magic.loot.name へ丸ごとコピーする形なので、既に整形済みのcompoundにしておく)

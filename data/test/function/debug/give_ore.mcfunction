@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       原石の種類
-# @within function test:debug/give_ores_loop
+# @within function test:debug/give_ores/loop
 
 $function test:item/ore/give {id:"$(id)",rare:1,count:10}
 $function test:item/ore/give {id:"$(id)",rare:2,count:10}

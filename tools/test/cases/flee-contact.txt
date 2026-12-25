@@ -28,7 +28,7 @@ execute in test:turn run teleport @a[tag=fa_a,limit=1] 1.0 100.0 0.0 0 0
 
 execute as @e[tag=fa_e] at @s run function test:battle/field_ai/contact
 ? if score @a[tag=fa_a,limit=1] test.battle.id matches 1
-execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
 execute as @e[tag=battle_marker] at @s run scoreboard players operation @s test.battle.current_turn = @a[tag=fa_a,limit=1] test.battle.turn_order
 ? if score @a[tag=fa_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
 # 1人だけなので、逃げると戦闘が終わり、敵も自分も元の場所へ戻る

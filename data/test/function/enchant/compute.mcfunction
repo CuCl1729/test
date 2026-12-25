@@ -6,7 +6,7 @@
 # 種類ごとの足し方は enchant/kind/<種類>(シートにない id は飛ばす)
 # @within
 #   function test:enchant/craft
-#   function test:smith/fuse_enchants
+#   function test:smith/fuse/enchants
 scoreboard players set #en_dmg test.temporary 0
 scoreboard players set #en_mp test.temporary 0
 scoreboard players set #en_radius test.temporary 0
@@ -16,7 +16,7 @@ scoreboard players set #en_range test.temporary 0
 scoreboard players set #en_heal test.temporary 0
 data modify storage test: ench_work.sum set value {buff:[],extra:[]}
 data modify storage test: ench_work.cq set from storage test: ench_work.list
-function test:enchant/compute_loop
+function test:enchant/compute/loop
 # MPの減りは100%で止める(負の消費にしない)
 execute if score #en_mp test.temporary matches 101.. run scoreboard players set #en_mp test.temporary 100
 execute store result storage test: ench_work.sum.dmg int 1 run scoreboard players get #en_dmg test.temporary

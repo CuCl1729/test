@@ -1,7 +1,7 @@
 #> test:npc/cart/shop/skip
 # cart_work.sq(店の品物の写し)の先頭から #skip 件を捨てる(前のページの分)。#si は捨てた数(品物の番号の始まり)
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/shop/populate
 #   function test:npc/cart/shop/skip
 

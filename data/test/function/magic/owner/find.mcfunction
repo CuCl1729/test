@@ -13,7 +13,7 @@
 #   function test:magic/periodic/self_tick
 #   function test:magic/place/tick
 #   function test:magic/timer/tick
-#   function test:projectile/move_body
+#   function test:projectile/move/body
 tag @a remove magic_owner
 scoreboard players operation #magic_owner test.temporary = @s test.owner
 

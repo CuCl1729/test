@@ -11,5 +11,5 @@ tag @s add debug_user
 scoreboard players enable @s test.ui.dialog.debug
 tellraw @s {text:"― 鉱脈のずれ(action ⇔ turn) ―",color:gold}
 data modify storage test: debug_work.check_queue set from storage test: asset.mine_ids
-function test:debug/check_veins_loop
+function test:debug/check_veins/loop
 tag @s remove debug_vein_viewer

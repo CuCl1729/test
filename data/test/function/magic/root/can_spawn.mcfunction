@@ -12,4 +12,4 @@ execute unless data storage test: magic.player.root run return 1
 execute unless data storage test: magic.player.root.source run data modify storage test: magic.player.root.source set value 0
 execute if data storage test: magic.player.root{child:0} run return 1
 
-return run function test:magic/root/can_spawn_entry with storage test: magic.player.root
+return run function test:magic/root/can_spawn/entry with storage test: magic.player.root

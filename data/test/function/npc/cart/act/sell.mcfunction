@@ -6,8 +6,8 @@
 #   macro {cart, npc}
 #       トロッコの持ち主の番号と店員
 # @within
-#   function test:npc/cart/click_act
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/click/act
+#   function test:npc/cart/populate/role
 
 tag @s add npc_cart_clicker
 scoreboard players set #sell_g test.temporary 0

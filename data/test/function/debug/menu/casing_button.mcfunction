@@ -7,4 +7,4 @@
 # @within function test:debug/menu/casing_loop
 
 $data modify storage test: debug_work.casing_arg.name set from storage test: asset.casing.$(id).name
-function test:debug/menu/casing_button_add with storage test: debug_work.casing_arg
+function test:debug/menu/casing_button/add with storage test: debug_work.casing_arg

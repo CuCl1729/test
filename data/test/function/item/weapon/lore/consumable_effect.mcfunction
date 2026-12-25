@@ -3,6 +3,6 @@
 # @input
 #   macro {kind}
 #       消耗品の効果の種類
-# @within function test:item/weapon/lore/section_consumable
+# @within function test:item/weapon/lore/section/consumable
 
 $function test:consumable/lore/$(kind) with storage test: consumable_work.lore.params

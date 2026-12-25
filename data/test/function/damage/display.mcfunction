@@ -26,5 +26,5 @@ $execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display m
 $execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display matches 3 at @s if dimension test:arena run tellraw @a[distance=..64] ["",{selector:"@e[tag=damage_attacker,limit=1]"},{text:"$(verb)",color:gray},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:red},{text:"ダメージ！",color:gray}]
 $execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display matches 3 at @s unless dimension test:arena run tellraw @a[distance=..32] ["",{selector:"@e[tag=damage_attacker,limit=1]"},{text:"$(verb)",color:gray},{selector:"@s"},{text:" に",color:gray},{storage:"test:",nbt:"big.text",interpret:true,color:red},{text:"ダメージ！",color:gray}]
 
-execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display matches 2 at @s run function test:damage/display_pop
-execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display matches 3 at @s run function test:damage/display_pop
+execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display matches 2 at @s run function test:damage/pop/spawn
+execute if score @e[tag=damage_attacker,limit=1] test.settings.damage_display matches 3 at @s run function test:damage/pop/spawn

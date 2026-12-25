@@ -4,8 +4,8 @@
 #   macro {id}
 #       要素id
 # @within
-#   function test:magic/table/drop_loop
-#   function test:magic/table/line_loop
+#   function test:magic/table/drop/loop
+#   function test:magic/table/line/loop
 
 data modify storage test: magic_table.lab set value {label:"?",color:"gray"}
 $execute if data storage test: asset.magic.types[{id:"$(id)"}] run data modify storage test: magic_table.lab set from storage test: asset.magic.types[{id:"$(id)"}]

@@ -25,7 +25,7 @@ data modify storage test: attack.player set value {test:{}}
 execute in test:turn run tag @e[tag=fa_e] add hit
 execute as @a[tag=fa_a,limit=1] at @s run function test:attack/damage
 ? if score @a[tag=fa_a,limit=1] test.battle.id matches 1
-execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
 ? if score @a[tag=fa_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
 # 1人だけなので、逃げると戦闘が終わり、敵も自分も元の場所へ戻る
 execute in test:arena run teleport @a[tag=fa_a,limit=1] 13.5 101.0 6.5
@@ -34,7 +34,7 @@ execute as @a[tag=fa_a,limit=1] at @s run function test:battle/edge/check
 ? in test:turn if entity @e[tag=fa_e,x=1.5,y=99.5,z=-0.5,dx=1,dy=1,dz=1]
 data get entity @a[tag=fa_a,limit=1] Pos
 scoreboard players get #flee_moved test.temporary
-execute in test:turn as @a[tag=fa_a] at @s positioned -10 100 0 align xyz positioned ~0.5 ~1 ~0.5 if function test:battle/action/flee_spot
+execute in test:turn as @a[tag=fa_a] at @s positioned -10 100 0 align xyz positioned ~0.5 ~1 ~0.5 if function test:battle/action/flee/spot
 execute in test:turn positioned -9.5 101 0.5 run data get block ~ ~-1 ~
 execute in test:turn if block -10 100 0 minecraft:stone
 execute in test:turn if block -10 101 0 minecraft:air

@@ -2,7 +2,7 @@
 # 戦闘前の自動発動の魔法1件を、ターン制の自動発動(test:equip/proc/cast_battle)と同じ計算で唱える。
 # 範囲は戦闘に参加する敵全員(fs_foe)と、近くの戦闘外のプレイヤー、投射は叩いた敵(いなければ一番近い fs_foe)に当てる
 # @context 戦闘を始める一撃を当てたプレイヤー(first_strike タグ付き)
-# @within function test:equip/proc/run_entry
+# @within function test:equip/proc/run/entry
 
 data modify storage test: magic.player set from storage test: equip_work.proc_queue[0].magic
 execute unless function test:magic/battle_allowed run return 0

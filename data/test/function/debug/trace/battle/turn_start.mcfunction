@@ -1,6 +1,6 @@
 #> test:debug/trace/battle/turn_start
-# @context 手番が回ってきたエンティティ(test:battle/turn_start_actorから)
-# @within function test:battle/turn_start_actor
+# @context 手番が回ってきたエンティティ(test:battle/turn/start_actorから)
+# @within function test:battle/turn/start_actor
 
 function test:big/text_score {obj:"test.status.hp",to:"debug_trace.hp"}
 function test:big/text_score {obj:"test.status.hp_max",to:"debug_trace.hp_max"}

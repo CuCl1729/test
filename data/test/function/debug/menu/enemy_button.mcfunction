@@ -9,8 +9,8 @@
 data modify storage test: debug_work.ib set value {fn:"test:debug/spawn_enemy_id",input:"level",ph:"$(level)",args:{}}
 $data modify storage test: debug_work.ib.args.id set value "$(id)"
 $data modify storage test: debug_work.ib.label set value "$(id) 召喚"
-function test:debug/menu/btn_in
+function test:debug/menu/btn/in
 data modify storage test: debug_work.ib set value {fn:"test:spawn/egg/give",input:"level",ph:"$(level)",args:{}}
 $data modify storage test: debug_work.ib.args.id set value "$(id)"
 $data modify storage test: debug_work.ib.label set value "$(id) エッグ"
-function test:debug/menu/btn_in
+function test:debug/menu/btn/in

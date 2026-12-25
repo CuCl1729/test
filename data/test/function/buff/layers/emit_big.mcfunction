@@ -1,7 +1,7 @@
 #> test:buff/layers/emit_big
 # 内部。test:buff/layers/emit_one の、大きな数のステータス(asset.big_stat)の版。P(value)・stats・refs・add・flat は
 # {hi,lo}、m は int(×10000)のまま。A・R・P+R は途中の値なので範囲を出たら断り(#bl_err)、
-# 公開する合計 stats だけは test:status/compose_big と同じく上限か下限で止める
+# 公開する合計 stats だけは test:status/compose/big と同じく上限か下限で止める
 # @input
 #   macro {stat, value}
 #       value: 受け身の取り分 P({hi,lo})

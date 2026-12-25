@@ -6,4 +6,4 @@
 # @within function test:machine/by/loop
 
 $scoreboard players set #machine_give_count test.temporary $(count)
-$function test:machine/give_material {id:"$(material)"}
+$function test:machine/run/give_material {id:"$(material)"}

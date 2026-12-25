@@ -3,7 +3,7 @@
 # 跳ねたら1(弾は消さない)、残りの回数か跳ね先が無ければ0(呼び出し元が分裂・消去を続ける)
 # shortcut: 飛んでいる途中で当たらないのは直前に当たった敵だけ(test.magic.skip)。前に当たった敵が途中にいると、また当たる
 # @context 投射体(その位置で)
-# @within function test:projectile/move_body
+# @within function test:projectile/move/body
 data modify storage test: arc_work set value {hit:[]}
 data modify storage test: arc_work.hit set from entity @s data.arc.hit
 scoreboard players set #homing_eid test.temporary 0

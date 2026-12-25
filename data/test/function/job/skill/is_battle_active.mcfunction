@@ -6,7 +6,7 @@
 #   macro {job, node}
 #       職業スキル参照
 # @within
-#   function test:battle/action/job_skill_cast
+#   function test:battle/action/job_skill/cast
 #   function test:battle/action/skill_list/add_jobs
 #   function test:job/skill/magic/prepare
 

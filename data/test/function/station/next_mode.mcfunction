@@ -6,7 +6,7 @@
 # @within function test:station/tick
 
 # 作業用の定義(station_work)は他のステーションと共有なので、このステーションのものを読み直す
-function test:station/enter_mode_def with entity @s data.station
+function test:station/enter_mode/def with entity @s data.station
 
 execute store result score #station_all test.temporary if data block ~ ~ ~ Items[]
 scoreboard players set #station_ui test.temporary 0

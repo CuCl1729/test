@@ -16,4 +16,4 @@ execute unless data storage test: magic.player.root run return 1
 execute if data storage test: magic.player.root{child:0} run return 1
 execute if data storage test: magic.player.root{counted:1b} run return 1
 
-return run function test:magic/root/commit_entry with storage test: magic.player.root
+return run function test:magic/root/commit/entry with storage test: magic.player.root

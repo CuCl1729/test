@@ -3,7 +3,7 @@
 # @input
 #   macro {dim, x, y, z}
 #       test:debug/check_veins の一覧から、片方のマップの1か所の鉱脈のアマスタを消す
-# @within function test:debug/check_veins_missing
+# @within function test:debug/check_veins/missing
 
 $execute store result score #vein_ok test.temporary run function test:debug/vein_loaded {x:$(x),y:$(y),z:$(z)}
 execute if score #vein_ok test.temporary matches 0 run return 0

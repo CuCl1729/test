@@ -9,10 +9,10 @@
 
 function #oh_my_dat:please
 # 研究を入れる前の進み具合を移す(1人1回だけ)。終わっても oh_my_dat はこのプレイヤーを指したまま
-function test:research/sync_known
+function test:research/sync/known
 function test:ui/dialog/begin {title:"研究"}
 
-function test:research/knowledge_lore
+function test:research/knowledge/lore
 data modify storage test: ui_work.dlg.body set value [{type:"minecraft:plain_message",contents:{text:"",extra:[]}},{type:"minecraft:plain_message",contents:""}]
 data modify storage test: ui_work.dlg.body[0].contents.extra set from storage test: research_work.klore
 data modify storage test: ui_work.dlg.body[0].contents.extra prepend value {text:" ",color:"aqua"}

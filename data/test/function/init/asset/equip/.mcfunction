@@ -17,7 +17,7 @@ data modify storage test: asset.equip set value {items:{},sets:[]}
 #   label:   説明文の表示名
 #   instant: 1bなら、消耗品の枠は回数(every)を数えず、発動のたびに1個使う(たまにしか起きないイベント向け)
 #   below:   {stat, max, percent} があれば、test.status.<stat> が test.status.<max> の percent% を
-#            下回った瞬間に1回発動する(戻ったらまた発動できる。tickで見張る: test:equip/proc/watch_check)
+#            下回った瞬間に1回発動する(戻ったらまた発動できる。tickで見張る: test:equip/proc/watch/check)
 data modify storage test: asset.equip.proc_events set value [\
   {id:"magic_cast",label:"詠唱時"},\
   {id:"attack_hit",label:"命中時"},\

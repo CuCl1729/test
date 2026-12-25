@@ -1749,5 +1749,5 @@ function test:damage/total
 summon text_display 0.0 52.0 0.0 {Tags:["bd_pop"],text:{text:""}}
 scoreboard players set @e[tag=bd_pop,limit=1] test.damage_pop.hi 12345678
 scoreboard players set @e[tag=bd_pop,limit=1] test.damage_pop.lo 9012
-execute as @e[tag=bd_pop,limit=1] run function test:damage/pop_text
+execute as @e[tag=bd_pop,limit=1] run function test:damage/pop/text
 ? if data entity @e[tag=bd_pop,limit=1] text.extra[{text:"1,234,567,890"}]

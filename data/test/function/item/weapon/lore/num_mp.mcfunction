@@ -2,9 +2,9 @@
 # storage test: lore_work.n のMP(内部は100倍の整数)を、MPの表示(test:big/text)と同じ見せ方の水色の数字にして行(lore_work.line)に足す
 # @within
 #   function test:item/magic/lore_mp
-#   function test:item/weapon/lore/proc_magic
-#   function test:item/weapon/lore/special_actions_loop
-#   function test:item/weapon/lore/special_aoe
+#   function test:item/weapon/lore/proc/magic
+#   function test:item/weapon/lore/special/actions_loop
+#   function test:item/weapon/lore/special/aoe
 
 execute store result score #big_x test.temporary run data get storage test: lore_work.n
 function test:big/from_int

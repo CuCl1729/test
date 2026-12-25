@@ -10,9 +10,9 @@
 #       バフid / stacks: この付与元のぶんの段数 / key: 付与元のキー /
 #   macro {duration, initial}
 # @within
-#   function test:enchant/hit_buff_src_put
-#   function test:magic/field/apply_one
-#   function test:magic/field/renew_one
+#   function test:enchant/hit/buff_src_put
+#   function test:magic/field/member/apply_one
+#   function test:magic/field/member/renew_one
 $execute unless data storage test: asset.buff.types[{id:"$(id)"}] run return 0
 $data modify storage test: buff_runtime.arg set value {op:"maintain",id:"$(id)",count:$(stacks),src:"$(key)",duration:$(duration),initial:$(initial)}
 function test:buff/from/take

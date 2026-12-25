@@ -4,8 +4,8 @@
 #   macro {npc, i}
 #       店員と、店の品物の番号
 # @within
-#   function test:npc/cart/click_act
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/click/act
+#   function test:npc/cart/populate/role
 
 data modify storage test: cart_work.b set value {shop:"",i:0}
 $data modify storage test: cart_work.b.shop set from storage test: asset.npc.$(npc).shop

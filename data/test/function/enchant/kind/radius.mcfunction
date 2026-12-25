@@ -5,7 +5,7 @@
 #   rate: その余分な相手へのダメージの倍率(%。レベルによらない)
 # @input
 #   macro {blocks, targets, rate}
-# @within function test:enchant/compute_kind
+# @within function test:enchant/compute/kind
 $scoreboard players set #en_v test.temporary $(blocks)
 scoreboard players operation #en_v test.temporary *= #en_lv test.temporary
 scoreboard players operation #en_radius test.temporary += #en_v test.temporary

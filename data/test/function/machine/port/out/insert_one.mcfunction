@@ -8,7 +8,7 @@
 #       入れるアイテム(ほかのキーも渡ってくるが使わない)
 # @within
 #   function test:machine/port/out/place_loop
-#   function test:machine/port/out/push_insert_loop
+#   function test:machine/port/out/push/insert_loop
 
 scoreboard players set #ins test.temporary 0
 $execute store result score #ins test.temporary run loot insert ~ ~ ~ loot {pools:[{rolls:1,entries:[{type:"minecraft:item",name:"$(id)",modifier:[{type:"minecraft:set_components",components:$(components)}]}]}]}

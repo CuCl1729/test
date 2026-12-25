@@ -3,7 +3,7 @@
 # @input
 #   macro {key, mode}
 #       抽選のキーと固定の仕方(random=固定しない / min / max)
-# @within function test:debug/menu/rng_key_build
+# @within function test:debug/menu/rng_key/build
 
 $data remove storage test: debug.rng.$(key).value
 $data modify storage test: debug.rng.$(key).mode set value "$(mode)"

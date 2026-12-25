@@ -4,7 +4,7 @@
 # @context 機械のマーカー
 # @within
 #   function test:machine/port/find_loop
-#   function test:machine/start
+#   function test:machine/run/start
 
 execute unless data storage test: machine_work.port_queue[0] run return 0
 function test:machine/port/find with storage test: machine_work.port_queue[0]

@@ -4,7 +4,7 @@
 # @context クラフター本体
 # @within
 #   function test:battle/action/skill_cast/build
-#   function test:magic/crafter/stage_close
+#   function test:magic/crafter/stage/close
 
 execute if data storage test: magic.loot.status.aoe if score #radius_bonus test.temporary matches 1.. run scoreboard players operation #radius_value test.temporary = #radius_bonus test.temporary
 execute if data storage test: magic.loot.status.aoe if score #radius_bonus test.temporary matches 1.. store result score #radius_base test.temporary run data get storage test: magic.loot.status.aoe.radius

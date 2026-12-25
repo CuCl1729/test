@@ -86,10 +86,10 @@ execute as @a[tag=bt_a,limit=1] run function #oh_my_dat:please
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.blood_mage merge value {level:10,skill_point:20}
 execute as @a[tag=bt_a,limit=1] run function test:job/skill/unlock {job:"blood_mage",node:"vitality"}
 execute as @a[tag=bt_a,limit=1] run function test:job/skill/unlock {job:"blood_mage",node:"war_blood"}
-execute as @e[tag=bt_marker_a] at @s run function test:battle/turn_start
+execute as @e[tag=bt_marker_a] at @s run function test:battle/turn/start
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 1
 scoreboard players operation #t0 test.temporary = @a[tag=bt_a,limit=1] test.job.turns
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill_cast {job:"blood_mage",node:"war_blood"}
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill/cast {job:"blood_mage",node:"war_blood"}
 execute as @a[tag=bt_a,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}]
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.cd_turn.blood_mage.war_blood
@@ -97,6 +97,6 @@ execute as @a[tag=bt_a,limit=1] run function #oh_my_dat:please
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 0
 ? unless entity @e[tag=battle_target]
 # next own turn: still cooling down, the menu comes back and the turn is kept
-execute as @e[tag=bt_marker_a] at @s run function test:battle/turn_start
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill_cast {job:"blood_mage",node:"war_blood"}
+execute as @e[tag=bt_marker_a] at @s run function test:battle/turn/start
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill/cast {job:"blood_mage",node:"war_blood"}
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 1

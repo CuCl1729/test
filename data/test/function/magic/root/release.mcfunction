@@ -12,4 +12,4 @@ execute unless data storage test: root_work.entity.source run data modify storag
 data remove entity @s data.magic_root
 tag @s remove magic_root_member
 
-return run function test:magic/root/release_entry with storage test: root_work.entity
+return run function test:magic/root/release/entry with storage test: root_work.entity

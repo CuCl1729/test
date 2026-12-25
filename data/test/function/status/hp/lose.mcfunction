@@ -5,7 +5,7 @@
 # @within
 #   function test:consumable/heal
 #   function test:damage/apply_type
-#   function test:enchant/extra_one
+#   function test:enchant/hit/extra_one
 #   function test:status/mp/spend_blood
 execute unless score #hp_pay test.temporary matches 1 run function test:shield/absorb
 execute store result score #a test.big.hi run scoreboard players get @s test.status.hp.hi

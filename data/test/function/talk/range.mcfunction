@@ -6,4 +6,4 @@
 function #oh_my_dat:please
 data modify storage test: talk_work.r set value {npc:""}
 data modify storage test: talk_work.r.npc set from storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.talk.npc
-function test:talk/range_check with storage test: talk_work.r
+function test:talk/range/check with storage test: talk_work.r

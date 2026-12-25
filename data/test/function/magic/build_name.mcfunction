@@ -17,4 +17,4 @@ function test:magic/registry/reverse_loop
 
 data modify storage test: registry_work.name_seen set value []
 
-function test:magic/build_name_loop
+function test:magic/build_name/loop

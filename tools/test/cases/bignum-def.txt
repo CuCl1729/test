@@ -2633,21 +2633,21 @@ scoreboard players set #amount test.job.work 300000
 scoreboard players set #level test.job.work 30000
 scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.hi 0
 scoreboard players set @a[name=BigDef,limit=1] test.job_bonus.def.lo 5
-execute as @a[name=BigDef,limit=1] run function test:job/recalc_bonus_growth_big {stat:"def"}
+execute as @a[name=BigDef,limit=1] run function test:job/recalc_bonus/growth_big {stat:"def"}
 # job growth past 2^31
 ? if score @a[name=BigDef,limit=1] test.job_bonus.def.hi matches 900000 if score @a[name=BigDef,limit=1] test.job_bonus.def.lo matches 5
 data modify storage test: bdf_saved set from storage test: asset.level_growth.def
 data modify storage test: asset.level_growth.def set value 123457
 scoreboard players set #lv test.temporary 40000
-execute as @a[name=BigDef,limit=1] run function test:status/level_bonus_big {stat:"def"}
+execute as @a[name=BigDef,limit=1] run function test:status/level_bonus/big {stat:"def"}
 # level growth past 2^31
 ? if score @a[name=BigDef,limit=1] test.level_bonus.def.hi matches 493828 if score @a[name=BigDef,limit=1] test.level_bonus.def.lo matches 0
 data modify storage test: asset.level_growth.def set from storage test: bdf_saved
 scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.hi 214748
 scoreboard players set @a[name=BigDef,limit=1] test.equip.def_add.lo 3000
 data modify storage test: equip_work.entry set value {type:"def_add",value:12.34}
-execute as @a[name=BigDef,limit=1] run function test:equip/add_entry {type:"def_add"}
-execute as @a[name=BigDef,limit=1] run function test:equip/add_entry {type:"def_add"}
+execute as @a[name=BigDef,limit=1] run function test:equip/recalc/add_entry {type:"def_add"}
+execute as @a[name=BigDef,limit=1] run function test:equip/recalc/add_entry {type:"def_add"}
 # equip def_add sums past 2^31
 ? if score @a[name=BigDef,limit=1] test.equip.def_add.hi matches 214748 if score @a[name=BigDef,limit=1] test.equip.def_add.lo matches 5468
 scoreboard players set @a[name=BigDef,limit=1] test.status.base.def.hi 500000
@@ -2713,7 +2713,7 @@ execute as @e[tag=bdf_e,limit=1] run function test:buff/step
 # atk row untouched
 ? if score @e[tag=bdf_e,limit=1] test.status.atk.hi matches 4 if score @e[tag=bdf_e,limit=1] test.status.atk.lo matches 500
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[0].value set value 7
-execute as @e[tag=bdf_e,limit=1] run function test:buff/migrate_big
+execute as @e[tag=bdf_e,limit=1] run function test:buff/migrate_big/run
 execute as @e[tag=bdf_e,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}].units[0].eff.effects[{value:7}]
 execute positioned 3 50 0 run function test:asset/enemy/spawn {id:"dummy",level:1}

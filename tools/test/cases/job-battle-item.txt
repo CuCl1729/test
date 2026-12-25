@@ -162,7 +162,7 @@ execute as @a[tag=bt_a,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_a,limit=1] test.battle.id matches 1
 ? as @a[tag=bt_a,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=1}] add bt_marker_a
-execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=1}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=1},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_a,limit=1] test.status.hp.lo 0
@@ -184,7 +184,7 @@ execute as @a[tag=bt_b,limit=1] at @s run function test:battle/start
 ? if score @a[tag=bt_b,limit=1] test.battle.id matches 2
 ? as @a[tag=bt_b,limit=1] at @s if dimension test:arena
 tag @e[tag=battle_marker,scores={test.battle.id=2}] add bt_marker_b
-execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker,scores={test.battle.id=2}] at @s run function test:battle/turn/start
 ? if score @e[tag=battle_marker,scores={test.battle.id=2},limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.hi 1
 scoreboard players set @a[tag=bt_b,limit=1] test.status.hp.lo 0
@@ -224,7 +224,7 @@ data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.w
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.bt_self set value 1b
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.bt_aoe set value 1b
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior.skills.bt_beam set value 1b
-execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill_cast {job:"warrior",node:"bt_shot"}
+execute as @a[tag=bt_a,limit=1] at @s run function test:battle/action/job_skill/cast {job:"warrior",node:"bt_shot"}
 ? if score @a[tag=bt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bt_a,limit=1] test.status.mp.lo matches 1000
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.current_turn matches 1
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.acting matches 1
@@ -232,9 +232,9 @@ execute as @a[tag=bt_a,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.pending_magic{job:"warrior",node:"bt_shot"}
 ? if score @a[tag=bt_a,limit=1] test.battle.pending_target_action matches 3
 ? if score @e[tag=bt_marker_a,limit=1] test.battle.awaiting_target matches 2
-execute as @a[tag=bt_b,limit=1] at @s run function test:battle/action/job_skill_cast {job:"warrior",node:"bt_other"}
+execute as @a[tag=bt_b,limit=1] at @s run function test:battle/action/job_skill/cast {job:"warrior",node:"bt_other"}
 scoreboard players operation @a[tag=bt_b,limit=1] test.battle.target_select = @e[tag=bt_b1,limit=1] test.battle.turn_order
-execute as @a[tag=bt_b,limit=1] at @s run function test:battle/ui/target_resolve
+execute as @a[tag=bt_b,limit=1] at @s run function test:battle/ui/target/resolve
 ? if entity @e[tag=bt_b1,tag=battle_target]
 execute as @a[tag=bt_b,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.pending_magic{job:"warrior",node:"bt_other"}
@@ -250,12 +250,12 @@ scoreboard players set @e[tag=bt_marker_b] test.battle.acting 1
 ? as @a[tag=bt_a,limit=1] at @s if entity @e[tag=target_minecart,distance=..8]
 execute as @a[tag=bt_a,limit=1] at @s run item replace entity @s hotbar.0 from entity @e[tag=target_minecart,distance=..8,limit=1] container.1
 execute as @a[tag=bt_a,limit=1] at @s run data remove entity @e[tag=target_minecart,distance=..8,limit=1] Items[{Slot:1b}]
-execute at @a[tag=bt_a,limit=1] as @e[tag=target_minecart,distance=..8,limit=1] at @s run function test:battle/ui/target_cart_tick
+execute at @a[tag=bt_a,limit=1] as @e[tag=target_minecart,distance=..8,limit=1] at @s run function test:battle/ui/cart/tick_target
 ? as @a[tag=bt_a,limit=1] at @s if entity @e[tag=enemy,tag=battle_target,distance=..64]
 execute at @a[tag=bt_a,limit=1] run tag @e[tag=enemy,tag=battle_target,distance=..64] add bt_picked
 execute as @a[tag=bt_a,limit=1] at @s run item replace entity @s hotbar.0 from entity @e[tag=target_minecart,distance=..8,limit=1] container.8
 execute as @a[tag=bt_a,limit=1] at @s run data remove entity @e[tag=target_minecart,distance=..8,limit=1] Items[{Slot:8b}]
-execute at @a[tag=bt_a,limit=1] as @e[tag=target_minecart,distance=..8,limit=1] at @s run function test:battle/ui/target_cart_tick
+execute at @a[tag=bt_a,limit=1] as @e[tag=target_minecart,distance=..8,limit=1] at @s run function test:battle/ui/cart/tick_target
 ? if score @e[tag=bt_picked,limit=1] test.status.hp.hi matches 0 if score @e[tag=bt_picked,limit=1] test.status.hp.lo matches 9000
 ? as @a[tag=bt_a,limit=1] at @s unless entity @e[tag=enemy,tag=!bt_picked,scores={test.status.hp.hi=..0},distance=..64]
 ? if score @a[tag=bt_a,limit=1] test.status.mp.hi matches 0 if score @a[tag=bt_a,limit=1] test.status.mp.lo matches 980
@@ -273,7 +273,7 @@ execute as @a[tag=bt_b,limit=1] run function #oh_my_dat:please
 ? if score @e[tag=bt_marker_b,limit=1] test.battle.current_turn matches 1
 ? if score @e[tag=bt_marker_b,limit=1] test.battle.acting matches 1
 scoreboard players set @a[tag=bt_b,limit=1] test.battle.target_select 999
-execute as @a[tag=bt_b,limit=1] at @s run function test:battle/ui/target_resolve
+execute as @a[tag=bt_b,limit=1] at @s run function test:battle/ui/target/resolve
 ? if score @e[tag=bt_b1,limit=1] test.status.hp.hi matches 0 if score @e[tag=bt_b1,limit=1] test.status.hp.lo matches 8000
 ? if score @e[tag=bt_b2,limit=1] test.status.hp.hi matches 1 if score @e[tag=bt_b2,limit=1] test.status.hp.lo matches 0
 ? if score @a[tag=bt_b,limit=1] test.status.mp.hi matches 0 if score @a[tag=bt_b,limit=1] test.status.mp.lo matches 970

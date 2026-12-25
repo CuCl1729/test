@@ -8,7 +8,7 @@
 #   function test:job/ui/acquire
 #   function test:job/ui/reset_ask
 #   function test:job/ui/tree
-#   function test:job/ui/tree_head
+#   function test:job/ui/tree/head
 #   function test:job/ui/unlock
 #   function test:ui/dialog/menu_run
 
@@ -19,5 +19,5 @@ execute if data storage test: ui_work.notice run data modify storage test: ui_wo
 data remove storage test: ui_work.notice
 
 data modify storage test: job_work.ui_q set from storage test: asset.job.jobs
-function test:job/ui/list_loop
+function test:job/ui/list/loop
 return run function test:ui/dialog/show

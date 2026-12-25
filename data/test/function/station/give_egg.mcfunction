@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       ステーションの種類
-# @within function test:station/no_barrel
+# @within function test:station/gone/no_barrel
 
 $function test:station/build_egg {id:"$(id)"}
 function test:loot/give

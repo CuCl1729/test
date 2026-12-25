@@ -3,7 +3,7 @@
 # 銀行なら、預ける枠に置かれたコインを口座に入れる
 # @context 店・銀行のトロッコ(test:tick から毎tick。実行位置も @s)
 # @within
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:tick
 
 execute if block ~ ~-1 ~ minecraft:hopper run setblock ~ ~-1 ~ air destroy

@@ -5,7 +5,7 @@
 # @input
 #   macro {type, percent}
 #       詠唱する魔法(storage test: magic.player)のタイプに
-# @within function test:equip/effect_dispatch
+# @within function test:equip/event/effect_dispatch
 
 $execute unless data storage test: magic.player{types:["$(type)"]} run return 0
 

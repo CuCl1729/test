@@ -45,7 +45,7 @@ execute store result score #bb test.temporary run bossbar get test:boss_1 player
 execute store result score #bb test.temporary run bossbar get test:boss_1 value
 ? if score #bb test.temporary matches 100
 # make it the player's turn
-execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @e[tag=bs_m] at @s run function test:battle/turn/start
 scoreboard players operation #bs_turn test.temporary = @e[tag=bs_m,limit=1] test.battle.current_turn
 ? if score @a[tag=bs_a,limit=1] test.battle.turn_order = #bs_turn test.temporary
 # flee is refused: still in battle, the turn is not used
@@ -55,12 +55,12 @@ execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/flee
 ? if score @e[tag=bs_m,limit=1] test.battle.acting matches 1
 # the player defends; the boss's turn starts with one extra action
 execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/defend
-execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @e[tag=bs_m] at @s run function test:battle/turn/start
 ? if score @e[tag=serpent,limit=1] test.ai.actions matches 1
 ? if score @e[tag=bs_m,limit=1] test.battle.enemy_delay matches 1..
 scoreboard players operation #bs_turn test.temporary = @e[tag=bs_m,limit=1] test.battle.current_turn
 # action 1: the turn stays, the delay is set again
-execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=bs_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=bs_m,limit=1] test.battle.current_turn = #bs_turn test.temporary
 ? if score @e[tag=bs_m,limit=1] test.battle.acting matches 1
 ? if score @e[tag=bs_m,limit=1] test.battle.enemy_delay matches 1..
@@ -69,7 +69,7 @@ execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
 execute store result score #bs_hp1 test.temporary run scoreboard players get @a[tag=bs_a,limit=1] test.status.hp.hi
 execute store result score #bs_lo1 test.temporary run scoreboard players get @a[tag=bs_a,limit=1] test.status.hp.lo
 # action 2: hits again, then the turn ends once
-execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=bs_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? unless score @e[tag=bs_m,limit=1] test.battle.current_turn = #bs_turn test.temporary
 ? if score @e[tag=bs_m,limit=1] test.battle.acting matches 0
 execute store result score #bs_lo2 test.temporary run scoreboard players get @a[tag=bs_a,limit=1] test.status.hp.lo
@@ -79,26 +79,26 @@ data modify entity @e[tag=serpent,limit=1] data.ai set value {pattern:["heal","d
 scoreboard players set @e[tag=serpent,limit=1] test.status.hp.hi 10
 scoreboard players set @e[tag=serpent,limit=1] test.status.hp.lo 0
 execute as @e[tag=serpent] run function test:status/hp/sync
-execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @e[tag=bs_m] at @s run function test:battle/turn/start
 execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/defend
-execute as @e[tag=bs_m] at @s run function test:battle/turn_start
-execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=bs_m] at @s run function test:battle/turn/start
+execute as @e[tag=bs_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.status.hp.hi matches 11
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 1
-execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=bs_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? if score @e[tag=serpent,limit=1] test.ai.step matches 2
 ? if score @e[tag=serpent,limit=1] test.status.hp.hi matches 11
 execute as @e[tag=serpent,limit=1] run function #oh_my_dat:please
 ? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"guard"}]
 # party wiped by action 1: no second action, the battle ends in defeat
 data modify entity @e[tag=serpent,limit=1] data.ai set value {pattern:["attack"]}
-execute as @e[tag=bs_m] at @s run function test:battle/turn_start
+execute as @e[tag=bs_m] at @s run function test:battle/turn/start
 execute as @a[tag=bs_a,limit=1] at @s run function test:battle/action/defend
 scoreboard players set @a[tag=bs_a,limit=1] test.status.hp.hi 0
 scoreboard players set @a[tag=bs_a,limit=1] test.status.hp.lo 1
 execute as @a[tag=bs_a,limit=1] run function test:status/hp/sync
-execute as @e[tag=bs_m] at @s run function test:battle/turn_start
-execute as @e[tag=bs_m] at @s run function test:battle/enemy_delay_resolve
+execute as @e[tag=bs_m] at @s run function test:battle/turn/start
+execute as @e[tag=bs_m] at @s run function test:battle/turn/enemy_delay_resolve
 ? unless score @a[tag=bs_a,limit=1] test.battle.id matches 1..
 ? unless entity @e[tag=bs_m]
 # the boss is gone: the bar is removed within a second

@@ -25,7 +25,7 @@ data modify storage test: attack.player set value {test:{}}
 execute in test:turn run tag @e[tag=fa_e] add hit
 execute as @a[tag=fa_a,limit=1] at @s run function test:attack/damage
 ? if score @a[tag=fa_a,limit=1] test.battle.id matches 1
-execute as @e[tag=battle_marker] at @s run function test:battle/turn_start
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
 ? if score @a[tag=fa_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
 # 1人だけなので、逃げると戦闘が終わり、敵も自分も元の場所へ戻る
 execute in test:arena run teleport @a[tag=fa_a,limit=1] 13.5 101.0 6.5
@@ -65,5 +65,5 @@ execute in test:turn run teleport @a[tag=fa_a,limit=1] 2.5 100.0 1.0
 execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/chase_step
 ? if score @a[tag=fa_a,limit=1] test.battle.id matches 1..
 # 後片付け: 始まった戦闘を終える(次のテストに残さない)
-execute as @e[tag=battle_marker] at @s run function test:battle/end
+execute as @e[tag=battle_marker] at @s run function test:battle/close/end
 ? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..

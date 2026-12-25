@@ -4,6 +4,6 @@
 # @within
 #   function test:npc/cart/lost
 #   function test:npc/cart/player
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 execute anchored eyes positioned ^ ^-0.35 ^ run tp @e[type=chest_minecart,tag=npc_cart_mine] ~ ~ ~

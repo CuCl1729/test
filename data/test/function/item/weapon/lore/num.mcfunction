@@ -4,4 +4,4 @@
 #   function test:consumable/**
 #   function test:item/**
 
-function test:item/weapon/lore/num_colored {color:"aqua"}
+function test:item/weapon/lore/num/colored {color:"aqua"}

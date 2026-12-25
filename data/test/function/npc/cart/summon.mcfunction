@@ -4,7 +4,7 @@
 # @context プレイヤー
 # @within
 #   function test:npc/cart/player
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 execute anchored eyes positioned ^ ^-0.35 ^ run summon chest_minecart ~ ~ ~ {Tags:["npc_cart","npc_cart_new"],NoGravity:1b,Invulnerable:1b,Silent:1b}
 scoreboard players operation @e[type=chest_minecart,tag=npc_cart_new] test.npc.cart_owner = @s test.pid

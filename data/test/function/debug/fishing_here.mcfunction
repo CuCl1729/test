@@ -7,6 +7,6 @@
 tag @s add debug_fish_viewer
 tellraw @s {text:"― ここの釣り場(上ほど優先) ―",color:"gold"}
 data modify storage test: debug_work.fish_queue set from storage test: asset.fishing_spots
-execute at @s run function test:debug/fishing_here_loop
+execute at @s run function test:debug/fishing_here/loop
 tellraw @s {text:" どれにも当てはまらなければ default",color:"gray"}
 tag @s remove debug_fish_viewer

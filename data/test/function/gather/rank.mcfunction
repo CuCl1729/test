@@ -6,4 +6,4 @@
 #       採取物(ほかのキーも渡ってくるが使わない)
 # @within function test:gather/take
 
-$function test:gather/rank_of with storage test: asset.gather.$(type)
+$function test:gather/rank/of with storage test: asset.gather.$(type)

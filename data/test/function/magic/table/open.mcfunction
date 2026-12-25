@@ -7,8 +7,8 @@
 #   function test:magic/table/add
 #   function test:magic/table/clear
 #   function test:magic/table/craft
-#   function test:magic/table/drop_list
-#   function test:magic/table/filter
+#   function test:magic/table/drop/list
+#   function test:magic/table/filter/do
 
 execute unless function test:magic/table/near run return fail
 function #oh_my_dat:please
@@ -23,17 +23,17 @@ execute if data storage test: ui_work.notice run data modify storage test: ui_wo
 execute if data storage test: ui_work.notice run data modify storage test: ui_work.dlg.body[-1].contents set from storage test: ui_work.notice
 data remove storage test: ui_work.notice
 execute if data storage test: magic_table.build[0] run function test:magic/table/preview
-function test:magic/table/line
+function test:magic/table/line/list
 
 # 絞り込み(すべて・種類)と、覚えた要素(種類の形の枠のボタン)は本文の押せる文字
-function test:magic/table/filters
-function test:magic/table/elements
+function test:magic/table/filter/list
+function test:magic/table/elements/list
 
 # ボタン: 作成する・外す・全て消去(押しても何も起きないときは暗い色)
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/craft"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"作成する",color:"dark_gray"}
 execute if score #mt_ok test.temporary matches 1 run data modify storage test: ui_work.dlg.actions[-1].label.color set value "green"
-function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/drop_list"}
+function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/drop/list"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"外す",color:"dark_gray"}
 execute if data storage test: magic_table.build[0] run data modify storage test: ui_work.dlg.actions[-1].label.color set value "white"
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/clear"}

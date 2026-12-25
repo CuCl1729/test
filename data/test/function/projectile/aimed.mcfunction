@@ -11,4 +11,4 @@ execute if score #aimed_count test.temporary matches ..0 run return 0
 data modify storage test: status.radial set value 1b
 data modify storage test: out set value 0.0f
 scoreboard players set #aimed_index test.temporary 0
-function test:projectile/aimed_loop
+function test:projectile/aimed/loop

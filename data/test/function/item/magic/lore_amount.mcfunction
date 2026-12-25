@@ -7,6 +7,6 @@
 # @within function test:item/magic/set_lore
 $data modify storage test: lore_work.amt set from storage test: loot.item.components.minecraft:custom_data.test.$(key)
 data modify storage test: lore_work.amt.label set from storage test: lore_work.amt.ref
-function test:item/magic/lore_amount_label with storage test: lore_work.amt
+function test:item/magic/lore_amount/label with storage test: lore_work.amt
 $data modify storage test: loot.item.components.minecraft:lore append value [{italic:0b,color:$(color),text:"$(name):"}]
-function test:item/magic/lore_amount_line with storage test: lore_work.amt
+function test:item/magic/lore_amount/line with storage test: lore_work.amt

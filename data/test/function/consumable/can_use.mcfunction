@@ -6,7 +6,7 @@
 #   macro {id}
 #       消耗品のid
 # @within
-#   function test:battle/action/item_use
+#   function test:battle/action/item/use
 #   function test:equip/proc/consume
 
 # 血の契約のあいだはMPを回復する消耗品を使わない

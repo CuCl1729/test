@@ -4,7 +4,7 @@
 # @context プレイヤー
 # @within
 #   function test:npc/cart/player
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.cart.npc set from storage test: cart_work.hit.npc
 tag @s add npc_cart_owner

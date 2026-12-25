@@ -10,6 +10,6 @@
 tag @s remove summoned
 execute align xyz run tp @s ~0.5 ~1.5 ~0.5 0 0
 
-execute at @s unless dimension test:factory run return run function test:machine/place_fail with entity @s data.machine
-execute at @s unless block ~ ~ ~ #minecraft:air run return run function test:machine/place_fail with entity @s data.machine
-function test:machine/place_core with entity @s data.machine
+execute at @s unless dimension test:factory run return run function test:machine/place/fail with entity @s data.machine
+execute at @s unless block ~ ~ ~ #minecraft:air run return run function test:machine/place/fail with entity @s data.machine
+function test:machine/place/core with entity @s data.machine

@@ -4,7 +4,7 @@
 # @input
 #   macro {id}
 #       消耗品のid
-# @within function test:debug/give_consumables_loop
+# @within function test:debug/give_consumables/loop
 
 scoreboard players set #consumable_built test.temporary 0
 $execute store result score #consumable_built test.temporary run function test:item/consumable/build {id:"$(id)"}

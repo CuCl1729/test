@@ -5,7 +5,7 @@
 #   macro {cmd}
 #       コマンド(先頭の / なし)
 # @within
-#   function test:debug/menu/press_link_pick
-#   function test:debug/menu/press_pick
+#   function test:debug/menu/press/link_pick
+#   function test:debug/menu/press/pick
 
 $return run $(cmd)

@@ -3,6 +3,6 @@
 # @context プレイヤー
 # @within
 #   function test:npc/cart/click
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 
 data modify storage test: cart_work.ui set from entity @s Inventory[{components:{"minecraft:custom_data":{test:{shop_ui:{}}}}}].components."minecraft:custom_data".test.shop_ui

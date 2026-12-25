@@ -5,6 +5,6 @@
 # @within function test:machine/run
 
 execute if data entity @s data.machine.pending[0] run return run function test:machine/status {label:"搬出口がいっぱい",color:"gold"}
-execute if data entity @s data.machine.processing run return run function test:machine/show_progress
+execute if data entity @s data.machine.processing run return run function test:machine/show/progress
 execute if score #machine_no_fuel test.temporary matches 1 run return run function test:machine/status {label:"燃料切れ",color:"gold"}
 function test:machine/status {label:"待機",color:"gray"}

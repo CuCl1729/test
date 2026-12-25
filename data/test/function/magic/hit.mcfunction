@@ -10,8 +10,8 @@
 # @context 魔法が当たった対象
 # @within
 #   function test:magic/aoe/apply
-#   function test:magic/beam/ray_hit
-#   function test:projectile/move_body
+#   function test:magic/beam/ray/hit
+#   function test:projectile/move/body
 #   function test:projectile/on/hit_entity/on_land
 
 execute if data storage test: action_hit{kind:"weapon"} if entity @s[tag=battle_member] run return 0

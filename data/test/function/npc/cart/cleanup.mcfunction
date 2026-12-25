@@ -3,7 +3,7 @@
 # @context 片付けるトロッコ(実行位置も @s)
 # @within
 #   function test:npc/cart/cart_tick
-#   function test:npc/cart/populate_role
+#   function test:npc/cart/populate/role
 #   function test:npc/cart/remove_mine
 
 scoreboard players operation #owner test.temporary = @s test.npc.cart_owner

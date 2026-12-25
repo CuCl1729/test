@@ -5,6 +5,6 @@
 #   macro {stat}
 #       0にするステータス名
 # @within
-#   function test:job/recalc_trait
-#   function test:job/recalc_trait_effect
+#   function test:job/recalc_bonus/trait
+#   function test:job/recalc_bonus/trait_effect
 $tag @s add job_zero.$(stat)

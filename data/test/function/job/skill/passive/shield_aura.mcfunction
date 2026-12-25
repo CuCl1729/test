@@ -5,8 +5,8 @@
 # @input
 #   macro {crit_damage, effect_damage}
 # @within
-#   function test:job/recalc_trait
-#   function test:job/recalc_trait_effect
+#   function test:job/recalc_bonus/trait
+#   function test:job/recalc_bonus/trait_effect
 $scoreboard players set @s test.aura.give.crit_damage $(crit_damage)
 $scoreboard players set @s test.aura.give.effect_damage $(effect_damage)
 scoreboard players operation @s test.aura.give.crit_damage *= #100 test.constant

@@ -5,10 +5,10 @@
 #       断る理由
 # @within
 #   function test:smith/fuse
-#   function test:smith/mod_element
-#   function test:smith/mod_regrow
-#   function test:smith/mod_special
 #   function test:smith/modify
-#   function test:smith/modify_by
-#   function test:smith/special_up
+#   function test:smith/modify/by
+#   function test:smith/modify/element
+#   function test:smith/modify/regrow
+#   function test:smith/modify/special
+#   function test:smith/modify/special_up
 $tellraw @a[tag=station_user,limit=1] {text:"$(msg)",color:"red"}

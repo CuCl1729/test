@@ -4,7 +4,7 @@
 # @input
 #   macro {buff_id, stacks}
 #       このスキルのparamsがそのままmacro展開されている
-# @within function test:battle/action/job_skill_dispatch
+# @within function test:battle/action/job_skill/dispatch
 
 $function test:job/skill/handler/self_buff {buff_id:"$(buff_id)",stacks:$(stacks)}
 

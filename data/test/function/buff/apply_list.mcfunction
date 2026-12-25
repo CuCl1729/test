@@ -10,4 +10,4 @@
 # @public
 
 data modify storage test: buff_work.queue set from storage test: buff_work.pending
-function test:buff/apply_queue_loop
+function test:buff/apply/queue_loop

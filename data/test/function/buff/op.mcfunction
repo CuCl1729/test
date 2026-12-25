@@ -8,7 +8,7 @@
 # @context 受け手
 # @within
 #   function test:buff/apply
-#   function test:buff/apply_queue_entry
+#   function test:buff/apply/queue_entry
 #   function test:buff/apply_source
 #   function test:buff/clear
 #   function test:buff/remove
@@ -20,7 +20,7 @@ execute store result score #bo_ok test.buff.work run function test:buff/events/s
 execute if score #bo_ok test.buff.work matches 0 run return 0
 
 data modify storage test: buff_work.notes set from storage test: buff_runtime.result.events
-function test:buff/notify_loop
+function test:buff/notify/loop
 
 function #oh_my_dat:please
 data modify storage test: buff_work.list set value []

@@ -10,8 +10,8 @@
 #   function test:smith/modify
 $data modify storage test: smith.cd set from storage test: smith.$(key).components."minecraft:custom_data"
 $data modify storage test: smith.name set from storage test: smith.$(key).components."minecraft:custom_name"
-execute unless data storage test: smith.cd.rare run function test:smith/read_rare
+execute unless data storage test: smith.cd.rare run function test:smith/read/rare
 execute unless data storage test: smith.cd.test run data modify storage test: smith.cd.test set value {}
-execute unless data storage test: smith.cd.test.specials run function test:smith/read_specials
-execute unless data storage test: smith.cd.test.weapon_actions if data storage test: smith.cd.test.weapon_action run function test:smith/read_actions
+execute unless data storage test: smith.cd.test.specials run function test:smith/read/specials
+execute unless data storage test: smith.cd.test.weapon_actions if data storage test: smith.cd.test.weapon_action run function test:smith/read/actions
 $data modify storage test: smith.$(key).components."minecraft:custom_data" set from storage test: smith.cd

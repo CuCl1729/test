@@ -4,11 +4,11 @@
 # (付与者の記録は古い形式に無いので、付与者なし)。呼び出し元の buff_runtime.arg は戻す。
 # 古い仕組みが入れた速度・跳躍の修飾子は、新しい仕組みが入れたものとして覚えさせ、合計に合わせて入れ直す。
 # 古い仕組みが得点に足した test.buff.<名前> は、新しい台帳が付け直すたびに合計から上書きされる。
-# 正本が version 2〜4(いまの大きな数のステータスの前)なら、固定した値を大きな数へ直して version 5 にする(test:buff/migrate_big)
+# 正本が version 2〜4(いまの大きな数のステータスの前)なら、固定した値を大きな数へ直して version 5 にする(test:buff/migrate_big/run)
 # @context 受け手
 # @within function test:buff/op
 function #oh_my_dat:please
-function test:buff/migrate_big
+function test:buff/migrate_big/run
 execute if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state run return 0
 execute unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff[0] run return 0
 
@@ -20,7 +20,7 @@ execute if data storage test: buff_work.mig.list[{id:"jump_up"}] run data modify
 data remove storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff
 data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state set value {version:5,next_seq:1,ledger:[]}
 
-function test:buff/migrate_loop
+function test:buff/migrate/loop
 function test:buff/native/reconcile
 
 data remove storage test: buff_runtime.arg

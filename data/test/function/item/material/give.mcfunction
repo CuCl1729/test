@@ -7,7 +7,7 @@
 #   macro {id, count}
 #       素材のidと個数
 # @within
-#   function test:debug/give_essences_loop
+#   function test:debug/give_essences/loop
 #   function test:debug/give_material
 #   function test:debug/recipe_materials_material
 #   function test:item/material/give_hits_loop

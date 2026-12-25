@@ -8,7 +8,7 @@
 #   function test:talk/**
 
 function test:talk/begin {node:"elder_hello"}
-function test:talk/skip_stop
+function test:talk/skip/stop
 execute unless entity @s[tag=talk_skipping] run tellraw @s ""
 execute unless entity @s[tag=talk_skipping] run tellraw @s [{text:"[村長] ",color:"yellow"},{text:"ようこそ、旅の人。",color:"white"}]
 function test:talk/btn {i:1,label:"村のことを聞く",node:"elder_village"}

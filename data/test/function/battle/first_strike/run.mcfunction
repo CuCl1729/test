@@ -1,7 +1,7 @@
 #> test:battle/first_strike/run
 # 戦闘を始めた一撃で予約された防具の自動発動を、戦闘を始める前にその場で発動する。
 # 対象は戦闘を始めると参加する敵(叩いた敵と、8ブロック以内の戦闘外の敵)。計算はターン制の自動発動と同じで、
-# 投射は弾を飛ばさずに叩いた敵へ当てる。倒した敵は kill だけが付き、test:reward/field_kill が報酬を払う。
+# 投射は弾を飛ばさずに叩いた敵へ当てる。倒した敵は kill だけが付き、test:battle/reward/field_kill が報酬を払う。
 # 生き残った敵の数を #fs_alive に入れる
 # @context 戦闘を始める一撃を当てたプレイヤー(test:turn、その場で)
 # @within function test:action/finish

@@ -5,7 +5,7 @@ description: TLA+ model check that every killed enemy in this data pack is paid 
 
 # Kill rewards model
 
-**Promise.** An enemy that is killed and removed was paid exactly once by `test:battle/grant_reward`.
+**Promise.** An enemy that is killed and removed was paid exactly once by `test:battle/reward/grant`.
 **Harm when broken.** Paid twice: duplicated drops, exp and quest progress. Paid never: the kill is lost.
 
 The model is [KillRewards.tla](KillRewards.tla). It covers one server tick in the order of `test:tick`
@@ -46,12 +46,12 @@ words. For a pass it draws how an enemy moves between field, battle and removal.
 | --- | --- | --- |
 | `KillTagsPending` | `damage/kill.mcfunction` | `tag=battle_member,tag=!kill] run tag @s add battle_reward_pending` |
 | `KillTagsBattleKilled` | `damage/kill.mcfunction` | `tag=battle_member] run tag @s add battle_killed` |
-| `FieldKillSkipsMember` / `FieldKillSkipsBattleKilled` | `tick.mcfunction`, the one line that runs `test:reward/field_kill` | `tag=!battle_member` / `tag=!battle_killed` |
+| `FieldKillSkipsMember` / `FieldKillSkipsBattleKilled` | `tick.mcfunction`, the one line that runs `test:battle/reward/field_kill` | `tag=!battle_member` / `tag=!battle_killed` |
 | `AttackSkipsMember` | `attack/damage.mcfunction`, the line that runs `test:attack/hit_apply` | `tag=!battle_member` |
-| `MagicSkipsMember` | `projectile/move_body.mcfunction` and `magic/aoe/apply.mcfunction` (the lines that run `test:magic/hit`), `magic/hit.mcfunction`, `magic/.mcfunction` | both hit lines have `tag=!battle_member`, or `magic/hit` returns for a `battle_member`, or the cast entry has `execute if score @s test.battle.id matches 1.. run return fail` |
-| `BuffStepBeforeProcAll` / `ProcAllBeforeCheckEnd` | `battle/turn_end.mcfunction` | line order of `buff/step`, `battle/proc_all`, `battle/check_end` |
-| `FlushPaysPending` | `tick.mcfunction`, `battle/reward_flush.mcfunction` | a line with `tag=battle_reward_pending` that runs `test:battle/reward_flush` before `kill @e[tag=kill]`, and `reward_flush` runs `test:battle/grant_reward` |
-| `EndSettlesBeforeReturn` | `battle/end.mcfunction` | a `test:buff/clear` line, then a `tag=battle_reward_pending` line that runs `test:battle/reward_flush`, both before the first `return_member` line |
+| `MagicSkipsMember` | `projectile/move/body.mcfunction` and `magic/aoe/apply.mcfunction` (the lines that run `test:magic/hit`), `magic/hit.mcfunction`, `magic/.mcfunction` | both hit lines have `tag=!battle_member`, or `magic/hit` returns for a `battle_member`, or the cast entry has `execute if score @s test.battle.id matches 1.. run return fail` |
+| `BuffStepBeforeProcAll` / `ProcAllBeforeCheckEnd` | `battle/turn_end.mcfunction` | line order of `buff/step`, `battle/turn/proc_all`, `battle/close/check_end` |
+| `FlushPaysPending` | `tick.mcfunction`, `battle/reward/flush.mcfunction` | a line with `tag=battle_reward_pending` that runs `test:battle/reward/flush` before `kill @e[tag=kill]`, and `reward_flush` runs `test:battle/reward/grant` |
+| `EndSettlesBeforeReturn` | `battle/close/end.mcfunction` | a `test:buff/clear` line, then a `tag=battle_reward_pending` line that runs `test:battle/reward/flush`, both before the first `return_member` line |
 
 ## Coverage record
 
@@ -59,17 +59,17 @@ Each part of the model stands for code. The parts not read automatically are wri
 
 | Model part | Code |
 | --- | --- |
-| Tick phase order | `tick.mcfunction`: `projectile/move`, `battle/tick`, `field_ai/tick`, the continuous magic lines (beams, fields, devices), `buff/tick_second_all`, `reward/field_kill`, `battle/reward_flush`, `kill @e[tag=kill]` |
+| Tick phase order | `tick.mcfunction`: `projectile/move`, `battle/tick`, `field_ai/tick`, the continuous magic lines (beams, fields, devices), `buff/tick_second_all`, `battle/reward/field_kill`, `battle/reward/flush`, `kill @e[tag=kill]` |
 | `Player` | `trigger/left_click/` → `attack/`, `trigger/right_click/mainhand` → `magic/` (aoe hits at once), `attack/damage` → `action/finish` (first strike; its queued equipment procs run first in `battle/first_strike/run` and may kill field enemies, then battle start) |
 | `Kill` | `damage/.mcfunction` (`if hp ..0 run function test:damage/kill`), `damage/kill.mcfunction`, `buff/resource/apply` (buff HP damage) |
-| `BattleAct` / `TurnEnd` | `battle/tick` → actions → `battle/turn_end` (buff/step, proc_all, check_end), `battle/turn_skip`, `battle/action/flee` |
-| proc step | `battle/proc_all.mcfunction`: `grant_reward` for `battle_reward_pending` of this battle id; `grant_reward` removes the tag |
-| `EndBattle` | `battle/end` (buff/clear may kill through `expire` damage; then reward_flush, gated by `EndSettlesBeforeReturn`), `battle/return_member` (alive), `battle/return_member_defeated` (HP reset to max, battle_member removed, teleported into test:turn) |
-| `StartBattle` | `battle/start`, `battle/setup` (joins only enemies with `test.status.alive=1`), `battle/enter_arena` (battle_member); `battle/field_ai/tick` only for HP ≥ 1, not battle_member |
+| `BattleAct` / `TurnEnd` | `battle/tick` → actions → `battle/turn_end` (buff/step, proc_all, check_end), `battle/turn/skip`, `battle/action/flee` |
+| proc step | `battle/turn/proc_all.mcfunction`: `grant_reward` for `battle_reward_pending` of this battle id; `grant_reward` removes the tag |
+| `EndBattle` | `battle/close/end` (buff/clear may kill through `expire` damage; then reward_flush, gated by `EndSettlesBeforeReturn`), `battle/close/return_member` (alive), `battle/close/return_member_defeated` (HP reset to max, battle_member removed, teleported into test:turn) |
+| `StartBattle` | `battle/start`, `battle/open/setup` (joins only enemies with `test.status.alive=1`), `battle/open/enter_arena` (battle_member); `battle/field_ai/tick` only for HP ≥ 1, not battle_member |
 | `Continuous` | beams, fields and periodic sources (`magic/beam/`, `magic/field/`, `magic/periodic/`). It may kill any enemy, `battle_member` too: leaving a field ends its buffs (`buff/remove_source`), whose `expire` damage runs outside `turn_end` |
 | `Poison` | `buff/tick_second_all` (not in test:turn or test:arena) |
-| `FieldKill` | `reward/field_kill` → `battle/grant_reward` |
-| `Flush` | `battle/reward_flush` → `battle/grant_reward` for that battle's members (gated by `FlushPaysPending`) |
+| `FieldKill` | `battle/reward/field_kill` → `battle/reward/grant` |
+| `Flush` | `battle/reward/flush` → `battle/reward/grant` for that battle's members (gated by `FlushPaysPending`) |
 
 **Last confirmed in sync at commit `24451c7`.** To find what changed since then, run
 `git diff 24451c7 -- data/test/function/{tick,damage,battle,attack,projectile,magic,buff,reward}`.
@@ -93,7 +93,7 @@ that the model still describes it.
 
 ## Past findings
 
-### Buff damage when a battle ends (fixed by settling in `battle/end`)
+### Buff damage when a battle ends (fixed by settling in `battle/close/end`)
 
 Found by a Codex review. The model had missed it: `EndBattle` could not kill, and `Flush` paid without asking who
 receives the reward. The steps:
@@ -104,16 +104,16 @@ receives the reward. The steps:
 3. `return_member` sets the battle id to 0. The players are returned the same way.
 4. The tick's `reward_flush` pays the players whose battle id equals the enemy's. Nobody matches, so the reward is lost.
 
-The fix: `battle/end` clears this battle's buffs and runs `reward_flush` before the return lines. The model now
+The fix: `battle/close/end` clears this battle's buffs and runs `reward_flush` before the return lines. The model now
 lets `EndBattle` kill, and `Flush` pays only enemies still in the arena. With `EndSettlesBeforeReturn` false,
 `PaidWhenRemoved` fails (checked).
 
-### Buff damage outside `turn_end` (fixed by `battle/reward_flush`)
+### Buff damage outside `turn_end` (fixed by `battle/reward/flush`)
 
 A buff that ends when its field is left (`remove_source`) can deal its `expire` damage to a `battle_member` enemy
 outside `turn_end`. `damage/kill` tags it `battle_reward_pending` and `kill`, `proc_all` never runs for it, the
-`reward/field_kill` line skips `battle_member`, and `kill @e[tag=kill]` removed it unpaid. The fix is the tick line
-that runs `battle/reward_flush` before the removal. Removing that line makes `PaidWhenRemoved` fail again (checked).
+`battle/reward/field_kill` line skips `battle_member`, and `kill @e[tag=kill]` removed it unpaid. The fix is the tick line
+that runs `battle/reward/flush` before the removal. Removing that line makes `PaidWhenRemoved` fail again (checked).
 
 ### Real-time magic in a battle (fixed in `24451c7`)
 
@@ -123,7 +123,7 @@ At `b77c43e`, `PaidWhenRemoved` was violated because `MagicSkipsMember` was FALS
 2. Its projectile (`projectile/move` → `magic/hit`) or aoe (`magic/aoe/apply`) kills a `battle_member` enemy.
 3. `damage/kill` tags it `battle_reward_pending` and `kill`.
 4. In that tick no `battle/turn_end` runs, so `proc_all` never pays it.
-5. The `reward/field_kill` line skips `battle_member`.
+5. The `battle/reward/field_kill` line skips `battle_member`.
 6. `kill @e[tag=kill]` removes it unpaid.
 
 The fix: `magic/.mcfunction` refuses casters with `test.battle.id` ≥ 1 and shows 戦闘中は使えない. Battle magic

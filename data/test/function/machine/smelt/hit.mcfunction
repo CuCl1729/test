@@ -12,7 +12,7 @@ $scoreboard players set #machine_give_count test.temporary $(count)
 $scoreboard players set #main_t test.temporary $(count_stage)
 scoreboard players operation #main_t test.temporary *= #ore_stage test.temporary
 scoreboard players operation #machine_give_count test.temporary += #main_t test.temporary
-$function test:machine/give_material {id:"$(material)"}
+$function test:machine/run/give_material {id:"$(material)"}
 
 data modify storage test: machine_work.log set value {kind:"",rare:0,stage:0,roll:0,total:0,count:0}
 $data modify storage test: machine_work.log.material set value "$(material)"

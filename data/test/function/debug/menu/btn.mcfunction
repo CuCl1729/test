@@ -10,4 +10,4 @@
 $data modify storage test: debug_work.cmds append value {cmd:'$(cmd)'}
 execute store result storage test: debug_work.btn.n int 1 run data get storage test: debug_work.cmds
 $data modify storage test: debug_work.btn.label set value "$(label)"
-function test:debug/menu/btn_add with storage test: debug_work.btn
+function test:debug/menu/btn/add with storage test: debug_work.btn

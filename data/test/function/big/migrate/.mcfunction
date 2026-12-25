@@ -20,4 +20,4 @@ execute on passengers run scoreboard players reset @s test.hp_display.max
 function test:status/hp/sync
 execute if entity @s[type=player] run function test:job/refresh_bonus
 execute unless entity @s[type=!player,tag=!buffed] run function #oh_my_dat:please
-execute unless entity @s[type=!player,tag=!buffed] run function test:buff/migrate_big
+execute unless entity @s[type=!player,tag=!buffed] run function test:buff/migrate_big/run

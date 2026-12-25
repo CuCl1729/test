@@ -5,7 +5,7 @@
 # @input
 #   macro {name, color, icon}
 #       ステーション名・頭上の名前の色・目印のアイテムID
-# @within function test:station/decorate_by_id
+# @within function test:station/decorate/by_id
 
 # 既に置いてあるバレルの中身を消さないようsetblockではなくdata modifyで付ける。
 # GUIの背景は明るい灰色で色付き文字が読みにくいため、タイトルは色を付けない

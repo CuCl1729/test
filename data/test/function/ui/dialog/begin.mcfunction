@@ -9,8 +9,8 @@
 #   function test:job/ui/abandon_ask
 #   function test:job/ui/list
 #   function test:job/ui/reset_ask
-#   function test:job/ui/tree_head
-#   function test:magic/table/drop_list
+#   function test:job/ui/tree/head
+#   function test:magic/table/drop/list
 #   function test:magic/table/open
 #   function test:research/ui/detail
 #   function test:research/ui/list

@@ -33,9 +33,9 @@ function B([bool]$v) { if ($v) { 'TRUE' } else { 'FALSE' } }
 
 # --- facts --------------------------------------------------------------------------------------
 $kill = (Lines 'damage\kill.mcfunction') -join "`n"
-$fieldKill = OneLine 'tick.mcfunction' 'run function test:reward/field_kill'
+$fieldKill = OneLine 'tick.mcfunction' 'run function test:battle/reward/field_kill'
 $attack = OneLine 'attack\damage.mcfunction' 'run function test:attack/hit_apply'
-$projHit = OneLine 'projectile\move_body.mcfunction' 'run function test:magic/hit'
+$projHit = OneLine 'projectile\move\body.mcfunction' 'run function test:magic/hit'
 $aoeHit = OneLine 'magic\aoe\apply.mcfunction' 'run function test:magic/hit'
 $magicHit = (Lines 'magic\hit.mcfunction') -join "`n"
 # Magic can't reach a battle_member if both hit paths exclude it, if magic/hit returns for it, or if the
@@ -48,20 +48,20 @@ $magicSkips = ($projHit.Contains('tag=!battle_member') -and $aoeHit.Contains('ta
 # The tick line that pays a battle enemy killed outside turn_end (a buff ending) before `kill @e[tag=kill]` removes it
 $tickLines = Lines 'tick.mcfunction'
 $flushAt = -1
-for ($i = 0; $i -lt $tickLines.Count; $i++) { if ($tickLines[$i].Contains('run function test:battle/reward_flush') -and $tickLines[$i].Contains('tag=battle_reward_pending') -and -not $tickLines[$i].TrimStart().StartsWith('#')) { $flushAt = $i } }
+for ($i = 0; $i -lt $tickLines.Count; $i++) { if ($tickLines[$i].Contains('run function test:battle/reward/flush') -and $tickLines[$i].Contains('tag=battle_reward_pending') -and -not $tickLines[$i].TrimStart().StartsWith('#')) { $flushAt = $i } }
 $flushPays = ($flushAt -ge 0) -and ($flushAt -lt (LineNo 'tick.mcfunction' 'kill @e[tag=kill]')) -and
-  ((Test-Path (Join-Path $Fn 'battle\reward_flush.mcfunction')) -and ((Lines 'battle\reward_flush.mcfunction') -join "`n").Contains('function test:battle/grant_reward'))
-# battle/end settles the battle while its members still hold the battle id: a buff/clear line, then a
+  ((Test-Path (Join-Path $Fn 'battle\reward\flush.mcfunction')) -and ((Lines 'battle\reward\flush.mcfunction') -join "`n").Contains('function test:battle/reward/grant'))
+# battle/close/end settles the battle while its members still hold the battle id: a buff/clear line, then a
 # reward_flush line for tag=battle_reward_pending, both before the first return_member line
-$endLines = Lines 'battle\end.mcfunction'
+$endLines = Lines 'battle\close\end.mcfunction'
 $endClear = -1; $endFlush = -1
 for ($i = 0; $i -lt $endLines.Count; $i++) {
   $l = $endLines[$i]
   if ($l.TrimStart().StartsWith('#')) { continue }
   if ($endClear -lt 0 -and $l.Contains('run function test:buff/clear')) { $endClear = $i }
-  if ($endFlush -lt 0 -and $l.Contains('run function test:battle/reward_flush') -and $l.Contains('tag=battle_reward_pending')) { $endFlush = $i }
+  if ($endFlush -lt 0 -and $l.Contains('run function test:battle/reward/flush') -and $l.Contains('tag=battle_reward_pending')) { $endFlush = $i }
 }
-$endReturn = LineNo 'battle\end.mcfunction' 'run function test:battle/return_member'
+$endReturn = LineNo 'battle\close\end.mcfunction' 'run function test:battle/close/return_member'
 $endSettles = ($endClear -ge 0) -and ($endClear -lt $endFlush) -and ($endFlush -lt $endReturn)
 $facts = [ordered]@{
   KillTagsPending           = $kill.Contains('tag=battle_member,tag=!kill] run tag @s add battle_reward_pending')
@@ -70,8 +70,8 @@ $facts = [ordered]@{
   FieldKillSkipsBattleKilled = $fieldKill.Contains('tag=!battle_killed')
   AttackSkipsMember          = $attack.Contains('tag=!battle_member')
   MagicSkipsMember           = $magicSkips
-  BuffStepBeforeProcAll      = (LineNo 'battle\turn_end.mcfunction' 'function test:buff/step') -lt (LineNo 'battle\turn_end.mcfunction' 'function test:battle/proc_all')
-  ProcAllBeforeCheckEnd      = (LineNo 'battle\turn_end.mcfunction' 'function test:battle/proc_all') -lt (LineNo 'battle\turn_end.mcfunction' 'function test:battle/check_end')
+  BuffStepBeforeProcAll      = (LineNo 'battle\turn_end.mcfunction' 'function test:buff/step') -lt (LineNo 'battle\turn_end.mcfunction' 'function test:battle/turn/proc_all')
+  ProcAllBeforeCheckEnd      = (LineNo 'battle\turn_end.mcfunction' 'function test:battle/turn/proc_all') -lt (LineNo 'battle\turn_end.mcfunction' 'function test:battle/close/check_end')
   FlushPaysPending           = $flushPays
   EndSettlesBeforeReturn     = $endSettles
 }
