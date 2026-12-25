@@ -20,8 +20,8 @@ function test:magic/arc/pick with entity @s data.arc
 execute unless entity @e[tag=arc_next] run return run function test:magic/arc/end
 
 execute store result entity @s data.arc.count int 1 run scoreboard players remove #arc_n test.temporary 1
-execute store result score #arc_p test.temporary run data get entity @s data.arc.rate
-function test:magic/arc/scale {who:"@s"}
+execute store result score #big_p test.temporary run data get entity @s data.arc.rate
+function test:damage/set/scale {who:"@s"}
 rotate @s facing entity @n[tag=arc_next] eyes
 scoreboard players set @s test.time 0
 execute as @n[tag=arc_next] run function test:magic/homing/mark

@@ -20,13 +20,8 @@ scoreboard players operation #ent_earth test.big.hi = #damage test.earth_damage.
 scoreboard players operation #ent_earth test.big.lo = #damage test.earth_damage.lo
 scoreboard players operation #ent_physics test.big.hi = #damage test.physics_damage.hi
 scoreboard players operation #ent_physics test.big.lo = #damage test.physics_damage.lo
-scoreboard players operation #mp_p test.temporary = #ent_rate test.temporary
-function test:enchant/weapon/damage_one {type:"fire"}
-function test:enchant/weapon/damage_one {type:"water"}
-function test:enchant/weapon/damage_one {type:"wood"}
-function test:enchant/weapon/damage_one {type:"metal"}
-function test:enchant/weapon/damage_one {type:"earth"}
-function test:enchant/weapon/damage_one {type:"physics"}
+scoreboard players operation #big_p test.temporary = #ent_rate test.temporary
+function test:damage/set/scale {who:"#damage"}
 $function test:$(fn)
 scoreboard players operation #damage test.fire_damage.hi = #ent_fire test.big.hi
 scoreboard players operation #damage test.fire_damage.lo = #ent_fire test.big.lo

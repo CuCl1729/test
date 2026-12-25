@@ -12,7 +12,9 @@
 # @input
 #   macro {event}
 #       hit_entity | hit_block | expire
-# @within function test:projectile/move/body
+# @within
+#   function test:projectile/expire
+#   function test:projectile/move/body
 
 scoreboard players set #event_result test.temporary 0
 

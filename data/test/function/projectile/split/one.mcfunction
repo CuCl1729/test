@@ -28,25 +28,7 @@ scoreboard players operation @n[tag=split_new] test.magic_uid = @s test.magic_ui
 scoreboard players operation @n[tag=split_new] test.homing.launch = @s test.homing.launch
 scoreboard players operation @n[tag=split_new] test.status.crit_rate = @s test.status.crit_rate
 scoreboard players operation @n[tag=split_new] test.status.crit_damage = @s test.status.crit_damage
-scoreboard players operation @n[tag=split_new] test.def.pene = @s test.def.pene
-scoreboard players operation @n[tag=split_new] test.fire_damage.hi = @s test.fire_damage.hi
-scoreboard players operation @n[tag=split_new] test.fire_damage.lo = @s test.fire_damage.lo
-scoreboard players operation @n[tag=split_new] test.water_damage.hi = @s test.water_damage.hi
-scoreboard players operation @n[tag=split_new] test.water_damage.lo = @s test.water_damage.lo
-scoreboard players operation @n[tag=split_new] test.wood_damage.hi = @s test.wood_damage.hi
-scoreboard players operation @n[tag=split_new] test.wood_damage.lo = @s test.wood_damage.lo
-scoreboard players operation @n[tag=split_new] test.metal_damage.hi = @s test.metal_damage.hi
-scoreboard players operation @n[tag=split_new] test.metal_damage.lo = @s test.metal_damage.lo
-scoreboard players operation @n[tag=split_new] test.earth_damage.hi = @s test.earth_damage.hi
-scoreboard players operation @n[tag=split_new] test.earth_damage.lo = @s test.earth_damage.lo
-scoreboard players operation @n[tag=split_new] test.physics_damage.hi = @s test.physics_damage.hi
-scoreboard players operation @n[tag=split_new] test.physics_damage.lo = @s test.physics_damage.lo
-scoreboard players operation @n[tag=split_new] test.fire_resist.pene = @s test.fire_resist.pene
-scoreboard players operation @n[tag=split_new] test.water_resist.pene = @s test.water_resist.pene
-scoreboard players operation @n[tag=split_new] test.wood_resist.pene = @s test.wood_resist.pene
-scoreboard players operation @n[tag=split_new] test.metal_resist.pene = @s test.metal_resist.pene
-scoreboard players operation @n[tag=split_new] test.earth_resist.pene = @s test.earth_resist.pene
-scoreboard players operation @n[tag=split_new] test.physics_resist.pene = @s test.physics_resist.pene
+function test:damage/set/copy {from:"@s",to:"@n[tag=split_new]"}
 scoreboard players operation @n[tag=split_new] test.range = @s test.range
 scoreboard players operation @n[tag=split_new] test.range /= #2 test.constant
 scoreboard players set @n[tag=split_new] test.time 0

@@ -8,24 +8,7 @@
 #   function test:action_ai/move/strike
 #   function test:battle/enemy_ai/part/strike
 
-scoreboard players set #damage test.physics_damage.hi 0
-scoreboard players set #damage test.physics_damage.lo 0
-scoreboard players set #damage test.fire_damage.hi 0
-scoreboard players set #damage test.fire_damage.lo 0
-scoreboard players set #damage test.water_damage.hi 0
-scoreboard players set #damage test.water_damage.lo 0
-scoreboard players set #damage test.wood_damage.hi 0
-scoreboard players set #damage test.wood_damage.lo 0
-scoreboard players set #damage test.metal_damage.hi 0
-scoreboard players set #damage test.metal_damage.lo 0
-scoreboard players set #damage test.earth_damage.hi 0
-scoreboard players set #damage test.earth_damage.lo 0
-scoreboard players set #damage test.physics_resist.pene 0
-scoreboard players set #damage test.fire_resist.pene 0
-scoreboard players set #damage test.water_resist.pene 0
-scoreboard players set #damage test.wood_resist.pene 0
-scoreboard players set #damage test.metal_resist.pene 0
-scoreboard players set #damage test.earth_resist.pene 0
+function test:damage/set/zero
 
 # 攻撃力 × power% × その属性の与ダメ倍率
 $scoreboard players set #big_p test.temporary $(power)

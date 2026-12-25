@@ -5,9 +5,8 @@
 #       属性
 # @within
 #   function test:battle/action/attack/damage_enemy_element
-#   function test:battle/action/job_skill/handler/damage_cone
 #   function test:battle/enemy_ai/part/strike_damage
-#   function test:job/skill/handler/damage_cone
+#   function test:damage/set/physics
 
 execute store result score #a test.big.hi run scoreboard players get @s test.status.atk.hi
 execute store result score #a test.big.lo run scoreboard players get @s test.status.atk.lo

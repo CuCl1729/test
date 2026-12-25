@@ -30,12 +30,9 @@ execute store result score @n[tag=summoned] test.gravity run data get storage te
 execute store result score @n[tag=summoned] test.speed run data get storage test: status.speed
 
 # 範囲タイプと組み合わせた投射体は、着弾時にこの半径で円状に効果を出す(0なら従来通り単体命中)
-scoreboard players set @n[tag=summoned] test.aoe_radius 0
 execute store result score @n[tag=summoned] test.aoe_radius run data get storage test: status.aoe_radius
 
 # 一定間隔のつなぎが続く弾は、残り回数と次の起動までの tick を持つ(test:projectile/move が見る)
-scoreboard players set @n[tag=summoned] test.periodic.count 0
-scoreboard players set @n[tag=summoned] test.device.timer 0
 execute store result score @n[tag=summoned] test.periodic.count run data get storage test: status.data.periodic.count
 execute store result score @n[tag=summoned] test.device.timer run data get storage test: status.data.periodic.interval_ticks
 # 時間で(つなぎ)の弾は、同じ test.device.timer で起動までを数える(一定間隔とは同じ弾に同時に付かない)
@@ -46,28 +43,7 @@ execute if data storage test: status.data.uid store result score @n[tag=summoned
 # ダメージ表示で詠唱者を引けるよう、詠唱者のOhMyDatIDを覚えさせる
 # (magic/.mcfunctionが詠唱の度に#oh_my_dat:pleaseを呼ぶため、この時点で必ず割り当て済み)
 scoreboard players operation @n[tag=summoned] test.owner = @s OhMyDatID
-
-scoreboard players operation @n[tag=summoned] test.fire_damage.hi = @s test.fire_damage.hi
-scoreboard players operation @n[tag=summoned] test.fire_damage.lo = @s test.fire_damage.lo
-scoreboard players operation @n[tag=summoned] test.water_damage.hi = @s test.water_damage.hi
-scoreboard players operation @n[tag=summoned] test.water_damage.lo = @s test.water_damage.lo
-scoreboard players operation @n[tag=summoned] test.wood_damage.hi = @s test.wood_damage.hi
-scoreboard players operation @n[tag=summoned] test.wood_damage.lo = @s test.wood_damage.lo
-scoreboard players operation @n[tag=summoned] test.metal_damage.hi = @s test.metal_damage.hi
-scoreboard players operation @n[tag=summoned] test.metal_damage.lo = @s test.metal_damage.lo
-scoreboard players operation @n[tag=summoned] test.earth_damage.hi = @s test.earth_damage.hi
-scoreboard players operation @n[tag=summoned] test.earth_damage.lo = @s test.earth_damage.lo
-scoreboard players operation @n[tag=summoned] test.physics_damage.hi = @s test.physics_damage.hi
-scoreboard players operation @n[tag=summoned] test.physics_damage.lo = @s test.physics_damage.lo
-
-scoreboard players operation @n[tag=summoned] test.fire_resist.pene = @s test.fire_resist.pene
-scoreboard players operation @n[tag=summoned] test.water_resist.pene = @s test.water_resist.pene
-scoreboard players operation @n[tag=summoned] test.wood_resist.pene = @s test.wood_resist.pene
-scoreboard players operation @n[tag=summoned] test.metal_resist.pene = @s test.metal_resist.pene
-scoreboard players operation @n[tag=summoned] test.earth_resist.pene = @s test.earth_resist.pene
-scoreboard players operation @n[tag=summoned] test.physics_resist.pene = @s test.physics_resist.pene
-
-scoreboard players operation @n[tag=summoned] test.def.pene = @s test.def.pene
+function test:damage/set/copy {from:"@s",to:"@n[tag=summoned]"}
 
 execute if data storage test: magic.player.root as @n[tag=summoned] run function test:magic/root/retain with storage test: magic.player.root
 tag @n[tag=summoned] remove summoned

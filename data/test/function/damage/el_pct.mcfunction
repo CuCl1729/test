@@ -4,10 +4,10 @@
 #   macro {who, el}
 #       who: スコアの持ち主(#damage / @s など)、el: 属性
 # @within
-#   function test:action/weapon/use
 #   function test:battle/enemy_ai/part/strike_damage
 #   function test:damage/pre_attack
 #   function test:damage/pre_magic
+#   function test:damage/set/scale
 #   function test:enchant/weapon/damage_one
 #   function test:equip/effect/magic_damage_up
 execute if score #big_p test.temporary matches 100 run return 0

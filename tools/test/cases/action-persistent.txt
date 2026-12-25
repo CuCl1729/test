@@ -477,6 +477,7 @@ data modify storage test: magic.player set value {continuous:{period:1},data:{ma
 scoreboard players set @a[tag=action_a,limit=1] test.magic.frac.physics 19
 scoreboard players set @a[tag=action_a,limit=1] test.physics_damage.hi 0
 scoreboard players set @a[tag=action_a,limit=1] test.physics_damage.lo 9999
+execute as @a[tag=action_a,limit=1] run function test:magic/prepare_damage
 execute as @a[tag=action_a,limit=1] run function test:magic/beam/prepare
 ? if score #damage test.physics_damage.hi matches 0 if score #damage test.physics_damage.lo matches 0
 ? unless data storage test: action_hit

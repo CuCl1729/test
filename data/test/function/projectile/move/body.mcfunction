@@ -6,29 +6,10 @@ execute if entity @s[tag=kill] run return 0
 execute if entity @s[tag=periodic] unless function test:magic/owner/find run return run function test:projectile/kill
 tag @a remove magic_owner
 
-scoreboard players operation #damage test.fire_damage.hi = @s test.fire_damage.hi
-scoreboard players operation #damage test.fire_damage.lo = @s test.fire_damage.lo
-scoreboard players operation #damage test.water_damage.hi = @s test.water_damage.hi
-scoreboard players operation #damage test.water_damage.lo = @s test.water_damage.lo
-scoreboard players operation #damage test.wood_damage.hi = @s test.wood_damage.hi
-scoreboard players operation #damage test.wood_damage.lo = @s test.wood_damage.lo
-scoreboard players operation #damage test.metal_damage.hi = @s test.metal_damage.hi
-scoreboard players operation #damage test.metal_damage.lo = @s test.metal_damage.lo
-scoreboard players operation #damage test.earth_damage.hi = @s test.earth_damage.hi
-scoreboard players operation #damage test.earth_damage.lo = @s test.earth_damage.lo
-scoreboard players operation #damage test.physics_damage.hi = @s test.physics_damage.hi
-scoreboard players operation #damage test.physics_damage.lo = @s test.physics_damage.lo
-
-scoreboard players operation #damage test.fire_resist.pene = @s test.fire_resist.pene
-scoreboard players operation #damage test.water_resist.pene = @s test.water_resist.pene
-scoreboard players operation #damage test.wood_resist.pene = @s test.wood_resist.pene
-scoreboard players operation #damage test.metal_resist.pene = @s test.metal_resist.pene
-scoreboard players operation #damage test.earth_resist.pene = @s test.earth_resist.pene
-scoreboard players operation #damage test.physics_resist.pene = @s test.physics_resist.pene
+function test:damage/set/copy {from:"@s",to:"#damage"}
 
 scoreboard players operation #damage test.status.crit_rate = @s test.status.crit_rate
 scoreboard players operation #damage test.status.crit_damage = @s test.status.crit_damage
-scoreboard players operation #damage test.def.pene = @s test.def.pene
 
 # 武器弾なら、発射時に凍結したaction(会心率/会心ダメージ/防御貫通/属性耐性貫通とattack.player)を
 # action_hit として複製しておく。着弾は詠唱の数tick後になるため、現在のmagic.player.dataや
@@ -47,9 +28,7 @@ execute unless data storage test: buff_from as @a[tag=damage_attacker,limit=1] r
 execute if data entity @s data.ench run data modify storage test: buff_from.ench set from entity @s data.ench
 
 # 射程が尽きた(expire)。既定では静かに消えるが、タイプ側で処理を差し込める
-execute if score @s test.time = @s test.range run function test:projectile/event {event:"expire"}
-execute if score @s test.time = @s test.range if score #event_result test.temporary matches 0 run return run function test:projectile/kill
-execute if score @s test.time = @s test.range if score #event_result test.temporary matches 2 run return run function test:projectile/kill
+execute if score @s test.time = @s test.range if function test:projectile/expire run return 1
 
 execute store result score @s test.X0 run data get entity @s Pos[0] 100
 execute store result score @s test.Y0 run data get entity @s Pos[1] 100

@@ -3,9 +3,6 @@
 # @input
 #   macro {type}
 #       属性
-# @within
-#   function test:battle/action/weapon_skill/fire
-#   function test:enchant/battle/target_hit
-#   function test:enchant/weapon/damage
+# @public
 scoreboard players operation #big_p test.temporary = #mp_p test.temporary
 $function test:damage/el_pct {who:"#damage",el:"$(type)"}

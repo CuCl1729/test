@@ -39,12 +39,7 @@ execute if score #weapon_legacy_cone test.temporary matches 0 if score @s test.b
 
 # 武器の範囲攻撃倍率(鍛冶で確定済み)を#damageの6属性に一度だけ掛ける。
 execute store result score #big_p test.temporary run data get storage test: attack.player.weapon[{type:"aoe_multiplier"}].value
-function test:damage/el_pct {who:"#damage",el:"fire"}
-function test:damage/el_pct {who:"#damage",el:"water"}
-function test:damage/el_pct {who:"#damage",el:"wood"}
-function test:damage/el_pct {who:"#damage",el:"metal"}
-function test:damage/el_pct {who:"#damage",el:"earth"}
-function test:damage/el_pct {who:"#damage",el:"physics"}
+function test:damage/set/scale {who:"#damage"}
 
 # root段がcone(旧互換でも新規でも)なら、スキャンは目線起点にする。半径は鍛冶が「武器リーチに従う」で
 # 焼いた(weapon_reach:1b)ときだけ test.repeat で上書きし、それ以外は明示半径を保つ

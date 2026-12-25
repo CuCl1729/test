@@ -16,28 +16,8 @@ execute store result score #skill_sufficient test.temporary run function test:st
 execute if score #skill_sufficient test.temporary matches 0 run function test:status/mp/short
 execute if score #skill_sufficient test.temporary matches 0 run return run function test:battle/action/mp_short
 
-scoreboard players set #damage test.fire_damage.hi 0
-scoreboard players set #damage test.fire_damage.lo 0
-scoreboard players set #damage test.water_damage.hi 0
-scoreboard players set #damage test.water_damage.lo 0
-scoreboard players set #damage test.wood_damage.hi 0
-scoreboard players set #damage test.wood_damage.lo 0
-scoreboard players set #damage test.metal_damage.hi 0
-scoreboard players set #damage test.metal_damage.lo 0
-scoreboard players set #damage test.earth_damage.hi 0
-scoreboard players set #damage test.earth_damage.lo 0
-
 $scoreboard players set #big_p test.temporary $(multiplier)
-function test:damage/atk_pct {el:"physics"}
-
-scoreboard players set #damage test.def.pene 0
-scoreboard players operation #damage test.def.pene = @s test.def.pene
-scoreboard players set #damage test.physics_resist.pene 0
-scoreboard players operation #damage test.physics_resist.pene = @s test.physics_resist.pene
-
-scoreboard players operation #damage test.status.crit_rate = @s test.status.crit_rate
-scoreboard players operation #damage test.status.crit_damage = @s test.status.crit_damage
-scoreboard players operation #damage test.status.crit_damage /= #100 test.constant
+function test:damage/set/physics
 
 tellraw @a[distance=..64] ["",{selector:"@s"},{text:" のスキル！",color:gold}]
 

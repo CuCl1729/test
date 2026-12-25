@@ -7,8 +7,6 @@
 #   function test:magic/beam/aim_loop
 #   function test:magic/beam/radial_one
 scoreboard players operation #beam_owner test.temporary = @s OhMyDatID
-scoreboard players set #beam_uid test.temporary 0
-execute store result score #beam_uid test.temporary run data get storage test: magic.player.uid
 
 # 同時に存在できる数の上限(つなぎ「一定間隔」の max_alive)。達していたら新しくは出さない
 function test:magic/cont/cap
@@ -35,31 +33,14 @@ execute if data entity @n[type=armor_stand,tag=beam_new] data.homing store resul
 execute if data entity @n[type=armor_stand,tag=beam_new] data.homing as @n[type=armor_stand,tag=beam_new] at @s run function test:magic/homing/acquire with entity @s data.homing
 
 scoreboard players operation @n[type=armor_stand,tag=beam_new] test.owner = #beam_owner test.temporary
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.magic_uid = #beam_uid test.temporary
+execute store result score @n[type=armor_stand,tag=beam_new] test.magic_uid run data get storage test: magic.player.uid
 execute store result score @n[type=armor_stand,tag=beam_new] test.device.life run data get storage test: magic.player.continuous.duration 20
 scoreboard players set @n[type=armor_stand,tag=beam_new] test.device.timer 0
 
 # ダメージは出たときの持ち主の値で固定する(弾と同じ。持ち主が居なくなっても最後まで同じ威力で出る)
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.fire_damage.hi = @s test.fire_damage.hi
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.fire_damage.lo = @s test.fire_damage.lo
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.water_damage.hi = @s test.water_damage.hi
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.water_damage.lo = @s test.water_damage.lo
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.wood_damage.hi = @s test.wood_damage.hi
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.wood_damage.lo = @s test.wood_damage.lo
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.metal_damage.hi = @s test.metal_damage.hi
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.metal_damage.lo = @s test.metal_damage.lo
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.earth_damage.hi = @s test.earth_damage.hi
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.earth_damage.lo = @s test.earth_damage.lo
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.physics_damage.hi = @s test.physics_damage.hi
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.physics_damage.lo = @s test.physics_damage.lo
+function test:damage/set/copy {from:"@s",to:"@n[type=armor_stand,tag=beam_new]"}
 scoreboard players operation @n[type=armor_stand,tag=beam_new] test.status.crit_rate = @s test.status.crit_rate
 scoreboard players operation @n[type=armor_stand,tag=beam_new] test.status.crit_damage = @s test.status.crit_damage
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.def.pene = @s test.def.pene
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.fire_resist.pene = @s test.fire_resist.pene
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.water_resist.pene = @s test.water_resist.pene
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.wood_resist.pene = @s test.wood_resist.pene
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.metal_resist.pene = @s test.metal_resist.pene
-scoreboard players operation @n[type=armor_stand,tag=beam_new] test.earth_resist.pene = @s test.earth_resist.pene
 
 # 発生源(設置物・飛んでいる弾・自分に付いて回る印)に乗せる。発生源が動けば根元も動き、
 # 発生源が消えたらビームも終わる(test:magic/beam/auto_tick)
