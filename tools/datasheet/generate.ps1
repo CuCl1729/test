@@ -30,6 +30,7 @@ $Tabs = [ordered]@{
   set_effects      = '4部位効果'
   workshop_recipes = '防具工房レシピ'
   enemies          = '敵'
+  enemy_moves      = '敵の技'
   enemy_gimmicks   = '敵のギミック'
   enemy_growth     = '敵のレベル成長'
   enemy_action_moves = '敵のアクション技'
@@ -212,6 +213,7 @@ $RequiredHeaders = @{
   tools            = @('id','種類','名前','見た目','ランク','採掘速度')
   drops            = @('種類','元','アイテム','必要ランク','確率','ランクごとの確率','重み','最小','最大')
   enemies          = @('id','名前','色','見た目','HP','MP','攻撃','防御','防御係数','会心率','会心ダメージ','経験値','バニラ経験値','攻撃属性','物理耐性','火耐性','水耐性','木耐性','金耐性','土耐性','フィールドAI','防御の重み','命中時バフ','装備ドロップ','アクションAI','追う距離','射程','攻撃の間隔','予兆','範囲','移動の速さ','復活時間','ボス','行動回数','行動パターン')
+  enemy_moves      = @('id','名前','対象','命中時バフ')
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   enemy_growth     = @('ステータス','割合')
   enemy_action_moves = @('敵','id','形','射程','予兆','角度','威力','命中時バフ')
@@ -741,9 +743,24 @@ $BuffIds = @([regex]::Matches($buffsBody, 'asset\.buff\.types append value \{id:
 $AdvBuffLabels = @{}
 foreach ($m in [regex]::Matches($buffsBody, 'asset\.buff\.types append value \{id:"([a-z_]+)",label:"([^"]*)"')) { $AdvBuffLabels[$m.Groups[1].Value] = $m.Groups[2].Value }
 # ギミック: battle/enemy_ai/gimmick/<id>.mcfunction があるもの(サブフォルダは補助の関数なので数えない)。
-# 必要な params はその関数の $(…) から読む
+# 必要な params はその関数の $(…) から読む。「攻撃する(当たればバフを付ける)」だけの技は「敵の技」タブの行から同じフォルダに関数を作る
 $GimmickParams = @{}
-foreach ($f in Get-ChildItem (Join-Path $fnRoot 'battle\enemy_ai\gimmick') -Filter *.mcfunction) { $GimmickParams[$f.BaseName] = Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)) }
+foreach ($f in Get-ChildItem (Join-Path $fnRoot 'battle\enemy_ai\gimmick') -Filter *.mcfunction) {
+  $body = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)
+  if (-not $body.Contains($Header)) { $GimmickParams[$f.BaseName] = Macro-Args $body }
+}
+$enemyMoves = [ordered]@{}
+foreach ($r in $data.enemy_moves) {
+  $tab = $Tabs.enemy_moves; $n = $r.__row; $id = Cell $r 'id'; $label = Cell $r '名前'; $target = Cell $r '対象'; $buff = Cell $r '命中時バフ'
+  if (-not (Check-Id $tab $n 'id' $id)) { continue }
+  if ($enemyMoves.Contains($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
+  if ($GimmickParams.ContainsKey($id)) { Add-Err $tab $n "id「$id」は手で書いた関数 battle/enemy_ai/gimmick/$id.mcfunction と重なっています"; continue }
+  if ($label -eq '') { Add-Err $tab $n '「名前」は必須です' }
+  if (@('one', 'all') -cnotcontains $target) { Add-Err $tab $n "「対象」($target) は one / all のどちらかにしてください" }
+  if (@('', 'あり') -cnotcontains $buff) { Add-Err $tab $n "「命中時バフ」($buff) は あり か空にしてください(どのバフかは「敵のギミック」の params)" }
+  $enemyMoves[$id] = @{ label = $label; target = $target; buff = ($buff -ne '') }
+}
+foreach ($id in $enemyMoves.Keys) { $GimmickParams[$id] = if ($enemyMoves[$id].buff) { @('element', 'power', 'buff', 'stacks') } else { @('element', 'power') } }
 # ギミックの params のうち、値を確かめるもの
 $ElementIds = @($DamageCols.Values)
 $GimmickTargets = @('one','all')
@@ -876,7 +893,7 @@ foreach ($r in $data.enemy_gimmicks) {
   $tab = $Tabs.enemy_gimmicks; $n = $r.__row
   $eid = Cell $r '敵'; $gid = Cell $r 'id'
   if (-not $enemies.Contains($eid)) { Add-Err $tab $n "敵「$eid」が「敵」タブにありません"; continue }
-  if (-not $GimmickParams.ContainsKey($gid)) { Add-Err $tab $n "ギミック「$gid」の関数 battle/enemy_ai/gimmick/$gid.mcfunction がありません(今あるもの: $(@($GimmickParams.Keys) -join ' / '))"; continue }
+  if (-not $GimmickParams.ContainsKey($gid)) { Add-Err $tab $n "ギミック「$gid」が「敵の技」タブにも battle/enemy_ai/gimmick/ の関数にもありません(今あるもの: $(@($GimmickParams.Keys) -join ' / '))"; continue }
   $w = Cell $r '重み'; $hb = Cell $r 'HP以下'; $cd = Cell $r 'クールダウン'
   if ($hb -eq '') { $hb = '100' }
   if (-not (Check-Int $tab $n '重み' $w 1)) { continue }
@@ -3697,13 +3714,26 @@ function Format-ImpDoc([string]$rel, $lines) {
   return $doc
 }
 
+foreach ($id in $enemyMoves.Keys) {
+  $m = $enemyMoves[$id]; $rel = "battle\enemy_ai\gimmick\$id.mcfunction"
+  $who = if ($m.target -eq 'all') { '全員' } else { '乱数で選んだ1人' }
+  $strike = "`$function test:battle/enemy_ai/part/strike {element:`"`$(element)`",power:`$(power),target:`"$($m.target)`",label:`"$(Esc $m.label)`""
+  $lines = @($Header, "#> $(Fn-Name $rel)", "# $($m.label): $($who)にその属性で攻撃力 × power% の攻撃(会心なし)$(if ($m.buff) { '。当たった相手に buff を stacks 段付ける' })。「敵の技」タブの行", '# @context 手番の敵', '# @input')
+  if ($m.buff) {
+    $lines += @('#   macro {element, power, buff, stacks}', '#       属性・威力(攻撃力の何%)・付けるバフ・段数', '',
+      '# damage/ の中で装備の効果が buff_work.pending を使うことがあるので、付けるものは別の場所に置く',
+      '$data modify storage test: enemy_ai_work.hit_buff set value [{id:"$(buff)",stacks:$(stacks)}]', 'function test:buff/from/live', "$strike,fn:`"strike_buff_hit`"}", 'function test:buff/from/end')
+  } else { $lines += @('#   macro {element, power}', '#       属性・威力(攻撃力の何%)', '', "$strike,fn:`"magic_hit`"}") }
+  $outputs[$rel] = $lines + @('', 'function test:battle/turn_end')
+}
+
 # 管理しているフォルダから、今回作らない古い生成ファイル(見出し付きのものだけ)を消す
 $managedDirs = @('init\generated', 'init\asset\generated', 'init\asset\equip\generated', 'craft\weapon\forge\recipe', 'craft\equip\recipe', 'init\asset\rune\generated', 'init\asset\consumable\generated',
   'init\asset\material\generated', 'init\asset\enemy\generated', 'init\asset\job\generated', 'init\asset\magic\generated', 'init\asset\action\generated', 'init\asset\buff\generated', 'init\asset\status\generated',
   'init\asset\ore\generated', 'init\asset\mine\generated', 'init\asset\pickaxe\generated', 'init\asset\refine\generated', 'init\asset\machine\generated', 'init\asset\gather\generated', 'init\asset\fish\generated', 'init\asset\crop\generated',
   'init\asset\research\generated', 'init\asset\menu\generated', 'init\asset\recipe\generated', 'talk\generated\cond', 'talk\generated\act',
   'init\asset\npc\generated', 'talk\generated\node', 'npc\generated\entry',
-  'init\asset\quest\generated', 'quest\generated', 'quest\generated\npc', 'init\asset\shop\generated', 'shop\generated\sell', 'init\asset\enchant\generated')
+  'init\asset\quest\generated', 'quest\generated', 'quest\generated\npc', 'init\asset\shop\generated', 'shop\generated\sell', 'init\asset\enchant\generated', 'battle\enemy_ai\gimmick')
 $removed = @()
 foreach ($d in $managedDirs) {
   $dir = Join-Path $fnRoot $d

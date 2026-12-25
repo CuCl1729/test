@@ -1,0 +1,4 @@
+﻿id,名前,対象,命中時バフ
+bite,噛みつき,one,あり
+mist,毒霧,all,あり
+squeeze,締めつけ,one,

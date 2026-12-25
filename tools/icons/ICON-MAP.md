@@ -54,7 +54,7 @@
 
 ### 属性(U+E020〜U+E02F、送り幅8)
 
-使っている所: `init/set_table.mcfunction` の `loot.table.element_display`。火〜土は魔法の効果(`init/asset/magic/effects`)でも使う
+使っている所: `init/set_table.mcfunction` の `loot.table.element_display`。火〜土は魔法の効果(「魔法の要素」タブ)でも使う
 
 | 文字コード | elem | 名前 | 色 | 絵 |
 |---|---|---|---|---|
@@ -107,7 +107,7 @@
 
 ### 魔法の要素(U+E090〜U+E0AF)
 
-使っている所: `init/asset/magic/types`・`effects` の `icon`(魔法台のボタンと、並べた要素の行)、`asset.magic.kinds` の `icon`(絞り込みボタン)。色は要素の `color`
+使っている所: 「魔法の要素」タブの「アイコン」(魔法台のボタンと、並べた要素の行)、`asset.magic.kinds` の `icon`(絞り込みボタン)。色は要素の `color`
 
 | 文字コード | 名前 | 種類 | 送り幅 | 絵 |
 |---|---|---|---|---|

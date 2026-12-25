@@ -13,7 +13,7 @@ Googleスプレッドシートに書いたゲームデータから、`.mcfunctio
 |---|---|---|
 | `common` 共通 | `stats` / `items` / `tools` / `drops` / `config` / `player_base` / `recipes` / `menu` | ステータス / アイテム / 道具 / ドロップ / 定数 / プレイヤー初期値 / レシピ / メニュー |
 | `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ |
-| `battle` 戦闘 | `enemies` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `jobs` / `job_skills` / `job_passive_effects` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 職業 / 職業スキル / ユニークスキル効果 / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
+| `battle` 戦闘 | `enemies` / `enemy_moves` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `jobs` / `job_skills` / `job_passive_effects` / `magic_elements` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 職業 / 職業スキル / ユニークスキル効果 / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
 | `industry` 採掘・機械 | `mines` / `veins` / `refine_main` / `refine_by` / `pre_by` / `fuels` / `casings` | 鉱山 / 鉱脈 / 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 筐体 |
 | `field` 採集・研究 | `gathers` / `fishing_spots` / `magic_crops` / `scans` / `researches` / `npcs` / `dialogues` / `quests` / `quest_stages` / `shops` | 採取物 / 釣り場 / 魔法作物 / 観測 / 研究 / NPC / 会話 / クエスト / クエストの段階 / 店 |
 
@@ -253,9 +253,20 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - **威力**: 攻撃力の何%。攻撃属性は「敵」タブのもの。会心は出ません
 - **命中時バフ**: 「敵」タブと同じ書き方(`venom 1`)
 
+### 敵の技(列: `id` / `名前` / `対象` / `命中時バフ`)
+
+ターン制の「攻撃する(当たればバフを付ける)」技です。1行足すと `battle/enemy_ai/gimmick/<id>.mcfunction` ができ、「敵のギミック」と「行動パターン」でその `id` が使えます。
+関数を手で書くのは、これ以外の動き(回復、呪い、脱皮など)のときだけです。
+
+- **名前**: 技を出したときに `<敵> の<名前>！` と出ます
+- **対象**: `one`(乱数で選んだ1人)/ `all`(全員)
+- **命中時バフ**: `あり` なら、当たった相手にバフを付けます。どのバフを何段かは「敵のギミック」の params(`buff`・`stacks`)
+
+params は `element=physics; power=100`(攻撃力の何%、会心なし)、命中時バフが `あり` なら `buff=venom; stacks=1` も要ります。
+
 ### 敵のギミック(列: `敵` / `id` / `重み` / `HP以下` / `クールダウン` / `params`)
 
-ターン制で敵が選ぶ特別な行動です。`id` は `battle/enemy_ai/gimmick/<id>.mcfunction` があるもの。
+ターン制で敵が選ぶ特別な行動です。`id` は「敵の技」タブの行か、`battle/enemy_ai/gimmick/<id>.mcfunction` があるもの。
 **HP以下**は、HPが何%以下のときだけ選ぶか(空なら100 = いつでも)。**クールダウン**は使った後に選ばないターン数です。
 **params** はそのギミックに渡す値で、関数の `$(…)` がすべて要ります(書いた値のまま渡します)。
 
@@ -266,9 +277,6 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 | `heal` | 自分のHPを回復 | `percent=20`(最大HPの%) |
 | `curse` | プレイヤーにバフ(デバフ)を付ける | `buff=poison; stacks=1; chance=100; target=all` |
 | `rally` | 同じ戦闘の敵全員にバフを付ける | `buff=atk_up; stacks=1` |
-| `bite` | 噛みつき。乱数で選んだ1人を攻撃(攻撃力×power%、会心なし)し、当たればバフ | `element=physics; power=100; buff=venom; stacks=1` |
-| `mist` | 毒霧。全員を攻撃し、当たればバフ | `element=physics; power=50; buff=venom; stacks=1` |
-| `squeeze` | 締めつけ。乱数で選んだ1人を攻撃 | `element=physics; power=200` |
 | `molt` | 脱皮。自分の弱体を全部外し、HPを回復 | `percent=15`(最大HPの%) |
 
 - `buff` は `init/asset/buff/buffs` のバフ、`element` は `physics` / `fire` / `water` / `wood` / `metal` / `earth`、
@@ -340,11 +348,31 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
   次に生成したとき、前回この記録にあって今回出さなくなったファイルだけを消します(ほかのアドバンスメントやフォルダには触れません)
 - 前提スキルが循環している(スキルAの前提がスキルB、スキルBの前提がスキルA、自分自身を前提にしているなど)と、生成を止めます
 
+### 魔法の要素(列: `id` / `名前` / `種類` / `色` / `アイコン` / `アイテム` / `置き場所` / `系統` / `最大` / `組める系統` / `併用不可` / `前の段` / `必要な形` / `競合グループ` / `ステータス` / `ターン制` / `弾の処理` / `品名` / `品名の色` / `バフ`)
+
+魔法台とターン制の画面に出る要素の一覧です。画面には、この表の順に並びます。コストと威力は「魔法の数値」タブに書きます。
+
+- **種類**: 魔法台での分け方。`form`(形)/ `mod`(修飾)/ `link`(つなぎ)/ `effect`(効果)
+- **アイコン**: リソースパックの文字の番号(`E021`。一覧は `tools/icons/ICON-MAP.md`)。**アイテム**: ターン制の画面で使うアイテム
+- **置き場所**: `type`(タイプ)/ `effect` / `status`(効果)。関数は `asset/magic/<置き場所>/<id>.mcfunction`
+- **系統**: タイプは `delivery`(1段に1つ)/ `modifier`(形に足す)/ `link`(段をつなぐ)、効果は `attack` / `support` / `modifier`
+- **ターン制**: `不可` ならターン制の画面に出ません
+- **品名** / **品名の色**: できた魔法の名前に使う言葉
+- タイプだけの列
+  - **組める系統**: 一緒に使える効果の系統(`;` 区切り)
+  - **併用不可**: 同じ段に入れられないタイプ
+  - **前の段**: つなぎの前に置ける段の形(`projectile` / `aoe` / `self` / `place` / `beam` / `field` / `self_sustain`)
+  - **弾の処理**: 弾の出来事(`hit_entity` / `hit_block` / `expire`)。`projectile/on/<出来事>/<id>.mcfunction` が要ります
+- 効果だけの列
+  - **最大**: 1段に入れられる数
+  - **必要な形**: 同じ段に要るタイプ。**競合グループ**: 同じ名前のものは1段に1つだけ
+  - **ステータス**: 威力の元になる能力値
+  - **バフ**: バフを付けるだけの効果なら、ここにバフの id を書きます。関数は要りません(共通の `asset/magic/buff` を使います)
+
 ### 魔法の数値(列: `要素` / `コスト` / `params` / `説明`)
 
-魔法の要素(タイプと効果)ごとの消費MPと数値です。要素の一覧(名前・アイコン・組み合わせの規則)は
-`init/asset/magic/types`・`effects` に手で書いてあり、ここではすべての要素に行が要ります。
-`params` は要素の関数(`asset/magic/<type|effect|status>/<要素>.mcfunction`)の `$(…)` で、内部の値で書きます
+魔法の要素(タイプと効果)ごとの消費MPと数値です。「魔法の要素」タブのすべての要素に行が要ります。
+`params` は要素の関数(`asset/magic/<type|effect|status>/<要素>.mcfunction`、「バフ」のある要素は共通の `asset/magic/buff`)の `$(…)` で、内部の値で書きます
 (例: 投射 `speed=100; range=20`、威力上昇 `per_stack=1000; max_stacks=3`)。
 `説明`(任意)は魔法台で要素のボタンにポインタを重ねたときの1行目です(短く。例: 投射「弾を飛ばす」)。
 
@@ -406,7 +434,7 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - **同時に成立しうる2行が違う挙動を指していたら誤り**(どちらかの禁止要素で切り分けてください)。
   同時に成立しうるのに結果が同じ行は警告だけ
 - `適用` が `段` の行につなぎの要素は書けません。`つなぎ` の行はつなぎの要素をちょうど1つ含めます
-- つなぎの行の相手が、そのつなぎの `after`(`init/asset/magic/types`)に無ければ警告
+- つなぎの行の相手が、そのつなぎの 「前の段」(「魔法の要素」タブ)に無ければ警告
 
 ### 魔法構成(列: `id` / `段` / `要素` / `params` / `MPコスト` / `次のつなぎ` / `つなぎparams` / `つなぎMPコスト`)
 
@@ -506,7 +534,7 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - バフの一覧(名前・色・アイコン・分類)は `init/asset/buff/buffs` に手で書いてあり、ここではすべてのバフに行が要ります
 - 移動速度・ジャンプ強度のような「バニラの属性を直接使う」バフ(`speed_up` / `jump_up`)は、能力値ではなく
   自分の名前付き属性修飾子(`test:speed_up` / `test:jump_up`)を、段の合計に合わせて入れ直します(`test:buff/native/reconcile`)。他の移動速度・ジャンプ効果(バニラのポーション等)には触れません。
-  これらは `init/asset/magic/effects` で `battle:0b` にしてあり、リアルタイム専用です(ターン制戦闘には出ません)
+  これらは「魔法の要素」タブの「ターン制」を `不可` にしてあり、リアルタイム専用です(ターン制戦闘には出ません)
 - `speed_up`・`jump_up`・`dash` は移動系(自分専用・リアルタイム専用)で、研究は前提なしの1ポイントです
 - `dash`(自分専用・1tick遅延で地面にぶつかったかを確かめる・0.01ブロック単位で同tickの他の動きと合成)は
   「魔法の数値」タブの `distance`(水平距離、ブロック。小数も可)で距離を設定します。コストとデフォルト値は他の要素と同じ列です
