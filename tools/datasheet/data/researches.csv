@@ -37,3 +37,9 @@ magic_periodic,一定間隔,repeater,1,,,,magic:periodic,
 archmage_study,大魔導の研究,amethyst_shard,2,magic_projectile,,water=5; fire=5,,大魔導士になれるようになる
 blood_study,血の魔術の研究,nether_wart,2,magic_heal,goblin,wood=5; physics=5,,血魔術師になれるようになる
 magic_arc,連鎖,lightning_rod,1,,,,magic:arc,
+washer,洗浄槽,dark_prismarine,1,crusher,,,machine:washer; recipe:washer_egg,原石を洗い、革や鱗を液体に漬ける
+centrifuge,遠心分離機,chiseled_tuff_bricks,1,washer,,,machine:centrifuge; recipe:centrifuge_egg,洗ったものを選り分ける
+extractor,抽出機,chiseled_polished_blackstone,1,smelter,,,machine:extractor; recipe:extractor_egg,草木や毒腺から液体を取り出す
+still,蒸留塔,chiseled_quartz_block,1,extractor,,,machine:still; recipe:still_egg,毒液を酸と濃い毒に分ける
+alloy,合金炉,gilded_blackstone,1,smelter,,,machine:alloy; recipe:alloy_egg,2つの素材を溶かし合わせる
+cooler,冷却槽,blue_ice,1,alloy,,,machine:cooler; recipe:cooler_egg,水で冷やして仕上げる

@@ -1,0 +1,32 @@
+# 新しい機械を工場に置く: 核のブロック、機械の上の表示(燃料と液体)
+CHUNK test:factory 0 0
+CHUNK test:factory 1 0
+WAIT 5
+function test:load
+WAIT 1
+execute in test:factory run fill 0 99 0 31 104 6 minecraft:air
+execute in test:factory positioned 3 99 3 run function test:debug/spawn_machine {id:"washer"}
+? in test:factory if block 3 100 3 minecraft:dark_prismarine
+? in test:factory positioned 3.5 100.5 3.5 if entity @e[tag=machine,distance=..1,nbt={data:{machine:{id:"washer"}}}]
+execute in test:factory positioned 8 99 3 run function test:debug/spawn_machine {id:"centrifuge"}
+? in test:factory if block 8 100 3 minecraft:chiseled_tuff_bricks
+? in test:factory positioned 8.5 100.5 3.5 if entity @e[tag=machine,distance=..1,nbt={data:{machine:{id:"centrifuge"}}}]
+execute in test:factory positioned 13 99 3 run function test:debug/spawn_machine {id:"extractor"}
+? in test:factory if block 13 100 3 minecraft:chiseled_polished_blackstone
+? in test:factory positioned 13.5 100.5 3.5 if entity @e[tag=machine,distance=..1,nbt={data:{machine:{id:"extractor"}}}]
+execute in test:factory positioned 18 99 3 run function test:debug/spawn_machine {id:"still"}
+? in test:factory if block 18 100 3 minecraft:chiseled_quartz_block
+? in test:factory positioned 18.5 100.5 3.5 if entity @e[tag=machine,distance=..1,nbt={data:{machine:{id:"still"}}}]
+execute in test:factory positioned 23 99 3 run function test:debug/spawn_machine {id:"alloy"}
+? in test:factory if block 23 100 3 minecraft:gilded_blackstone
+? in test:factory positioned 23.5 100.5 3.5 if entity @e[tag=machine,distance=..1,nbt={data:{machine:{id:"alloy"}}}]
+execute in test:factory positioned 28 99 3 run function test:debug/spawn_machine {id:"cooler"}
+? in test:factory if block 28 100 3 minecraft:blue_ice
+? in test:factory positioned 28.5 100.5 3.5 if entity @e[tag=machine,distance=..1,nbt={data:{machine:{id:"cooler"}}}]
+WAIT 2
+# 表示は、未完成なら赤い字
+execute as @e[tag=machine,nbt={data:{machine:{id:"cooler"}}}] at @s run function test:machine/tick_second
+execute as @e[tag=machine,nbt={data:{machine:{id:"cooler"}}}] on passengers run tag @s add lbl
+? if data entity @e[tag=lbl,limit=1] text{text:"冷却槽 "}
+? if data entity @e[tag=lbl,limit=1] text.extra[{text:"[未完成]"}]
+? if data entity @e[tag=lbl,limit=1] text.extra[{text:" 燃料 0"}]

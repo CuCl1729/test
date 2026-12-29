@@ -4,4 +4,4 @@
 # ボタンの名前と説明は data/test/dialog/menu.json(同じタブから毎回まるごと書き直す)
 # @within function test:init/**
 
-data modify storage test: asset.menu set value [{fn:"research/ui/list"},{fn:"job/ui/list"}]
+data modify storage test: asset.menu set value [{fn:"research/ui/list"},{fn:"job/ui/list"},{fn:"howto/ui/list"}]

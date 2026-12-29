@@ -4,6 +4,11 @@
 #       wooden_sword | iron_sword | diamond_sword
 # @within
 #   function test:craft/weapon/forge/recipe/bone
+#   function test:craft/weapon/forge/recipe/copper_ingot
+#   function test:craft/weapon/forge/recipe/iron_ingot
+#   function test:craft/weapon/forge/recipe/mana_crystal
+#   function test:craft/weapon/forge/recipe/serpent_steel
+#   function test:craft/weapon/forge/recipe/steel
 #   function test:craft/weapon/forge/recipe/stick
 #   function test:debug/give_test_weapon
 

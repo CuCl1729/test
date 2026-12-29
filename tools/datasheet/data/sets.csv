@@ -1,3 +1,5 @@
 ﻿id,名前,2部位ボーナス
 goblin,ゴブリン,def_m=5.0
 mage,見習い魔導士,magic_efficiency_add=5.0
+steel,鋼,def_m=8.0
+serpent,大蛇,crit_damage_add=12.0

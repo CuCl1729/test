@@ -54,6 +54,7 @@ $Tabs = [ordered]@{
   pre_by           = '前処理の副産物'
   fuels            = '燃料'
   casings          = '筐体'
+  processes        = '加工'
   gathers          = '採取物'
   fishing_spots    = '釣り場'
   magic_crops      = '魔法作物'
@@ -73,7 +74,7 @@ $Tabs = [ordered]@{
 #   その種類で使わない列に値があれば誤り。unique_id ならタブ全体で id が重なってはいけない
 $Merged = [ordered]@{
   items = @{ kind = '種類'; unique_id = $true; rows = @(
-    @{ kinds = @('素材', '触媒', '特殊', '型紙', 'エッセンス'); to = 'materials'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; 種類 = '種類'; 部位 = '部位'; 改造 = '効果'; 改造params = 'params' } },
+    @{ kinds = @('素材', '触媒', '特殊', '型紙', 'エッセンス', 'セル'); to = 'materials'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; 種類 = '種類'; 部位 = '部位'; 改造 = '効果'; 改造params = 'params' } },
     @{ kinds = @('原石'); to = 'ores'; cols = [ordered]@{ id = 'id'; 名前 = '名前'; アイテム = '見た目' } },
     @{ kinds = @('ルーン'); to = 'runes'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; 能力 = '能力' } },
     @{ kinds = @('消耗品'); to = 'consumables'; cols = [ordered]@{ id = 'id'; 元アイテム = '見た目'; 名前 = '名前'; every = 'every'; 効果 = '効果'; params = 'params' } }
@@ -243,6 +244,7 @@ $RequiredHeaders = @{
   pre_by           = @('機械','原石','素材','確率','レア度ごとの確率','個数')
   fuels            = @('アイテム','回数')
   casings          = @('id','名前','ブロック','処理速度','副産物の確率','燃料の消費量')
+  processes        = @('id','機械','材料','液体','秒数','出るもの','出る液体')
   gathers          = @('id','名前','見た目','採った後の見た目','道具','復活時間')
   fishing_spots    = @('id','範囲','天気','時間帯','中身')
   magic_crops      = @('id','名前','種の見た目','作物の見た目','段階数','成長時間','エッセンス','最小','最大','種が増える確率')
@@ -459,7 +461,7 @@ if ($substatWeapon.Count -eq 0) { Add-Err $Tabs.stats 0 '武器でも抽選に�
 
 # ---------------------------------------------------------------- 素材(鍛冶場・工房の材料、触媒、特殊素材、型紙)
 
-$MaterialRoles = [ordered]@{ '素材' = 'material'; '触媒' = 'catalyst'; '特殊' = 'special'; '型紙' = 'pattern'; 'エッセンス' = 'essence' }
+$MaterialRoles = [ordered]@{ '素材' = 'material'; '触媒' = 'catalyst'; '特殊' = 'special'; '型紙' = 'pattern'; 'エッセンス' = 'essence'; 'セル' = 'cell' }
 $materials = [ordered]@{}
 $materialDecls = New-Object System.Collections.Generic.List[string]
 foreach ($r in $data.materials) {
@@ -482,7 +484,7 @@ foreach ($r in $data.materials) {
   }
   # 元のアイテムは全素材 $CommonBaseItem。「元アイテム」列は見た目(item_model)に使う
   $model = if ($item -match ':') { $item } else { "minecraft:$item" }
-  $materials[$id] = @{ role = $role; model = $model; name = $name }
+  $materials[$id] = @{ role = $role; model = $model; name = $name; part = $part }
   # 改造(鍛冶台): 種類が 素材 の行だけ。効果 element(params の element を属性にする)/ reroll(サブステの伸び方を振り直す)
   $modKind = Cell $r '改造'; $modSnbt = ''
   $modParams = Parse-Pairs $tab $n 'params' (Cell $r '改造params') ';'
@@ -2020,7 +2022,7 @@ foreach ($s in $BaseStats) { if (-not $baseSeen.ContainsKey($s)) { Add-Err $Tabs
 
 # ---------------------------------------------------------------- 定数(キーは決まっていて、すべて必須)
 
-$ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accessory_limit = 0; machine_fuel_max = 1
+$ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accessory_limit = 0; machine_fuel_max = 1; machine_tank_max = 1
   factory_plot_size = 16; factory_plot_spacing = 16; factory_floor_y = -63; factory_top_y = -62
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
@@ -2719,7 +2721,7 @@ $StationIds = @([regex]::Matches((Read-Fn 'init\asset\station.mcfunction'), '(?m
 function Recipe-Out([string]$kind, [string]$id) {
   # 戻り値: clear の条件(id が無ければ $null)
   switch ($kind) {
-    'material'     { if ($materials.Contains($id) -and $materials[$id].role -ne 'pattern') { $k = if ($materials[$id].role -eq 'essence') { 'essence' } else { 'material' }; return "*[minecraft:custom_data~{test:{$($k):{kind:`"$id`"}}}]" } }
+    'material'     { if ($materials.Contains($id) -and $materials[$id].role -eq 'pattern') { return "*[minecraft:custom_data~{test:{pattern:{part:`"$($materials[$id].part)`"}}}]" }; if ($materials.Contains($id)) { $k = if ($materials[$id].role -eq 'essence') { 'essence' } else { 'material' }; return "*[minecraft:custom_data~{test:{$($k):{kind:`"$id`"}}}]" } }
     'pickaxe'      { if ($pickaxes.Contains($id)) { return "*[minecraft:custom_data~{test:{pickaxe:{id:`"$id`"}}}]" } }
     'gather_tool'  { if ($gatherTools.Contains($id)) { return "*[minecraft:custom_data~{test:{gather_tool:{id:`"$id`"}}}]" } }
     'magic_seed'   { if ($magicCrops.ContainsKey($id)) { return "*[minecraft:custom_data~{test:{magic_seed:`"$id`"}}]" } }
@@ -2740,7 +2742,7 @@ $RecipeOutKinds = @('material', 'pickaxe', 'gather_tool', 'magic_seed', 'rune', 
 $RecipeFixedId = @{ wrench = 'wrench'; factory_key = 'factory_key'; scanner = 'scanner' }
 
 # レシピ: 形(3行、各3文字。空白か . が空き)と、文字ごとの材料・数。ゲーム側は材料の9マスをそのままキーにして索引を引くので、
-# ここで形を3×3の中の置ける位置すべてに置いたキーを作る(1マスは m:<素材> / v:minecraft:<id> / 空。9マスを , でつなぐ)
+# ここで形を3×3の中の置ける位置すべてに置いたキーを作る(1マスは m:<素材> / o:<原石> / v:minecraft:<id> / 空。9マスを , でつなぐ)
 $recipes = [ordered]@{}
 $recipeIndex = [ordered]@{}   # キー => @{ recipe; need }
 foreach ($r in $data.recipes) {
@@ -2757,12 +2759,13 @@ foreach ($r in $data.recipes) {
   foreach ($p in (Parse-Pairs $tab $n '材料' $matText ';').GetEnumerator()) {
     $ch = $p.Key
     if ($ch.Length -ne 1 -or $ch -eq '.' -or $ch -eq '/') { Add-Err $tab $n "「材料」の「$ch」は形に使う1文字にしてください"; $ok = $false; continue }
-    if ($p.Value -notmatch '^(material|vanilla):([a-z0-9_:./-]+)(\*(\d+))?$') { Add-Err $tab $n "「材料」の「$ch=$($p.Value)」は material:<素材>*数 か vanilla:<アイテム>*数 の形で書いてください"; $ok = $false; continue }
+    if ($p.Value -notmatch '^(material|vanilla|ore):([a-z0-9_:./-]+)(\*(\d+))?$') { Add-Err $tab $n "「材料」の「$ch=$($p.Value)」は material:<素材>*数 / vanilla:<アイテム>*数 / ore:<原石>*数 の形で書いてください"; $ok = $false; continue }
     $mk = $Matches[1]; $mid = $Matches[2] -replace '^minecraft:', ''; $mn = if ($Matches[4]) { [int]$Matches[4] } else { 1 }
     if ($mn -lt 1 -or $mn -gt 64) { Add-Err $tab $n "「材料」の「$ch」の数($mn) は1〜64にしてください"; $ok = $false; continue }
     if ($mk -eq 'material' -and (-not $materials.Contains($mid) -or $materials[$mid].role -eq 'pattern')) { Add-Err $tab $n "素材「$mid」が「アイテム」タブに(型紙以外の素材として)ありません"; $ok = $false; continue }
     if ($mk -eq 'vanilla' -and $mid -notmatch $ItemPattern) { Add-Err $tab $n "「$mid」がアイテムidの形ではありません"; $ok = $false; continue }
-    $cellKey = if ($mk -eq 'material') { "m:$mid" } else { "v:minecraft:$mid" }
+    if ($mk -eq 'ore' -and -not $ores.Contains($mid)) { Add-Err $tab $n "原石「$mid」が「アイテム」タブに種類「原石」としてありません"; $ok = $false; continue }
+    $cellKey = if ($mk -eq 'material') { "m:$mid" } elseif ($mk -eq 'ore') { "o:$mid" } else { "v:minecraft:$mid" }
     $legend[$ch] = @{ kind = $mk; id = $mid; n = $mn; key = $cellKey }
   }
   # 形
@@ -2811,6 +2814,113 @@ foreach ($r in $data.recipes) {
   $inSnbt = @($inputs.Values | ForEach-Object { "{kind:`"$($_.kind)`",id:`"$($_.id)`",count:$($_.n)}" }) -join ','
   $shapeText = (@($grid | ForEach-Object { ($_ | ForEach-Object { if ($_ -eq '') { '.' } else { $_ } }) -join '' }) -join '/')
   $recipes[$id] = @{ snbt = "id:`"$id`",name:`"$(Esc $name)`",shape_text:`"$(Esc $shapeText)`",mat_text:`"$(Esc $matText)`",out:{kind:`"$($ov[0])`",id:`"$oid`",count:$count},pred:`"$(Esc $pred)`",inputs:[$inSnbt]" }
+}
+
+# 「<種類>:<id>*<数>」(種類はカスタムクラフターの出るものと同じ)。@{kind; id; n; pred} か $null
+function Item-Spec($tab, $row, $col, [string]$text) {
+  if ($text -notmatch '^([a-z_]+)(:([a-z0-9_:./-]+))?(\*(\d+))?$') { Add-Err $tab $row "「$col」の「$text」は 種類:id*数 の形で書いてください"; return $null }
+  $kind = $Matches[1]; $id = if ($Matches[3]) { $Matches[3] -replace '^minecraft:', '' } elseif ($RecipeFixedId.ContainsKey($kind)) { $RecipeFixedId[$kind] } else { '' }
+  $n = if ($Matches[5]) { [int]$Matches[5] } else { 1 }
+  if ($RecipeOutKinds -notcontains $kind) { Add-Err $tab $row "「$col」の「$text」の種類は $($RecipeOutKinds -join ' / ') のどれかにしてください"; return $null }
+  $pred = Recipe-Out $kind $id
+  if ($null -eq $pred) { Add-Err $tab $row "「$col」の「$text」の id「$id」がありません"; return $null }
+  if ($n -lt 1 -or $n -gt 64) { Add-Err $tab $row "「$col」の「$text」の数は1〜64にしてください"; return $null }
+  return @{ kind = $kind; id = $id; n = $n; pred = $pred }
+}
+
+# ---------------------------------------------------------------- 加工(機械で素材と液体を加工する)
+
+# 液体: 「アイテム」タブの種類「セル」の cell_<液体> の行ごとに1つ(名前は「<液体の名前>のセル」)。cell_empty は空のセル
+$fluidNames = [ordered]@{}
+foreach ($cid in $materials.Keys) {
+  if ($materials[$cid].role -ne 'cell') { continue }
+  if ($cid -eq 'cell_empty') { continue }
+  if ($cid -notmatch '^cell_([a-z0-9_]+)$' -or $materials[$cid].name -notmatch '^(.+)のセル$') { Add-Err $Tabs.materials 0 "種類「セル」の「$cid」は、id を cell_<液体>、名前を「<液体>のセル」にしてください(空のセルは cell_empty)"; continue }
+  $fluidNames[($cid -replace '^cell_', '')] = ($materials[$cid].name -replace 'のセル$', '')
+}
+if ($fluidNames.Count -gt 0 -and -not $materials.Contains('cell_empty')) { Add-Err $Tabs.materials 0 '種類「セル」の cell_empty(空のセル)の行がありません' }
+
+# 「water*2」→ {id, n}
+function Parse-Fluid($tab, $row, $col, [string]$text) {
+  if ($text -notmatch '^([a-z0-9_]+)(\*(\d+))?$' -or -not $fluidNames.Contains($Matches[1])) { Add-Err $tab $row "「$col」の「$text」は 液体*数 の形で書いてください(液体は $(@($fluidNames.Keys) -join ' / '))"; return $null }
+  $fid = $Matches[1]; $fn = if ($Matches[3]) { [int]$Matches[3] } else { 1 }
+  if ($fn -lt 1 -or ($constCfg.Contains('machine_tank_max') -and $fn -gt [int]$constCfg.machine_tank_max)) { Add-Err $tab $row "「$col」の「$text」の数は1〜machine_tank_max(「定数」タブ)にしてください"; return $null }
+  return @{ id = $fid; n = $fn }
+}
+# asset.process.<機械> = [{id, in:[{pred, n}], fluid:{id,n}?, time, out:[{material, count}], by:[{material, chance, chance_rare, count}], fluid_out:{id,n}?}](上の行が先)
+# asset.process_in.<機械>."<素材のid か minecraft:アイテム>" = 1b(搬入口に残すもの。使う液体のセルと、液体を作る機械の空のセルを含む)
+# asset.process_fluid.<機械> = {in:[{id, name, cell, pred}], out:[…]}
+$processes = [ordered]@{}; $procIn = [ordered]@{}; $procFluid = [ordered]@{}; $procIds = @{}; $processRows = @()
+function Add-ProcFluid([string]$mc, [string]$side, [string]$fid) {
+  if (-not $procFluid.Contains($mc)) { $procFluid[$mc] = @{ in = @(); out = @() } }
+  if ($procFluid[$mc][$side] -notcontains $fid) { $procFluid[$mc][$side] += $fid }
+}
+foreach ($m in [regex]::Matches($machineBody, '(?m)^data modify storage test: asset\.machine\.([a-z0-9_]+) set value \{.*fluid:\{id:"([a-z0-9_]+)"')) {
+  if ($fluidNames.Contains($m.Groups[2].Value)) { Add-ProcFluid $m.Groups[1].Value 'in' $m.Groups[2].Value }
+  else { Add-Err 'init/asset/machine' 0 "機械「$($m.Groups[1].Value)」の液体「$($m.Groups[2].Value)」のセル(cell_$($m.Groups[2].Value))が「アイテム」タブにありません" }
+}
+foreach ($r in $data.processes) {
+  $tab = $Tabs.processes; $n = $r.__row; $errBefore = $Errors.Count
+  $id = Cell $r 'id'; $mc = Cell $r '機械'; $time = Cell $r '秒数'
+  if (-not (Check-Id $tab $n 'id' $id)) { continue }
+  if ($procIds.ContainsKey($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
+  $procIds[$id] = $true
+  if ($MachineIds -notcontains $mc) { Add-Err $tab $n "機械「$mc」がありません(init/asset/machine: $($MachineIds -join ' / '))" }
+  [void](Check-Int $tab $n '秒数' $time 1)
+  $in = @(); $keys = @(); $ins = @()
+  foreach ($t in (Split-Ids (Cell $r '材料'))) {
+    $it = Item-Spec $tab $n '材料' $t
+    if ($null -eq $it) { continue }
+    if (@('material', 'vanilla') -notcontains $it.kind) { Add-Err $tab $n "「材料」の「$t」の種類は material / vanilla にしてください"; continue }
+    if ($it.kind -eq 'material' -and $materials[$it.id].role -eq 'cell') { Add-Err $tab $n "「材料」の「$t」はセルです(液体は「液体」に書いてください)"; continue }
+    $key = if ($it.kind -eq 'vanilla') { "minecraft:$($it.id)" } else { $it.id }
+    if ($keys -contains $key) { Add-Err $tab $n "「材料」に「$t」が2回あります"; continue }
+    $keys += $key; $ins += $it
+    $in += "{pred:`"$(Esc $it.pred)`",n:$($it.n)}"
+  }
+  if ($keys.Count -gt 0 -and @($keys | Where-Object { -not $fuels.ContainsKey($_) }).Count -eq 0) { Add-Err $tab $n '「材料」が燃料だけの加工は作れません(燃料はまず機械に蓄えられるため。ほかの材料と組み合わせてください)' }
+  if ($in.Count -eq 0 -and $Errors.Count -eq $errBefore -and (Cell $r '液体') -eq '') { Add-Err $tab $n '「材料」か「液体」を書いてください' }
+  $out = @(); $by = @(); $outs = @()
+  foreach ($t in (Split-Ids (Cell $r '出るもの'))) {
+    $ch = 0; $spec = $t
+    if ($t -match '^(.+)@(\d+)$') { $spec = $Matches[1]; $ch = [int]$Matches[2]; if ($ch -lt 1 -or $ch -gt 100) { Add-Err $tab $n "「出るもの」の「$t」の確率は1〜100にしてください"; continue } }
+    $it = Item-Spec $tab $n '出るもの' $spec
+    if ($null -eq $it) { continue }
+    if ($it.kind -ne 'material') { Add-Err $tab $n "「出るもの」の「$t」の種類は material にしてください"; continue }
+    $outs += @{ it = $it; chance = $ch }
+    if ($ch -eq 0) { $out += "{material:`"$($it.id)`",count:$($it.n)}" } else { $by += "{material:`"$($it.id)`",chance:$ch,chance_rare:0,count:$($it.n)}" }
+  }
+  $fi = $null; $fo = $null
+  if ((Cell $r '液体') -ne '') { $fi = Parse-Fluid $tab $n '液体' (Cell $r '液体') }
+  if ((Cell $r '出る液体') -ne '') { $fo = Parse-Fluid $tab $n '出る液体' (Cell $r '出る液体') }
+  if ($outs.Count -eq 0 -and $null -eq $fo) { Add-Err $tab $n '「出るもの」か「出る液体」を書いてください' }
+  if ($Errors.Count -gt $errBefore) { continue }
+  $snbt = "id:`"$id`",in:[$($in -join ',')],time:$time,out:[$($out -join ',')],by:[$($by -join ',')]"
+  if ($fi) { $snbt += ",fluid:{id:`"$($fi.id)`",n:$($fi.n)}"; Add-ProcFluid $mc 'in' $fi.id }
+  if ($fo) { $snbt += ",fluid_out:{id:`"$($fo.id)`",n:$($fo.n)}"; Add-ProcFluid $mc 'out' $fo.id }
+  if (-not $processes.Contains($mc)) { $processes[$mc] = @() }
+  $processes[$mc] += "{$snbt}"
+  if (-not $procIn.Contains($mc)) { $procIn[$mc] = @() }
+  foreach ($k in $keys) { if ($procIn[$mc] -notcontains $k) { $procIn[$mc] += $k } }
+  $processRows += @{ id = $id; machine = $mc; ins = $ins; outs = $outs; fluid = $fi; fluid_out = $fo }
+}
+$processDecls = New-Object System.Collections.Generic.List[string]
+foreach ($mc in $procFluid.Keys) {
+  $f = $procFluid[$mc]
+  foreach ($x in $f.in) { if ($f.out -contains $x) { Add-Err $Tabs.processes 0 "機械「$mc」で、液体「$x」を使う加工と作る加工の両方があります(空のセルに詰めるか、機械に入れるかを決められないため、別の機械にしてください)" } }
+  if (-not $procIn.Contains($mc)) { $procIn[$mc] = @() }
+  $procIn[$mc] += @($f.in | ForEach-Object { "cell_$_" })
+  if ($f.out.Count -gt 0) { $procIn[$mc] += 'cell_empty' }
+  $sides = @(foreach ($side in 'in', 'out') {
+    $entries = @(foreach ($x in $f[$side]) { $cp = Esc (Recipe-Out 'material' "cell_$x"); $fname = Esc $fluidNames[$x]; "{id:`"$x`",name:`"$fname`",cell:`"cell_$x`",pred:`"$cp`"}" })
+    "${side}:[$($entries -join ',')]"
+  })
+  $processDecls.Add("data modify storage test: asset.process_fluid.$mc set value {$($sides -join ',')}")
+}
+foreach ($mc in $processes.Keys) { $processDecls.Add("data modify storage test: asset.process.$mc set value [$($processes[$mc] -join ',')]") }
+foreach ($mc in $procIn.Keys) {
+  $keyText = @($procIn[$mc] | ForEach-Object { '"' + $_ + '":1b' }) -join ','
+  $processDecls.Add("data modify storage test: asset.process_in.$mc set value {$keyText}")
 }
 
 # ---------------------------------------------------------------- 研究(観測・研究)
@@ -2974,17 +3084,6 @@ $quests = [ordered]@{}
 function Flag-Path([string]$scope, [string]$name) { if ($scope -eq 'story') { return "storage test: story.flag.$name" } else { return "storage $OMD.test.flag.$name" } }
 function Quest-Path([string]$id) { if ($quests[$id].main) { return "storage test: story.quest.$id" } else { return "storage $OMD.test.quest.$id" } }
 function Range-Of([string]$op, [string]$v) { switch ($op) { '=' { return $v } '>=' { return "$v.." } '<=' { return "..$v" } } }
-# 「<種類>:<id>*<数>」(種類はカスタムクラフターの出るものと同じ)。@{kind; id; n; pred} か $null
-function Item-Spec($tab, $row, $col, [string]$text) {
-  if ($text -notmatch '^([a-z_]+)(:([a-z0-9_:./-]+))?(\*(\d+))?$') { Add-Err $tab $row "「$col」の「$text」は 種類:id*数 の形で書いてください"; return $null }
-  $kind = $Matches[1]; $id = if ($Matches[3]) { $Matches[3] -replace '^minecraft:', '' } elseif ($RecipeFixedId.ContainsKey($kind)) { $RecipeFixedId[$kind] } else { '' }
-  $n = if ($Matches[5]) { [int]$Matches[5] } else { 1 }
-  if ($RecipeOutKinds -notcontains $kind) { Add-Err $tab $row "「$col」の「$text」の種類は $($RecipeOutKinds -join ' / ') のどれかにしてください"; return $null }
-  $pred = Recipe-Out $kind $id
-  if ($null -eq $pred) { Add-Err $tab $row "「$col」の「$text」の id「$id」がありません"; return $null }
-  if ($n -lt 1 -or $n -gt 64) { Add-Err $tab $row "「$col」の「$text」の数は1〜64にしてください"; return $null }
-  return @{ kind = $kind; id = $id; n = $n; pred = $pred }
-}
 function Gen-FnName([string]$rel) { return 'test:' + ($rel -replace '\\', '/' -replace '\.mcfunction$', '') }
 function Split-Clauses([string]$text) { return @($text -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }) }
 
@@ -3137,6 +3236,108 @@ foreach ($sid in $shops.Keys) {
   $shopDecls.Add("data modify storage test: asset.shop.$sid set value {items:[$($shops[$sid].items -join ',')]}")
   $shopDecls.Add("data modify storage test: asset.shop_ids append value `"$sid`"")
   $genFns["shop\generated\sell\$sid.mcfunction"] = @("# 店「$sid」の売り(売る枠 14〜17 のうち、この店が買い取るものを売る)", '# @context 店のトロッコ', '') + $shops[$sid].sell
+}
+
+# ---------------------------------------------------------------- 作り方(メニューの「作り方」の画面)
+
+# asset.howto.cats = [{id, label}]、asset.howto.list.<分類> = [{k, label}](k = <種類>_<id>)、asset.howto.page.<k> = {title, lines:[テキスト…]}。
+# 入手先(ドロップ・店・精錬・加工・レシピ・工房)と使い道を、ほかのタブから集めて文にする
+$howtoCats = [ordered]@{ material = '素材'; machine = '機械'; tool = '道具と種'; consumable = '消耗品とルーン'; gear = '武器と防具' }
+$howtoCatOf = @{ material = 'material'; ore = 'material'; machine_part = 'machine'; machine_egg = 'machine'; wrench = 'machine'; station_egg = 'machine'; factory_key = 'machine'
+  pickaxe = 'tool'; gather_tool = 'tool'; scanner = 'tool'; magic_seed = 'tool'; vanilla = 'tool'; rune = 'consumable'; consumable = 'consumable'; weapon = 'gear'; equipment = 'gear' }
+$MachineNames = @{}
+foreach ($m in [regex]::Matches($machineBody, '(?m)^data modify storage test: asset\.machine\.([a-z0-9_]+) set value \{name:"([^"]+)"')) { $MachineNames[$m.Groups[1].Value] = $m.Groups[2].Value }
+$howtoName = @{ 'vanilla:coal' = '石炭' }
+foreach ($r in $data.recipes) { $k = Cell $r '出るもの'; if ($k -notmatch ':') { $k = "$($k):$k" }; if (-not $howtoName.ContainsKey($k)) { $howtoName[$k] = Cell $r '名前' } }
+foreach ($k in $materials.Keys) { $howtoName["material:$k"] = $materials[$k].name }
+foreach ($r in $data.ores) { $howtoName["ore:$(Cell $r 'id')"] = Cell $r '名前' }
+foreach ($r in $data.pickaxes) { $howtoName["pickaxe:$(Cell $r 'id')"] = Cell $r '名前' }
+foreach ($r in $data.gather_tools) { $howtoName["gather_tool:$(Cell $r 'id')"] = Cell $r '名前' }
+foreach ($r in $data.runes) { $howtoName["rune:$(Cell $r 'id')"] = Cell $r '名前' }
+foreach ($r in $data.consumables) { $howtoName["consumable:$(Cell $r 'id')"] = Cell $r '名前' }
+foreach ($r in $data.weapons) { $howtoName["weapon:$(Cell $r 'id')"] = Cell $r '名前' }
+foreach ($r in $data.equipment) { $howtoName["equipment:$(Cell $r 'id')"] = Cell $r '名前' }
+$howto = [ordered]@{}
+function Howto-Entry([string]$key) { if (-not $howto.Contains($key)) { $howto[$key] = @{ get = @(); use = @() } }; return $howto[$key] }
+function Howto-Text([string]$text, [string]$color) { return "{text:`"$(Esc $text)`",color:`"$color`"}" }
+function Howto-Get([string]$key, $lines) { $e = Howto-Entry $key; $e.get += @($lines) }
+function Howto-Use([string]$key, [string]$what) { $e = Howto-Entry $key; if ($e.use -notcontains $what) { $e.use += $what } }
+function Howto-Label([string]$key) { if ($howtoName.ContainsKey($key)) { return $howtoName[$key] } else { return ($key -replace '^[a-z_]+:', '') } }
+function Howto-Count([string]$name, [int]$n) { if ($n -gt 1) { return "$name×$n" } else { return $name } }
+foreach ($k in $materials.Keys) { [void](Howto-Entry "material:$k") }
+$gatherNames = @{}; foreach ($r in $data.gathers) { $gatherNames[(Cell $r 'id')] = Cell $r '名前' }
+$enemyNames = @{}; foreach ($r in $data.enemies) { $enemyNames[(Cell $r 'id')] = Cell $r '名前' }
+foreach ($r in $data.drops) {
+  $src = Cell $r '元'; $it = Cell $r 'アイテム'
+  switch (Cell $r '種類') {
+    '敵' { if ("$($enemyNames[$src])" -ne '') { Howto-Get "material:$it" (Howto-Text "敵: $($enemyNames[$src])" 'white') } }
+    '採取' { Howto-Get "material:$it" (Howto-Text "採取: $($gatherNames[$src])" 'white') }
+    '釣り' { $t = if ($src -match 'night') { '釣り(夜)' } else { '釣り' }; $t = Howto-Text $t 'white'; if ((Howto-Entry "material:$it").get -notcontains $t) { Howto-Get "material:$it" $t } }
+  }
+}
+foreach ($r in $data.veins) { Howto-Get "ore:$(Cell $r '原石')" (Howto-Text "鉱山(ツルハシのランク$(Cell $r '必要ランク')以上)" 'white') }
+foreach ($r in $data.magic_crops) { Howto-Get "material:$(Cell $r 'エッセンス')" (Howto-Text "魔法作物: $(Cell $r '名前')" 'white') }
+foreach ($r in $data.shops) { if ((Cell $r '買値') -ne '') { $k = Cell $r '品物'; if ($k -notmatch ':') { $k = "$($k):$k" }; $c = Cell $r '個数'; $c = if ($c -eq '') { 1 } else { [int]$c }; Howto-Get $k (Howto-Text "店: $(Cell $r '買値')G$(if ($c -gt 1) { " / $($c)個" })" 'white') } }
+foreach ($t in @(@('refine_main', '精錬炉', '(加工するほど増える)'), @('refine_by', '精錬炉', '(副産物)'))) { foreach ($r in $data[$t[0]]) {
+  $o = "ore:$(Cell $r '原石')"; $m = "material:$(Cell $r '素材')"
+  Howto-Get $m (Howto-Text "$($t[1]): $(Howto-Label $o)$($t[2])" 'white'); Howto-Use $o (Howto-Label $m)
+} }
+foreach ($r in $data.pre_by) { Howto-Get "material:$(Cell $r '素材')" (Howto-Text "$($MachineNames[(Cell $r '機械')]): $(Howto-Label "ore:$(Cell $r '原石')")(副産物)" 'white') }
+foreach ($p in $processRows) {
+  $parts = @($p.ins | ForEach-Object { Howto-Count (Howto-Label "$($_.kind):$($_.id)") $_.n })
+  if ($p.fluid) { $parts += "$($fluidNames[$p.fluid.id])$($p.fluid.n)" }
+  $line = "$($MachineNames[$p.machine]): $($parts -join ' + ')"
+  $results = @($p.outs | ForEach-Object { @{ key = "material:$($_.it.id)"; n = $_.it.n; chance = $_.chance } })
+  if ($p.fluid_out) { $results += @{ key = "material:cell_$($p.fluid_out.id)"; n = $p.fluid_out.n; chance = 0 } }
+  foreach ($o in $results) {
+    $tail = if ($o.chance -gt 0) { "($($o.chance)%)" } elseif ($o.n -gt 1) { " → $($o.n)個" } else { '' }
+    Howto-Get $o.key (Howto-Text "$line$tail" 'white')
+    foreach ($i in $p.ins) { Howto-Use "$($i.kind):$($i.id)" (Howto-Label $o.key) }
+    if ($p.fluid) { Howto-Use "material:cell_$($p.fluid.id)" (Howto-Label $o.key) }
+  }
+}
+foreach ($r in $data.recipes) {
+  $k = Cell $r '出るもの'; if ($k -notmatch ':') { $k = "$($k):$k" }
+  $id = Cell $r 'id'
+  if (-not $recipes.Contains($id)) { continue }
+  $n = [int](Cell $r '個数'); $legend = @(); $label = Howto-Label $k
+  foreach ($q in (Parse-Pairs $Tabs.recipes $r.__row '材料' (Cell $r '材料') ';').GetEnumerator()) {
+    $spec = $q.Value -split '\*'; $ik = $spec[0]; $in = if ($spec.Count -gt 1) { [int]$spec[1] } else { 1 }
+    $legend += "$($q.Key) $(Howto-Count (Howto-Label $ik) $in)"
+    Howto-Use $ik $label
+  }
+  $lines = @(Howto-Text "クラフター$(if ($n -gt 1) { " → $($n)個" })" 'white')
+  foreach ($row in ("$($r.'形')" -split '/')) { if ($row.Trim(' ', '.') -ne '') { $lines += Howto-Text "  $(($row.ToCharArray() | ForEach-Object { if ($_ -eq '.' -or $_ -eq ' ') { '・' } else { [string]$_ } }) -join ' ')" 'aqua' } }
+  $lines += Howto-Text "  $($legend -join ' / ')" 'gray'
+  if ($unlockedBy.ContainsKey("recipe:$id")) { $rs = $unlockedBy["recipe:$id"]; $rn = @($data.researches | Where-Object { (Cell $_ 'id') -eq $rs } | ForEach-Object { Cell $_ '名前' })[0]; $lines += Howto-Text "  研究: $rn" 'yellow' }
+  Howto-Get $k $lines
+}
+foreach ($r in $data.forge_recipes) {
+  $w = "weapon:$(Cell $r '武器id')"; $m = "material:$(Cell $r '素材')"; $c = Cell $r '触媒'
+  Howto-Get $w (Howto-Text "工房: $(Howto-Label $m)$(if ($c -ne 'none') { " + $(Howto-Label "material:$c")" })" 'white'); Howto-Use $m (Howto-Label $w)
+  if ($c -ne 'none') { Howto-Use "material:$c" (Howto-Label $w) }
+}
+foreach ($r in $data.workshop_recipes) {
+  $e = "equipment:$(Cell $r '装備id')"; $m = "material:$(Cell $r '素材')"; $pt = Cell $r '部位'
+  $pat = @($materials.Keys | Where-Object { $materials[$_].role -eq 'pattern' -and $materials[$_].part -eq $pt })[0]
+  Howto-Get $e (Howto-Text "工房: $(Howto-Label $m) + $(Howto-Label "material:$pat")" 'white'); Howto-Use $m (Howto-Label $e); Howto-Use "material:$pat" (Howto-Label $e)
+}
+$howtoDecls = New-Object System.Collections.Generic.List[string]
+$howtoDecls.Add("data modify storage test: asset.howto set value {cats:[$(@($howtoCats.Keys | ForEach-Object { '{id:"' + $_ + '",label:"' + $howtoCats[$_] + '"}' }) -join ',')],list:{},page:{}}")
+foreach ($cat in $howtoCats.Keys) {
+  $entries = @()
+  foreach ($key in $howto.Keys) {
+    $kind = ($key -split ':', 2)[0]
+    if ($howtoCatOf[$kind] -ne $cat) { continue }
+    $e = $howto[$key]; $k = $key -replace ':', '_'
+    $lines = @()
+    if ($e.get.Count -gt 0) { $lines += Howto-Text '入手と作り方' 'gold'; $lines += $e.get }
+    if ($e.use.Count -gt 0) { $lines += Howto-Text '使い道' 'gold'; $lines += Howto-Text ($e.use -join '、') 'white' }
+    if ($lines.Count -eq 0) { $lines += Howto-Text 'まだ分からない' 'gray' }
+    $entries += "{k:`"$k`",label:`"$(Esc (Howto-Label $key))`"}"
+    $howtoDecls.Add("data modify storage test: asset.howto.page.$k set value {title:`"$(Esc (Howto-Label $key))`",lines:[$($lines -join ',')]}")
+  }
+  $howtoDecls.Add("data modify storage test: asset.howto.list.$cat set value [$($entries -join ',')]")
 }
 
 # ---------------------------------------------------------------- NPC
@@ -3616,6 +3817,14 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '#   asset.pre_by.<前処理の機械>.<原石> = [{material, chance, chance_rare, count}]: 前処理の副産物(確率 = chance + chance_rare × (レア度−1))', '')
 $outputs[$rel] = $lines + $refineDecls
 
+$rel = 'init\asset\refine\generated\processes.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# 機械の加工(スプレッドシートの「加工」タブ)。',
+  '#   asset.process.<機械> = [{id, in:[{pred, n}], fluid:{id, n}?, time, out:[{material, count}], by:[{material, chance, chance_rare, count}], fluid_out:{id, n}?}](上の行が先)',
+  '#   asset.process_in.<機械>."<素材のid か minecraft:アイテム>" = 1b: 搬入口に残すもの(セルを含む)',
+  '#   asset.process_fluid.<機械> = {in, out}: 使う液体と作る液体 [{id, name, cell, pred}]。動かすのは test:machine/process/ と test:machine/fluid/', '')
+$outputs[$rel] = $lines + $processDecls
+
 $rel = 'init\asset\refine\generated\fuels.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
   '# 機械の燃料(スプレッドシートの「燃料」タブ)。asset.fuel."<アイテムid>" = {count}(1個で何回処理できるか)。',
@@ -3672,6 +3881,12 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '# カスタムクラフターのレシピ(スプレッドシートの「レシピ」タブ)。asset.recipe.<id> = {id, name, shape_text, mat_text, out:{kind,id,count}, pred, locked?, inputs}、',
   '# asset.recipe_index."<9マスのキー>" = {recipe, need:[9マスの必要数]}(形を3×3の置ける位置すべてに置いたもの)。作るのは test:craft/custom/', '')
 $outputs[$rel] = $lines + $recipeDecls
+
+$rel = 'init\asset\recipe\generated\howto.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# メニューの「作り方」の画面(レシピ・加工・精錬・ドロップ・店・工房のタブから作る)。asset.howto = {cats:[{id, label}], list:{<分類>:[{k, label}]}, page:{<k>:{title, lines}}}。',
+  '# k は <種類>_<id>。画面は test:howto/ui/', '')
+$outputs[$rel] = $lines + $howtoDecls
 
 $rel = 'init\asset\npc\generated\npcs.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)", '# NPC(スプレッドシートの「NPC」タブ)。asset.npc.<id> = {id, name, kind, body, x, y, z, yaw, role, shop, counter?, entry?}。置くのは test:npc/place/', '')

@@ -6,6 +6,7 @@
 #   macro {label, cmd}
 #       ボタンの文字 / 押したときに実行するコマンド(先頭の / なし。' を含まない。押した人として、その位置で実行する)
 # @within
+#   function test:howto/**
 #   function test:job/**
 #   function test:magic/**
 #   function test:research/**

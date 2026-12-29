@@ -51,14 +51,14 @@ paths:
     `init/`) converts markers placed before stations were merged (old per-station tags).
 - **Custom crafter** (`craft/custom/`, station `crafter`): a workbench with fixed-shape recipes from the sheet's
   レシピ tab. **Everything that has no other way to be obtained is made here; to add a way to get something,
-  add a recipe.** Town crafters are placed on the map (they re-place their barrel); in the factory one is placed
+  add a recipe.** What the machines make also has a simple recipe here (about a third of the output, ids `<item>_simple`). Town crafters are placed on the map (they re-place their barrel); in the factory one is placed
   from its egg (`station_egg:crafter`, itself a recipe) and breaking it returns the egg.
   - Screen: input slots 3–5 / 12–14 / 21–23, result slot 16, everything else glass panes. Inputs stay in the
     barrel like other stations' input slots.
   - Registry (`init/asset/recipe/generated/recipes`): `asset.recipe.<id> = {id, name, shape_text, mat_text,
     out:{kind,id,count}, pred, locked?, inputs}`, `asset.recipe_ids`, and the index `asset.recipe_index."<key>" =
     {recipe, need:[9]}`. A key is the 9 grid cells joined by `,` (`m:<material id>` for materials incl.
-    essences, `v:minecraft:<id>` for items without `custom_data`, empty otherwise); the script inserts every
+    essences, `o:<ore id>` for unprocessed ores of any rarity, `v:minecraft:<id>` for items without `custom_data`, empty otherwise); the script inserts every
     position the shape can take in the 3×3, so a shifted shape matches and two recipes that coincide when
     shifted (even with different counts) are an error. Mirrored shapes are different recipes.
   - Matching (`eval`): build the key from the grid (anything else with `custom_data` never matches), look it up,

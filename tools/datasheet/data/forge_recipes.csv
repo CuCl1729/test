@@ -3,3 +3,8 @@ bone,none,wooden_sword
 bone,iron_catalyst,iron_sword
 bone,diamond_catalyst,diamond_sword
 stick,none,wooden_wand
+copper_ingot,none,copper_sword
+iron_ingot,none,iron_sword
+steel,none,steel_sword
+serpent_steel,none,serpent_sword
+mana_crystal,none,crystal_wand

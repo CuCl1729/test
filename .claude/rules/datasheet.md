@@ -17,14 +17,14 @@ paths:
     - equip: weapons, forge recipes, armor/accessories, series, 4-piece effects, workshop recipes
     - battle: enemies, enemy moves, enemy gimmicks, enemy level growth, jobs, job skills, magic elements, magic values, element combinations, action recipes,
       special material effects, buff values
-    - industry: mines, veins, refining main / by-products, pre-processing by-products, fuels, machine casings
+    - industry: mines, veins, refining main / by-products, pre-processing by-products, fuels, machine casings, machine recipes (加工)
     - field: gathering kinds, fishing spots, magic crops, scans, researches, NPCs, dialogues, quests,
       quest stages, shops
 
     A tab without a gid is not downloaded; its local CSV is used. Downloaded CSVs are written to `data/` only
     when validation passes, so a stale sheet never overwrites newer local CSVs.
   - **Merged tabs** (`$Merged` in the script):
-    - アイテム `items`: 種類 素材/触媒/特殊/型紙/エッセンス → materials, 原石 → ores, ルーン → runes, 消耗品 → consumables
+    - アイテム `items`: 種類 素材/触媒/特殊/型紙/エッセンス/セル → materials, 原石 → ores, ルーン → runes, 消耗品 → consumables
     - 道具 `tools`: 種類 `pickaxe` → pickaxes, any other kind → gathering tools of that kind
     - ドロップ `drops`: 種類 敵 / 採取 / 釣り / 作物 → enemy drops / gathering drops / fishing pools / crop drops; the
       column 元 is the owner
@@ -51,7 +51,7 @@ paths:
     vein's ore block) and `machine_casings.json` (`#test:machine_casings`) are also generated, but rewritten
     whole on every run, so they never go stale.
   - Registries that keep their structure hand-written and only get numbers merged in from the sheet:
-    `init/asset/buff/buffs` (+ `init/asset/buff/generated/values`). `init/asset/magic/types` holds only the 魔法台's kinds. Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,factory_*,enemy_drop_per_level,equip_rare*,flee_grace,shield_cap,aura_radius,aura_cap}`.
+    `init/asset/buff/buffs` (+ `init/asset/buff/generated/values`). `init/asset/magic/types` holds only the 魔法台's kinds. Constants are `asset.config.{turn_time,turn_warn,enemy_delay,accessory_limit,machine_fuel_max,machine_tank_max,factory_*,enemy_drop_per_level,equip_rare*,flee_grace,shield_cap,aura_radius,aura_cap}`.
     Player base stats are set by `init/asset/status/generated/base` (from `vanilla` on first join, and for
     everyone online on every `/reload`).
   - The script validates everything before writing anything:
@@ -75,6 +75,8 @@ paths:
     - consumables: `every` ≥ 1; `heal_hp`/`heal_mp` take `percent`/`flat` as non-negative integers (a
       missing one is filled with 0), at least one of them ≥ 1
 
+    - `node tools/test/reach.cjs` (separate): a new player can get every item, recipe result and research; what has no source yet is in its `HELD`
+
     So adding a stat type, an effect kind or a skill kind needs no script change. Columns are documented in
     `tools/datasheet/README.md`; `tools/` is outside `data/`, so the game ignores it.
   - **Items that vanilla mechanics must not use (materials, ores, staged ores, ore tokens) all share one base
@@ -84,7 +86,7 @@ paths:
     (`minecraft:recovery_compass`, checked against the 26.3 and 26.4 jars: no recipe uses it, its only tag `compasses`
     is used by no data, and it isn't fuel/compostable/brewable/usable/placeable and stacks to 64). The アイテム
     tab's 見た目 column only chooses the look.
-  - Materials (`asset.material.<id> = {item, model, name, role, data}`, roles material/catalyst/special/pattern/essence)
+  - Materials (`asset.material.<id> = {item, model, name, role, data}`, roles material/catalyst/special/pattern/essence/cell)
     are built by `test:item/material/build {id}` and handed out by `test:item/material/give {id,count}`
     (straight into the inventory, not through `test:loot/give`, whose `tooltip_display` would stop them
     stacking). Enemy drops and the debug menu both use it, so dropped and given materials stack.

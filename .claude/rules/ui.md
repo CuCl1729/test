@@ -4,6 +4,7 @@ paths:
   - "data/test/function/job/ui/**"
   - "data/test/function/magic/table/**"
   - "data/test/function/research/ui/**"
+  - "data/test/function/howto/**"
   - "data/test/function/debug/menu/**"
   - "data/test/function/debug/menu.mcfunction"
   - "data/test/function/init/asset/menu/**"
@@ -32,6 +33,9 @@ paths:
     couldn't run. It sends `/trigger test.ui.dialog set <seq×1000+n>`; `show` copies the commands to the player's oh_my_dat
     `test.ui`, and `press` runs the n-th one as the player only while seq is still that player's `test.ui.dialog.seq`, so a
     button of an older screen does nothing.
+  - 作り方 (`howto/ui/`: `list` → `cat` → `page`) shows where each item comes from, how it is made (the crafter's shape too) and what it
+    is used for. Its texts are generated from the recipe, 加工, refining, drop, shop and workshop tabs (`asset.howto`), so nothing is
+    written by hand there.
   - `ui/dialog/lines` joins a list of text components with line breaks (for a tooltip or a body).
 - **Resource pack** (`resourcepack/`, outside `data/`, so the data pack ignores it): font glyphs in the private-use
   area (U+E000…), white pixel art colored by the text's `color`. Write them in SNBT as `""`. The art lives in

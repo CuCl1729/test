@@ -5,6 +5,7 @@
 # @context エッグで置かれた機械のマーカー(実行位置も@s)
 # @within
 #   function test:debug/spawn_machine
+#   function test:machine/port/each_at
 #   function test:trigger/place
 
 tag @s remove summoned

@@ -9,3 +9,11 @@ mage_leggings,leather_leggings,Apprentice Leggings,legs,mage,effect_damage_add,1
 mage_boots,leather_boots,Apprentice Boots,feet,mage,mp_regene_m,20,60,#6A3D9A
 power_ring,gold_nugget,Power Ring,accessory,,atk_m,5,60,
 fire_charm,emerald,Fireward Charm,accessory,,fire_resist_add,10,60,
+steel_helmet,iron_helmet,Steel Helmet,head,steel,hp_max_m,8,60,
+steel_chestplate,iron_chestplate,Steel Chestplate,chest,steel,def_add,70,60,
+steel_leggings,iron_leggings,Steel Leggings,legs,steel,physics_resist_add,8,60,
+steel_boots,iron_boots,Steel Boots,feet,steel,def_m,8,60,
+serpent_helmet,netherite_helmet,Serpent Helmet,head,serpent,crit_rate_add,8,60,
+serpent_chestplate,netherite_chestplate,Serpent Chestplate,chest,serpent,def_add,100,60,
+serpent_leggings,netherite_leggings,Serpent Leggings,legs,serpent,hp_max_m,12,60,
+serpent_boots,netherite_boots,Serpent Boots,feet,serpent,atk_m,10,60,

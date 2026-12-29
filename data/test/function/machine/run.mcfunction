@@ -2,6 +2,7 @@
 # machine_work.def = 機械の定義(+id)、machine_work.casing_def = 筐体の性能、
 # machine_work.inputs = 搬入口の位置、machine_work.outputs = 搬出口と送り先の位置。
 # 1. 搬入口の中身を整理する: 燃料は機械の中に蓄え(上限まで)、受け付ける原石は残し、それ以外は出すもの(machine_work.drop)へ
+#    液体を使う・作る機械は、セルと機械の中の液体を出し入れする(test:machine/fluid/tick)
 # 2. 処理中なら筐体の処理速度ぶん進め、終わったら結果を出す
 # 3. 処理していなければ、搬入口から原石を1個取り出して始める(筐体の燃料の消費量ぶん燃料を使う)
 # 4. 出すものを、搬出口の中に順番に入れる(test:machine/port/out/place_all)。入りきらなかった分は data.machine.pending に持ち、
@@ -17,6 +18,8 @@ data modify storage test: machine_work.drop set value []
 data modify storage test: machine_work.drop append from entity @s data.machine.pending[]
 data remove entity @s data.machine.pending
 scoreboard players set #machine_no_fuel test.temporary 0
+scoreboard players set #machine_wait test.temporary 0
+scoreboard players set #machine_mat test.temporary 0
 data modify entity @s data.machine.casing set from storage test: machine_work.casing
 
 # 筐体の性能と燃料の上限(test.machine.fuel / progress は ×100 で持つ)
@@ -28,10 +31,13 @@ scoreboard players operation #machine_fuel_max test.temporary *= #100 test.const
 
 data modify storage test: machine_work.port_queue set from storage test: machine_work.inputs
 function test:machine/port/sort_loop
+execute if score #machine_pending test.temporary matches 0 if data storage test: machine_work.fluids run function test:machine/fluid/tick
 
 execute if score #machine_pending test.temporary matches 0 if data entity @s data.machine.processing run function test:machine/run/progress
-execute if score #machine_pending test.temporary matches 0 unless data entity @s data.machine.processing run function test:machine/run/start
+execute if score #machine_pending test.temporary matches 0 if data entity @s data.machine.job run function test:machine/run/progress
+execute if score #machine_pending test.temporary matches 0 unless data entity @s data.machine.processing unless data entity @s data.machine.job run function test:machine/run/start
 
 function test:machine/port/out/place_all
 function test:machine/port/out/push_all
+execute if data storage test: machine_work.fluids run function test:machine/fluid/text
 function test:machine/show

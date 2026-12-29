@@ -1,0 +1,21 @@
+﻿id,機械,材料,液体,秒数,出るもの,出る液体
+bone_powder,crusher,material:bone,,4,material:bone_powder,
+mana_powder,crusher,material:mana_shard,,4,material:mana_powder,
+clean_hide,washer,material:goblin_hide,water*1,6,material:clean_hide,
+wet_leather,washer,material:clean_hide,tannin*1,10,material:wet_leather,
+washed_mana,washer,material:mana_powder,water*1,6,material:washed_mana,
+clean_scale,washer,material:serpent_scale,acid*1,8,material:clean_scale,
+pure_mana,centrifuge,material:washed_mana*2,,8,material:pure_mana; material:stone_dust@20,
+tannin_twig,extractor,material:twig*2,water*1,8,,tannin*1
+tannin_herb,extractor,material:herb_leaf*2,water*1,8,,tannin*1
+tannin_earth,extractor,material:earth_essence,water*1,8,,tannin*2
+tannin_water,extractor,material:water_essence,water*1,8,,tannin*2
+venom,extractor,material:serpent_gland,,10,,venom*2
+acid,still,,venom*2,12,material:strong_poison,acid*2
+bone_char,smelter,material:bone_powder*2,,8,material:bone_char,
+leather,smelter,material:wet_leather,,8,material:leather,
+steel_coal,alloy,material:iron_ingot*2; vanilla:coal,,10,material:steel,
+steel_bone,alloy,material:iron_ingot*2; material:bone_char,,10,material:steel,
+hot_serpent_steel,alloy,material:steel*2; material:clean_scale*2,,16,material:hot_serpent_steel,
+mana_crystal,cooler,material:pure_mana,water*1,8,material:mana_crystal,
+serpent_steel,cooler,material:hot_serpent_steel,water*2,12,material:serpent_steel,

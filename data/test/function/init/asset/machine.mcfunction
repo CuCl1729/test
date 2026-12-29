@@ -34,11 +34,13 @@ data modify storage test: asset.machine_shell set value [\
 # asset.machine.<id> = 機械の定義。置くのはスポーンエッグ(test:machine/give_egg)、動かすのは test:machine/tick_second(1秒ごと)
 #   name:          表示名(頭上の表示とエッグの名前)
 #   core:          核のブロック(#test:machine_cores に入れる)。機械の種類は核だけで決まる
-#   kind:          "pre"(前処理: 原石を加工途中の原石にする)/ "smelt"(仕上げ: 素材にする)
+#   kind:          "pre"(前処理: 原石を加工途中の原石にする)/ "smelt"(仕上げ: 素材にする)/ なし(原石を受け付けない)。
+#                  どの機械も、スプレッドシートの「加工」タブの行(素材と液体の加工)を足せる
 #   stage:         前処理のみ。何段階目の加工途中の原石を作るか(1から)。stage がちょうど1つ前のものだけ受け付ける
 #   stage_prefix:  前処理のみ。加工途中の原石の名前の頭に付ける言葉
 #   stage_model:   前処理のみ。加工途中の原石の見た目(item_model)
-#   time:          1回の処理にかかる秒数(筐体の処理速度 100% のとき)
+#   fluid:         前処理のみ。原石1個ごとに使う液体 {id, n}(n はセル何個分か)
+#   time:          原石1回の処理にかかる秒数(筐体の処理速度 100% のとき)
 
 data modify storage test: asset.machine set value {}
 data modify storage test: asset.machine_ids set value []
@@ -48,6 +50,24 @@ data modify storage test: asset.machine_ids append value "crusher"
 
 data modify storage test: asset.machine.smelter set value {name:"精錬炉",core:"minecraft:waxed_chiseled_copper",kind:"smelt",time:8}
 data modify storage test: asset.machine_ids append value "smelter"
+
+data modify storage test: asset.machine.washer set value {name:"洗浄槽",core:"minecraft:dark_prismarine",kind:"pre",stage:2,stage_prefix:"洗った",stage_model:"minecraft:raw_gold",fluid:{id:"water",n:1},time:6}
+data modify storage test: asset.machine_ids append value "washer"
+
+data modify storage test: asset.machine.centrifuge set value {name:"遠心分離機",core:"minecraft:chiseled_tuff_bricks",kind:"pre",stage:3,stage_prefix:"選り分けた",stage_model:"minecraft:blaze_powder",time:8}
+data modify storage test: asset.machine_ids append value "centrifuge"
+
+data modify storage test: asset.machine.extractor set value {name:"抽出機",core:"minecraft:chiseled_polished_blackstone"}
+data modify storage test: asset.machine_ids append value "extractor"
+
+data modify storage test: asset.machine.still set value {name:"蒸留塔",core:"minecraft:chiseled_quartz_block"}
+data modify storage test: asset.machine_ids append value "still"
+
+data modify storage test: asset.machine.alloy set value {name:"合金炉",core:"minecraft:gilded_blackstone"}
+data modify storage test: asset.machine_ids append value "alloy"
+
+data modify storage test: asset.machine.cooler set value {name:"冷却槽",core:"minecraft:blue_ice"}
+data modify storage test: asset.machine_ids append value "cooler"
 
 # 加工途中の原石の名前の頭と見た目: asset.ore_stage.s<段階> = {prefix, model}。前処理の機械の stage_prefix / stage_model から作る
 # (test:item/ore/build {id, rare, stage} が読む)

@@ -5,6 +5,7 @@
 # @within
 #   function test:machine/by/loop
 #   function test:machine/pre/finish
+#   function test:machine/process/finish
 #   function test:machine/smelt/finish
 
 execute unless data storage test: machine_work.by[0] run return 0

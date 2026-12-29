@@ -8,6 +8,7 @@
 #       原石の種類・レア度・個数
 # @within
 #   function test:debug/give_ore
+#   function test:debug/recipe_materials_ore
 #   function test:mine/token/give_rare
 
 $scoreboard players set #ore_give_left test.temporary $(count)

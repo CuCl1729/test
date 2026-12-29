@@ -6,3 +6,4 @@ data modify storage test: asset.recipe set value {}
 data modify storage test: asset.recipe_ids set value []
 data modify storage test: asset.recipe_index set value {}
 function test:init/asset/recipe/generated/recipes
+function test:init/asset/recipe/generated/howto

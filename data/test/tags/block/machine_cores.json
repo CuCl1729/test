@@ -1,6 +1,12 @@
 {
   "values": [
     "minecraft:lodestone",
-    "minecraft:waxed_chiseled_copper"
+    "minecraft:waxed_chiseled_copper",
+    "minecraft:dark_prismarine",
+    "minecraft:chiseled_tuff_bricks",
+    "minecraft:chiseled_polished_blackstone",
+    "minecraft:chiseled_quartz_block",
+    "minecraft:gilded_blackstone",
+    "minecraft:blue_ice"
   ]
 }

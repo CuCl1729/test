@@ -1,0 +1,81 @@
+# 素材から新しい武器と防具を作り、店の品(1ページぶん)を並べて買う
+forceload add -16 -16 32 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER P
+execute as @a[tag=P,limit=1] run function test:init/player
+gamemode creative @a[tag=P,limit=1]
+tp @a[tag=P,limit=1] 4.5 50 4.5
+setblock 0 -64 0 barrel
+setblock 0 49 0 barrel
+summon armor_stand 0.5 49.0 0.5 {Tags:["forge_base"],Marker:1b,NoGravity:1b}
+data modify storage test: loot.context set value "give"
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"copper_ingot"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"copper_sword"}
+? if data storage test: loot.item.components."minecraft:custom_data".damage.physics{base:150}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"iron_ingot"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"iron_sword"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"steel"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"stone_sword"}
+? if data storage test: loot.item.components."minecraft:custom_data".damage.physics{base:250}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"serpent_steel"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"netherite_sword"}
+? if data storage test: loot.item.components."minecraft:custom_data".damage.physics{base:360}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"mana_crystal"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"breeze_rod"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"head"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"iron_helmet"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"chest"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"iron_chestplate"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"legs"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"iron_leggings"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"feet"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"iron_boots"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"serpent_steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"head"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"netherite_helmet"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"serpent_steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"chest"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"netherite_chestplate"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"serpent_steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"legs"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"netherite_leggings"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+data modify block 0 49 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"serpent_steel"}}}}},{"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"feet"}}}}}]
+execute as @e[tag=forge_base] at @s run function test:craft/equip/craft
+? if data storage test: loot.item{id:"netherite_boots"}
+? unless data block 0 49 0 Items[{Slot:9b}]
+kill @e[type=item]
+# 店: 14個で1ページに収まる
+summon chest_minecart 6.5 50 6.5 {Tags:["t_cart"],NoGravity:1b}
+execute as @e[tag=t_cart] at @s run function test:npc/cart/populate {npc:"shopkeeper"}
+? if data entity @e[tag=t_cart,limit=1] Items[{Slot:5b}].components."minecraft:custom_data".test.shop_ui{act:"buy"}
+? if data entity @e[tag=t_cart,limit=1] Items[{Slot:13b}].components."minecraft:custom_data".test.shop_ui{act:"buy"}
+? unless data entity @e[tag=t_cart,limit=1] Items[].components."minecraft:custom_data".test.shop_ui{act:"page_next"}
+? if data entity @e[tag=t_cart,limit=1] Items[{Slot:8b,id:"minecraft:coal"}]
+# 石炭8個 40G
+execute as @a[tag=P,limit=1] at @s run function test:debug/money_add {amount:100}
+execute as @a[tag=P,limit=1] at @s run function test:npc/cart/act/buy {npc:"shopkeeper",i:8}
+WAIT 2
+? if entity @e[type=item,nbt={Item:{id:"minecraft:coal",count:8}}]

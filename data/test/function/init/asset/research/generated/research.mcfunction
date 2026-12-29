@@ -94,3 +94,15 @@ data modify storage test: asset.research.blood_study set value {id:"blood_study"
 data modify storage test: asset.research_ids append value "blood_study"
 data modify storage test: asset.research.magic_arc set value {id:"magic_arc",name:"連鎖",icon:"lightning_rod",cost:1,pre:[],scans:[],knowledge:[],unlock:[{kind:"magic",id:"arc",path:"magic.known"}]}
 data modify storage test: asset.research_ids append value "magic_arc"
+data modify storage test: asset.research.washer set value {id:"washer",name:"洗浄槽",icon:"dark_prismarine",cost:1,pre:["crusher"],scans:[],knowledge:[],unlock:[{kind:"machine",id:"washer",path:"unlock.machine"},{kind:"recipe",id:"washer_egg",path:"unlock.recipe"}],desc:"原石を洗い、革や鱗を液体に漬ける"}
+data modify storage test: asset.research_ids append value "washer"
+data modify storage test: asset.research.centrifuge set value {id:"centrifuge",name:"遠心分離機",icon:"chiseled_tuff_bricks",cost:1,pre:["washer"],scans:[],knowledge:[],unlock:[{kind:"machine",id:"centrifuge",path:"unlock.machine"},{kind:"recipe",id:"centrifuge_egg",path:"unlock.recipe"}],desc:"洗ったものを選り分ける"}
+data modify storage test: asset.research_ids append value "centrifuge"
+data modify storage test: asset.research.extractor set value {id:"extractor",name:"抽出機",icon:"chiseled_polished_blackstone",cost:1,pre:["smelter"],scans:[],knowledge:[],unlock:[{kind:"machine",id:"extractor",path:"unlock.machine"},{kind:"recipe",id:"extractor_egg",path:"unlock.recipe"}],desc:"草木や毒腺から液体を取り出す"}
+data modify storage test: asset.research_ids append value "extractor"
+data modify storage test: asset.research.still set value {id:"still",name:"蒸留塔",icon:"chiseled_quartz_block",cost:1,pre:["extractor"],scans:[],knowledge:[],unlock:[{kind:"machine",id:"still",path:"unlock.machine"},{kind:"recipe",id:"still_egg",path:"unlock.recipe"}],desc:"毒液を酸と濃い毒に分ける"}
+data modify storage test: asset.research_ids append value "still"
+data modify storage test: asset.research.alloy set value {id:"alloy",name:"合金炉",icon:"gilded_blackstone",cost:1,pre:["smelter"],scans:[],knowledge:[],unlock:[{kind:"machine",id:"alloy",path:"unlock.machine"},{kind:"recipe",id:"alloy_egg",path:"unlock.recipe"}],desc:"2つの素材を溶かし合わせる"}
+data modify storage test: asset.research_ids append value "alloy"
+data modify storage test: asset.research.cooler set value {id:"cooler",name:"冷却槽",icon:"blue_ice",cost:1,pre:["alloy"],scans:[],knowledge:[],unlock:[{kind:"machine",id:"cooler",path:"unlock.machine"},{kind:"recipe",id:"cooler_egg",path:"unlock.recipe"}],desc:"水で冷やして仕上げる"}
+data modify storage test: asset.research_ids append value "cooler"

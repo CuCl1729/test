@@ -4,3 +4,12 @@ general,consumable:mana_dust,2,20,
 general,gather_tool:copper_sickle,1,100,
 general,material:bone,3,,5
 general,material:herb_leaf,2,,8
+general,pickaxe:novice_pickaxe,1,150,
+general,scanner,1,200,
+general,consumable:power_dust,2,30,
+general,vanilla:coal,8,40,
+general,material:head_pattern,1,100,
+general,material:chest_pattern,1,100,
+general,material:legs_pattern,1,100,
+general,material:feet_pattern,1,100,
+general,material:accessory_pattern,1,100,

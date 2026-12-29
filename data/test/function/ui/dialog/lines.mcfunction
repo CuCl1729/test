@@ -1,6 +1,7 @@
 #> test:ui/dialog/lines
 # storage test: ui_work.lines(テキストコンポーネントの一覧)を改行でつないだ1つのコンポーネントにし、ui_work.joined に置く
 # @within
+#   function test:howto/ui/page
 #   function test:job/ui/list/item
 #   function test:job/ui/list/open
 #   function test:job/ui/tree/item

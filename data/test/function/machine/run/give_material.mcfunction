@@ -5,6 +5,8 @@
 #       素材のid
 # @within
 #   function test:machine/by/hit
+#   function test:machine/fluid/in
+#   function test:machine/fluid/out
 #   function test:machine/smelt/hit
 
 scoreboard players set #machine_built test.temporary 0

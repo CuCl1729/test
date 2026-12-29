@@ -38,6 +38,7 @@ floor(value × scale); `sin`/`cos`/`from_int` take `input`, `mul`/`add` take `in
 Before a commit:
 
 - `node tools/impdoc/impdoc.cjs` (headers and access lines), then `node tools/vscode-impdoc/test.cjs` (0 violations).
+- `node tools/test/reach.cjs` when items, recipes, drops, shops or researches changed (a new player can reach everything).
 - `node tools/test/run.cjs --pack . --out <scratch dir> [suite…]` runs the suites of `tools/test/cases` on a headless server.
   For a change that must not alter behavior, run it on the old and the new pack and compare with
   `tools/test/compare.cjs` (state and the number of commands run). See `tools/test/README.md`. New logic gets a suite.
@@ -137,6 +138,8 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 | a unique skill made of existing effects | rows in ユニークスキル効果 |
 | a menu screen | a row in メニュー and one function (`ui/dialog/begin` → `btn` → `show`) |
 | a station, a station mode | a line in `init/asset/station` and its `craft` (or `main`) function |
+| a machine | a line in `init/asset/machine`, its core in `machine_cores` and an empty loot table; what it does is rows in 加工 |
+| a machine recipe, a fluid | rows in 加工; a fluid is a セル row in アイテム |
 | a recipe, a quest, an NPC, a shop | sheet rows only |
 
 An element (火, 水 …) is still listed by name in `damage/set/`, `damage/` and the stat tables; copy, clear or scale an

@@ -8,6 +8,8 @@
 # @within
 #   function test:craft/equip/recipe/goblin_hide
 #   function test:craft/equip/recipe/mana_shard
+#   function test:craft/equip/recipe/serpent_steel
+#   function test:craft/equip/recipe/steel
 #   function test:equip/drop/give
 
 data remove storage test: loot.item

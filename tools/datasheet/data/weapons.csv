@@ -3,3 +3,7 @@ wooden_sword,wooden_sword,Wooden Sword,atk_add,30,atk_m,10,60,4,5,,"atk=100, bas
 iron_sword,iron_sword,Iron Sword,atk_add,30,crit_rate_add,8,60,5,5,,"atk=200, base=200",,,,,
 diamond_sword,diamond_sword,Diamond Sword,crit_damage_add,16,crit_rate_add,8,60,6,5,,"atk=300, base=300",,,,,
 wooden_wand,stick,Wooden Wand,atk_add,30,atk_m,10,60,,,30,,,,,,
+copper_sword,copper_sword,Copper Sword,atk_add,30,def_m,8,60,4,5,,"atk=150, base=150",,,,,
+steel_sword,stone_sword,Steel Sword,atk_add,30,crit_damage_add,12,60,5,5,,"atk=250, base=250",,,,,
+serpent_sword,netherite_sword,Serpent Sword,crit_damage_add,16,atk_m,12,60,6,5,,"atk=360, base=360",,,,,
+crystal_wand,breeze_rod,Crystal Wand,atk_add,30,magic_efficiency_add,8,60,,,60,,,,,,

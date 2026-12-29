@@ -94,8 +94,9 @@ paths:
     with **exactly** the same components, or they won't stack — change both together. The wrench has `tool`
     (`#test:machine_breakable`, `correct_for_drops`: in survival, droppers and metal blocks drop nothing
     without the right tool) and is unbreakable; no `can_break`.
-  - Registry (hand-written, `init/asset/machine`): `asset.machine.<id> = {name, core, kind:"pre"|"smelt",
-    stage?, stage_prefix?, stage_model?, time}`; the machine kind is decided by the core block only.
+  - Registry (hand-written, `init/asset/machine`): `asset.machine.<id> = {name, core, kind?:"pre"|"smelt",
+    stage?, stage_prefix?, stage_model?, fluid?:{id,n}, time?}`; the machine kind is decided by the core block only. A machine
+    without `kind` takes no ores, only 加工 rows (below). Keep each entry on one line: the generator reads it by regex.
     `init/asset/machine/stage_*` builds `asset.ore_stage.s<stage> = {prefix, model}` from the `pre`
     machines. The script reads the `kind:"pre"` ids from this file to validate the 前処理の副産物 tab.
   - Placing: `machine/give_egg {id}` (like `station/give_egg`) → `trigger/place` → `machine/place`: the egg's
@@ -119,7 +120,7 @@ paths:
        the outputs, so hopper lines never clog.
     2. if processing, add the casing's `speed` to `test.machine.progress` (×100); at `time × 100` finish.
     3. if idle and an input port holds an ore: needs `fuel_use` stored fuel (else 燃料切れ), subtracts it and
-       moves one ore into `data.machine.processing`.
+       moves one ore into `data.machine.processing`. With no ore, `process/start` looks for a 加工 row it can start.
     4. everything produced (and ejected) is put into the output ports' own inventories (`port/out/place_all`,
        starting port rotated by `test.machine.out_rr`, next port when full). What fits nowhere is kept in
        `data.machine.pending`; while it exists the machine doesn't progress or start (搬出口がいっぱい).
@@ -137,7 +138,19 @@ paths:
     by-product row independently (`chance + chance_rare × (rare − 1) + chance_stage × stage` % + the casing's
     `by_bonus`, rng `refine_by`). Results are logged with `debug/log`. Materials come from
     `item/material/build`.
-  - Generated (sheet tabs 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料): `init/asset/refine/generated/{refine,fuels}`.
+  - Recipes (sheet tab 加工 → `asset.process.<machine>` = [{id, in:[{pred, n}], fluid?, time, out, by, fluid_out?}], `process/`):
+    any machine can have rows, the ore machines too. The first row (sheet order) whose ingredients (summed over all input ports) and
+    fluid are there starts; what it took is kept in `data.machine.job.items` and drops if the core is broken. `by` rolls rng
+    `process_by`. `asset.process_in.<machine>` says what stays in an input port; everything else goes to the outputs.
+    - Coal is fuel first: once the machine's fuel is full the rest stays in the port and serves as an ingredient. A row whose
+      ingredients are all fuels is an error.
+    - A port full of one ingredient waits for the other one: feed each ingredient into its own port.
+  - Fluids (`fluid/`): amounts are cells, in `data.machine.tank.<fluid>` on the marker, up to `asset.config.machine_tank_max` each
+    (lost when the core is broken). A fluid exists because its アイテム row `cell_<fluid>` (種類 セル, 名前 `<液体>のセル`) exists.
+    `asset.process_fluid.<machine> = {in, out}`: each second one full cell per `in` fluid is emptied (the empty cell goes out) and one
+    empty cell per `out` fluid is filled. Water also fills up at once from a source block next to an input port. One machine can't
+    both use and make the same fluid (generator error).
+  - Generated (sheet tabs 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 加工): `init/asset/refine/generated/{refine,fuels,processes}`.
     Fuel is matched by item id only.
   - Debug menu 機械: one button per casing, ports/hoppers/wrench, each machine's egg and
     `debug/spawn_machine {id}` (core one block above your feet), coal, and `debug/machine_status`

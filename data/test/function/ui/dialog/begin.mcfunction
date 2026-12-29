@@ -6,14 +6,10 @@
 #   macro {title}
 #       題名
 # @within
-#   function test:job/ui/abandon_ask
-#   function test:job/ui/list
-#   function test:job/ui/reset_ask
-#   function test:job/ui/tree/head
-#   function test:magic/table/drop/list
-#   function test:magic/table/open
-#   function test:research/ui/detail
-#   function test:research/ui/list
+#   function test:howto/**
+#   function test:job/**
+#   function test:magic/**
+#   function test:research/**
 
 scoreboard players add @s test.ui.dialog.seq 1
 execute if score @s test.ui.dialog.seq matches 2000000.. run scoreboard players set @s test.ui.dialog.seq 1

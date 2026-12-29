@@ -1,0 +1,316 @@
+# 機械の加工(「加工」タブ): 材料が複数の加工、石炭、液体とセル、水源、確率で出るもの、壊したとき
+forceload add 0 0 47 31
+forceload add 64 0 79 15
+WAIT 5
+data modify storage test: debug.rng.process_by set value {mode:"min"}
+# mp_al: 核 4 100 4、搬入口 4 100 3 と 3 100 4、搬出口 4 101 4(上向き)→ チェスト 4 102 4
+fill 3 99 3 5 101 5 minecraft:waxed_cut_copper
+setblock 4 100 4 minecraft:gilded_blackstone
+setblock 4 100 3 minecraft:dropper
+setblock 3 100 4 minecraft:dropper
+setblock 4 101 4 minecraft:dispenser[facing=up]
+setblock 4 102 4 minecraft:chest
+summon armor_stand 4.5 100.5 4.5 {Tags:["machine","mp_al"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"alloy"}}}
+scoreboard players set @e[tag=mp_al] test.machine.fuel 6400
+# 合金炉: 材料が片方だけなら待ち、揃えば両方の搬入口から取る
+function test:item/material/build {id:"iron_ingot"}
+data modify storage test: loot.item.count set value 5
+data modify storage test: loot.item.Slot set value 0b
+data modify block 4 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_al,nbt={data:{machine:{label:"合金炉 [待機] 燃料 64"}}}]
+# 燃料が満タンなら、石炭は材料として残る
+data modify block 3 100 4 Items append value {Slot:0b,id:"minecraft:coal",count:3}
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_al,nbt={data:{machine:{label:"合金炉 [処理中 0%] 燃料 63"}}}]
+? if data block 4 100 3 Items[{Slot:0b,count:3}]
+? if data block 3 100 4 Items[{Slot:0b,count:2}]
+? if data entity @e[tag=mp_al,limit=1] data.machine.job.items[1]
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+? unless data block 4 102 4 Items[0]
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+? if data block 4 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"steel"}
+# 加工中に核を壊すと、材料が落ちる
+setblock 4 100 4 minecraft:air
+execute as @e[tag=mp_al] at @s run function test:machine/tick_second
+WAIT 1
+? if entity @e[type=item,nbt={Item:{count:2,components:{"minecraft:custom_data":{test:{material:{kind:"iron_ingot"}}}}}}]
+? if entity @e[type=item,nbt={Item:{id:"minecraft:coal",count:1}}]
+# mp_wa: 核 14 100 4、搬入口 14 100 3 と 13 100 4、搬出口 14 101 4(上向き)→ チェスト 14 102 4
+fill 13 99 3 15 101 5 minecraft:waxed_cut_copper
+setblock 14 100 4 minecraft:dark_prismarine
+setblock 14 100 3 minecraft:dropper
+setblock 13 100 4 minecraft:dropper
+setblock 14 101 4 minecraft:dispenser[facing=up]
+setblock 14 102 4 minecraft:chest
+summon armor_stand 14.5 100.5 4.5 {Tags:["machine","mp_wa"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"washer"}}}
+scoreboard players set @e[tag=mp_wa] test.machine.fuel 6400
+# 洗浄槽: 水が無ければ始めない。搬入口の隣の水源で満タンになる
+function test:item/material/build {id:"goblin_hide"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 0b
+data modify block 14 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_wa,nbt={data:{machine:{label:"洗浄槽 [液体不足] 燃料 64"}}}]
+setblock 14 100 2 minecraft:water
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_wa,nbt={data:{machine:{label:"洗浄槽 [処理中 0%] 燃料 63 水 15"}}}]
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if data block 14 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"clean_hide"}
+# 原石の2段階目(段階1だけを受け付け、水を1使う)
+function test:item/ore/build {id:"iron",rare:1,stage:1}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 3b
+data modify block 14 100 3 Items append from storage test: loot.item
+setblock 14 100 2 minecraft:air
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_wa,nbt={data:{machine:{tank:{water:15}}}}]
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if data block 14 102 4 Items[].components."minecraft:custom_data".test.ore{kind:"iron",stage:2}
+# 入ったセルは空けて、空のセルを返す。酸で鱗を洗う
+function test:item/material/build {id:"cell_acid"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 0b
+data modify block 13 100 4 Items append from storage test: loot.item
+function test:item/material/build {id:"serpent_scale"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 5b
+data modify block 14 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if data block 14 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"cell_empty"}
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if data block 14 102 4 Items[{count:2}].components."minecraft:custom_data".test.material{kind:"cell_empty"}
+? unless data block 13 100 4 Items[0]
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+execute as @e[tag=mp_wa] at @s run function test:machine/tick_second
+? if data block 14 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"clean_scale"}
+? if entity @e[tag=mp_wa,nbt={data:{machine:{label:"洗浄槽 [待機] 燃料 61 水 15 酸 1"}}}]
+# mp_ex: 核 24 100 4、搬入口 24 100 3 と 23 100 4、搬出口 24 101 4(上向き)→ チェスト 24 102 4
+fill 23 99 3 25 101 5 minecraft:waxed_cut_copper
+setblock 24 100 4 minecraft:chiseled_polished_blackstone
+setblock 24 100 3 minecraft:dropper
+setblock 23 100 4 minecraft:dropper
+setblock 24 101 4 minecraft:dispenser[facing=up]
+setblock 24 102 4 minecraft:chest
+summon armor_stand 24.5 100.5 4.5 {Tags:["machine","mp_ex"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"extractor"}}}
+scoreboard players set @e[tag=mp_ex] test.machine.fuel 6400
+# 抽出機: 毒腺から毒液。空のセルに詰める。使わない液体のセルは通り抜ける
+function test:item/material/build {id:"serpent_gland"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 0b
+data modify block 24 100 3 Items append from storage test: loot.item
+function test:item/material/build {id:"cell_acid"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 1b
+data modify block 24 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+? if data block 24 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"cell_acid"}
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_ex,nbt={data:{machine:{tank:{venom:2}}}}]
+function test:item/material/build {id:"cell_empty"}
+data modify storage test: loot.item.count set value 3
+data modify storage test: loot.item.Slot set value 0b
+data modify block 23 100 4 Items append from storage test: loot.item
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+? if data block 24 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"cell_venom"}
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+? if data block 24 102 4 Items[{count:2}].components."minecraft:custom_data".test.material{kind:"cell_venom"}
+? if data block 23 100 4 Items[{Slot:0b,count:1}]
+# エッセンスは2個分のなめし液。中がいっぱいなら始めない
+data modify entity @e[tag=mp_ex,limit=1] data.machine.tank set value {water:16,tannin:15}
+data remove block 23 100 4 Items[0]
+function test:item/material/build {id:"earth_essence"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 2b
+data modify block 24 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_ex,nbt={data:{machine:{label:"抽出機 [液体がいっぱい] 燃料 63 水 16 なめし液 15"}}}]
+data modify entity @e[tag=mp_ex,limit=1] data.machine.tank.tannin set value 14
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_ex,nbt={data:{machine:{tank:{water:15,tannin:16}}}}]
+# mp_st: 核 34 100 4、搬入口 34 100 3 と 33 100 4、搬出口 34 101 4(上向き)→ チェスト 34 102 4
+fill 33 99 3 35 101 5 minecraft:waxed_cut_copper
+setblock 34 100 4 minecraft:chiseled_quartz_block
+setblock 34 100 3 minecraft:dropper
+setblock 33 100 4 minecraft:dropper
+setblock 34 101 4 minecraft:dispenser[facing=up]
+setblock 34 102 4 minecraft:chest
+summon armor_stand 34.5 100.5 4.5 {Tags:["machine","mp_st"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"still"}}}
+scoreboard players set @e[tag=mp_st] test.machine.fuel 6400
+# 蒸留塔: 材料は液体だけ
+function test:item/material/build {id:"cell_venom"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 0b
+data modify block 34 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+execute as @e[tag=mp_st] at @s run function test:machine/tick_second
+? if data block 34 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"strong_poison"}
+? if data block 34 102 4 Items[{count:2}].components."minecraft:custom_data".test.material{kind:"cell_empty"}
+? if entity @e[tag=mp_st,nbt={data:{machine:{tank:{acid:2,venom:0}}}}]
+# mp_ce: 核 44 100 4、搬入口 44 100 3 と 43 100 4、搬出口 44 101 4(上向き)→ チェスト 44 102 4
+fill 43 99 3 45 101 5 minecraft:waxed_cut_copper
+setblock 44 100 4 minecraft:chiseled_tuff_bricks
+setblock 44 100 3 minecraft:dropper
+setblock 43 100 4 minecraft:dropper
+setblock 44 101 4 minecraft:dispenser[facing=up]
+setblock 44 102 4 minecraft:chest
+summon armor_stand 44.5 100.5 4.5 {Tags:["machine","mp_ce"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"centrifuge"}}}
+scoreboard players set @e[tag=mp_ce] test.machine.fuel 6400
+# 遠心分離機: 2個で1個、確率で石の粉
+function test:item/material/build {id:"washed_mana"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 0b
+data modify block 44 100 3 Items append from storage test: loot.item
+function test:item/material/build {id:"washed_mana"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 0b
+data modify block 43 100 4 Items append from storage test: loot.item
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+execute as @e[tag=mp_ce] at @s run function test:machine/tick_second
+? if data block 44 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"pure_mana"}
+? if data block 44 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"stone_dust"}
+? unless data block 44 100 3 Items[0]
+? unless data block 43 100 4 Items[0]
+kill @e[tag=mp_al]
+fill 3 99 3 5 102 5 minecraft:air
+# mp_co: 核 4 100 4、搬入口 4 100 3 と 3 100 4、搬出口 4 101 4(上向き)→ チェスト 4 102 4
+fill 3 99 3 5 101 5 minecraft:waxed_cut_copper
+setblock 4 100 4 minecraft:blue_ice
+setblock 4 100 3 minecraft:dropper
+setblock 3 100 4 minecraft:dropper
+setblock 4 101 4 minecraft:dispenser[facing=up]
+setblock 4 102 4 minecraft:chest
+summon armor_stand 4.5 100.5 4.5 {Tags:["machine","mp_co"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"cooler"}}}
+scoreboard players set @e[tag=mp_co] test.machine.fuel 6400
+# 冷却槽: 大蛇鋼は水2
+function test:item/material/build {id:"hot_serpent_steel"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 0b
+data modify block 4 100 3 Items append from storage test: loot.item
+data modify entity @e[tag=mp_co,limit=1] data.machine.tank set value {water:1}
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+? if entity @e[tag=mp_co,nbt={data:{machine:{label:"冷却槽 [液体不足] 燃料 64 水 1"}}}]
+function test:item/material/build {id:"cell_water"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 1b
+data modify block 4 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+execute as @e[tag=mp_co] at @s run function test:machine/tick_second
+? if data block 4 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"serpent_steel"}
+kill @e[tag=mp_wa]
+fill 13 99 3 15 102 5 minecraft:air
+# mp_sm: 核 14 100 4、搬入口 14 100 3 と 13 100 4、搬出口 14 101 4(上向き)→ チェスト 14 102 4
+fill 13 99 3 15 101 5 minecraft:waxed_cut_copper
+setblock 14 100 4 minecraft:waxed_chiseled_copper
+setblock 14 100 3 minecraft:dropper
+setblock 13 100 4 minecraft:dropper
+setblock 14 101 4 minecraft:dispenser[facing=up]
+setblock 14 102 4 minecraft:chest
+summon armor_stand 14.5 100.5 4.5 {Tags:["machine","mp_sm"],Marker:1b,NoGravity:1b,Invisible:1b,data:{machine:{id:"smelter"}}}
+scoreboard players set @e[tag=mp_sm] test.machine.fuel 6400
+# 精錬炉と粉砕機は、原石と素材の両方を扱う
+function test:item/material/build {id:"bone_powder"}
+data modify storage test: loot.item.count set value 2
+data modify storage test: loot.item.Slot set value 0b
+data modify block 14 100 3 Items append from storage test: loot.item
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+? if data block 14 102 4 Items[{count:1}].components."minecraft:custom_data".test.material{kind:"bone_char"}
+COUNT execute as @e[tag=mp_sm] at @s run function test:machine/tick_second
+COUNT execute as @e[tag=mp_ex] at @s run function test:machine/tick_second
+# カスタムクラフターで、原石(レア度は問わない)から作る。加工途中の原石は使えない
+setblock 74 100 4 minecraft:barrel
+function test:item/ore/build {id:"iron",rare:3,stage:0}
+data modify storage test: loot.item.count set value 3
+data modify storage test: loot.item.Slot set value 3b
+data modify block 74 100 4 Items append from storage test: loot.item
+execute positioned 74 100 4 run function test:craft/custom/eval
+? if score #cc_ok test.temporary matches 1
+? if data storage test: craft_work.rec{id:"iron_ingot_simple"}
+function test:item/ore/build {id:"iron",rare:3,stage:1}
+data modify storage test: loot.item.count set value 3
+data modify storage test: loot.item.Slot set value 3b
+setblock 74 100 4 minecraft:air
+setblock 74 100 4 minecraft:barrel
+data modify block 74 100 4 Items append from storage test: loot.item
+execute positioned 74 100 4 run function test:craft/custom/eval
+? if score #cc_ok test.temporary matches 0

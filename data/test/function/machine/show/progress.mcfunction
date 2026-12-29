@@ -3,7 +3,7 @@
 # @context 処理中の機械のマーカー
 # @within function test:machine/show
 
-execute store result score #machine_time test.temporary run data get storage test: machine_work.def.time
+function test:machine/run/time
 scoreboard players operation #machine_pct test.temporary = @s test.machine.progress
 scoreboard players operation #machine_pct test.temporary /= #machine_time test.temporary
 data modify storage test: machine_work.progress set value {p:0}
