@@ -23,6 +23,7 @@ execute as @e[tag=station] at @s if entity @e[type=player,distance=..6] run func
 # 期限切れの作業台ボタンを回収する。すべての台が入力を処理した後に行う。
 execute as @a if items entity @s player.cursor *[custom_data~{test:{station_action:{}}}] run item replace entity @s player.cursor with air
 clear @a *[custom_data~{test:{station_action:{}}}]
+clear @a *[custom_data~{test:{button:1b}}]
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{test:{station_action:{}}}}}}]
 # ログインし直したプレイヤー(職業のボーナスを組み直す。戦闘中にログアウトしていたら、戦闘の続きに戻すか元の場所へ帰す)
 execute as @a[scores={test.leave_game=1..}] run function test:job/refresh_bonus

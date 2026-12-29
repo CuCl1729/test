@@ -33,6 +33,6 @@ execute if data entity @s data.station.main run function test:station/run/main w
 # 使わないスロットを薄灰色の板ガラスで埋める
 function test:station/fill_empty
 
-# 取っても意味の無いUIアイテム(モード切り替え・作るボタン・板ガラス)は、手元に残らないよう回収する
+# 取っても意味の無いUIアイテム(モード切り替え・板ガラス)は、手元に残らないよう回収する。
+# 作るボタンは、隣のステーションが「押した人」を見つける前に消さないよう、全部の台が終わってから test:tick で回収する
 clear @a[distance=..6] *[custom_data~{test:{station_ui:1b}}]
-clear @a[distance=..6] *[custom_data~{test:{button:1b}}]

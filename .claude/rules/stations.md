@@ -25,7 +25,8 @@ paths:
     mode button in slot 20 and, for `craft` modes, the lime button in slot 26, then runs `enter`), then
     run the mode: a `craft` mode is called when the slot-26 button is taken; a `main` mode runs every tick.
     `station/run/craft` tags whoever holds the taken button (cursor, inventory or off hand) `station_user` for the
-    call, and a craft pays XP from and messages that player, never `@p`.
+    call, and a craft pays XP from and messages that player, never `@p`. The taken button is cleared by one `test:tick` line after
+    every station has run: clearing it in `station/tick` made a station next to another one miss who pressed.
   - Taking the slot-20 button cycles modes (`station/next_mode`), refused while the barrel holds anything
     but UI items. UI items must carry one of the markers `station_ui` / `button` / `crafter_ui`:
     those are what `enter_mode` clears, what `next_mode` doesn't count, and what `no_barrel` deletes from

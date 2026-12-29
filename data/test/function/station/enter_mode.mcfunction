@@ -32,8 +32,7 @@ execute if data storage test: station_work.mode.craft run data modify entity @s 
 tag @s remove station_multi
 execute if score #station_modes test.temporary matches 2.. run tag @s add station_multi
 execute if entity @s[tag=station_multi] run function test:station/set_title with storage test: station_work.arg
-execute unless entity @s[tag=station_multi] run data modify block ~ ~ ~ CustomName set value {text:""}
-execute unless entity @s[tag=station_multi] run data modify block ~ ~ ~ CustomName.text set from storage test: station_work.def.name
+execute unless entity @s[tag=station_multi] run data modify block ~ ~ ~ CustomName set from storage test: station_work.def.name
 
 # モード切り替えボタン(スロット20。プレイヤーの物が置いてあれば置かない)
 execute if entity @s[tag=station_multi] unless data block ~ ~ ~ Items[{Slot:20b}] run function test:station/mode_button with storage test: station_work.arg
