@@ -11,3 +11,5 @@ data modify storage test: asset.enemy_ids set value []
 
 # 各敵の宣言はスプレッドシートから生成している(tools/datasheet/generate.ps1。生成先はgenerated/)
 function test:init/asset/enemy/generated/enemies
+# 祭壇(捧げ物で敵を呼ぶ場所。test:altar/)
+function test:init/asset/enemy/generated/altars

@@ -6,10 +6,11 @@ paths:
   - "data/test/function/action_ai/**"
   - "data/test/function/boss/**"
   - "data/test/function/spawn/**"
+  - "data/test/function/altar/**"
   - "data/test/function/init/asset/enemy/**"
 ---
 
-# 敵(レベル、ボス、AI、湧き地点)
+# 敵(レベル、ボス、AI、湧き地点、祭壇)
 
 - **Enemies** are declared in the sheet's 敵 / 敵のギミック tabs and the 敵 rows of ドロップ (generated) as
   `asset.enemy.<id> = {name?, stats:{hp,mp,atk,def,coef,crit_rate,crit_damage,exp}, resist:{…}, growth, data}`.
@@ -104,3 +105,21 @@ paths:
     - When the time is up and no player is within 16, it spawns one at the block centre.
 
     Integer `positioned` coordinates are already centred on x/z, so `spawn/` never adds 0.5.
+- **Altars** (`altar/`, the sheet's 祭壇 tab → `asset.altar.<id> = {name, enemy, main:{id, name, n}, extra:[{id, lv}]}`) are spawn points
+  that summon on an offering instead of a timer. The record is a spawn point with `altar:"<id>"`, so placing, the block
+  check, the marks on the enemy (`test.spawn.point`, `spawn_<dim>`) and `debug/remove_spawn` are the ones of `spawn/`;
+  `spawn/point` hands such a point to `altar/point`. The egg is `altar/give {id}` (the debug menu's 敵 page).
+  - Every second, with a player within 32: `altar/draw` draws the circle (`altar_radius`), and unless the enemy of this altar
+    is alive in this map (one at a time), `altar/offer` counts the items on the ground inside the circle. An item
+    floating in water is never on the ground, so an altar needs a dry floor. Several stacks add
+    up. Below `main.n`, nobody loses anything and players within 6 see `夜の魚 1/3  Lv.5` on the action bar.
+  - Each extra item raises the level by `lv` from 1. No more are used than it takes to reach level 100.
+  - `altar/call` takes the offerings **last**. In `test:turn` it first needs a free arena and somebody within 8, starts
+    `battle/start` as the nearest player (who acts first; everyone within 8 joins, as with field enemies), and if the enemy
+    did not get into a battle it is discarded and nothing is taken.
+  - An offering thrown by a creative player (`on origin`) is not used up: the stack is moved to that player's feet.
+  - `altar/watch` removes the enemy without rewards: in `test:turn` as soon as it is outside a battle (the players lost), in
+    `test:action` after `altar_leave` seconds with no player within 32.
+  - `battle/close/entrance_gc` (every second, before `spawn/tick_second`) removes battle entrances whose battle is over. They
+    stay when the battle ends while their chunk is unloaded, and at an altar the next battle would pick up the old id
+    from the same spot.

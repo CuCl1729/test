@@ -35,6 +35,7 @@ $Tabs = [ordered]@{
   enemy_gimmicks   = '敵のギミック'
   enemy_growth     = '敵のレベル成長'
   enemy_action_moves = '敵のアクション技'
+  altars           = '祭壇'
   jobs             = '職業'
   job_skills       = '職業スキル'
   job_passive_effects = 'ユニークスキル効果'
@@ -219,6 +220,7 @@ $RequiredHeaders = @{
   enemy_gimmicks   = @('敵','id','重み','HP以下','クールダウン','params')
   enemy_growth     = @('ステータス','割合')
   enemy_action_moves = @('敵','id','形','射程','予兆','角度','威力','命中時バフ')
+  altars           = @('id','名前','敵','捧げ物','追加の捧げ物')
   jobs             = @('id','名前','色','前提','経験値係数','成長')
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
   job_passive_effects = @('種類','効果','params')
@@ -969,6 +971,39 @@ foreach ($r in $data.enemy_drops) {
   if ([int]$min -gt [int]$max) { Add-Err $tab $n "「最小」($min) が「最大」($max) より大きいです"; continue }
   if (-not (Check-MaxDrop $tab $n $max)) { continue }
   $enemies[$eid].drops.Add(@{ mat = $mat; min = $min; max = $max })
+}
+
+# 祭壇: 捧げ物を投げ込むと敵を呼ぶ湧き場所(test:altar/)。追加の捧げ物は1個ごとに敵のレベルを上げる
+$altarDecls = New-Object System.Collections.Generic.List[string]
+$altarDecls.Add('data modify storage test: asset.altar set value {}')
+$altarDecls.Add('data modify storage test: asset.altar_ids set value []')
+$altarUses = @()
+$altarSeen = @{}
+foreach ($r in $data.altars) {
+  $tab = $Tabs.altars; $n = $r.__row
+  $id = Cell $r 'id'; $name = Cell $r '名前'; $eid = Cell $r '敵'
+  if (-not (Check-Id $tab $n 'id' $id)) { continue }
+  if ($altarSeen.ContainsKey($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
+  $altarSeen[$id] = $true
+  if ($name -eq '') { Add-Err $tab $n '「名前」が空です'; continue }
+  if (-not $enemies.Contains($eid)) { Add-Err $tab $n "敵「$eid」が「敵」タブにありません"; continue }
+  $lists = @{}; $bad = $false
+  foreach ($c in @('捧げ物', '追加の捧げ物')) {
+    Check-NoDupKeys $tab $n $c (Cell $r $c) ';'
+    $lists[$c] = Parse-Pairs $tab $n $c (Cell $r $c) ';'
+    foreach ($k in $lists[$c].Keys) {
+      if (-not $materials.Contains($k)) { Add-Err $tab $n "「$c」の素材「$k」が「アイテム」タブにありません"; $bad = $true }
+      if (-not (Check-Int $tab $n "$c の $k" $lists[$c][$k] 1)) { $bad = $true }
+    }
+  }
+  if ($lists['捧げ物'].Count -ne 1) { Add-Err $tab $n '「捧げ物」は 素材=個数 を1つだけ書いてください'; continue }
+  $main = @($lists['捧げ物'].Keys)[0]
+  if ($lists['追加の捧げ物'].Contains($main)) { Add-Err $tab $n "「追加の捧げ物」に「捧げ物」と同じ素材($main)があります"; $bad = $true }
+  if ($bad) { continue }
+  $extra = @($lists['追加の捧げ物'].Keys | ForEach-Object { "{id:`"$_`",lv:$($lists['追加の捧げ物'][$_])}" }) -join ','
+  $altarDecls.Add("data modify storage test: asset.altar.$id set value {name:`"$(Esc $name)`",enemy:`"$eid`",main:{id:`"$main`",name:`"$(Esc $materials[$main].name)`",n:$($lists['捧げ物'][$main])},extra:[$extra]}")
+  $altarDecls.Add("data modify storage test: asset.altar_ids append value `"$id`"")
+  foreach ($k in @($main) + @($lists['追加の捧げ物'].Keys)) { $altarUses += @{ mat = $k; name = $name } }
 }
 
 $enemyDecls = New-Object System.Collections.Generic.List[string]
@@ -2103,7 +2138,7 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
   enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
-  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0; shield_cap = 1; aura_radius = 1; aura_cap = 1
+  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0; shield_cap = 1; aura_radius = 1; aura_cap = 1; altar_radius = 1; altar_leave = 1
   enemy_drop_per_level = 0; equip_rare5_per_level = 0; equip_rare5_max = 0; equip_rare4_base = 0; equip_rare4_per_level = 0; equip_rare45_max = 0 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }
@@ -3402,6 +3437,7 @@ foreach ($k in $materials.Keys) {
   $what = if ($materials[$k].mod) { $materials[$k].mod } elseif ($materialEffects.Contains($k)) { $materialEffects[$k].first } else { '' }
   if ($what -ne '') { Howto-Use "material:$k" "改造($what)" }
 }
+foreach ($u in $altarUses) { Howto-Use "material:$($u.mat)" $u.name }
 $howtoDecls = New-Object System.Collections.Generic.List[string]
 $howtoDecls.Add("data modify storage test: asset.howto set value {cats:[$(@($howtoCats.Keys | ForEach-Object { '{id:"' + $_ + '",label:"' + $howtoCats[$_] + '"}' }) -join ',')],list:{},page:{}}")
 foreach ($cat in $howtoCats.Keys) {
@@ -3743,6 +3779,12 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '# stats は内部の値(×100済み)。出すのは test:asset/enemy/spawn {id, level}(test:asset/enemy/load が #enemy と storage test: enemy を作る)', '')
 $outputs[$rel] = $lines + $enemyDecls
 
+$rel = 'init\asset\enemy\generated\altars.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# 祭壇の宣言(スプレッドシートの「祭壇」タブ)。asset.altar.<id> = {name, enemy, main:{id, name, n}, extra:[{id, lv}]}。',
+  '# main の素材が n 個そろうと enemy を呼び、extra の素材は1個ごとにレベルを lv 上げる(test:altar/)。asset.altar_ids は全部のid', '')
+$outputs[$rel] = $lines + $altarDecls
+
 $rel = 'init\asset\job\generated\jobs.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
   '# 職業の宣言(スプレッドシートの「職業」「職業スキル」タブ)。asset.job.jobs に1職業ずつ足す。',
@@ -3859,7 +3901,8 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '#   magic_fan_angle: 複数発射が広がる扇の角度(度。全体の幅) / magic_root_limit: キャスト1回につき子ステージが合計で使える発動回数の上限 /',
   '#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通) /',
   '#   enchant_material / enchant_material_count / enchant_xp_levels: エンチャント1回の費用(素材・個数・バニラの経験値レベル) /',
-  '#   enchant_count_1〜3: エンチャントが1〜3個付く重み / fuse_xp_levels: 鍛冶台の合成1回に使うバニラの経験値レベル', '',
+  '#   enchant_count_1〜3: エンチャントが1〜3個付く重み / fuse_xp_levels: 鍛冶台の合成1回に使うバニラの経験値レベル /',
+  '#   altar_radius: 祭壇の円の半径(ブロック) / altar_leave: test:action で近くに誰もいない祭壇の敵が消えるまで(秒)', '',
   "data modify storage test: asset.config set value {$cfgSnbt}")
 $outputs[$rel] = $lines
 

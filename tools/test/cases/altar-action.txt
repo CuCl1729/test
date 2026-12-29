@@ -1,0 +1,146 @@
+execute in test:action run forceload add -16 -16 16 16
+execute in test:turn run forceload add -16 -16 16 16
+WAIT 5
+PLAYER al_a
+execute as @a[tag=al_a,limit=1] run function test:init/player
+gamemode survival @a[tag=al_a,limit=1]
+CHUNK test:action 0 0
+CHUNK test:turn 0 0
+CHUNK test:arena 0 0
+WAIT 5
+data remove storage test: spawn_world
+data remove storage test: spawn_state
+execute in test:action run fill -4 99 -4 12 99 12 minecraft:stone
+execute in test:turn run fill -4 99 -4 12 99 12 minecraft:stone
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:action run teleport @a[tag=al_a,limit=1] 7.5 100.0 0.5
+# the egg from the debug menu puts an altar in both maps
+function test:altar/egg {id:"serpent"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{egg:"altar:serpent"}
+? if data storage test: loot.item.components.entity_data.data{altar:"serpent",egg:"serpent"}
+execute in test:action run summon armor_stand 4.5 100.0 0.5 {Tags:["spawn_egg","summoned"],Marker:1b,Invisible:1b}
+execute in test:action as @e[type=armor_stand,tag=spawn_egg] run data modify entity @s data set from storage test: loot.item.components.entity_data.data
+execute in test:action as @a[tag=al_a,limit=1] at @n[type=armor_stand,tag=summoned,tag=spawn_egg] run function test:spawn/egg/place with entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data
+? if data storage test: spawn_world.point.s1{altar:"serpent",x:4,y:100,z:0}
+# nothing comes without the offering, extras alone do nothing and stay, the hint shows the level
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_s"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:4,components:{"minecraft:custom_data":{test:{material:{kind:"steel"}}}}}}
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_f1"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:2,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_x"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:1,components:{"minecraft:custom_data":{test:{material:{kind:"wolf_fang"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+? absent altar_enemy
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_s,limit=1] Item.count
+? if score #al_n test.temporary matches 4
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_f1,limit=1] Item.count
+? if score #al_n test.temporary matches 2
+? if score #altar_lv test.temporary matches 5
+? if score #altar_main test.temporary matches 2
+? absent altar_item
+? if score @a[tag=al_a,limit=1] test.ui.bar_hold matches 1..
+# outside the circle doesn't count
+execute in test:action run summon item 8.5 100.0 0.5 {Tags:["al_i","al_o"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:5,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+? absent altar_enemy
+# separate stacks add up; 3 fish and the steel are taken, the rest stays
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_f2"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:3,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+execute store result score #al_n test.temporary if entity @e[tag=altar_enemy,tag=enemy,tag=boss]
+? if score #al_n test.temporary matches 1
+? if score @e[tag=altar_enemy,limit=1] test.enemy.level matches 5
+? in test:action positioned 4.5 100.0 0.5 if entity @e[tag=altar_enemy,tag=spawn_action,distance=..0.1]
+? absent al_s
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_x,limit=1] Item.count
+? if score #al_n test.temporary matches 1
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_o,limit=1] Item.count
+? if score #al_n test.temporary matches 5
+execute store result score #al_a test.temporary run data get entity @e[type=item,tag=al_f1,limit=1] Item.count
+execute store result score #al_b test.temporary run data get entity @e[type=item,tag=al_f2,limit=1] Item.count
+scoreboard players operation #al_a test.temporary += #al_b test.temporary
+? if score #al_a test.temporary matches 2
+# one at a time
+kill @e[type=item,tag=al_i]
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_g"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:3,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+function test:spawn/tick_second
+execute store result score #al_n test.temporary if entity @e[tag=altar_enemy]
+? if score #al_n test.temporary matches 1
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_g,limit=1] Item.count
+? if score #al_n test.temporary matches 3
+kill @e[type=item,tag=al_i]
+# it leaves after altar_leave seconds with nobody near, but not a killed one, and not while someone is near
+scoreboard players remove @e[tag=altar_enemy] test.altar.near 1100
+function test:spawn/tick_second
+? if entity @e[tag=altar_enemy]
+execute as @e[tag=altar_enemy,limit=1] store result score #al_n test.temporary run scoreboard players operation #spawn_now test.temporary -= @s test.altar.near
+? if score #al_n test.temporary matches 0
+execute in test:action run teleport @a[tag=al_a,limit=1] 7.5 100.0 60.5
+scoreboard players remove @e[tag=altar_enemy] test.altar.near 1100
+function test:spawn/tick_second
+? if entity @e[tag=altar_enemy]
+scoreboard players remove @e[tag=altar_enemy] test.altar.near 200
+tag @e[tag=altar_enemy] add kill
+function test:spawn/tick_second
+? if entity @e[tag=altar_enemy]
+tag @e[tag=altar_enemy] remove kill
+function test:spawn/tick_second
+? absent altar_enemy
+? absent hp_display
+# the level stops at 100 and no more than needed is taken: 12 serpent steel give 100 with 10
+execute in test:action run teleport @a[tag=al_a,limit=1] 7.5 100.0 0.5
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_h"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:3,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_t"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:12,components:{"minecraft:custom_data":{test:{material:{kind:"serpent_steel"}}}}}}
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_m"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:3,components:{"minecraft:custom_data":{test:{material:{kind:"mana_crystal"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+? if score @e[tag=altar_enemy,limit=1] test.enemy.level matches 100
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_t,limit=1] Item.count
+? if score #al_n test.temporary matches 2
+? absent al_h
+kill @e[type=item,tag=al_i]
+# a creative thrower gets the stack back
+execute as @e[tag=altar_enemy] run function test:spawn/discard
+WAIT 1
+gamemode creative @a[tag=al_a,limit=1]
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_c"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:5,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+data modify entity @e[type=item,tag=al_c,limit=1] Thrower set from entity @a[tag=al_a,limit=1] UUID
+execute in test:action run summon item 4.5 100.0 0.5 {Tags:["al_i","al_d"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:1,components:{"minecraft:custom_data":{test:{material:{kind:"steel"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+execute store result score #al_n test.temporary if entity @e[tag=altar_enemy]
+? if score #al_n test.temporary matches 1
+? if score @e[tag=altar_enemy,limit=1] test.enemy.level matches 2
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_c,limit=1] Item.count
+? if score #al_n test.temporary matches 5
+? absent al_d
+? in test:action positioned 7.5 100.0 0.5 if entity @e[type=item,tag=al_c,distance=..0.5]
+? absent altar_free
+gamemode survival @a[tag=al_a,limit=1]
+kill @e[type=item,tag=al_i]
+# removing the point removes the altar and its enemy
+execute as @a[tag=al_a,limit=1] at @s run teleport @s 5.5 100.0 0.5
+execute in test:action run teleport @a[tag=al_a,limit=1] 5.5 100.0 0.5
+execute as @a[tag=al_a,limit=1] at @s run function test:debug/remove_spawn
+? unless data storage test: spawn_world.ids[0]
+? absent altar_enemy
+# the button in the debug menu gives the egg, and an old egg is rebuilt as the same altar
+execute as @a[tag=al_a,limit=1] run function test:debug/menu/page/enemy
+execute as @a[tag=al_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.debug_ui[{cmd:'function test:altar/give {id:"serpent"}'}]
+clear @a[tag=al_a]
+data modify storage test: loot.context set value "inventory"
+execute as @a[tag=al_a,limit=1] at @s run function test:altar/give {id:"serpent"}
+WAIT 1
+? if data entity @a[tag=al_a,limit=1] Inventory[{id:"minecraft:zombie_spawn_egg"}].components."minecraft:custom_data".test{egg:"altar:serpent",ver:4}
+data modify storage test: item_ref set value {d:{test:{egg:"altar:serpent",ver:2}}}
+data remove storage test: loot.item
+? store result score #al_n test.temporary run function test:item/refresh/k/egg
+? if score #al_n test.temporary matches 1
+? if data storage test: loot.item.components."minecraft:custom_data".test{egg:"altar:serpent",ver:4}
+? if data storage test: loot.item.components.entity_data.data{altar:"serpent",egg:"serpent"}
+? if data storage test: loot.item.components."minecraft:custom_name"[{text:"大蛇の祭壇"}]

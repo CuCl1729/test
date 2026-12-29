@@ -9,6 +9,8 @@ execute as @n[type=armor_stand,tag=summoned,tag=spawn_egg] at @s align xyz run t
 data modify storage test: spawn_work.new set value {}
 $data modify storage test: spawn_work.new.enemy set value "$(egg)"
 $data modify storage test: spawn_work.new.level set value $(level)
+# 祭壇のエッグ(test:altar/egg)だけが持つ
+data modify storage test: spawn_work.new.altar set from entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data.altar
 execute store result storage test: spawn_work.new.x int 1 run data get entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] Pos[0]
 execute store result storage test: spawn_work.new.y int 1 run data get entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] Pos[1]
 execute store result storage test: spawn_work.new.z int 1 run data get entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] Pos[2]

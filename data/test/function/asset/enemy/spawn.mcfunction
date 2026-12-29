@@ -4,6 +4,7 @@
 #   macro {id, level}
 #       敵のid / レベル
 # @within
+#   function test:altar/call
 #   function test:debug/spawn_enemy
 #   function test:debug/spawn_enemy_id
 #   function test:debug/spawn_goblin

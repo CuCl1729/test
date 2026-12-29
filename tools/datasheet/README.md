@@ -13,7 +13,7 @@ Googleスプレッドシートに書いたゲームデータから、`.mcfunctio
 |---|---|---|
 | `common` 共通 | `stats` / `items` / `tools` / `drops` / `config` / `player_base` / `recipes` / `menu` | ステータス / アイテム / 道具 / ドロップ / 定数 / プレイヤー初期値 / レシピ / メニュー |
 | `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` / `fusions` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ / 特殊合成 |
-| `battle` 戦闘 | `enemies` / `enemy_moves` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `jobs` / `job_skills` / `job_passive_effects` / `magic_elements` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 職業 / 職業スキル / ユニークスキル効果 / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
+| `battle` 戦闘 | `enemies` / `enemy_moves` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `altars` / `jobs` / `job_skills` / `job_passive_effects` / `magic_elements` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 祭壇 / 職業 / 職業スキル / ユニークスキル効果 / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
 | `industry` 採掘・機械 | `mines` / `veins` / `refine_main` / `refine_by` / `pre_by` / `fuels` / `casings` / `processes` | 鉱山 / 鉱脈 / 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 筐体 / 加工 |
 | `field` 採集・研究 | `gathers` / `fishing_spots` / `magic_crops` / `scans` / `researches` / `npcs` / `dialogues` / `quests` / `quest_stages` / `shops` | 採取物 / 釣り場 / 魔法作物 / 観測 / 研究 / NPC / 会話 / クエスト / クエストの段階 / 店 |
 
@@ -251,6 +251,14 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - **射程**: ブロック。**予兆**: tick。**角度**: `cone` のときだけ、扇の開き(度)
 - **威力**: 攻撃力の何%。攻撃属性は「敵」タブのもの。会心は出ません
 - **命中時バフ**: 「敵」タブと同じ書き方(`venom 1`)
+
+### 祭壇(列: `id` / `名前` / `敵` / `捧げ物` / `追加の捧げ物`)
+
+円の中に捧げ物を投げ込むと敵を呼ぶ場所です。1行足すと、デバッグメニューの「敵」のページにエッグが出ます(両マップの同じ座標に置きます)。
+
+- **敵**: 「敵」タブの id
+- **捧げ物**: `素材=個数` を1つだけ。この個数がそろうと呼びます(`night_fish=3`)
+- **追加の捧げ物**: `素材=上がるレベル; …`。先に入れておくと、1個ごとに敵のレベルが上がります(何も無ければレベル1、上限は100。余る分は使いません)
 
 ### 敵の技(列: `id` / `名前` / `対象` / `命中時バフ`)
 
@@ -611,6 +619,8 @@ params は `element=physics; power=100`(攻撃力の何%、会心なし)、命�
 | `shield_cap` | シールドの上限(最大HPに対する%) |
 | `aura_radius` | 聖騎士の守護の加護が届く距離(ブロック。ターン制では同じ戦闘の全員) |
 | `aura_cap` | 守護の加護で数えるシールドの上限(最大HPに対する%) |
+| `altar_radius` | 祭壇の円の半径(ブロック) |
+| `altar_leave` | `test:action` で、祭壇の敵の近く(32ブロック)に誰もいないと消えるまでの時間(秒) |
 | `enemy_drop_per_level` | 敵のレベルが1上がるごとに素材の個数を何%増やすか(端数は乱数。1回に64個まで) |
 | `equip_rare5_per_level` / `equip_rare5_max` | 落とした装備がレア度5になる確率を、敵のレベルが1上がるごとに何%足すかと、その上限(%) |
 | `equip_rare4_base` / `equip_rare4_per_level` | レベル1の敵が落とした装備がレア度4になる確率(%)と、レベルが1上がるごとに足す%。残りはレア度3 |

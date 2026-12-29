@@ -4,7 +4,7 @@
 # @input
 #   macro {n, enemy, level, x, y, z}
 # @within function test:spawn/egg/place
-$data modify storage test: spawn_world.point.s$(n) set value {n:$(n),enemy:"$(enemy)",level:$(level),x:$(x),y:$(y),z:$(z)}
+$data modify storage test: spawn_world.point.s$(n) set from storage test: spawn_work.new
 $data modify storage test: spawn_world.ids append value {id:"s$(n)"}
 $data modify storage test: spawn_world.at."$(x)_$(y)_$(z)" set value "s$(n)"
 $data modify storage test: spawn_state.action.s$(n) set value {ready_at:0}

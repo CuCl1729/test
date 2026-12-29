@@ -4,6 +4,7 @@
 #   macro {id, level}
 #       敵のid / 出す敵のレベル
 # @within
+#   function test:altar/egg
 #   function test:item/refresh/k/egg
 #   function test:spawn/egg/give
 data remove storage test: loot.item

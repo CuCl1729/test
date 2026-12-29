@@ -133,6 +133,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 | a magic effect that gives a buff | rows in 魔法の要素 (with バフ) and 魔法の数値 |
 | any other magic element | the same two rows (without バフ) plus `asset/magic/<type\|effect\|status>/<id>`; its combinations in 組み合わせ |
 | an enemy, a boss | rows in 敵 (and ドロップ, 敵のギミック, 敵のアクション技) |
+| an altar (offerings that summon an enemy) | a row in 祭壇, placed with the egg from the debug menu's 敵 page |
 | an enemy move that hits (and gives a buff) | a row in 敵の技; any other move is `battle/enemy_ai/gimmick/<id>` |
 | a job, a job skill | rows in 職業 / 職業スキル; a new kind is `job/skill/handler/<kind>` or `job/skill/passive/<kind>` |
 | a unique skill made of existing effects | rows in ユニークスキル効果 |
@@ -154,7 +155,7 @@ Each subsystem is described in `.claude/rules/<name>.md`. Claude Code loads a ru
 
 | rule | covers |
 |---|---|
-| [enemies](.claude/rules/enemies.md) | 敵(レベル、ボス、AI、湧き地点) |
+| [enemies](.claude/rules/enemies.md) | 敵(レベル、ボス、AI、湧き地点、祭壇) |
 | [buffs](.claude/rules/buffs.md) | バフとシールド |
 | [jobs](.claude/rules/jobs.md) | 職業、スキル、レベルの加算 |
 | [magic](.claude/rules/magic.md) | 魔法と魔法台 |

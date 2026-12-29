@@ -1,0 +1,116 @@
+execute in test:action run forceload add -16 -16 16 16
+execute in test:turn run forceload add -16 -16 16 16
+WAIT 5
+PLAYER ab_a
+execute as @a[tag=ab_a,limit=1] run function test:init/player
+gamemode survival @a[tag=ab_a,limit=1]
+CHUNK test:action 0 0
+CHUNK test:turn 0 0
+CHUNK test:arena 0 0
+WAIT 5
+data remove storage test: spawn_world
+data remove storage test: spawn_state
+execute in test:action run fill -4 99 -4 12 99 12 minecraft:stone
+execute in test:turn run fill -4 99 -4 12 99 12 minecraft:stone
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+scoreboard players set #battle test.battle.next_id 0
+execute in test:action run teleport @a[tag=ab_a,limit=1] 7.5 100.0 0.5
+# the egg from the debug menu puts an altar in both maps
+function test:altar/egg {id:"serpent"}
+? if data storage test: loot.item.components."minecraft:custom_data".test{egg:"altar:serpent"}
+? if data storage test: loot.item.components.entity_data.data{altar:"serpent",egg:"serpent"}
+execute in test:action run summon armor_stand 4.5 100.0 0.5 {Tags:["spawn_egg","summoned"],Marker:1b,Invisible:1b}
+execute in test:action as @e[type=armor_stand,tag=spawn_egg] run data modify entity @s data set from storage test: loot.item.components.entity_data.data
+execute in test:action as @a[tag=ab_a,limit=1] at @n[type=armor_stand,tag=summoned,tag=spawn_egg] run function test:spawn/egg/place with entity @n[type=armor_stand,tag=summoned,tag=spawn_egg] data
+? if data storage test: spawn_world.point.s1{altar:"serpent",x:4,y:100,z:0}
+execute in test:turn run teleport @a[tag=ab_a,limit=1] 7.5 100.0 0.5
+WAIT 2
+# every arena busy: nothing is taken and nobody comes
+scoreboard players set #arena_1 test.arena.occupied 91
+scoreboard players set #arena_2 test.arena.occupied 92
+scoreboard players set #arena_3 test.arena.occupied 93
+scoreboard players set #arena_4 test.arena.occupied 94
+execute in test:turn run summon item 4.5 100.0 0.5 {Tags:["al_i","al_f"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:5,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+execute in test:turn run summon item 4.5 100.0 0.5 {Tags:["al_i","al_s"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:2,components:{"minecraft:custom_data":{test:{material:{kind:"steel"}}}}}}
+WAIT 5
+function test:spawn/tick_second
+? absent altar_enemy
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_f,limit=1] Item.count
+? if score #al_n test.temporary matches 5
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_s,limit=1] Item.count
+? if score #al_n test.temporary matches 2
+? if score @a[tag=ab_a,limit=1] test.ui.bar_hold matches 1..
+# nobody within 8 blocks: nothing happens
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn run teleport @a[tag=ab_a,limit=1] 4.5 100.0 14.5
+function test:spawn/tick_second
+? absent altar_enemy
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_f,limit=1] Item.count
+? if score #al_n test.temporary matches 5
+# an entrance left by a finished battle is cleaned up on the altar
+execute in test:turn run summon marker 4.5 100.0 0.5 {Tags:["battle_entrance","ab_old"]}
+scoreboard players set @e[tag=ab_old] test.battle.id 77
+scoreboard players set @e[tag=ab_old] test.battle.arena 3
+execute in test:turn as @e[tag=battle_entrance,distance=0..] run function test:battle/close/entrance_gc
+? absent ab_old
+# the battle starts at once with the thrower in it, first
+execute in test:turn run teleport @a[tag=ab_a,limit=1] 7.5 100.0 0.5
+WAIT 1
+function test:spawn/tick_second
+? if score @a[tag=ab_a,limit=1] test.battle.id matches 1
+? if entity @e[tag=altar_enemy,tag=battle_member,tag=spawn_turn]
+? if score @e[tag=altar_enemy,limit=1] test.battle.id matches 1
+? if score @a[tag=ab_a,limit=1] test.battle.turn_order matches 1
+? if score @e[tag=altar_enemy,limit=1] test.battle.turn_order matches 2
+? if score @e[tag=altar_enemy,limit=1] test.enemy.level matches 3
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_f,limit=1] Item.count
+? if score #al_n test.temporary matches 2
+? absent al_s
+? in test:arena if entity @e[tag=altar_enemy,distance=0..]
+? if entity @e[tag=battle_entrance]
+execute in test:turn as @e[tag=battle_entrance,distance=0..] run function test:battle/close/entrance_gc
+? if entity @e[tag=battle_entrance]
+# while it fights, the altar waits
+kill @e[type=item,tag=al_i]
+execute in test:turn run summon item 4.5 100.0 0.5 {Tags:["al_i","al_g"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:3,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+PLAYER ab_b
+execute as @a[tag=ab_b,limit=1] run function test:init/player
+execute in test:turn run teleport @a[tag=ab_b,limit=1] 7.5 100.0 0.5
+WAIT 5
+function test:spawn/tick_second
+execute store result score #al_n test.temporary if entity @e[tag=altar_enemy]
+? if score #al_n test.temporary matches 1
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_g,limit=1] Item.count
+? if score #al_n test.temporary matches 3
+# a lost battle: it doesn't stay in the field
+kill @e[type=item,tag=al_i]
+execute as @e[tag=battle_marker,limit=1] at @s run function test:battle/close/end
+WAIT 1
+? absent battle_entrance
+? if score #arena_1 test.arena.occupied matches 0
+? if entity @e[tag=altar_enemy,tag=!battle_member]
+function test:spawn/tick_second
+? absent altar_enemy
+? absent hp_display
+# a creative thrower gets the stack back in the arena, and it is not left on the altar
+gamemode creative @a[tag=ab_b,limit=1]
+execute in test:turn run teleport @a[tag=ab_a,limit=1] 4.5 100.0 40.5
+execute in test:turn run teleport @a[tag=ab_b,limit=1] 7.5 100.0 0.5
+execute in test:turn run summon item 4.5 100.0 0.5 {Tags:["al_i","al_c"],PickupDelay:32767s,Item:{id:"minecraft:recovery_compass",count:4,components:{"minecraft:custom_data":{test:{material:{kind:"night_fish"}}}}}}
+data modify entity @e[type=item,tag=al_c,limit=1] Thrower set from entity @a[tag=ab_b,limit=1] UUID
+WAIT 5
+function test:spawn/tick_second
+? if score @a[tag=ab_b,limit=1] test.battle.id matches 1..
+? unless score @a[tag=ab_a,limit=1] test.battle.id matches 1..
+? if entity @e[tag=altar_enemy,tag=battle_member]
+execute store result score #al_n test.temporary run data get entity @e[type=item,tag=al_c,limit=1] Item.count
+? if score #al_n test.temporary matches 4
+? at @a[tag=ab_b,limit=1] if dimension test:arena if entity @e[type=item,tag=al_c,distance=..2]
+? absent altar_free
+? absent altar_item
