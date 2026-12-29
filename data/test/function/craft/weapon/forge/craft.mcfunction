@@ -35,6 +35,8 @@ data remove storage test: forge_work.active
 execute unless data storage test: loot.item.id run data remove storage test: forge_work
 execute unless data storage test: loot.item.id run return run tellraw @a[tag=station_user,limit=1] {text:"この組み合わせの鍛冶レシピはありません",color:"red"}
 
+# クリエイティブなら払わない(材料は置いたまま残る)
+execute if entity @a[tag=station_user,limit=1,gamemode=creative] run return run data remove storage test: forge_work
 data remove block ~ ~ ~ Items[{Slot:9b}]
 data remove block ~ ~ ~ Items[{Slot:10b}]
 function test:action/material/consume

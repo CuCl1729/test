@@ -21,6 +21,7 @@ scoreboard players set #point test.job.work 0
 $execute store result score #point test.job.work run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.$(job).skill_point
 scoreboard players set #cost test.job.work 0
 execute store result score #cost test.job.work run data get storage test: job_work.skill_entry.cost
+execute if entity @s[gamemode=creative] run scoreboard players set #cost test.job.work 0
 scoreboard players operation #point test.job.work -= #cost test.job.work
 $execute store result storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.$(job).skill_point int 1 run scoreboard players get #point test.job.work
 

@@ -1,0 +1,117 @@
+# クリエイティブの人は、材料、経験値、お金、スキルポイントを払わない(材料は1組置く)
+forceload add -16 -16 48 32
+WAIT 5
+function test:load
+WAIT 1
+PLAYER cf
+tag @a[tag=cf,limit=1] add station_user
+execute as @a[tag=cf,limit=1] run function test:init/player
+execute as @a[tag=cf,limit=1] run function #oh_my_dat:please
+gamemode creative @a[tag=cf,limit=1]
+teleport @a[tag=cf,limit=1] 2.5 51.0 1.5 0 0
+xp set @a[tag=cf,limit=1] 0 points
+xp set @a[tag=cf,limit=1] 0 levels
+setblock 2 50 0 minecraft:barrel
+setblock 0 -64 0 minecraft:shulker_box
+# 鍛冶台の改造: 素材は減らない
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: cf_w set from storage test: loot.item
+data modify storage test: cf_w.count set value 1
+data modify storage test: cf_w.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: cf_w
+function test:item/material/build {id:"slag"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".damage.fire
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# 素材を置いていなければ、クリエイティブでも作れない
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: cf_w
+execute positioned 2 50 0 run function test:enchant/craft
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants
+# エンチャント台: 経験値Lv0で付き、素材も残る
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[0]
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# 鍛冶台の合成: 経験値Lv0で合成でき、2本目も残る(銅の剣と鉄の剣はヒントが出ない組)
+function test:asset/weapon/sword/apply {material:"copper_sword"}
+data modify block 2 50 0 Items set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: loot.item.Slot set value 10b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: cf_before set from block 2 50 0 Items[{Slot:9b}].components
+execute positioned 2 50 0 run function test:smith/fuse
+execute store success score #cf_diff test.temporary run data modify storage test: cf_before set from block 2 50 0 Items[{Slot:9b}].components
+? if score #cf_diff test.temporary matches 1
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# 鍛冶場と防具工房
+data modify block 2 50 0 Items set value [{"Slot":9b,"id":"minecraft:recovery_compass","count":5,"components":{"minecraft:custom_data":{"test":{"material":{"kind":"steel"}}}}}]
+execute positioned 2 50 0 run function test:craft/weapon/forge/craft
+? if data storage test: loot.item{id:"stone_sword"}
+? if data block 2 50 0 Items[{Slot:9b,count:5}]
+data modify block 2 50 0 Items append value {"Slot":10b,"id":"minecraft:recovery_compass","count":1,"components":{"minecraft:custom_data":{"test":{"pattern":{"part":"head"}}}}}
+execute positioned 2 50 0 run function test:craft/equip/craft
+? if data storage test: loot.item{id:"iron_helmet"}
+? if data block 2 50 0 Items[{Slot:9b,count:5}]
+# 強化炉: 素材は減らず、武器は渡される
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: cf_w
+data modify block 2 50 0 Items append value {"Slot":10b,"id":"minecraft:recovery_compass","count":2}
+execute positioned 2 50 0 run function test:craft/weapon/upgrade/craft
+? unless data block 2 50 0 Items[{Slot:9b}]
+? if data block 2 50 0 Items[{Slot:10b,count:2}]
+# 付与台: 魔法は残る
+data modify storage test: loot.equip_part set value "head"
+function test:craft/equip/recipe {equip_material:"steel"}
+data modify block 2 50 0 Items set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify block 2 50 0 Items append value {"Slot":10b,"id":"minecraft:nether_star","count":1,"components":{"minecraft:custom_data":{"test":{"magic":1b,"cost":10}}}}
+execute positioned 2 50 0 run function test:craft/equip_magic/craft
+? if data storage test: loot.item.components."minecraft:custom_data".equip.procs[0].magic
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# クラフター: 渡しても材料は残る
+data modify block 2 50 0 Items set value [{"Slot":3b,"id":"minecraft:stone","count":3}]
+data modify storage test: craft_work.match set value {need:[1,0,0,0,0,0,0,0,0]}
+data modify storage test: craft_work.rec set value {name:"x",mat_text:"x"}
+data modify storage test: loot.item set value {id:"minecraft:stick",count:1}
+execute positioned 2 50 0 as @a[tag=cf,limit=1] run function test:craft/custom/deliver {dest:"hotbar.5"}
+? if items entity @a[tag=cf,limit=1] hotbar.5 minecraft:stick
+? if data block 2 50 0 Items[{Slot:3b,count:3}]
+gamemode survival @a[tag=cf,limit=1]
+data modify storage test: loot.item set value {id:"minecraft:stick",count:1}
+execute positioned 2 50 0 as @a[tag=cf,limit=1] run function test:craft/custom/deliver {dest:"hotbar.5"}
+? if data block 2 50 0 Items[{Slot:3b,count:2}]
+gamemode creative @a[tag=cf,limit=1]
+# 店: お金0で買える
+scoreboard players set @a[tag=cf,limit=1] test.money 0
+execute as @a[tag=cf,limit=1] store result score #cf_pay test.temporary run function test:money/pay {n:40}
+? if score #cf_pay test.temporary matches 1
+? if score @a[tag=cf,limit=1] test.money matches 0
+# 職業スキル: ポイント0で取れ、マイナスにならない
+execute as @a[tag=cf,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.unlocked.warrior set value 1b
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior set value {level:3,skill_point:0,skills:{}}
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.skill_order set value []
+execute as @a[tag=cf,limit=1] run function test:job/skill/unlock {job:"warrior",node:"generated_magic_probe"}
+execute as @a[tag=cf,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.job.data.warrior{skill_point:0,skills:{generated_magic_probe:1b}}
+# 研究: スキルポイント0でできる
+scoreboard players set @a[tag=cf,limit=1] test.status.skill_point 0
+execute as @a[tag=cf,limit=1] at @s run function test:research/try {id:"magic_speed_up"}
+execute as @a[tag=cf,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic.known{speed_up:1b}
+? if score @a[tag=cf,limit=1] test.status.skill_point matches 0
+# サバイバルに戻すと払う
+gamemode survival @a[tag=cf,limit=1]
+execute as @a[tag=cf,limit=1] store result score #cf_pay test.temporary run function test:money/pay {n:40}
+? if score #cf_pay test.temporary matches 0

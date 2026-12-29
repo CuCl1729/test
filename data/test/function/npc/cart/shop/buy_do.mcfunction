@@ -16,4 +16,5 @@ execute if score #paid test.temporary matches 0 run return run tellraw @s {text:
 $function test:craft/custom/out/$(kind) {id:"$(id)"}
 $data modify storage test: loot.item.count set value $(count)
 execute at @s run function test:item/drop_at
+execute if entity @s[gamemode=creative] run return run tellraw @s {text:"買った(無料)",color:"green"}
 $tellraw @s [{text:"買った ",color:"green"},{text:"-$(buy)G",color:"yellow"}]

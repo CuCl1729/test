@@ -8,6 +8,8 @@
 #       払う金額
 # @within function test:npc/cart/shop/buy_do
 
+# クリエイティブなら払わない
+execute if entity @s[gamemode=creative] run return 1
 $scoreboard players set #pn test.temporary $(n)
 execute store result score #pc test.temporary run function test:money/coins
 scoreboard players add @s test.money 0

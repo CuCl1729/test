@@ -4,6 +4,7 @@ CHUNK minecraft:overworld -16 0
 CHUNK minecraft:overworld 0 0
 WAIT 2
 PLAYER dash_spell
+gamemode survival dash_spell
 execute as @a[tag=dash_spell,limit=1] at @s run function test:init/player
 scoreboard players set @a[tag=dash_spell,limit=1] test.battle.id 0
 scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.hi 10

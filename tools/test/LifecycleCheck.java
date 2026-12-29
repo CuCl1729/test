@@ -230,11 +230,7 @@ public class LifecycleCheck {
                     String name = line.substring(line.indexOf(' ') + 1);
                     var profile = profiles.computeIfAbsent(name, n -> new com.mojang.authlib.GameProfile(UUID.nameUUIDFromBytes(n.getBytes()), n));
                     var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false);
-                    var player = new ServerPlayer(server, level, profile, cookie.clientInformation()) {
-                        @Override public net.minecraft.world.level.GameType gameMode() {
-                            return net.minecraft.world.level.GameType.CREATIVE;
-                        }
-                    };
+                    var player = new ServerPlayer(server, level, profile, cookie.clientInformation());
                     var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND) {
                         @Override public void send(net.minecraft.network.protocol.Packet<?> packet, io.netty.channel.ChannelFutureListener listener, boolean flush) {
                             record(name, packet);
@@ -243,6 +239,7 @@ public class LifecycleCheck {
                     };
                     new io.netty.channel.embedded.EmbeddedChannel(connection);
                     server.getPlayerList().placeNewPlayer(connection, player, cookie);
+                    player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
                     player.setYRot(0);
                     player.setXRot(0);
                     player.addTag(name);

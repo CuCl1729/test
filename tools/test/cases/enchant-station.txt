@@ -1,6 +1,7 @@
 forceload add -16 -16 48 32
 WAIT 5
 PLAYER es_a
+gamemode survival es_a
 # 作るボタンを押した人(test:station/run/craft が付ける印)。ここでは作る関数を直接呼ぶので先に付けておく
 tag @a[tag=es_a,limit=1] add station_user
 execute as @a[tag=es_a,limit=1] run function test:init/player

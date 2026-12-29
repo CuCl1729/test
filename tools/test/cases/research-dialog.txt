@@ -4,6 +4,7 @@ WAIT 2
 function test:load
 WAIT 1
 PLAYER P
+gamemode survival P
 WAIT 1
 # the static menu dialog loads and opens
 TRACE execute as @a[tag=P,limit=1] run dialog show @s test:menu

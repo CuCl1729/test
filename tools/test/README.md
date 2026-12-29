@@ -37,7 +37,7 @@ node tools/test/reach.cjs
 | `? <executeの条件>` | 成り立てば PASS |
 | `? absent <タグ>` / `? invisible <タグ>` | そのタグのエンティティがいない / 見えない |
 | `WAIT <n>` | nティック待つ |
-| `PLAYER <名前>` / `LOGIN` / `LOGOUT` | 仮のプレイヤーを入れる / 入り直す / 出す |
+| `PLAYER <名前>` / `LOGIN` / `LOGOUT` | 仮のプレイヤーを入れる / 入り直す / 出す(最初はクリエイティブ。支払いを確かめるときは `gamemode survival`) |
 | `CHUNK <ディメンション> <x> <z>` | そのチャンクを読み込む |
 | `COUNT <コマンド>` | 動いたコマンドの数を出す |
 | `TRACE <コマンド>` / `SCORE <名前> <項目>` / `TIME <回数> <コマンド>` | 調べる時に使う |

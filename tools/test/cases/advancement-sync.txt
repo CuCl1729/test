@@ -1,7 +1,9 @@
 forceload add -16 -16 16 16
 WAIT 5
 PLAYER tree_player
+gamemode survival tree_player
 PLAYER other_tree_player
+gamemode survival other_tree_player
 execute as @a run function test:init/player
 teleport @a[tag=tree_player] 0.0 100.0 0.0
 execute as @a[tag=tree_player] run function #oh_my_dat:please

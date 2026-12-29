@@ -24,4 +24,5 @@ data modify storage test: loot.equip_part set from block ~ ~ ~ Items[{Slot:10b}]
 function test:craft/equip/recipe with storage test: loot
 
 # 何か作れたときだけ素材を消費する(レシピの無い素材を入れても失われないように)
-execute if data storage test: loot.item run data remove block ~ ~ ~ Items[{Slot:9b}]
+# クリエイティブなら払わない(材料は置いたまま残る)
+execute if data storage test: loot.item unless entity @a[tag=station_user,limit=1,gamemode=creative] run data remove block ~ ~ ~ Items[{Slot:9b}]

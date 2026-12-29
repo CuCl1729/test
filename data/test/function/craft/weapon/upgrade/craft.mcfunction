@@ -31,6 +31,8 @@ function test:loot/give
 data remove block ~ ~ ~ Items[{Slot:9b}]
 
 execute store result score #slot10_count test.temporary run data get block ~ ~ ~ Items[{Slot:10b}].count
+# クリエイティブなら払わない(材料は置いたまま残る)
+execute if entity @a[tag=station_user,limit=1,gamemode=creative] run return 0
 scoreboard players operation #slot10_count test.temporary -= #consumed test.temporary
 
 execute if score #slot10_count test.temporary matches ..0 run data remove block ~ ~ ~ Items[{Slot:10b}]
