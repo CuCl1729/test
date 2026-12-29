@@ -6,6 +6,7 @@ WAIT 2
 PLAYER dash_spell
 gamemode survival dash_spell
 execute as @a[tag=dash_spell,limit=1] at @s run function test:init/player
+execute as @a[tag=dash_spell,limit=1] run function test:aspect/start
 scoreboard players set @a[tag=dash_spell,limit=1] test.battle.id 0
 scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.hi 10
 scoreboard players set @a[tag=dash_spell,limit=1] test.status.base.mp_max.lo 0

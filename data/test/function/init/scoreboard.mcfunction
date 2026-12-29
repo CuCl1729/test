@@ -448,6 +448,8 @@ scoreboard objectives add test.vanilla_exp dummy
 # 観測鏡: 今のものを見始めたゲーム時間と、最後に右クリックを押していたゲーム時間(test:research/scan/use)
  scoreboard objectives add test.research.scan_start dummy
  scoreboard objectives add test.research.scan_last dummy
+# 相の量を用意したか(test:aspect/start)。量そのものは test.aspect.<id>(init/asset/research/generated/aspects で作る)
+ scoreboard objectives add test.aspect.ready dummy
 
 # お金: 口座の残高(G。持ち歩くコインはアイテム。test:money/)
  scoreboard objectives add test.money dummy

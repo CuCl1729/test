@@ -171,8 +171,11 @@ paths:
       in the last stage (`#mt_del`).
   - Body clicks register their command like buttons do (`ui/dialog/cmd` → `ui_work.click`, a `run_command` of
     `/trigger test.ui.dialog`, which needs no confirmation).
-  - Buttons, width 110: 作成する, 外す (a screen of `× <icon> <要素>` buttons) and 全て消去, always shown and dark gray when
-    they can't do anything.
+  - Buttons, width 100 (four fit in the smallest window): 作成する, 外す (a screen of `× <icon> <要素>` buttons) and 全て消去, always shown and dark gray when
+    they can't do anything, and 相を混ぜる (`aspect/ui/open`, see `field.md`).
+  - Crafting costs aspects: `asset.magic.aspect.<element> = {need, text}` (魔法の数値 tab, 相). `magic/table/cost` sums them over the
+    build (`#asp_ok`; `#mt_ok` stays "is the combination valid"), the body shows `相 風 1/1`, and `magic/table/craft` pays. Only the
+    table charges: recipes, job skills and battle casts don't.
   - Kinds (`asset.magic.kinds` in `init/asset/magic/types`: 形 / 修飾 / つなぎ / 効果) come from each element's `kind`, not
     its `role` (範囲 is a modifier by role but also works alone, so it is listed as 形). Each kind has its own plate shape.
   - Icons are resource-pack glyphs (`icon:""` in the registries). See `ui.md`.

@@ -2,13 +2,14 @@
 paths:
   - "data/test/function/gather/**"
   - "data/test/function/fish/**"
+  - "data/test/function/aspect/**"
   - "data/test/function/research/**"
   - "data/test/function/init/asset/gather/**"
   - "data/test/function/init/asset/fish/**"
   - "data/test/function/init/asset/research/**"
 ---
 
-# 採取、釣り、研究
+# 採取、釣り、相、研究
 
 - **Gathering points** (採取ポイント; `gather/`), in both `test:action` and `test:turn` at the same coordinates.
   - Registries (sheet tab 採取物, plus the 採取 rows of ドロップ and the non-pickaxe rows of 道具 → `init/asset/gather/generated/gather`):
@@ -60,28 +61,39 @@ paths:
     tokens): per pool it `clear`s the tokens and, per token, picks a row by weight (rng `fish_pick`) and a count
     (rng `fish_count`), dropped at the player with `item/drop_at`.
   - Debug menu 採取: `debug/fishing_here` (rows whose area contains you) and a token button per pool.
-- **Research** (`research/`, a Dialog `research/ui/` opened from the player menu, see `ui.md`). Players scan things to gain
-  knowledge, then research entries that unlock content. Everything is per player, in oh_my_dat:
-  `test.research.knowledge.<element>` (the 6 elements physics/fire/water/wood/metal/earth; an amount that only
-  grows, used as a threshold, never spent), `test.research.scanned.<scan id>`, `test.research.done.<research id>`,
-  and the unlocks (below). Research costs skill points only.
+- **Aspects** 相 (`aspect/`). Per player, scoreboards `test.aspect.<id>`; spent by crafting at the 魔法台 and by research, never by casting.
+  - Registry (tabs 相 / 分解 → `init/asset/research/generated/aspects`, which also adds the objectives): `asset.aspects = [{id, label,
+    color, mix?}]` (no `mix` = a base aspect), `asset.aspect_mix."<a>+<b>"` (both orders), `asset.aspect_item."<key>"` = what one
+    item breaks into (same keys as a crafter cell, `craft/custom/cell`). A new aspect or a new breakable item is a sheet row only.
+  - `aspect/start` (one tick line, once per player, flag `test.aspect.ready`) gives `aspect_start` of each base and moves the old
+    `test.research.knowledge` over (物理 → 金).
+  - Costs go through `aspect/need/`: `begin`, then `add_loop` per list in `aspect_work.q`, set `aspect_work.cq` (the aspects to look at),
+    `check` (→ `#asp_ok`, `aspect_work.lines`, `aspect_work.missing`), `pay`. The totals sit on the fake player `#asp_need`, so the same aspect
+    used twice is compared as a sum. Creative always has enough and pays nothing.
+  - Mixing (`aspect/ui/`, the 相を混ぜる button of the 魔法台): pressing two aspects makes one (`aspect/mix/`); a wrong pair costs nothing. A
+    found one is recorded in oh_my_dat `test.aspect.known.<id>` and can be mixed in bulk (見つけた相).
+  - 分解台 (`aspect/break/`, station `disassembler`): the button breaks the stacks in slots 9–17 and credits whoever pressed it; what has no 分解
+    row stays.
+- **Research** (`research/`, a Dialog `research/ui/` opened from the player menu, see `ui.md`). Players scan things (which gives aspects)
+  and research entries that unlock content. Everything is per player, in oh_my_dat: `test.research.scanned.<scan id>`,
+  `test.research.done.<research id>`, and the unlocks (below). Research costs skill points and aspects.
   - Registries (sheet tabs 観測 / 研究 → `init/asset/research/generated/research`): `asset.scan.<id> = {id, name,
-    kind, target, knowledge:[{el, label, n}], gain}` and, for matching, `asset.scan_entity = [{id, sel}]` (enemies
+    kind, target, aspects:[{id, label, color, n}], gain}` and, for matching, `asset.scan_entity = [{id, sel}]` (enemies
     by tag, gathering points by `data.gather.type`, vanilla entities by type, in that order), `asset.scan_block =
     [{id, block}]`, `asset.scan_item = [{id, pred}]` (material / ore `custom_data` first, then vanilla item ids);
-    `asset.research.<id> = {id, name, icon, cost, pre, scans, knowledge, unlock:[{kind, id, path}]}`;
-    `asset.knowledge_types`. The script checks references, prerequisite cycles, duplicate scan targets, and warns
+    `asset.research.<id> = {id, name, icon, cost, pre, scans, aspects, unlock:[{kind, id, path}]}`.
+    The script checks references, prerequisite cycles, duplicate scan targets, and warns
     when two researches unlock the same thing or a magic crop / machine has no research.
   - Scanner 観測鏡 (`debug/give_scanner`; `custom_data.test.scanner`, `consumable`, look `spyglass`): holding right
     click → `trigger/right_click/mainhand` → `research/scan/use` every tick. It rays 5 blocks from the eyes
     (`scan/ray`: an entity whose hitbox contains the point, else a non-air block), else the off-hand item, and
     matches the lists above. The same target for 20 ticks (`test.research.scan_start`/`scan_last`; a 2-tick gap or
-    a new target restarts) finishes: first time → knowledge added, `調べた: <name> 火+2`; else `調べ済み`; not
+    a new target restarts) finishes: first time → aspects added, `調べた: <name> 火+2`; else `調べ済み`; not
     listed → `調べられない`. The item sets `entity_interaction_range` to 0 in the main hand, so right clicks on
     armor stands / interactions (enemies, gathering points, magic crops) reach the item instead of the entity.
-  - Dialog: `research/ui/list` shows your knowledge and skill points, then one button per `asset.research_ids`,
+  - Dialog: `research/ui/list` shows your aspects and skill points, then one button per `asset.research_ids`,
     named `<name> [済]` / bright (all conditions met) / gray, with the conditions as its tooltip (cost, prerequisites,
-    scans, knowledge `火 3/10`; green if met, red if not; `research/eval`). A button opens `research/ui/detail {id}`
+    scans, aspects `火 3/10`; green if met, red if not; `research/eval`). A button opens `research/ui/detail {id}`
     with the same lines and 研究する when everything is met → `research/ui/do` → `research/try` (pays the cost,
     `research/grant`), back to the list with the result (`研究した: <name>` or `足りない: <first missing>`,
     `storage test: ui_work.notice`) on top.
@@ -94,6 +106,6 @@ paths:
     and marks done every research that has at least one unlock and **all** of whose unlocks are already
     recorded, so elements learned before research existed show as [済]. A research that is only partly
     unlocked stays undone.
-  - Debug menu 研究: scanner, knowledge +10, scanned list and knowledge, research everything, reset (clears
-    `test.research`, including `migrated`, and `test.unlock`; `test.magic.known` stays, so the migration runs again
+  - Debug menu 研究: scanner, aspects +10, scanned list and aspects, research everything, reset (clears
+    `test.research`, including `migrated`, `test.unlock` and the aspects, which start again; `test.magic.known` stays, so the migration runs again
     on the next list open).

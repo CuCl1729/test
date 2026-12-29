@@ -18,7 +18,7 @@ paths:
     - battle: enemies, enemy moves, enemy gimmicks, enemy level growth, altars, jobs, job skills, magic elements, magic values, element combinations, action recipes,
       special material effects, buff values
     - industry: mines, veins, refining main / by-products, pre-processing by-products, fuels, machine casings, machine recipes (加工)
-    - field: gathering kinds, fishing spots, magic crops, scans, researches, NPCs, dialogues, quests,
+    - field: gathering kinds, fishing spots, magic crops, aspects (相), breakdowns (分解), scans, researches, NPCs, dialogues, quests,
       quest stages, shops
 
     A tab without a gid is not downloaded; its local CSV is used. Downloaded CSVs are written to `data/` only

@@ -9,6 +9,8 @@ WAIT 1
 # the static menu dialog loads and opens
 TRACE execute as @a[tag=P,limit=1] run dialog show @s test:menu
 scoreboard players set @a[tag=P] test.status.skill_point 5
+execute as @a[tag=P,limit=1] run function test:aspect/start
+scoreboard players set @a[tag=P,limit=1] test.aspect.wood 0
 # menu button 1 opens the research list
 scoreboard players set @a[tag=P] test.ui.dialog 1
 execute as @a[tag=P,limit=1] at @s run function test:ui/dialog/press

@@ -26,7 +26,7 @@ execute if score #rs_done test.temporary matches 0 run data modify storage test:
 execute if score #rs_done test.temporary matches 0 run function test:research/eval/pre_loop
 execute if score #rs_done test.temporary matches 0 run data modify storage test: research_work.q set from storage test: research_work.def.scans
 execute if score #rs_done test.temporary matches 0 run function test:research/eval/scan_loop
-execute if score #rs_done test.temporary matches 0 run data modify storage test: research_work.kq set from storage test: research_work.def.knowledge
-execute if score #rs_done test.temporary matches 0 run function test:research/eval/know_loop
+function test:aspect/need/begin
+execute if score #rs_done test.temporary matches 0 run function test:research/eval/aspects
 
 function test:research/eval/item with storage test: research_work.def

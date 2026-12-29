@@ -112,6 +112,8 @@ data modify storage test: asset.recipe.water_seed_first set value {id:"water_see
 data modify storage test: asset.recipe_ids append value "water_seed_first"
 data modify storage test: asset.recipe.cell_water set value {id:"cell_water",name:"水のセル",shape_text:"ab./.../...",mat_text:"a=material:cell_empty*8; b=vanilla:water_bucket",out:{kind:"material",id:"cell_water",count:8},pred:"*[minecraft:custom_data~{test:{material:{kind:\"cell_water\"}}}]",inputs:[{kind:"material",id:"cell_empty",count:8},{kind:"vanilla",id:"water_bucket",count:1}]}
 data modify storage test: asset.recipe_ids append value "cell_water"
+data modify storage test: asset.recipe.disassembler_egg set value {id:"disassembler_egg",name:"分解台",shape_text:"aaa/aba/aaa",mat_text:"a=material:twig; b=material:mana_shard",out:{kind:"station_egg",id:"disassembler",count:1},pred:"*[minecraft:custom_data~{test:{egg:\"station:disassembler\"}}]",inputs:[{kind:"material",id:"twig",count:8},{kind:"material",id:"mana_shard",count:1}]}
+data modify storage test: asset.recipe_ids append value "disassembler_egg"
 data modify storage test: asset.recipe_index."m:copper_ingot,,,m:copper_ingot,,,m:iron_ingot,," set value {recipe:"factory_key",need:[1,0,0,1,0,0,1,0,0]}
 data modify storage test: asset.recipe_index.",m:copper_ingot,,,m:copper_ingot,,,m:iron_ingot," set value {recipe:"factory_key",need:[0,1,0,0,1,0,0,1,0]}
 data modify storage test: asset.recipe_index.",,m:copper_ingot,,,m:copper_ingot,,,m:iron_ingot" set value {recipe:"factory_key",need:[0,0,1,0,0,1,0,0,1]}
@@ -282,3 +284,4 @@ data modify storage test: asset.recipe_index.",,,m:cell_empty,v:minecraft:water_
 data modify storage test: asset.recipe_index.",,,,m:cell_empty,v:minecraft:water_bucket,,," set value {recipe:"cell_water",need:[0,0,0,0,8,1,0,0,0]}
 data modify storage test: asset.recipe_index.",,,,,,m:cell_empty,v:minecraft:water_bucket," set value {recipe:"cell_water",need:[0,0,0,0,0,0,8,1,0]}
 data modify storage test: asset.recipe_index.",,,,,,,m:cell_empty,v:minecraft:water_bucket" set value {recipe:"cell_water",need:[0,0,0,0,0,0,0,8,1]}
+data modify storage test: asset.recipe_index."m:twig,m:twig,m:twig,m:twig,m:mana_shard,m:twig,m:twig,m:twig,m:twig" set value {recipe:"disassembler_egg",need:[1,1,1,1,1,1,1,1,1]}

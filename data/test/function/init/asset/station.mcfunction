@@ -51,5 +51,10 @@ data modify storage test: asset.station.smith set value {name:"鍛冶台",color:
   {id:"fuse",label:"合成",icon:"anvil",craft:"smith/fuse",enter:"smith/enter_fuse",keep:{s9:1b,s10:1b}}\
 ]}
 
+# 分解台: 9〜17 に置いたアイテムを相にして、ボタンを押した人に足す(test:aspect/break/)
+data modify storage test: asset.station.disassembler set value {name:"分解台",color:"green",icon:"grindstone",breakable:1b,modes:[\
+  {id:"break",label:"分解",icon:"grindstone",craft:"aspect/break/craft",enter:"aspect/break/button",keep:{s9:1b,s10:1b,s11:1b,s12:1b,s13:1b,s14:1b,s15:1b,s16:1b,s17:1b}}\
+]}
+
 # デバッグメニューの「ステーション」欄に並べる順
-data modify storage test: asset.station_ids set value ["smithy","enhance","magic","crafter","enchant","smith"]
+data modify storage test: asset.station_ids set value ["smithy","enhance","magic","crafter","enchant","smith","disassembler"]

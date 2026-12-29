@@ -1,0 +1,20 @@
+﻿id,名前,色,混ぜ方
+fire,火,red,
+water,水,aqua,
+wood,木,green,
+metal,金,gray,
+earth,土,gold,
+sun,日,yellow,
+moon,月,blue,
+light,明,yellow,fire; wood
+thunder,雷,light_purple,fire; metal
+force,力,red,fire; sun
+life,命,green,water; wood
+wind,風,aqua,water; sun
+venom,毒,dark_green,wood; moon
+guard,守,gray,metal; earth
+weight,重,gold,earth; moon
+void,空,dark_purple,sun; moon
+soul,魂,white,life; light
+time,時,blue,void; wind
+bind,結,dark_aqua,void; thunder

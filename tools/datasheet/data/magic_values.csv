@@ -1,33 +1,33 @@
-﻿要素,コスト,params,説明
-self,20,,自分に掛ける
-projectile,50,speed=100; range=20,弾を飛ばす
-aoe,80,radius=5,まわりにまとめて掛ける
-fire,50,base=1000,火のダメージ
-water,50,base=1000,水のダメージ
-wood,50,base=1000,木のダメージ
-metal,50,base=1000,金のダメージ
-earth,50,base=1000,土のダメージ
-atk,100,per_stack=1000; max_stacks=3,ダメージを上げる。重ねられる
-atk_hp,100,per_stack=1000; max_stacks=3,最大HPでダメージを上げる。重ねられる
-atk_mp,100,per_stack=1000; max_stacks=3,最大MPでダメージを上げる。重ねられる
-atk_def,100,per_stack=1000; max_stacks=3,防御でダメージを上げる。重ねられる
-gravity,10,gravity=100,弾が落ちながら飛ぶ。投射のみ
-heal,200,ref=effect_damage; percent=20; flat=0,HPを回復する
-shield,200,ref=def; percent=100; flat=3; duration=30,シールドを張る
-range,60,per_stack=2; max_stacks=3,範囲を広げる。重ねられる
-atk_up,120,max_stacks=3,攻撃力上昇を付ける
-poison,90,max_stacks=3,毒を付ける
-speed_up,120,max_stacks=3,加速を付ける
-jump_up,120,max_stacks=3,跳躍を付ける
-dash,120,distance=3,向いた方へ飛び出す。自己のみ
-revive,300,percent=30,倒れた味方を起こす。範囲のみ
-place,30,life=30,その場に置く。後ろにつなぎが要る
-on_land,0,,弾が当たった所で次の段
-on_recast,0,,もう一度使うと次の段
-on_touch,10,radius=2,敵が近づくと次の段
-on_timer,10,seconds=3,時間が経つと次の段
-blast,60,power=120; lift=80,まわりを吹き飛ばす。範囲のみ
-continuous,150,period=20; duration=10; mp_per_second=40,出し続ける。投射はビーム、範囲は場になる
-homing,80,radius=16; turn=180; delay_ticks=10,弾が近くの敵を追う
-periodic,60,interval=2; count=5,決まった間隔で次の段をくり返す
-arc,100,count=2; radius=8; rate=70,弾が当たると、まだ当たっていない近くの敵へ跳ねる
+﻿要素,コスト,相,params,説明
+self,20,sun=1,,自分に掛ける
+projectile,50,wind=1,speed=100; range=20,弾を飛ばす
+aoe,80,void=1,radius=5,まわりにまとめて掛ける
+fire,50,fire=2,base=1000,火のダメージ
+water,50,water=2,base=1000,水のダメージ
+wood,50,wood=2,base=1000,木のダメージ
+metal,50,metal=2,base=1000,金のダメージ
+earth,50,earth=2,base=1000,土のダメージ
+atk,100,force=1,per_stack=1000; max_stacks=3,ダメージを上げる。重ねられる
+atk_hp,100,force=1,per_stack=1000; max_stacks=3,最大HPでダメージを上げる。重ねられる
+atk_mp,100,force=1,per_stack=1000; max_stacks=3,最大MPでダメージを上げる。重ねられる
+atk_def,100,force=1,per_stack=1000; max_stacks=3,防御でダメージを上げる。重ねられる
+gravity,10,weight=1,gravity=100,弾が落ちながら飛ぶ。投射のみ
+heal,200,life=1,ref=effect_damage; percent=20; flat=0,HPを回復する
+shield,200,guard=1,ref=def; percent=100; flat=3; duration=30,シールドを張る
+range,60,void=1,per_stack=2; max_stacks=3,範囲を広げる。重ねられる
+atk_up,120,force=1,max_stacks=3,攻撃力上昇を付ける
+poison,90,venom=1,max_stacks=3,毒を付ける
+speed_up,120,wind=1,max_stacks=3,加速を付ける
+jump_up,120,wind=1,max_stacks=3,跳躍を付ける
+dash,120,wind=1,distance=3,向いた方へ飛び出す。自己のみ
+revive,300,soul=1,percent=30,倒れた味方を起こす。範囲のみ
+place,30,void=1,life=30,その場に置く。後ろにつなぎが要る
+on_land,0,bind=1,,弾が当たった所で次の段
+on_recast,0,bind=1,,もう一度使うと次の段
+on_touch,10,bind=1,radius=2,敵が近づくと次の段
+on_timer,10,time=1,seconds=3,時間が経つと次の段
+blast,60,wind=1,power=120; lift=80,まわりを吹き飛ばす。範囲のみ
+continuous,150,time=1,period=20; duration=10; mp_per_second=40,出し続ける。投射はビーム、範囲は場になる
+homing,80,light=1,radius=16; turn=180; delay_ticks=10,弾が近くの敵を追う
+periodic,60,time=1,interval=2; count=5,決まった間隔で次の段をくり返す
+arc,100,thunder=1,count=2; radius=8; rate=70,弾が当たると、まだ当たっていない近くの敵へ跳ねる

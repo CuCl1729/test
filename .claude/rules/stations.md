@@ -18,6 +18,7 @@ paths:
   | `crafter` カスタムクラフター (breakable) | one mode, `craft/custom/{main,enter}` (see below) |
   | `enchant` エンチャント台 | one mode, `enchant/{craft,enter}` (see `items.md`) |
   | `smith` 鍛冶台 | 改造 `smith/modify` / 合成 `smith/fuse` (see `items.md`) |
+  | `disassembler` 分解台 (breakable) | one mode, `aspect/break/craft` (see `field.md`) |
   - Markers are tagged `station` with `data.station = {id, mode, main|craft}`; `tick` has one line for all of
     them → `station/tick`: re-place a missing barrel (or, if `breakable`, return a spawn egg via
     `station/give_egg` and remove itself), decorate (`station/decorate`), enter the mode
@@ -38,6 +39,7 @@ paths:
     station with modes. Only add a separate station when no existing one fits. The exceptions so far:
     - `crafter`: it needs its own screen (a 3×3 grid of input slots plus a result slot) that doesn't fit any
       existing station's layout.
+    - `disassembler` 分解台: agreed as a station of its own (nine input slots, and the result goes to the player, not to a slot).
     - `enchant` エンチャント台 and `smith` 鍛冶台 (改造 / 合成): the user chose to make them their own stations.
   - **Empty slots are filled with light gray glass panes** (`minecraft:light_gray_stained_glass_pane`, `tooltip_display`
     `hide_tooltip`, `station_ui`) by `station/fill_empty`, called at the end of every `station/tick`. Only the

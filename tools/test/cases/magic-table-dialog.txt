@@ -27,10 +27,11 @@ execute as @a[tag=P,limit=1] at @s run function test:gather/interact
 ? if data storage test: ui_work.dlg.actions[0].label{text:"作成する",color:"dark_gray"}
 ? if data storage test: ui_work.dlg.actions[1].label{text:"外す",color:"dark_gray"}
 ? if data storage test: ui_work.dlg.actions[2].label{text:"全て消去",color:"dark_gray"}
-? unless data storage test: ui_work.dlg.actions[3]
+? if data storage test: ui_work.dlg.actions[{label:"相を混ぜる"}]
+? unless data storage test: ui_work.dlg.actions[4]
 data remove storage test: tcase.x
 data modify storage test: tcase.x set from storage test: ui_work.dlg.actions[2]
-? if data storage test: tcase{x:{width:110}}
+? if data storage test: tcase{x:{width:100}}
 ? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"[すべて]",color:"yellow"}]}}]
 ? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:" [\uE090]",color:"white"}]}}]
 ? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:" [\uE093]",hover_event:{action:"show_text"}}]}}]

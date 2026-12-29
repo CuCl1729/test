@@ -60,6 +60,8 @@ $Tabs = [ordered]@{
   gathers          = '採取物'
   fishing_spots    = '釣り場'
   magic_crops      = '魔法作物'
+  aspects          = '相'
+  breakdowns       = '分解'
   scans            = '観測'
   researches       = '研究'
   recipes          = 'レシピ'
@@ -225,7 +227,7 @@ $RequiredHeaders = @{
   job_skills       = @('職業','id','名前','必要レベル','前提スキル','コスト','種類','params')
   job_passive_effects = @('種類','効果','params')
   magic_elements   = @('id','名前','種類','色','アイコン','アイテム','置き場所','系統','最大','組める系統','併用不可','前の段','必要な形','競合グループ','ステータス','ターン制','弾の処理','品名','品名の色','バフ')
-  magic_values     = @('要素','コスト','params')
+  magic_values     = @('要素','コスト','相','params')
   combos           = @('id','適用','必須要素','禁止要素','発生元','挙動','支払い','params','説明')
   action_recipes   = @('id','段','要素','params','MPコスト','次のつなぎ','つなぎparams','つなぎMPコスト')
   special_material_effects = @('素材','発動条件','効果','魔法構成','params','レベルごとの成長','上限','説明')
@@ -252,8 +254,10 @@ $RequiredHeaders = @{
   gathers          = @('id','名前','見た目','採った後の見た目','道具','復活時間')
   fishing_spots    = @('id','範囲','天気','時間帯','中身')
   magic_crops      = @('id','名前','種の見た目','作物の見た目','段階数','成長時間','エッセンス','最小','最大','種が増える確率')
-  scans            = @('id','名前','種類','対象','知識')
-  researches       = @('id','名前','アイコン','コスト','前提','観測','知識','解放')
+  aspects          = @('id','名前','色','混ぜ方')
+  breakdowns       = @('アイテム','相')
+  scans            = @('id','名前','種類','対象','相')
+  researches       = @('id','名前','アイコン','コスト','前提','観測','相','解放')
   recipes          = @('id','名前','形','材料','出るもの','個数')
   npcs             = @('id','名前','見た目','座標','向き','役割','入口')
   dialogues        = @('id','話す人','本文','次','選択肢','処理','全員')
@@ -1224,13 +1228,56 @@ foreach ($jid in $jobs.Keys) {
   $jobDecls.Add("data modify storage test: asset.job.jobs append value {id:`"$jid`",label:`"$(Esc $j.label)`",color:`"$($j.color)`",requires:[$req],research:[$(@($j.research | ForEach-Object { '{id:"' + $_ + '"}' }) -join ',')],exp_coefficient:$($j.coef),growth:[$($j.growth)],conflicts:[$cf],skills:[$($sk -join ',')]$(Desc-Field $j.desc)}")
 }
 
+# ---------------------------------------------------------------- 相(基本の相と、2つを混ぜた相)
+
+# asset.aspects = [{id, label, color, mix:[a, b]?}](表の順。mix があるものは混ぜて作る)、asset.aspect_mix."<a>+<b>" = "<id>"(どちらの順でも引ける)
+# 量は人ごとの得点 test.aspect.<id>。得点の項目もここで作る
+$TextColors = @('black','dark_blue','dark_green','dark_aqua','dark_red','dark_purple','gold','gray','dark_gray','blue','green','aqua','red','light_purple','yellow','white')
+$aspects = [ordered]@{}
+$aspectMix = @{}
+$aspectDecls = New-Object System.Collections.Generic.List[string]
+foreach ($r in $data.aspects) {
+  $tab = $Tabs.aspects; $n = $r.__row
+  $id = Cell $r 'id'; $name = Cell $r '名前'; $color = Cell $r '色'
+  if (-not (Check-Id $tab $n 'id' $id)) { continue }
+  if ($aspects.Contains($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
+  if ($name -eq '') { Add-Err $tab $n '「名前」が空です' }
+  if ($TextColors -cnotcontains $color) { Add-Err $tab $n "「色」($color) はありません" }
+  $mix = @(Split-Ids (Cell $r '混ぜ方')); $mixText = ''
+  if ($mix.Count -gt 0) {
+    if ($mix.Count -ne 2 -or $mix[0] -eq $mix[1]) { Add-Err $tab $n '「混ぜ方」は違う相を2つ書いてください(例: fire; wood。基本の相なら空)'; continue }
+    $unknown = @($mix | Where-Object { -not $aspects.Contains($_) })
+    if ($unknown.Count -gt 0) { Add-Err $tab $n "「混ぜ方」の「$($unknown -join '、')」が、この行より上にありません"; continue }
+    $pair = "$($mix[0])+$($mix[1])"
+    if ($aspectMix.ContainsKey($pair)) { Add-Err $tab $n "「混ぜ方」が「$($aspectMix[$pair])」と同じです"; continue }
+    foreach ($k in @($pair, "$($mix[1])+$($mix[0])")) { $aspectMix[$k] = $id; $aspectDecls.Add("data modify storage test: asset.aspect_mix.`"$k`" set value `"$id`"") }
+    $mixText = ",mix:$(Snbt-Strs $mix)"
+  }
+  $aspects[$id] = @{ name = $name; color = $color }
+  $aspectDecls.Add("scoreboard objectives add test.aspect.$id dummy")
+  $aspectDecls.Add("data modify storage test: asset.aspects append value {id:`"$id`",label:`"$(Esc $name)`",color:`"$color`"$mixText}")
+}
+
+# 「fire=2; wind=1」 → snbt [{id, label, color, n}] と、表示用の「火2 風1」「火+2 風+1」
+function Parse-Aspects($tab, $row, $col, [string]$text) {
+  $list = @(); $plain = @(); $gain = @()
+  Check-NoDupKeys $tab $row $col $text ';'
+  $pairs = Parse-Pairs $tab $row $col $text ';'
+  foreach ($a in $pairs.Keys) {
+    if (-not $aspects.Contains($a)) { Add-Err $tab $row "「$col」の相「$a」が「相」タブにありません"; continue }
+    if (-not (Check-Int $tab $row "$col の $a" $pairs[$a] 1)) { continue }
+    $list += "{id:`"$a`",label:`"$(Esc $aspects[$a].name)`",color:`"$($aspects[$a].color)`",n:$($pairs[$a])}"
+    $plain += "$($aspects[$a].name)$($pairs[$a])"; $gain += "$($aspects[$a].name)+$($pairs[$a])"
+  }
+  return @{ snbt = "[$($list -join ',')]"; plain = ($plain -join ' '); gain = ($gain -join ' ') }
+}
+
 # ---------------------------------------------------------------- 魔法の数値(要素ごとのコストと、要素の関数に渡す params)
 
 # 「魔法の要素」タブ: 要素の一覧。置き場所が type なら asset.magic.types、effect / status なら asset.magic.effects に、表の順で並べる。
 # 要素の関数は asset/magic/<置き場所>/<id>。「バフ」がある要素は関数を持たず、共通の asset/magic/buff を使う
 $MagicForms = @('self', 'projectile', 'aoe', 'place', 'beam', 'field', 'self_sustain')
 $MagicRoles = @{ type = @('delivery', 'modifier', 'link'); effect = @('attack', 'support', 'modifier'); status = @('attack', 'support', 'modifier') }
-$TextColors = @('black','dark_blue','dark_green','dark_aqua','dark_red','dark_purple','gold','gray','dark_gray','blue','green','aqua','red','light_purple','yellow','white')
 $magicReg = [ordered]@{}
 $elementDecls = New-Object System.Collections.Generic.List[string]
 $elementRefs = New-Object System.Collections.Generic.List[object]
@@ -1339,6 +1386,9 @@ foreach ($r in $data.magic_values) {
   }
   $ps = @($params.Keys | ForEach-Object { "$($_):$(Snbt-Value $params[$_])" }) -join ','
   $magicDecls.Add("data modify storage test: asset.magic.$($magicReg[$id].list)[{id:`"$id`"}] merge value {cost:$cost,params:{$ps}$(Desc-Field (Cell $r '説明'))}")
+  # 魔法台で作るときに使う相(test:magic/table/cost)
+  $k = Parse-Aspects $tab $n '相' (Cell $r '相')
+  $magicDecls.Add("data modify storage test: asset.magic.aspect.$id set value {need:$($k.snbt),text:`"$(Esc $k.plain)`"}")
   $magicValueParams[$id] = $params
 }
 foreach ($id in $magicReg.Keys) { if (-not $magicSeen.ContainsKey($id)) { Add-Err $Tabs.magic_values 0 "要素「$id」の行がありません(すべての要素に コスト と params が要ります)" } }
@@ -2138,7 +2188,7 @@ $ConfigKeys = [ordered]@{ turn_time = 1; turn_warn = 0; enemy_delay = 1; accesso
   factory_return_x = -29999999; factory_return_y = -64; factory_return_z = -29999999
   magic_fan_angle = 1; magic_root_limit = 1; magic_root_max_alive = 1
   enchant_material_count = 1; enchant_xp_levels = 0; enchant_count_1 = 0; enchant_count_2 = 0; enchant_count_3 = 0
-  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0; shield_cap = 1; aura_radius = 1; aura_cap = 1; altar_radius = 1; altar_leave = 1
+  fuse_xp_levels = 0; revive_radius = 1; revive_seconds = 1; revive_percent = 1; flee_grace = 0; shield_cap = 1; aura_radius = 1; aura_cap = 1; altar_radius = 1; altar_leave = 1; aspect_start = 0
   enemy_drop_per_level = 0; equip_rare5_per_level = 0; equip_rare5_max = 0; equip_rare4_base = 0; equip_rare4_per_level = 0; equip_rare45_max = 0 }   # キー => 最小値
 # 文字列の定数(キー => 何のidか)。値は検証してから "…" で囲んで書く
 $ConfigStrKeys = [ordered]@{ enchant_material = '素材' }
@@ -3034,29 +3084,33 @@ foreach ($mc in $procIn.Keys) {
   $processDecls.Add("data modify storage test: asset.process_in.$mc set value {$keyText}")
 }
 
-# ---------------------------------------------------------------- 研究(観測・研究)
+# ---------------------------------------------------------------- 分解(分解台でアイテムを相にする)
 
-# 知識の種類(6属性)。id => 表示名
-$Knowledge = [ordered]@{}
-foreach ($k in $DamageCols.Keys) { $Knowledge[$DamageCols[$k]] = $k }
-$researchDecls = New-Object System.Collections.Generic.List[string]
-$knowledgeTypes = @(foreach ($k in $Knowledge.Keys) { '{id:"' + $k + '",label:"' + $Knowledge[$k] + '"}' }) -join ','
-$researchDecls.Add("data modify storage test: asset.knowledge_types set value [$knowledgeTypes]")
-
-# 「fire=10; earth=5」 → snbt [{el, label, n}] と、表示用の「火+10 土+5」
-function Parse-Knowledge($tab, $row, $col, [string]$text) {
-  $list = @(); $gain = @()
-  $pairs = Parse-Pairs $tab $row $col $text ';'
-  foreach ($el in $pairs.Keys) {
-    if (-not $Knowledge.Contains($el)) { Add-Err $tab $row "「$col」の属性「$el」は $(@($Knowledge.Keys) -join ' / ') のどれかにしてください"; continue }
-    if (-not (Check-Int $tab $row "$col の $el" $pairs[$el] 1)) { continue }
-    $list += "{el:`"$el`",label:`"$($Knowledge[$el])`",n:$($pairs[$el])}"
-    $gain += "$($Knowledge[$el])+$($pairs[$el])"
+# asset.aspect_item."<キー>" = [{id, label, color, n}](1個から取れる相)。キーはカスタムクラフターの1マスと同じ
+#   m:<素材> / o:<加工していない原石> / v:minecraft:<アイテム>(test:craft/custom/cell)
+$breakdowns = [ordered]@{}
+foreach ($r in $data.breakdowns) {
+  $tab = $Tabs.breakdowns; $n = $r.__row; $t = Cell $r 'アイテム'
+  if ($t -cnotmatch '^(material|ore|vanilla):([a-z0-9_]+)$') { Add-Err $tab $n "「アイテム」($t) は material:<id> / ore:<id> / vanilla:<id> の形で書いてください"; continue }
+  $bk = $Matches[1]; $bid = $Matches[2]
+  if ($breakdowns.Contains($t)) { Add-Err $tab $n "「$t」が重複しています"; continue }
+  if ($bk -eq 'ore') { if (-not $ores.Contains($bid)) { Add-Err $tab $n "原石「$bid」が「アイテム」タブにありません"; continue } }
+  elseif ($bk -eq 'material') {
+    if (-not $materials.Contains($bid)) { Add-Err $tab $n "素材「$bid」が「アイテム」タブにありません"; continue }
+    if (@('pattern', 'cell') -contains $materials[$bid].role) { Add-Err $tab $n "「$t」は分解できません(型紙とセルは使っても残るもの)"; continue }
   }
-  return @{ snbt = "[$($list -join ',')]"; gain = ($gain -join ' ') }
+  $k = Parse-Aspects $tab $n '相' (Cell $r '相')
+  if ($k.plain -eq '') { Add-Err $tab $n '「相」が空です'; continue }
+  $breakdowns[$t] = $k.plain
+  $key = switch ($bk) { 'material' { "m:$bid" } 'ore' { "o:$bid" } default { "v:minecraft:$bid" } }
+  $aspectDecls.Add("data modify storage test: asset.aspect_item.`"$key`" set value $($k.snbt)")
 }
 
-# 観測: asset.scan.<id> = {id, name, kind, target, knowledge, gain}。調べるときの照合用に、種類ごとの一覧も作る:
+# ---------------------------------------------------------------- 研究(観測・研究)
+
+$researchDecls = New-Object System.Collections.Generic.List[string]
+
+# 観測: asset.scan.<id> = {id, name, kind, target, aspects:[{id, label, color, n}], gain}。調べるときの照合用に、種類ごとの一覧も作る:
 #   asset.scan_entity = [{id, sel}](敵・採取ポイント・エンティティの順。sel はセレクタの中身)、
 #   asset.scan_block = [{id, block}]、asset.scan_item = [{id, pred}](素材・原石が先、バニラのアイテムが後。pred は if items の条件)
 $ScanKinds = @('enemy', 'entity', 'block', 'item', 'gather')
@@ -3095,17 +3149,17 @@ foreach ($r in $data.scans) {
   $tk = "$kind $target"
   if ($scanTargets.ContainsKey($tk)) { Add-Err $tab $n "対象「$tk」は観測「$($scanTargets[$tk])」と同じです"; continue }
   $scanTargets[$tk] = $id
-  $k = Parse-Knowledge $tab $n '知識' (Cell $r '知識')
+  $k = Parse-Aspects $tab $n '相' (Cell $r '相')
   $scans[$id] = $true
   $scanLists[$list] += $entry
-  $researchDecls.Add("data modify storage test: asset.scan.$id set value {id:`"$id`",name:`"$(Esc $name)`",kind:`"$kind`",target:`"$(Esc $target)`",knowledge:$($k.snbt),gain:`"$(Esc $k.gain)`"}")
+  $researchDecls.Add("data modify storage test: asset.scan.$id set value {id:`"$id`",name:`"$(Esc $name)`",kind:`"$kind`",target:`"$(Esc $target)`",aspects:$($k.snbt),gain:`"$(Esc $k.gain)`"}")
   $researchDecls.Add("data modify storage test: asset.scan_ids append value `"$id`"")
 }
 $researchDecls.Add("data modify storage test: asset.scan_entity set value [$(@($scanLists.enemy + $scanLists.gather + $scanLists.entity) -join ',')]")
 $researchDecls.Add("data modify storage test: asset.scan_block set value [$(@($scanLists.block) -join ',')]")
 $researchDecls.Add("data modify storage test: asset.scan_item set value [$(@($scanLists.item_custom + $scanLists.item_vanilla) -join ',')]")
 
-# 研究: asset.research.<id> = {id, name, icon, cost, pre:[研究id], scans:[観測id], knowledge:[{el, label, n}], unlock:[{kind, id, path}], desc?}。
+# 研究: asset.research.<id> = {id, name, icon, cost, pre:[研究id], scans:[観測id], aspects:[{id, label, color, n}], unlock:[{kind, id, path}], desc?}。
 #   path は解放の記録先(oh_my_dat の test.<path>.<id>)。magic は今までの習得と同じ magic.known
 $UnlockPath = [ordered]@{ magic = 'magic.known'; crop = 'unlock.crop'; machine = 'unlock.machine'; recipe = 'unlock.recipe' }
 $MachineIds = @([regex]::Matches($machineBody, '(?m)^data modify storage test: asset\.machine\.([a-z0-9_]+) set value') | ForEach-Object { $_.Groups[1].Value })
@@ -3122,7 +3176,7 @@ foreach ($r in $data.researches) {
   if (-not (Check-Int $tab $n 'コスト' $cost 0)) { $cost = '0' }
   $pre = Split-Ids (Cell $r '前提'); $sc = Split-Ids (Cell $r '観測')
   foreach ($s in $sc) { if (-not $scans.Contains($s)) { Add-Err $tab $n "観測「$s」が「観測」タブにありません" } }
-  $k = Parse-Knowledge $tab $n '知識' (Cell $r '知識')
+  $k = Parse-Aspects $tab $n '相' (Cell $r '相')
   $unl = @()
   foreach ($u in (Split-Ids (Cell $r '解放'))) {
     $kv = $u -split ':', 2
@@ -3138,7 +3192,7 @@ foreach ($r in $data.researches) {
     $unl += "{kind:`"$uk`",id:`"$ui`",path:`"$($UnlockPath[$uk])`"}"
   }
   $researches[$id] = @{ pre = $pre }
-  $researchDecls.Add("data modify storage test: asset.research.$id set value {id:`"$id`",name:`"$(Esc $name)`",icon:`"$icon`",cost:$cost,pre:$(Snbt-Strs $pre),scans:$(Snbt-Strs $sc),knowledge:$($k.snbt),unlock:[$($unl -join ',')]$(Desc-Field (Cell $r '説明'))}")
+  $researchDecls.Add("data modify storage test: asset.research.$id set value {id:`"$id`",name:`"$(Esc $name)`",icon:`"$icon`",cost:$cost,pre:$(Snbt-Strs $pre),scans:$(Snbt-Strs $sc),aspects:$($k.snbt),unlock:[$($unl -join ',')]$(Desc-Field (Cell $r '説明'))}")
   $researchDecls.Add("data modify storage test: asset.research_ids append value `"$id`"")
 }
 # 職業の前提に書いた研究があるか
@@ -3449,6 +3503,7 @@ foreach ($cat in $howtoCats.Keys) {
     $lines = @()
     if ($e.get.Count -gt 0) { $lines += Howto-Text '入手と作り方' 'gold'; $lines += $e.get }
     if ($e.use.Count -gt 0) { $lines += Howto-Text '使い道' 'gold'; $lines += Howto-Text ($e.use -join '、') 'white' }
+    if ($breakdowns.Contains($key)) { $lines += Howto-Text '分解' 'gold'; $lines += Howto-Text $breakdowns[$key] 'white' }
     if ($lines.Count -eq 0) { $lines += Howto-Text 'まだ分からない' 'gray' }
     $entries += "{k:`"$k`",label:`"$(Esc (Howto-Label $key))`"}"
     $howtoDecls.Add("data modify storage test: asset.howto.page.$k set value {title:`"$(Esc (Howto-Label $key))`",lines:[$($lines -join ',')]}")
@@ -3902,7 +3957,8 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '#   magic_root_max_alive: 発動ルートの子ステージが同時に存在できる持続物の数の上限(一定間隔・ビームの着弾など、繰り返す魔法すべてで共通) /',
   '#   enchant_material / enchant_material_count / enchant_xp_levels: エンチャント1回の費用(素材・個数・バニラの経験値レベル) /',
   '#   enchant_count_1〜3: エンチャントが1〜3個付く重み / fuse_xp_levels: 鍛冶台の合成1回に使うバニラの経験値レベル /',
-  '#   altar_radius: 祭壇の円の半径(ブロック) / altar_leave: test:action で近くに誰もいない祭壇の敵が消えるまで(秒)', '',
+  '#   altar_radius: 祭壇の円の半径(ブロック) / altar_leave: test:action で近くに誰もいない祭壇の敵が消えるまで(秒)',
+  '#   aspect_start: 初めて入った人に配る基本の相の数(種類ごと)', '',
   "data modify storage test: asset.config set value {$cfgSnbt}")
 $outputs[$rel] = $lines
 
@@ -3988,10 +4044,17 @@ $lines = @($Header, "#> $(Fn-Name $rel)",
   '# ages[段階] = 見た目の age、last = 育ちきった段階、step = 1段階の tick。植える・育てる・収穫は test:farm/', '')
 $outputs[$rel] = $lines + $magicCropDecls
 
+$rel = 'init\asset\research\generated\aspects.mcfunction'
+$lines = @($Header, "#> $(Fn-Name $rel)",
+  '# 相(スプレッドシートの「相」「分解」タブ)。asset.aspects = [{id, label, color, mix?}]、asset.aspect_mix."<a>+<b>" = 混ぜてできる相、',
+  '# asset.aspect_item."<m:素材 / o:原石 / v:アイテム>" = 1個を分解して取れる相。量は人ごとの得点 test.aspect.<id>(test:aspect/)', '',
+  'data modify storage test: asset.aspects set value []', 'data modify storage test: asset.aspect_mix set value {}', 'data modify storage test: asset.aspect_item set value {}')
+$outputs[$rel] = $lines + $aspectDecls
+
 $rel = 'init\asset\research\generated\research.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
   '# 研究(スプレッドシートの「観測」「研究」タブ)。asset.scan.<id> / asset.scan_ids / asset.scan_{entity,block,item}(調べるときの照合用)、',
-  '# asset.research.<id> / asset.research_ids、asset.knowledge_types(知識の6属性)。調べるのは test:research/scan/、研究はメニューの Dialog(test:research/ui/)', '')
+  '# asset.research.<id> / asset.research_ids。調べるのは test:research/scan/、研究はメニューの Dialog(test:research/ui/)', '')
 $outputs[$rel] = $lines + $researchDecls
 
 $rel = 'init\asset\menu\generated\menu.mcfunction'

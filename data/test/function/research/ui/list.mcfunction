@@ -12,9 +12,12 @@ function #oh_my_dat:please
 function test:research/sync/known
 function test:ui/dialog/begin {title:"研究"}
 
-function test:research/knowledge/lore
+function test:aspect/ui/amounts
+data modify storage test: research_work.kl set value {sp:0}
+execute store result storage test: research_work.kl.sp int 1 run scoreboard players get @s test.status.skill_point
+function test:research/ui/sp with storage test: research_work.kl
 data modify storage test: ui_work.dlg.body set value [{type:"minecraft:plain_message",contents:{text:"",extra:[]}},{type:"minecraft:plain_message",contents:""}]
-data modify storage test: ui_work.dlg.body[0].contents.extra set from storage test: research_work.klore
+data modify storage test: ui_work.dlg.body[0].contents.extra set from storage test: aspect_work.amounts
 data modify storage test: ui_work.dlg.body[0].contents.extra prepend value {text:" ",color:"aqua"}
 data modify storage test: ui_work.dlg.body[1].contents set from storage test: research_work.ksp
 execute if data storage test: ui_work.notice run data modify storage test: ui_work.dlg.body prepend value {type:"minecraft:plain_message",contents:""}

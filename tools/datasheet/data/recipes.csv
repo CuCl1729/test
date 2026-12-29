@@ -53,3 +53,4 @@ cooler_egg,冷却槽,aba/bcb/aba,a=material:iron_ingot; b=material:cell_empty; c
 earth_seed_first,土の作物の種(石の粉),.a./aba/.a.,a=material:herb_leaf; b=material:stone_dust*8,magic_seed:earth_crop,1
 water_seed_first,水の作物の種(小魚),.a./aba/.a.,a=material:herb_leaf; b=material:small_fish*4,magic_seed:water_crop,1
 cell_water,水のセル,ab./.../...,a=material:cell_empty*8; b=vanilla:water_bucket,material:cell_water,8
+disassembler_egg,分解台,aaa/aba/aaa,a=material:twig; b=material:mana_shard,station_egg:disassembler,1

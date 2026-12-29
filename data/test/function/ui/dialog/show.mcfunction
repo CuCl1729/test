@@ -3,6 +3,7 @@
 # 控えたコマンドと通し番号は、その人の分として oh_my_dat の test.ui に移す
 # @context Dialog を開くプレイヤー
 # @within
+#   function test:aspect/**
 #   function test:howto/**
 #   function test:job/**
 #   function test:magic/**

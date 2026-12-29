@@ -1,0 +1,46 @@
+﻿アイテム,相
+material:bone,earth=1; moon=1
+material:goblin_hide,earth=1; wood=1
+material:mana_shard,sun=1; moon=1
+material:iron_catalyst,metal=2
+material:diamond_catalyst,light=2
+material:aoe_core,void=4
+material:poison_fang,venom=3
+material:copper_ingot,metal=2
+material:pure_copper,metal=3
+material:iron_ingot,metal=2
+material:steel,metal=4; fire=1
+material:slag,fire=1
+material:stone_dust,earth=1
+material:herb_leaf,wood=1
+material:medicinal_root,fire=2; wood=1
+material:twig,wood=1
+material:flower_petal,wood=1; sun=2
+material:small_fish,water=1
+material:big_fish,water=2
+material:night_fish,water=1; moon=2
+material:earth_essence,earth=3
+material:water_essence,water=3
+material:stick,wood=1
+material:serpent_scale,water=2; earth=2
+material:serpent_gland,venom=3
+material:bone_powder,earth=1; moon=1
+material:bone_char,fire=2
+material:clean_hide,earth=1; wood=1
+material:wet_leather,earth=1; wood=2
+material:leather,earth=1; wood=3
+material:mana_powder,sun=1; moon=1
+material:washed_mana,sun=1; moon=1
+material:pure_mana,sun=2; moon=2
+material:mana_crystal,sun=3; moon=3
+material:strong_poison,venom=4
+material:clean_scale,water=2; earth=3
+material:hot_serpent_steel,metal=8; fire=4
+material:serpent_steel,metal=10; guard=2
+ore:copper,metal=1; earth=1
+ore:iron,metal=1; earth=1
+vanilla:coal,fire=1
+vanilla:wheat,wood=1
+vanilla:carrot,wood=1
+vanilla:potato,earth=1
+vanilla:beetroot,wood=1

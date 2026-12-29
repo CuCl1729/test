@@ -1,0 +1,207 @@
+# 相: 初めの数と前の知識の引き継ぎ、混ぜる、分解台、魔法台と研究の支払い
+CHUNK minecraft:overworld 0 0
+WAIT 2
+function test:load
+WAIT 1
+PLAYER asp
+WAIT 1
+gamemode survival @a[tag=asp,limit=1]
+teleport @a[tag=asp,limit=1] 2.5 80 2.5 0 0
+execute as @a[tag=asp,limit=1] run function test:init/player
+# --- 初めの数: 基本は10、混ぜた相は0。前の版の知識は同じ名前へ、物理は金へ
+execute as @a[tag=asp,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.knowledge set value {physics:4,metal:3,wood:5}
+execute as @a[tag=asp,limit=1] run function test:aspect/start
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 10
+? if score @a[tag=asp,limit=1] test.aspect.metal matches 17
+? if score @a[tag=asp,limit=1] test.aspect.wood matches 15
+? if score @a[tag=asp,limit=1] test.aspect.moon matches 10
+? if score @a[tag=asp,limit=1] test.aspect.light matches 0
+? if score @a[tag=asp,limit=1] test.aspect.bind matches 0
+? if score @a[tag=asp,limit=1] test.aspect.ready matches 1
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.knowledge
+# --- 魔法台から離れていると混ぜられない
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"fire"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.aspect.pick
+summon interaction 2.5 80 2.5 {Tags:["magic_table_i"]}
+# --- 画面: 初めは基本の7つと「見つけた相」だけ
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/open
+? if data storage test: ui_work.dlg{title:"相",exit_action:{label:"戻る"}}
+execute store result score #n test.temporary run data get storage test: ui_work.dlg.actions
+? if score #n test.temporary matches 8
+? if data storage test: ui_work.dlg.actions[{label:{text:"火 10",color:"red"}}]
+# --- 1つ目を選ぶと控えて画面に出す
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"fire"}
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.aspect{pick:"fire"}
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"火",color:"red"}]}}]
+# --- 合わない組: 何も減らず、選び直しになる
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"earth"}
+? if data storage test: ui_work.dlg.body[{contents:{text:"混ざらない"}}]
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 10
+? if score @a[tag=asp,limit=1] test.aspect.earth matches 10
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.aspect.pick
+# --- 同じ相を2回押すと選び直し
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"fire"}
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"fire"}
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.aspect.pick
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 10
+# --- 合う組(逆の順でも): 1つずつ減って1つでき、見つけた印が付く
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"sun"}
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"water"}
+? if score @a[tag=asp,limit=1] test.aspect.sun matches 9
+? if score @a[tag=asp,limit=1] test.aspect.water matches 9
+? if score @a[tag=asp,limit=1] test.aspect.wind matches 1
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.aspect.known{wind:1b}
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"風"},{text:" を見つけた！"}]}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"風 1",color:"aqua"}}]
+# 2回目は「見つけた」と出さない
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"water"}
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/pick {id:"sun"}
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"風"},{text:"+1"}]}}]
+# --- まとめて混ぜる: 残り8ずつなので 1・5・8 が出る。混ぜ方も出る
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/found
+? if data storage test: ui_work.dlg.actions[{label:{text:"風 2"},tooltip:{extra:[{text:"水"},{text:"日"}]}}]
+? unless data storage test: ui_work.dlg.actions[1]
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/bulk {id:"wind"}
+? if data storage test: ui_work.dlg.actions[{label:"1個混ぜる"}]
+? if data storage test: ui_work.dlg.actions[{label:"5個混ぜる"}]
+? unless data storage test: ui_work.dlg.actions[{label:"10個混ぜる"}]
+? if data storage test: ui_work.dlg.actions[{label:"8個混ぜる"}]
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/bulk/do {id:"wind",n:5}
+? if score @a[tag=asp,limit=1] test.aspect.wind matches 7
+? if score @a[tag=asp,limit=1] test.aspect.water matches 3
+# 古い画面のボタンで足りない数を頼んでも、何も動かない
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/bulk/do {id:"wind",n:5}
+? if score @a[tag=asp,limit=1] test.aspect.wind matches 7
+? if score @a[tag=asp,limit=1] test.aspect.water matches 3
+? if score @a[tag=asp,limit=1] test.aspect.sun matches 3
+# 見つけていない相はまとめて混ぜる画面に入れない
+execute as @a[tag=asp,limit=1] at @s run function test:aspect/ui/bulk {id:"soul"}
+? if data storage test: ui_work.dlg{title:"見つけた相"}
+# --- 分解台: 数だけ足され、分解できないもの(型紙・道具)は残る
+fill 0 70 0 4 72 4 air
+execute positioned 2 71 2 run function test:debug/spawn_station {id:"disassembler"}
+execute as @e[tag=station,limit=1] at @s run function test:station/tick
+? if block 2 71 2 barrel
+? if items block 2 71 2 container.26 lime_stained_glass_pane
+? unless items block 2 71 2 container.9 *
+? if items block 2 71 2 container.8 light_gray_stained_glass_pane
+tag @a[tag=asp,limit=1] add station_user
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item merge value {count:5,Slot:9b}
+data modify block 2 71 2 Items append from storage test: loot.item
+function test:item/material/build {id:"head_pattern"}
+data modify storage test: loot.item merge value {count:1,Slot:10b}
+data modify block 2 71 2 Items append from storage test: loot.item
+item replace block 2 71 2 container.11 with coal 3
+item replace block 2 71 2 container.12 with dirt 3
+item replace block 2 71 2 container.17 with coal 1
+execute positioned 2 71 2 run function test:aspect/break/craft
+? if score @a[tag=asp,limit=1] test.aspect.sun matches 8
+? if score @a[tag=asp,limit=1] test.aspect.moon matches 15
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 14
+? unless items block 2 71 2 container.9 *
+? if items block 2 71 2 container.10 *
+? unless items block 2 71 2 container.11 *
+? if items block 2 71 2 container.12 dirt
+? unless items block 2 71 2 container.17 *
+? if data storage test: aspect_work{text:[{text:"分解した: "},{text:"火+4 "},{text:"日+5 "},{text:"月+5 "}]}
+# もう一度押しても増えない
+execute positioned 2 71 2 run function test:aspect/break/craft
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 14
+# 押した人がいなければ何もしない
+tag @a remove station_user
+item replace block 2 71 2 container.9 with coal 1
+execute positioned 2 71 2 run function test:aspect/break/craft
+? if items block 2 71 2 container.9 coal
+# クリエイティブの人が押すと、相は増えてアイテムは減らない
+gamemode creative @a[tag=asp,limit=1]
+tag @a[tag=asp,limit=1] add station_user
+execute positioned 2 71 2 run function test:aspect/break/craft
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 15
+? if items block 2 71 2 container.9 coal
+gamemode survival @a[tag=asp,limit=1]
+# --- 魔法台: 同じ相は合計で比べる(火2+火2=4 に対して3しか無い)
+scoreboard players set @a[tag=asp,limit=1] test.aspect.fire 3
+execute as @a[tag=asp,limit=1] run function #oh_my_dat:please
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","fire","fire"]
+execute as @a[tag=asp,limit=1] at @s run function test:magic/table/open
+? if score #mt_ok test.temporary matches 1
+? if score #asp_ok test.temporary matches 0
+? if data storage test: ui_work.dlg.body[{contents:{text:"相が足りません",color:"red"}}]
+? if data storage test: ui_work.dlg.body[{contents:{text:"相",extra:[{text:"火 3/4",color:"red"},{text:"風 7/1",color:"green"}]}}]
+? if data storage test: ui_work.dlg.actions[{label:{text:"作成する",color:"dark_gray"}}]
+? if data storage test: ui_work.dlg.actions[{label:"相を混ぜる"}]
+execute as @a[tag=asp,limit=1] at @s run function test:magic/table/craft
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 3
+? if score @a[tag=asp,limit=1] test.aspect.wind matches 7
+? if data storage test: ui_work.dlg.body[{contents:{text:"相が足りない: ",extra:[{text:"火 3/4"}]}}]
+execute as @a[tag=asp,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build[2]
+? unless entity @e[type=item,nbt={Item:{id:"minecraft:nether_star"}}]
+# 足りれば払って作る
+scoreboard players set @a[tag=asp,limit=1] test.aspect.fire 5
+execute as @a[tag=asp,limit=1] at @s run function test:magic/table/open
+? if data storage test: ui_work.dlg.actions[{label:{text:"作成する",color:"green"}}]
+execute as @a[tag=asp,limit=1] at @s run function test:magic/table/craft
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 1
+? if score @a[tag=asp,limit=1] test.aspect.wind matches 6
+? if entity @e[type=item,nbt={Item:{id:"minecraft:nether_star"}}]
+execute as @a[tag=asp,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build[0]
+# クリエイティブの人は0でも作れて減らない
+gamemode creative @a[tag=asp,limit=1]
+scoreboard players set @a[tag=asp,limit=1] test.aspect.wind 0
+data modify storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build set value ["projectile","fire"]
+execute as @a[tag=asp,limit=1] at @s run function test:magic/table/craft
+? if score @a[tag=asp,limit=1] test.aspect.wind matches 0
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 1
+execute as @a[tag=asp,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.magic_table.build[0]
+gamemode survival @a[tag=asp,limit=1]
+# 全部の要素に相の費用がある
+execute store result score #n test.temporary run data get storage test: asset.magic.aspect
+execute store result score #m test.temporary run data get storage test: asset.magic.types
+execute store result score #k test.temporary run data get storage test: asset.magic.effects
+scoreboard players operation #m test.temporary += #k test.temporary
+? if score #n test.temporary = #m test.temporary
+# --- 研究: 相が足りなければスキルポイントも減らない。足りれば両方払う
+scoreboard players set @a[tag=asp,limit=1] test.status.skill_point 5
+scoreboard players set @a[tag=asp,limit=1] test.aspect.fire 2
+execute as @a[tag=asp,limit=1] at @s run function test:research/try {id:"magic_fire"}
+? if score @a[tag=asp,limit=1] test.status.skill_point matches 5
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 2
+? if data storage test: ui_work.notice{text:"足りない: 火 2/3"}
+scoreboard players set @a[tag=asp,limit=1] test.aspect.fire 4
+execute as @a[tag=asp,limit=1] at @s run function test:research/try {id:"magic_fire"}
+? if score @a[tag=asp,limit=1] test.status.skill_point matches 4
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 1
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.research.done.magic_fire
+# 済んだ研究をもう一度頼んでも払わない
+execute as @a[tag=asp,limit=1] at @s run function test:research/try {id:"magic_fire"}
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 1
+# --- 観測: 初めて調べると相がもらえる
+scoreboard players set @a[tag=asp,limit=1] test.aspect.venom 0
+execute as @a[tag=asp,limit=1] at @s run function test:research/scan/complete {id:"serpent",name:"大蛇",gain:"水+3 毒+3"}
+? if score @a[tag=asp,limit=1] test.aspect.venom matches 3
+# 研究の画面に相の量が並ぶ(持っている混ぜた相も出る)
+execute as @a[tag=asp,limit=1] at @s run function test:research/ui/list
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"火1  ",color:"red"}]}}]
+? if data storage test: ui_work.dlg.body[{contents:{extra:[{text:"毒3  ",color:"dark_green"}]}}]
+? unless data storage test: ui_work.dlg.body[{contents:{extra:[{color:"white"}]}}]
+# --- 隣に別の台があっても、押した人が分かる(前は先に動いた台がボタンを回収していた)。題名とボタンの名前も出る
+teleport @a[tag=asp,limit=1] 2.5 72 8.5 0 0
+execute positioned 2 71 10 run function test:debug/spawn_station {id:"crafter"}
+execute positioned 4 71 10 run function test:debug/spawn_station {id:"disassembler"}
+function test:tick
+? if data block 4 71 10 {CustomName:"分解台"}
+? if items block 4 71 10 container.26 lime_stained_glass_pane[custom_name={text:"分解",color:"green",italic:false}]
+item replace block 4 71 10 container.9 with coal 2
+scoreboard players set @a[tag=asp,limit=1] test.aspect.fire 0
+item replace entity @a[tag=asp,limit=1] container.20 from block 4 71 10 container.26
+item replace block 4 71 10 container.26 with air
+function test:tick
+? if score @a[tag=asp,limit=1] test.aspect.fire matches 2
+? unless items block 4 71 10 container.9 *
+? if items block 4 71 10 container.26 lime_stained_glass_pane[custom_name={text:"分解",color:"green",italic:false}]
+? unless items entity @a[tag=asp,limit=1] container.* lime_stained_glass_pane

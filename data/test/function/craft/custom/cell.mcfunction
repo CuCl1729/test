@@ -6,7 +6,9 @@
 # @input
 #   macro {slot, i}
 #       材料の枠のスロットと、9マスの何番目か
-# @within function test:craft/custom/eval
+# @within
+#   function test:aspect/break/slot
+#   function test:craft/custom/eval
 
 $scoreboard players set #cn$(i) test.temporary 0
 $execute unless data block ~ ~ ~ Items[{Slot:$(slot)b}] run return 0

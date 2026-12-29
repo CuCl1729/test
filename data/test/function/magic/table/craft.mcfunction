@@ -9,6 +9,12 @@ function test:magic/table/load
 execute if score #mt_ok test.temporary matches 0 run playsound minecraft:block.barrel.close master @s ~ ~ ~ 1 0.6
 execute if score #mt_ok test.temporary matches 0 run data modify storage test: ui_work.notice set value {text:"作れません",color:"red"}
 execute if score #mt_ok test.temporary matches 0 run return run function test:magic/table/open
+function test:magic/table/cost
+execute if score #asp_ok test.temporary matches 0 run playsound minecraft:block.barrel.close master @s ~ ~ ~ 1 0.6
+execute if score #asp_ok test.temporary matches 0 run data modify storage test: ui_work.notice set value {text:"相が足りない: ",color:"red",extra:[{text:""}]}
+execute if score #asp_ok test.temporary matches 0 run data modify storage test: ui_work.notice.extra[0].text set from storage test: aspect_work.missing
+execute if score #asp_ok test.temporary matches 0 run return run function test:magic/table/open
+function test:aspect/need/pay
 
 # つないだ魔法には通し番号を付ける(「再使用で」が、自分の置いた物のうちどの魔法のものかを見分けるため)
 execute if data storage test: magic.loot.status.chain[0] run scoreboard players add #magic_uid test.time 1

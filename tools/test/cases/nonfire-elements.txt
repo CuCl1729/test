@@ -2,6 +2,7 @@ forceload add -16 -16 32 32
 WAIT 5
 PLAYER color_owner
 execute as @a[tag=color_owner,limit=1] run function test:init/player
+execute as @a[tag=color_owner,limit=1] run function test:aspect/start
 gamemode spectator @a[tag=color_owner,limit=1]
 teleport @a[tag=color_owner,limit=1] 0.0 50.0 0.0 0 0
 scoreboard players set @a[tag=color_owner,limit=1] test.status.hp.hi 1

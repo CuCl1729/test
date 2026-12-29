@@ -15,5 +15,7 @@ execute store result score #rs_cost test.temporary run data get storage test: re
 # クリエイティブなら払わない
 execute if entity @s[gamemode=creative] run scoreboard players set #rs_cost test.temporary 0
 scoreboard players operation @s test.status.skill_point -= #rs_cost test.temporary
+data modify storage test: aspect_work.cq set from storage test: research_work.def.aspects
+function test:aspect/need/pay
 $function test:research/grant {id:"$(id)"}
 function test:research/try/done with storage test: research_work.def

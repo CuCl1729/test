@@ -4,8 +4,8 @@
 // it does not model how long it takes, or map contents (which scan targets, NPCs and veins are really placed).
 const fs = require('node:fs'), path = require('node:path');
 const dir = process.argv[2] || path.join(__dirname, '../datasheet/data');
-// Out of reach on purpose: see IDEAS.md (no source decided yet) and the aspects that will replace knowledge
-const HELD = ['material:iron_catalyst', 'material:diamond_catalyst', 'material:poison_fang', 'weapon:diamond_sword', 'research:archmage_study', 'research:blood_study'];
+// Out of reach on purpose: see IDEAS.md (no source decided yet)
+const HELD = ['material:iron_catalyst', 'material:diamond_catalyst', 'material:poison_fang', 'weapon:diamond_sword'];
 
 const csv = name => {
   const text = fs.readFileSync(path.join(dir, name + '.csv'), 'utf8').replace(/^\uFEFF/, ''), rows = [[]];
@@ -19,11 +19,14 @@ const csv = name => {
 };
 const list = s => s.split(';').map(x => x.trim()).filter(Boolean), pairs = s => list(s).map(x => x.split('=').map(y => y.trim()));
 const bare = s => s.replace(/@\d+$/, '').replace(/\*\d+$/, ''), full = s => s.includes(':') ? s : `${s}:${s}`;
-const T = Object.fromEntries(['items', 'tools', 'drops', 'recipes', 'shops', 'quests', 'veins', 'refine_main', 'refine_by', 'pre_by', 'processes', 'fuels', 'magic_crops', 'scans', 'researches', 'enemies', 'forge_recipes', 'workshop_recipes', 'special_material_effects', 'equipment', 'altars'].map(n => [n, csv(n)]));
+const T = Object.fromEntries(['items', 'tools', 'drops', 'recipes', 'shops', 'quests', 'veins', 'refine_main', 'refine_by', 'pre_by', 'processes', 'fuels', 'magic_crops', 'scans', 'researches', 'enemies', 'forge_recipes', 'workshop_recipes', 'special_material_effects', 'equipment', 'altars', 'aspects', 'breakdowns', 'magic_values', 'config'].map(n => [n, csv(n)]));
 
 const kindOf = { 原石: 'ore', ルーン: 'rune', 消耗品: 'consumable' }, itemKey = i => `${kindOf[i.種類] || 'material'}:${i.id}`;
 const lockedBy = {}; for (const r of T.researches) for (const u of list(r.解放)) lockedBy[u] = r.id;
-const have = new Set(), know = {}, scanned = new Set();
+const have = new Set(), scanned = new Set();
+// 相: 分解台で取れるもの(endless)はいくらでも、それ以外の基本の相は初めの数と観測でもらえる分(once)まで。混ぜた相は両方の元がいくらでも取れるとき
+const endless = new Set(), once = Object.fromEntries(T.aspects.filter(a => !a.混ぜ方).map(a => [a.id, +T.config.find(c => c.キー === 'aspect_start').値]));
+const pays = s => pairs(s).every(([a, n]) => endless.has(a) || (once[a] || 0) >= +n);
 const has = k => have.has(k), free = u => !lockedBy[u] || has('research:' + lockedBy[u]);
 const tool = (kind, rank) => T.tools.some(t => (kind === 'pickaxe') === (t.種類 === 'pickaxe') && +t.ランク >= rank && has(`${kind}:${t.id}`));
 const seedOf = { wheat: 'wheat_seeds', beetroots: 'beetroot_seeds', carrots: 'carrot', potatoes: 'potato' };
@@ -32,7 +35,7 @@ const runs = m => has('machine_egg:' + m) && free('machine:' + m) && has('factor
 // 水は水入りバケツか水のセル、ほかの液体は作る機械から空のセルで運ぶ
 const fluid = f => has('material:cell_' + f) || (f === 'water' && has('vanilla:water_bucket'));
 const step = () => {
-  const n = have.size + scanned.size, get = (k, ok) => { if (ok) have.add(k); };
+  const n = have.size + scanned.size + endless.size, get = (k, ok) => { if (ok) have.add(k); };
   for (const d of T.drops) {
     if (+d.最大 < 1) continue;
     if (d.種類 === '作物') get('vanilla:' + d.アイテム, has('factory_key:factory_key') && has('vanilla:' + seedOf[d.元]));
@@ -55,19 +58,22 @@ const step = () => {
   for (const w of T.workshop_recipes) get('equipment:' + w.装備id, has('material:' + w.素材) && has(`material:${w.部位}_pattern`));
   if (has('scanner:scanner')) for (const s of T.scans) {
     if (scanned.has(s.id) || (s.種類 === 'item' && !has('material:' + s.対象))) continue;
-    scanned.add(s.id); for (const [el, v] of pairs(s.知識)) know[el] = (know[el] || 0) + +v;
+    scanned.add(s.id); for (const [a, v] of pairs(s.相)) once[a] = (once[a] || 0) + +v;
   }
-  for (const r of T.researches) get('research:' + r.id, list(r.前提).every(p => has('research:' + p)) && list(r.観測).every(s => scanned.has(s)) && pairs(r.知識).every(([el, v]) => (know[el] || 0) >= +v));
-  return have.size + scanned.size > n;
+  if (has('station_egg:disassembler')) for (const b of T.breakdowns) if (has(b.アイテム)) for (const [a] of pairs(b.相)) endless.add(a);
+  for (const a of T.aspects) if (a.混ぜ方 && list(a.混ぜ方).every(m => endless.has(m))) endless.add(a.id);
+  for (const r of T.researches) get('research:' + r.id, list(r.前提).every(p => has('research:' + p)) && list(r.観測).every(s => scanned.has(s)) && pays(r.相));
+  for (const m of T.magic_values) get('element:' + m.要素, free('magic:' + m.要素) && pays(m.相));
+  return have.size + scanned.size + endless.size > n;
 };
 while (step());
 
 const want = new Set([...T.items.map(itemKey), ...T.recipes.map(r => full(r.出るもの)), ...T.researches.map(r => 'research:' + r.id), ...T.tools.map(t => (t.種類 === 'pickaxe' ? 'pickaxe:' : 'gather_tool:') + t.id),
-  ...T.forge_recipes.map(f => 'weapon:' + f.武器id), ...T.equipment.map(e => 'equipment:' + e.id)]);
+  ...T.forge_recipes.map(f => 'weapon:' + f.武器id), ...T.equipment.map(e => 'equipment:' + e.id), ...T.magic_values.map(m => 'element:' + m.要素)]);
 const missing = [...want].filter(k => !has(k)), bad = missing.filter(k => !HELD.includes(k)), stale = HELD.filter(k => !missing.includes(k));
 const used = new Set([...T.recipes.flatMap(r => pairs(r.材料).map(([, m]) => bare(m))), ...T.processes.flatMap(p => list(p.材料).map(bare)), ...T.forge_recipes.flatMap(f => ['material:' + f.素材, 'material:' + f.触媒]), ...T.workshop_recipes.map(w => 'material:' + w.素材), ...T.special_material_effects.map(e => 'material:' + e.素材), ...T.altars.flatMap(a => pairs(`${a.捧げ物}; ${a.追加の捧げ物}`).map(([m]) => 'material:' + m)), ...T.shops.filter(s => s.売値).map(s => s.品物)]);
 const unused = T.items.filter(i => (i.種類 === '素材' || i.種類 === 'エッセンス') && !i.効果 && !used.has(itemKey(i))).map(i => i.名前);
-console.log(`届く: ${want.size - missing.length} / ${want.size}、保留: ${HELD.length - stale.length}、知識の上限: ${JSON.stringify(know)}`);
+console.log(`届く: ${want.size - missing.length} / ${want.size}、保留: ${HELD.length - stale.length}、いくらでも取れる相: ${endless.size} / ${T.aspects.length}`);
 if (unused.length) console.log('使い道がまだ無い素材: ' + unused.join(' '));
 if (bad.length) console.log('届かない: ' + bad.join(' '));
 if (stale.length) console.log('届くようになったので HELD から消す: ' + stale.join(' '));

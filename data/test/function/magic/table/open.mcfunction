@@ -3,6 +3,7 @@
 # 絞り込み(すべてと種類)、覚えた要素(種類の形の枠。押すと末尾に足す)。ボタンは「作成する」「外す」「全て消去」(使えないときは暗い色)
 # @context プレイヤー(魔法台の interaction を右クリックした人、またはこの画面のボタンを押した人)
 # @within
+#   function test:aspect/ui/open
 #   function test:gather/interact
 #   function test:magic/table/add
 #   function test:magic/table/clear
@@ -23,7 +24,9 @@ execute if data storage test: ui_work.notice run data modify storage test: ui_wo
 execute if data storage test: ui_work.notice run data modify storage test: ui_work.dlg.body[-1].contents set from storage test: ui_work.notice
 data remove storage test: ui_work.notice
 execute if data storage test: magic_table.build[0] run function test:magic/table/preview
+function test:magic/table/cost
 function test:magic/table/line/list
+execute if data storage test: magic_table.build[0] run function test:magic/table/cost/line
 
 # 絞り込み(すべて・種類)と、覚えた要素(種類の形の枠のボタン)は本文の押せる文字
 function test:magic/table/filter/list
@@ -32,12 +35,13 @@ function test:magic/table/elements/list
 # ボタン: 作成する・外す・全て消去(押しても何も起きないときは暗い色)
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/craft"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"作成する",color:"dark_gray"}
-execute if score #mt_ok test.temporary matches 1 run data modify storage test: ui_work.dlg.actions[-1].label.color set value "green"
+execute if score #mt_ok test.temporary matches 1 if score #asp_ok test.temporary matches 1 run data modify storage test: ui_work.dlg.actions[-1].label.color set value "green"
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/drop/list"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"外す",color:"dark_gray"}
 execute if data storage test: magic_table.build[0] run data modify storage test: ui_work.dlg.actions[-1].label.color set value "white"
 function test:ui/dialog/btn {label:"",cmd:"function test:magic/table/clear"}
 data modify storage test: ui_work.dlg.actions[-1].label set value {text:"全て消去",color:"dark_gray"}
 execute if data storage test: magic_table.build[0] run data modify storage test: ui_work.dlg.actions[-1].label.color set value "red"
-data modify storage test: ui_work.dlg.actions[].width set value 110
+function test:ui/dialog/btn {label:"相を混ぜる",cmd:"function test:aspect/ui/open"}
+data modify storage test: ui_work.dlg.actions[].width set value 100
 return run function test:ui/dialog/show

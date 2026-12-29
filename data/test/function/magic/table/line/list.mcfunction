@@ -26,6 +26,7 @@ execute if data storage test: magic_table.line.extra[0] run data modify storage 
 
 data modify storage test: magic_table.state set value {text:"要素を追加してください",color:"gray"}
 execute if score #mt_ok test.temporary matches 1 run data modify storage test: magic_table.state set value {text:"クラフトできます",color:"green"}
+execute if score #mt_ok test.temporary matches 1 if score #asp_ok test.temporary matches 0 run data modify storage test: magic_table.state set value {text:"相が足りません",color:"red"}
 execute if score #mt_ok test.temporary matches 0 if data storage test: magic_table.build[0] run data modify storage test: magic_table.state set value {text:"組み合わせが不正です",color:"red"}
 execute if score #mt_ok test.temporary matches 0 if data storage test: magic_table.build[0] if data storage test: registry_work.invalid_reason run data modify storage test: magic_table.state.text set from storage test: registry_work.invalid_reason
 data modify storage test: ui_work.dlg.body append value {type:"minecraft:plain_message",contents:""}

@@ -32,4 +32,7 @@ execute if data storage test: magic_table.el.desc run data modify storage test: 
 data modify storage test: magic_table.c.hover_event.value.extra append value "\n"
 data modify storage test: magic_table.c.hover_event.value.extra append value {text:"",color:"gray"}
 data modify storage test: magic_table.c.hover_event.value.extra[-1].text set from storage test: magic_table.k.label
+# 作るときに使う相
+data modify storage test: magic_table.c.hover_event.value.extra append value {text:"\n相 ",color:"gray",extra:[{text:"",color:"white"}]}
+$data modify storage test: magic_table.c.hover_event.value.extra[-1].extra[0].text set from storage test: asset.magic.aspect.$(id).text
 data modify storage test: magic_table.els_line.extra append from storage test: magic_table.c

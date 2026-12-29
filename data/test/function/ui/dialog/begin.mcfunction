@@ -6,6 +6,7 @@
 #   macro {title}
 #       題名
 # @within
+#   function test:aspect/**
 #   function test:howto/**
 #   function test:job/**
 #   function test:magic/**

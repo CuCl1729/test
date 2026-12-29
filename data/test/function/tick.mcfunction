@@ -15,6 +15,8 @@ execute as @e[type=mannequin,tag=magic_dash_proxy] at @s run function test:magic
 
 execute as @e[tag=projectile] at @s run function test:projectile/move
 execute as @a run function test:cache/slot_check
+# 初めて入った人と、相ができる前から遊んでいる人に、相を用意する(1人1回)
+execute as @a unless score @s test.aspect.ready matches 1 run function test:aspect/start
 execute as @a run function test:job/skill/bundle_check_inventory
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{test:{skill_marker:1b}}}}}] run function test:job/skill/bundle_check_dropped
 execute as @e[type=player] run function test:ui/bar/

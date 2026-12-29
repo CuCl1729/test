@@ -143,6 +143,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 | a machine | a line in `init/asset/machine`, its core in `machine_cores` and an empty loot table; what it does is rows in 加工 |
 | a machine recipe, a fluid | rows in 加工; a fluid is a セル row in アイテム |
 | a recipe, a quest, an NPC, a shop | sheet rows only |
+| an aspect, what an item breaks into | rows in 相 / 分解 |
 
 An element (火, 水 …) is still listed by name in `damage/set/`, `damage/` and the stat tables; copy, clear or scale an
 attack's values only through `damage/set/{copy,zero,scale}`. A new damage multiplier that stacks on its own goes right after
@@ -162,7 +163,7 @@ Each subsystem is described in `.claude/rules/<name>.md`. Claude Code loads a ru
 | [items](.claude/rules/items.md) | 武器・防具・枠・エンチャント・鍛冶 |
 | [datasheet](.claude/rules/datasheet.md) | スプレッドシートからの生成 |
 | [factory](.claude/rules/factory.md) | 採掘、機械、工場、農耕 |
-| [field](.claude/rules/field.md) | 採取、釣り、研究 |
+| [field](.claude/rules/field.md) | 採取、釣り、相、研究 |
 | [stations](.claude/rules/stations.md) | ステーションとカスタムクラフター |
 | [story](.claude/rules/story.md) | フラグ、お金、NPC、会話、クエスト、店 |
 | [ui](.claude/rules/ui.md) | Dialog、HUD、リソースパック |
