@@ -1,11 +1,10 @@
 execute store result score #material_count test.temporary run data get storage test: asset.action.materials
-? if score #material_count test.temporary matches 2
+? if score #material_count test.temporary matches 2..
 ? if data storage test: asset.action.materials[{id:"aoe_core",trigger:"right_click",recipe:"core_cone",multiplier_min:50,multiplier_max:150}]
 ? if data storage test: asset.action.materials[{id:"poison_fang",trigger:"on_hit",buff:{id:"poison",stacks:1,chance:30}}]
 data modify storage test: asset.action.materials append value {id:"removed_material"}
 function test:init/asset/action/generated/materials
-execute store result score #material_count test.temporary run data get storage test: asset.action.materials
-? if score #material_count test.temporary matches 2
+? unless data storage test: asset.action.materials[{id:"removed_material"}]
 ? if data storage test: asset.action.materials[{id:"aoe_core",trigger:"right_click",recipe:"core_cone",multiplier_min:50,multiplier_max:150}]
 ? if data storage test: asset.action.materials[{id:"poison_fang",trigger:"on_hit",buff:{id:"poison",stacks:1,chance:30}}]
 ? unless data storage test: asset.action.materials[{id:"removed_material"}]

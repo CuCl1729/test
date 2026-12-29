@@ -19,7 +19,7 @@ const csv = name => {
 };
 const list = s => s.split(';').map(x => x.trim()).filter(Boolean), pairs = s => list(s).map(x => x.split('=').map(y => y.trim()));
 const bare = s => s.replace(/@\d+$/, '').replace(/\*\d+$/, ''), full = s => s.includes(':') ? s : `${s}:${s}`;
-const T = Object.fromEntries(['items', 'tools', 'drops', 'recipes', 'shops', 'quests', 'veins', 'refine_main', 'refine_by', 'pre_by', 'processes', 'fuels', 'magic_crops', 'scans', 'researches', 'enemies', 'forge_recipes', 'workshop_recipes', 'equipment'].map(n => [n, csv(n)]));
+const T = Object.fromEntries(['items', 'tools', 'drops', 'recipes', 'shops', 'quests', 'veins', 'refine_main', 'refine_by', 'pre_by', 'processes', 'fuels', 'magic_crops', 'scans', 'researches', 'enemies', 'forge_recipes', 'workshop_recipes', 'special_material_effects', 'equipment'].map(n => [n, csv(n)]));
 
 const kindOf = { 原石: 'ore', ルーン: 'rune', 消耗品: 'consumable' }, itemKey = i => `${kindOf[i.種類] || 'material'}:${i.id}`;
 const lockedBy = {}; for (const r of T.researches) for (const u of list(r.解放)) lockedBy[u] = r.id;
@@ -65,7 +65,7 @@ while (step());
 const want = new Set([...T.items.map(itemKey), ...T.recipes.map(r => full(r.出るもの)), ...T.researches.map(r => 'research:' + r.id), ...T.tools.map(t => (t.種類 === 'pickaxe' ? 'pickaxe:' : 'gather_tool:') + t.id),
   ...T.forge_recipes.map(f => 'weapon:' + f.武器id), ...T.equipment.map(e => 'equipment:' + e.id)]);
 const missing = [...want].filter(k => !has(k)), bad = missing.filter(k => !HELD.includes(k)), stale = HELD.filter(k => !missing.includes(k));
-const used = new Set([...T.recipes.flatMap(r => pairs(r.材料).map(([, m]) => bare(m))), ...T.processes.flatMap(p => list(p.材料).map(bare)), ...T.forge_recipes.flatMap(f => ['material:' + f.素材, 'material:' + f.触媒]), ...T.workshop_recipes.map(w => 'material:' + w.素材), ...T.shops.filter(s => s.売値).map(s => s.品物)]);
+const used = new Set([...T.recipes.flatMap(r => pairs(r.材料).map(([, m]) => bare(m))), ...T.processes.flatMap(p => list(p.材料).map(bare)), ...T.forge_recipes.flatMap(f => ['material:' + f.素材, 'material:' + f.触媒]), ...T.workshop_recipes.map(w => 'material:' + w.素材), ...T.special_material_effects.map(e => 'material:' + e.素材), ...T.shops.filter(s => s.売値).map(s => s.品物)]);
 const unused = T.items.filter(i => (i.種類 === '素材' || i.種類 === 'エッセンス') && !i.効果 && !used.has(itemKey(i))).map(i => i.名前);
 console.log(`届く: ${want.size - missing.length} / ${want.size}、保留: ${HELD.length - stale.length}、知識の上限: ${JSON.stringify(know)}`);
 if (unused.length) console.log('使い道がまだ無い素材: ' + unused.join(' '));

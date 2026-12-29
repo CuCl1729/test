@@ -6,4 +6,4 @@
 #       樽にその特殊素材(kind)が1つでもあれば、記述子(material_work.entry)を
 # @within function test:action/material/collect_loop
 
-$execute if data block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{material:{kind:"$(id)"}}}}}] run data modify storage test: forge_work.specials append from storage test: material_work.entry
+$execute if data storage test: asset.material.$(id){role:"special"} if data block ~ ~ ~ Items[{components:{"minecraft:custom_data":{test:{material:{kind:"$(id)"}}}}}] run data modify storage test: forge_work.specials append from storage test: material_work.entry

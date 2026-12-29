@@ -9,6 +9,11 @@ execute if data storage test: smith.cd.test.weapon_actions[0] run function test:
 data remove storage test: smith.cd.test.buff_on_hit
 data modify storage test: smith.q set from storage test: smith.cd.test.specials
 function test:smith/write/hits_loop
+# 改造と特殊合成の効果(test.ench.fx)も、同じ記録から作り直す
+data remove storage test: smith.fx
+data modify storage test: smith.q set from storage test: smith.cd.test.specials
+function test:smith/write/fx_loop
+execute if data storage test: smith.fx run function test:smith/write/fx
 data modify storage test: loot.item set from storage test: smith.a
 data modify storage test: loot.item.components."minecraft:custom_data" set from storage test: smith.cd
 execute if data storage test: smith.cd.test.weapon_actions[0] run data modify storage test: loot.item.components."minecraft:consumable" set value {consume_seconds:100000,animation:none}

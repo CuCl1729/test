@@ -15,8 +15,12 @@ function test:smith/modify/by with storage test: smith.m
 execute if score #sm_ok test.temporary matches 0 run return run data remove storage test: smith
 function test:smith/write
 data modify block ~ ~ ~ Items[{Slot:9b}] set from storage test: loot.item
+data modify storage test: smith.fq set from storage test: asset.fusions
+function test:smith/hint/loop
 execute store result score #sm_n test.temporary run data get block ~ ~ ~ Items[{Slot:10b}].count
 scoreboard players remove #sm_n test.temporary 1
+# クリエイティブなら払わない(材料は置いたまま残る)
+execute if entity @a[tag=station_user,limit=1,gamemode=creative] run scoreboard players add #sm_n test.temporary 1
 execute if score #sm_n test.temporary matches ..0 run data remove block ~ ~ ~ Items[{Slot:10b}]
 execute if score #sm_n test.temporary matches 1.. store result block ~ ~ ~ Items[{Slot:10b}].count int 1 run scoreboard players get #sm_n test.temporary
 playsound minecraft:block.smithing_table.use block @a[distance=..8] ~ ~ ~ 1 1

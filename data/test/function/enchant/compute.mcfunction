@@ -7,6 +7,7 @@
 # @within
 #   function test:enchant/craft
 #   function test:smith/fuse/enchants
+#   function test:smith/write/fx
 scoreboard players set #en_dmg test.temporary 0
 scoreboard players set #en_mp test.temporary 0
 scoreboard players set #en_radius test.temporary 0

@@ -1,0 +1,223 @@
+# ターン制の通常攻撃で、武器の改造と特殊合成の効果が出る
+forceload add -16 -16 32 32
+execute in test:turn run forceload add -16 -16 32 32
+WAIT 5
+PLAYER ft_a
+execute as @a[tag=ft_a,limit=1] run function test:init/player
+execute as @a[tag=ft_a,limit=1] run function #oh_my_dat:please
+gamemode creative @a[tag=ft_a,limit=1]
+execute unless entity @e[tag=text] run summon text_display 20.0 50.0 0.0 {Tags:["text"],text:{text:""}}
+setblock 0 -64 0 minecraft:shulker_box
+execute in test:turn run teleport @a[tag=ft_a,limit=1] 0.0 100.0 0.0 0 0
+scoreboard players set @a[tag=ft_a,limit=1] test.status.base.hp_max.hi 100
+scoreboard players set @a[tag=ft_a,limit=1] test.status.base.hp_max.lo 0
+scoreboard players set @a[tag=ft_a,limit=1] test.settings.battle_ui 1
+execute as @a[tag=ft_a,limit=1] run function test:equip/rebuild_status
+scoreboard players set @a[tag=ft_a,limit=1] test.status.hp.hi 90
+scoreboard players set @a[tag=ft_a,limit=1] test.status.hp.lo 0
+execute as @a[tag=ft_a,limit=1] run function test:status/hp/sync
+CHUNK test:arena 0 0
+CHUNK test:turn 0 0
+WAIT 10
+scoreboard players set #battle test.battle.next_id 0
+scoreboard players set #arena_1 test.arena.occupied 0
+scoreboard players set #arena_2 test.arena.occupied 0
+scoreboard players set #arena_3 test.arena.occupied 0
+scoreboard players set #arena_4 test.arena.occupied 0
+execute in test:turn positioned 1.0 100.0 0.0 run function test:asset/enemy/spawn {id:"dummy",level:1}
+execute in test:turn run tag @e[tag=enemy,sort=nearest,limit=1,x=1,y=100,z=0] add ft_e
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.hi 90
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=ft_e,limit=1] run function test:status/hp/sync
+data modify storage test: debug.rng.crit set value {mode:"max"}
+data modify storage test: debug.rng.weapon_fx set value {mode:"min"}
+execute in minecraft:overworld run setblock 2 50 0 minecraft:barrel
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set value []
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=ft_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=ft_a,limit=1] run function test:cache/mainhand
+data remove storage test: smith
+kill @e[type=item]
+execute as @a[tag=ft_a,limit=1] at @s run function test:battle/start
+? if score @a[tag=ft_a,limit=1] test.battle.id matches 1
+WAIT 5
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.hi 90
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=ft_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+? if score @a[tag=ft_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+scoreboard players set @a[tag=ft_a,limit=1] test.battle.chat_select 1
+execute as @a[tag=ft_a,limit=1] at @s run function test:battle/ui/chat/select
+execute store result score #ft_t test.temporary run scoreboard players get @e[tag=ft_e,limit=1] test.status.hp.hi
+scoreboard players operation #ft_t test.temporary *= #10000 test.constant
+scoreboard players operation #ft_t test.temporary += @e[tag=ft_e,limit=1] test.status.hp.lo
+scoreboard players set #ft_n0 test.temporary 900000
+scoreboard players operation #ft_n0 test.temporary -= #ft_t test.temporary
+? if score #ft_n0 test.temporary matches 1..
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+execute as @e[tag=ft_e,limit=1] at @s run function test:battle/action/attack
+# 毒牙
+execute in minecraft:overworld run setblock 2 50 0 minecraft:barrel
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set value [{id:"viper_fang",lv:1}]
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=ft_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=ft_a,limit=1] run function test:cache/mainhand
+data remove storage test: smith
+kill @e[type=item]
+execute as @e[tag=ft_e,limit=1] run function test:buff/apply {id:"venom",stacks:1}
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.hi 90
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=ft_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+? if score @a[tag=ft_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+scoreboard players set @a[tag=ft_a,limit=1] test.battle.chat_select 1
+execute as @a[tag=ft_a,limit=1] at @s run function test:battle/ui/chat/select
+execute store result score #ft_t test.temporary run scoreboard players get @e[tag=ft_e,limit=1] test.status.hp.hi
+scoreboard players operation #ft_t test.temporary *= #10000 test.constant
+scoreboard players operation #ft_t test.temporary += @e[tag=ft_e,limit=1] test.status.hp.lo
+scoreboard players set #ft_v1 test.temporary 900000
+scoreboard players operation #ft_v1 test.temporary -= #ft_t test.temporary
+scoreboard players operation #ft_x test.temporary = #ft_n0 test.temporary
+scoreboard players set #ft_p test.temporary 130
+scoreboard players operation #ft_x test.temporary *= #ft_p test.temporary
+scoreboard players operation #ft_x test.temporary /= #100 test.constant
+scoreboard players operation #ft_x test.temporary -= #ft_v1 test.temporary
+? if score #ft_x test.temporary matches -3..3
+execute as @e[tag=ft_e,limit=1] run function test:buff/clear
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+execute as @e[tag=ft_e,limit=1] at @s run function test:battle/action/attack
+# 被弾時のシールドは敵の手番に張られ、次の自分の手番の大蛇の剣が x1.5 になる
+execute in minecraft:overworld run setblock 2 50 0 minecraft:barrel
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set value [{id:"serpent_scale",lv:1},{id:"serpent_blade",lv:1}]
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=ft_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=ft_a,limit=1] run function test:cache/mainhand
+data remove storage test: smith
+kill @e[type=item]
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.hi 90
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=ft_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+? if score @a[tag=ft_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+scoreboard players set @a[tag=ft_a,limit=1] test.battle.chat_select 1
+execute as @a[tag=ft_a,limit=1] at @s run function test:battle/ui/chat/select
+execute store result score #ft_t test.temporary run scoreboard players get @e[tag=ft_e,limit=1] test.status.hp.hi
+scoreboard players operation #ft_t test.temporary *= #10000 test.constant
+scoreboard players operation #ft_t test.temporary += @e[tag=ft_e,limit=1] test.status.hp.lo
+scoreboard players set #ft_s0 test.temporary 900000
+scoreboard players operation #ft_s0 test.temporary -= #ft_t test.temporary
+scoreboard players operation #ft_x test.temporary = #ft_n0 test.temporary
+scoreboard players set #ft_p test.temporary 100
+scoreboard players operation #ft_x test.temporary *= #ft_p test.temporary
+scoreboard players operation #ft_x test.temporary /= #100 test.constant
+scoreboard players operation #ft_x test.temporary -= #ft_s0 test.temporary
+? if score #ft_x test.temporary matches -3..3
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+execute as @e[tag=ft_e,limit=1] at @s run function test:battle/action/attack
+? if score @a[tag=ft_a,limit=1] test.status.shield.hi matches 1..
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.hi 90
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=ft_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+? if score @a[tag=ft_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+scoreboard players set @a[tag=ft_a,limit=1] test.battle.chat_select 1
+execute as @a[tag=ft_a,limit=1] at @s run function test:battle/ui/chat/select
+execute store result score #ft_t test.temporary run scoreboard players get @e[tag=ft_e,limit=1] test.status.hp.hi
+scoreboard players operation #ft_t test.temporary *= #10000 test.constant
+scoreboard players operation #ft_t test.temporary += @e[tag=ft_e,limit=1] test.status.hp.lo
+scoreboard players set #ft_s1 test.temporary 900000
+scoreboard players operation #ft_s1 test.temporary -= #ft_t test.temporary
+scoreboard players operation #ft_x test.temporary = #ft_n0 test.temporary
+scoreboard players set #ft_p test.temporary 150
+scoreboard players operation #ft_x test.temporary *= #ft_p test.temporary
+scoreboard players operation #ft_x test.temporary /= #100 test.constant
+scoreboard players operation #ft_x test.temporary -= #ft_s1 test.temporary
+? if score #ft_x test.temporary matches -3..3
+execute as @a[tag=ft_a,limit=1] run function test:shield/clear
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+execute as @e[tag=ft_e,limit=1] at @s run function test:battle/action/attack
+execute as @a[tag=ft_a,limit=1] run function test:shield/clear
+# 魔剣は剣と弾(50%)の2回分。命中時の MP+1 も2回
+execute in minecraft:overworld run setblock 2 50 0 minecraft:barrel
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set value [{id:"mana_shard",lv:1}]
+data modify storage test: smith.fu set value {id:"spellblade",name:"魔剣"}
+function test:smith/fuse/special/add with storage test: smith.fu
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=ft_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=ft_a,limit=1] run function test:cache/mainhand
+data remove storage test: smith
+kill @e[type=item]
+scoreboard players set @a[tag=ft_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=ft_a,limit=1] test.status.mp.lo 0
+execute store result score #ft_m test.temporary run scoreboard players get @a[tag=ft_a,limit=1] test.status.mp.lo
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.hi 90
+scoreboard players set @e[tag=ft_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=ft_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=battle_marker] at @s run function test:battle/turn/start
+? if score @a[tag=ft_a,limit=1] test.battle.turn_order = @e[tag=battle_marker,limit=1] test.battle.current_turn
+scoreboard players set @a[tag=ft_a,limit=1] test.battle.chat_select 1
+execute as @a[tag=ft_a,limit=1] at @s run function test:battle/ui/chat/select
+execute store result score #ft_t test.temporary run scoreboard players get @e[tag=ft_e,limit=1] test.status.hp.hi
+scoreboard players operation #ft_t test.temporary *= #10000 test.constant
+scoreboard players operation #ft_t test.temporary += @e[tag=ft_e,limit=1] test.status.hp.lo
+scoreboard players set #ft_b1 test.temporary 900000
+scoreboard players operation #ft_b1 test.temporary -= #ft_t test.temporary
+scoreboard players operation #ft_x test.temporary = #ft_n0 test.temporary
+scoreboard players set #ft_p test.temporary 150
+scoreboard players operation #ft_x test.temporary *= #ft_p test.temporary
+scoreboard players operation #ft_x test.temporary /= #100 test.constant
+scoreboard players operation #ft_x test.temporary -= #ft_b1 test.temporary
+? if score #ft_x test.temporary matches -3..3
+? if score @a[tag=ft_a,limit=1] test.status.mp.lo matches 200..

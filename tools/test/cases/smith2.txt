@@ -5,7 +5,7 @@ PLAYER s2_a
 tag @a[tag=s2_a,limit=1] add station_user
 execute as @a[tag=s2_a,limit=1] run function test:init/player
 execute as @a[tag=s2_a,limit=1] run function #oh_my_dat:please
-gamemode creative @a[tag=s2_a,limit=1]
+gamemode survival @a[tag=s2_a,limit=1]
 teleport @a[tag=s2_a,limit=1] 2.5 51.0 1.5 0 0
 setblock 2 50 0 minecraft:barrel
 setblock 0 -64 0 minecraft:shulker_box
@@ -73,7 +73,10 @@ execute positioned 2 50 0 run function test:smith/fuse
 ? if data block 2 50 0 Items[{Slot:10b}]
 ? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"Iron Sword・Iron Sword "}
 # エンチャントの無い2本の合成ではエンチャントの一覧を作らない(あとでエンチャントできる)
+# 鉄の剣2本は特殊合成の組なので、1回目はヒントだけで止まる
 xp set @a[tag=s2_a,limit=1] 30 levels
+execute positioned 2 50 0 run function test:smith/fuse
+? if data block 2 50 0 Items[{Slot:10b}]
 execute positioned 2 50 0 run function test:smith/fuse
 ? unless data block 2 50 0 Items[{Slot:10b}]
 ? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants

@@ -29,6 +29,9 @@ scoreboard players set #crit_hit test.temporary 0
 execute if score #crit_roll test.temporary <= #damage test.status.crit_rate run scoreboard players set #crit_hit test.temporary 1
 execute if score #crit_hit test.temporary matches 1 run function test:damage/crit
 # ほかの倍率と独立に掛かる倍率(別枠乗算)を足すならここ: #big_p に % を入れて test:damage/set/scale {who:"#victim"}
+# 特殊合成の「相手の状態で増えるダメージ」。武器の攻撃の場面でだけ入っている(ターン制の通常攻撃は battle_ench)
+execute if data storage test: buff_from.ench.fx.vs[0] run function test:enchant/fx/run {path:"buff_from.ench.fx.vs"}
+execute if data storage test: battle_ench.fx.vs[0] run function test:enchant/fx/run {path:"battle_ench.fx.vs"}
 
 # 防御の通過倍率(test:damage/def_rate に計算の説明がある)
 function test:damage/def_rate
@@ -46,5 +49,6 @@ execute if score #log_damage test.debug.enabled matches 1 run function test:debu
 
 # ダメージを受けたプレイヤーの防具のセット効果(damaged)。倒れた場合は動かさない
 execute if entity @s[type=player,scores={test.status.alive=1}] run function test:equip/event {event:"damaged"}
+execute if entity @s[type=player,scores={test.status.alive=1}] run function test:enchant/fx/hurt
 
 execute if score @s test.status.alive matches 0 run function test:damage/kill

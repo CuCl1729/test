@@ -2,6 +2,7 @@
 # @input
 #   macro {fuse_xp_levels}
 # @within function test:smith/fuse
+execute if entity @a[tag=station_user,limit=1,gamemode=creative] run return 1
 $scoreboard players set #sm_need test.temporary $(fuse_xp_levels)
 scoreboard players set #sm_have test.temporary 0
 execute store result score #sm_have test.temporary run xp query @a[tag=station_user,limit=1] levels

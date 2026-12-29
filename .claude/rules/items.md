@@ -193,13 +193,15 @@ paths:
     `smith/read {key}` fills these in for older weapons: rarity from the name color, specials from `buff_on_hit` /
     `weapon_action.recipe`, the action list from `weapon_action` + `weapon[]` `aoe_*`. `smith/write` writes the copy
     back and mirrors the first action into `test.weapon_action` and `weapon[]` `aoe_*`, which the old lore still
-    reads. It also rebuilds `test.buff_on_hit` from the specials, at base + `growth` ×
-    (lv − 1), then re-renders the lore and the name's level.
+    reads. It also rebuilds `test.buff_on_hit` (base + `growth` × (lv − 1)) and the effect lists `test.ench.fx.<on>`
+    (the entry of that level) from the specials, then re-renders the lore and the name's level. So `test.specials` is the
+    single source: never write the derived lists elsewhere.
   - 改造 (`smith/modify`, one material, no XP): what the material does comes from the アイテム tab (`asset.material.<id>.modify`):
     - `element`: one element, each damage field keeping the highest value of the old elements
     - `reroll`: keeps the total `grow`, redistributes it with rng `substatus_regrow`, value = table × (1 + grow)
     - a special material: adds its effect, or raises its level up to the sheet's 上限. A right-click one adds another
       action, built like the 工房 does on a blank item (`smith/modify/special_action`).
+    - any other material with a row in 特殊素材効果 works the same way, at 鍛冶台 only
 
     When nothing would change it refuses without consuming anything.
   - 合成 (`smith/fuse`, constant `fuse_xp_levels`; the 2nd weapon is consumed):
@@ -213,6 +215,25 @@ paths:
       other types up to 4.
     - Specials: levels add up, to the cap. Right-click actions of the same special keep the higher multiplier.
     - Enchants: levels add up, to each cap; `test.ench` is recomputed. Nothing is written when neither weapon had any.
+  - 特殊合成 (sheet tab 特殊合成 → `asset.fusions`; hidden from the player): after the normal merge,
+    `smith/fuse/special/find` looks for a row whose two weapons match in either order and whose modification is on one of
+    them, and the result gets the row's name and its id in `test.specials` (which is how a fusion can be an ingredient of
+    another). When only the modification is missing, the first press shows the hint and stops (slot 10 is marked
+    `test.hinted`); the second press merges normally. `smith/hint/loop` shows the hint when a modification makes a weapon ready.
+  - Weapon effects (`enchant/fx/`): `run {path}` runs a list, each entry calling `enchant/fx/kind/<kind>`. The owner is
+    `#fx_caster test.temporary` (OhMyDatID).
+
+    | list (`test.ench.fx.`) | run by |
+    |---|---|
+    | `hit`, `crit`, `kill` | `enchant/hit` (`kill` once per victim) |
+    | `vs` | `damage/`, right after the crit line |
+    | `hurt` | `damage/`, after the `damaged` event; reads the held weapon |
+    | `self` | end of `attack/prepare_damage` |
+    | `stat` | `status/gear/one`, like a substat |
+    | `shot` | `attack/shot` in real time; in a turn-based battle `battle/action/attack/shot`, a second hit on the chosen target |
+  - Creative players pay nothing (materials, 2nd weapon, XP, money, skill points, research cost), but one set must still be
+    placed. A station function asks `@a[tag=station_user,limit=1,gamemode=creative]`; `money/pay`, `job/skill/unlock`,
+    `research/try` and `craft/custom/deliver` ask `@s`. A new paying function needs the same line (suite `creative-free`).
   - Right click runs every action: `trigger/right_click/mainhand` → `action/weapon/use_all`. Actions after the first
     go through `action/weapon/use` with `weapon_use.entry`, which swaps in that action after `attack/prepare`, so each
     action prepares its own damage.

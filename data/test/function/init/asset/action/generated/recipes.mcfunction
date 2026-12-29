@@ -16,3 +16,6 @@ data modify storage test: asset.action.recipes.paladin_aegis.settings append val
 data modify storage test: asset.action.recipes.paladin_aegis.settings[-1].stage.shield.ref set value "def"
 data modify storage test: asset.action.recipes.paladin_aegis.settings[-1].stage.shield.percent set value 150
 data modify storage test: asset.action.recipes.paladin_aegis.settings[-1].stage.shield.flat set value 0
+data modify storage test: asset.action.recipes.blade_bolt set value {build:["projectile"],settings:[]}
+data modify storage test: asset.action.recipes.blade_bolt.settings append value {stage:{}}
+data modify storage test: asset.action.recipes.blade_bolt.settings[-1].cost set value 0

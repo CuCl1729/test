@@ -11,3 +11,15 @@ execute unless data storage test: lore_work.data.test.weapon_actions[0] if data 
 data modify storage test: lore_work.buff_queue set value []
 data modify storage test: lore_work.buff_queue set from storage test: lore_work.data.test.buff_on_hit
 function test:item/weapon/lore/special/buff_loop
+
+# 改造と特殊合成の効果
+data modify storage test: lore_work.fx_q set value []
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.stat[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.hit[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.crit[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.kill[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.hurt[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.vs[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.self[]
+data modify storage test: lore_work.fx_q append from storage test: lore_work.data.test.ench.fx.shot[]
+function test:item/weapon/lore/special/fx_loop

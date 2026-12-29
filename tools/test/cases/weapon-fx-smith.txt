@@ -1,0 +1,172 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER fs_a
+tag @a[tag=fs_a,limit=1] add station_user
+execute as @a[tag=fs_a,limit=1] run function test:init/player
+execute as @a[tag=fs_a,limit=1] run function #oh_my_dat:please
+gamemode survival @a[tag=fs_a,limit=1]
+teleport @a[tag=fs_a,limit=1] 2.5 51.0 1.5 0 0
+execute unless entity @e[tag=text] run summon text_display 20.0 50.0 0.0 {Tags:["text"],text:{text:""}}
+setblock 2 50 0 minecraft:barrel
+setblock 0 -64 0 minecraft:shulker_box
+# 改造: 素材1件ごとに効果が1つ付き、同じ素材でレベルが上がる。上限では断って素材を残す
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 6
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hit[{kind:"heal",stat:"mp",flat:1}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hit[{flat:2}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hit[1]
+execute positioned 2 50 0 run function test:smith/modify
+execute positioned 2 50 0 run function test:smith/modify
+execute positioned 2 50 0 run function test:smith/modify
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hit[{flat:5}]
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+function test:item/material/build {id:"mana_crystal"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"mana_crystal",lv:1}]
+function test:item/material/build {id:"bone_char"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"bone_char",lv:1}]
+function test:item/material/build {id:"leather"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"leather",lv:1}]
+function test:item/material/build {id:"pure_copper"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"pure_copper",lv:1}]
+function test:item/material/build {id:"strong_poison"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"strong_poison",lv:1}]
+function test:item/material/build {id:"serpent_scale"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"serpent_scale",lv:1}]
+function test:item/material/build {id:"serpent_steel"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"serpent_steel",lv:1}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.stat[{type:"effect_damage_add",value:10}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.stat[{type:"hp_max_add",value:30}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.crit[{element:"fire",percent:20}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.crit[{element:"metal",percent:20}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit[{id:"poison",stacks:1,chance:30}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hurt[{kind:"shield"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.kill[{kind:"buff",buff:"atk_up"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:lore"[{text:"会心時: "}].extra[{text:"攻撃力20%の火ダメージ"}]
+# 効果を持たない素材は今までどおり断る
+function test:item/material/build {id:"bone"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+? if data block 2 50 0 Items[{Slot:10b,count:1}]
+# 常時: 持つと能力値に乗る(最大HP +30 = 内部 3000、神秘 +10 = 1000)
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: fs_plain set from block 2 50 0 Items[{Slot:9b}]
+function test:item/material/build {id:"leather"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+function test:item/material/build {id:"mana_crystal"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+data modify storage test: fs_plain.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: fs_plain
+item replace entity @a[tag=fs_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fs_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fs_a,limit=1] run function test:status/update
+execute store result score #fs_h0 test.temporary run scoreboard players get @a[tag=fs_a,limit=1] test.status.hp_max.lo
+execute store result score #fs_e0 test.temporary run scoreboard players get @a[tag=fs_a,limit=1] test.status.effect_damage
+data modify storage test: fs_mod set from block 2 50 0 Items[{Slot:9b}]
+data modify storage test: fs_mod.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: fs_mod
+item replace entity @a[tag=fs_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fs_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fs_a,limit=1] run function test:status/update
+execute store result score #fs_h1 test.temporary run scoreboard players get @a[tag=fs_a,limit=1] test.status.hp_max.lo
+execute store result score #fs_e1 test.temporary run scoreboard players get @a[tag=fs_a,limit=1] test.status.effect_damage
+scoreboard players operation #fs_h1 test.temporary -= #fs_h0 test.temporary
+scoreboard players operation #fs_e1 test.temporary -= #fs_e0 test.temporary
+? if score #fs_h1 test.temporary matches 3000
+? if score #fs_e1 test.temporary matches 1000
+item replace entity @a[tag=fs_a,limit=1] weapon.mainhand with air
+# 鍛冶場は、改造用の素材を特殊素材として扱わない(材料の魔力の結晶や大蛇鋼が効果にならない。よけいな山も消えない)
+data modify block 2 50 0 Items set value []
+function test:item/material/build {id:"mana_crystal"}
+data modify storage test: loot.item.count set value 5
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify block 2 50 0 Items[{Slot:10b}].Slot set value 9b
+function test:item/material/build {id:"bone_char"}
+data modify storage test: loot.item.count set value 3
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify block 2 50 0 Items[{Slot:10b}].Slot set value 20b
+execute positioned 2 50 0 run function test:craft/weapon/forge/craft
+? if data storage test: loot.item.components."minecraft:custom_data".test{weapon_id:"crystal_wand"}
+? unless data storage test: loot.item.components."minecraft:custom_data".test.specials[0]
+? if data block 2 50 0 Items[{Slot:20b,count:3}]
+data modify block 2 50 0 Items set value []
+kill @e[type=item]

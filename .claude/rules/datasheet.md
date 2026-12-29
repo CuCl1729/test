@@ -14,7 +14,7 @@ paths:
   - Tabs are configured across spreadsheet files (`config.json` `sheets.<file> = {sheet_id, tabs:{<key>: gid}}`; the old
     single-file `sheet_id`/`tabs` still works as a fallback):
     - common: stats, items, tools, drops, constants, player base stats, recipes
-    - equip: weapons, forge recipes, armor/accessories, series, 4-piece effects, workshop recipes
+    - equip: weapons, forge recipes, armor/accessories, series, 4-piece effects, workshop recipes, special fusions
     - battle: enemies, enemy moves, enemy gimmicks, enemy level growth, jobs, job skills, magic elements, magic values, element combinations, action recipes,
       special material effects, buff values
     - industry: mines, veins, refining main / by-products, pre-processing by-products, fuels, machine casings, machine recipes (加工)

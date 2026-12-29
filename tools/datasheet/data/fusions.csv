@@ -1,0 +1,4 @@
+﻿id,名前,武器1,武器2,必要な改造,効果,params,説明,ヒント
+viper_fang,毒牙,iron_sword,iron_sword,strong_poison,vs_buff,buff=poison; or=venom; percent=130,毒の敵にダメージ x1.3,毒を帯びた鉄の剣が、2本で1つになりたがっている
+spellblade,魔剣,steel_sword,crystal_wand,mana_crystal,shot,recipe=blade_bolt; percent=50,通常攻撃と一緒に弾({percent}%),魔力の結晶が、鋼の剣と水晶の杖を結びたがっている
+serpent_blade,大蛇の剣,serpent_sword,viper_fang,serpent_scale,while_shield,percent=150,シールド中ダメージ x1.5,大蛇の鱗が、大蛇鋼の剣と毒牙を呼んでいる

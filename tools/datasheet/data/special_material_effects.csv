@@ -1,3 +1,11 @@
-﻿素材,発動条件,魔法構成,params,レベルごとの成長,上限
-aoe_core,right_click,core_cone,multiplier_min=50; multiplier_max=150,multiplier=10,
-poison_fang,on_hit,,buff_id=poison; stacks=1; chance=30,chance=10,
+﻿素材,発動条件,効果,魔法構成,params,レベルごとの成長,上限,説明
+aoe_core,right_click,,core_cone,multiplier_min=50; multiplier_max=150,multiplier=10,,右クリックで範囲攻撃
+poison_fang,on_hit,buff,,buff_id=poison; stacks=1; chance=30,chance=10,,命中時{chance}%: 毒 x{stacks}
+mana_shard,on_hit,heal,,stat=mp; percent=0; flat=1,flat=1,5,命中時: MP+{flat}
+mana_crystal,always,stat,,stat=effect_damage_add; value=10,value=5,5,神秘 +{value}
+bone_char,on_crit,damage,,element=fire; percent=20,percent=10,5,会心時: 攻撃力{percent}%の火ダメージ
+leather,always,stat,,stat=hp_max_add; value=30,value=15,5,最大HP +{value}
+pure_copper,on_crit,damage,,element=metal; percent=20,percent=10,5,会心時: 攻撃力{percent}%の金ダメージ
+strong_poison,on_hit,buff,,buff_id=poison; stacks=1; chance=30,chance=10,5,命中時{chance}%: 毒 x{stacks}
+serpent_scale,on_hurt,shield,,percent=10; seconds=30; chance=30,percent=5,5,被弾時{chance}%: シールド 最大HPの{percent}%
+serpent_steel,on_kill,buff,,buff=atk_up; stacks=1,stacks=1,3,撃破時: 攻撃力上昇 x{stacks}

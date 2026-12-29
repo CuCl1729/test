@@ -12,6 +12,7 @@
 #   function test:battle/enemy_ai/gimmick/enrage
 #   function test:consumable/effect/self_buff
 #   function test:debug/give_buff
+#   function test:enchant/fx/kind/buff
 #   function test:equip/effect/self_buff
 $execute unless data storage test: asset.buff.types[{id:"$(id)"}] run return 0
 $data modify storage test: buff_runtime.arg set value {op:"grant",id:"$(id)",count:$(stacks)}

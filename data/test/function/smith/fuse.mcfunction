@@ -17,6 +17,11 @@ function test:smith/read {key:"b"}
 data modify storage test: smith.bd set from storage test: smith.cd
 function test:smith/read {key:"a"}
 
+# 特殊合成(決まった武器の組と改造)が成り立つか。改造だけ足りなければ、1回目はヒントを出して止める
+data modify storage test: smith.fq set from storage test: asset.fusions
+function test:smith/fuse/special/find
+execute unless data storage test: smith.fu if data storage test: smith.hint unless data storage test: smith.bd.test.hinted run return run function test:smith/fuse/special/warn
+
 function test:smith/fuse/main {key:"base_status",extra:"base_extra"}
 function test:smith/fuse/main {key:"status_bonus",extra:"bonus_extra"}
 function test:smith/fuse/max {key:"level"}
@@ -30,10 +35,14 @@ function test:smith/fuse/substats
 function test:smith/fuse/specials
 function test:smith/fuse/enchants
 function test:smith/fuse/name
+execute unless data storage test: smith.cd.test.shot if data storage test: smith.bd.test.shot run data modify storage test: smith.cd.test.shot set from storage test: smith.bd.test.shot
+data remove storage test: smith.cd.test.hinted
+execute if data storage test: smith.fu run function test:smith/fuse/special/add with storage test: smith.fu
 
 function test:smith/write
 data modify block ~ ~ ~ Items[{Slot:9b}] set from storage test: loot.item
-data remove block ~ ~ ~ Items[{Slot:10b}]
+# クリエイティブなら払わない(材料は置いたまま残る)
+execute unless entity @a[tag=station_user,limit=1,gamemode=creative] run data remove block ~ ~ ~ Items[{Slot:10b}]
 function test:smith/fuse/pay with storage test: asset.config
 playsound minecraft:block.anvil.use block @a[distance=..8] ~ ~ ~ 1 1
 data remove storage test: smith

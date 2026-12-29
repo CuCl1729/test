@@ -40,6 +40,7 @@ function test:item/weapon/lore/substatus_loop
 scoreboard players set #lore_has_special test.temporary 0
 execute if data storage test: lore_work.data.test{aoe_attack:1b} run scoreboard players set #lore_has_special test.temporary 1
 execute if data storage test: lore_work.data.test.buff_on_hit[0] run scoreboard players set #lore_has_special test.temporary 1
+execute if data storage test: lore_work.data.test.ench.fx run scoreboard players set #lore_has_special test.temporary 1
 execute if score #lore_has_special test.temporary matches 1 run function test:item/weapon/lore/section/special
 
 # 防具・アクセサリーの自動発動の枠(イベントは作るときに抽選、魔法は魔法付与台で付ける)

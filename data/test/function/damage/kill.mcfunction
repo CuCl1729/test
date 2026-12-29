@@ -5,7 +5,7 @@
 # @within
 #   function test:buff/resource/apply
 #   function test:damage/
-#   function test:enchant/hit/extra_one
+#   function test:enchant/hit/extra_deal
 execute if entity @s[type=!player,tag=enemy,tag=battle_member,tag=!kill] run tag @s add battle_reward_pending
 execute if entity @s[type=!player,tag=enemy,tag=battle_member] run tag @s add battle_killed
 tag @s[type=!player] add kill

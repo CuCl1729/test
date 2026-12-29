@@ -1,0 +1,491 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER fh_a
+execute as @a[tag=fh_a,limit=1] run function test:init/player
+execute as @a[tag=fh_a,limit=1] run function #oh_my_dat:please
+gamemode creative @a[tag=fh_a,limit=1]
+teleport @a[tag=fh_a,limit=1] 2.5 51.0 1.5 0 0
+execute unless entity @e[tag=text] run summon text_display 20.0 50.0 0.0 {Tags:["text"],text:{text:""}}
+setblock 2 50 0 minecraft:barrel
+setblock 0 -64 0 minecraft:shulker_box
+data modify storage test: debug.rng.weapon_fx set value {mode:"min"}
+data modify storage test: debug.rng.buff_chance set value {mode:"min"}
+scoreboard players set @a[tag=fh_a,limit=1] test.multi_shot 1
+# 基準: 効果の無い武器(会心なし・会心あり)
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+data modify storage test: debug.rng.crit set value {mode:"max"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_n0 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_n0 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_n0 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_n0 test.temporary
+scoreboard players operation #fh_n0 test.temporary = #fh_t test.temporary
+? if score #fh_n0 test.temporary matches 1..
+data modify storage test: debug.rng.crit set value {mode:"min"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+scoreboard players set @a[tag=fh_a,limit=1] test.status.base.crit_rate 5000
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_c0 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_c0 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_c0 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_c0 test.temporary
+scoreboard players operation #fh_c0 test.temporary = #fh_t test.temporary
+# 命中時: MP+1(内部 100)
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"mana_shard",lv:1}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+scoreboard players set @a[tag=fh_a,limit=1] test.status.mp.hi 0
+scoreboard players set @a[tag=fh_a,limit=1] test.status.mp.lo 0
+data modify storage test: debug.rng.crit set value {mode:"max"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+? if score @a[tag=fh_a,limit=1] test.status.mp.lo matches 100
+execute store result score #fh_n1 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_n1 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_n1 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_n1 test.temporary
+scoreboard players operation #fh_n1 test.temporary = #fh_t test.temporary
+? if score #fh_n1 test.temporary = #fh_n0 test.temporary
+# 会心時: 会心のときだけ追加ダメージ
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"bone_char",lv:5}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+data modify storage test: debug.rng.crit set value {mode:"max"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_n2 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_n2 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_n2 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_n2 test.temporary
+scoreboard players operation #fh_n2 test.temporary = #fh_t test.temporary
+? if score #fh_n2 test.temporary = #fh_n0 test.temporary
+data modify storage test: debug.rng.crit set value {mode:"min"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_c2 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_c2 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_c2 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_c2 test.temporary
+scoreboard players operation #fh_c2 test.temporary = #fh_t test.temporary
+? if score #fh_c2 test.temporary > #fh_c0 test.temporary
+# 撃破時: 攻撃力上昇が自分に付く。倒していなければ付かない
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"serpent_steel",lv:2}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+data modify storage test: debug.rng.crit set value {mode:"max"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute as @a[tag=fh_a,limit=1] run function #oh_my_dat:please
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}]
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 0
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 1
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+? unless entity @e[tag=fh_e,scores={test.status.alive=1}]
+execute as @a[tag=fh_a,limit=1] run function #oh_my_dat:please
+? if data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[1]
+? unless data storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].test.buff_state.ledger[{id:"atk_up"}].units[2]
+execute as @a[tag=fh_a,limit=1] run function test:buff/clear
+# 被弾時: シールドが最大HPの10%
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"serpent_scale",lv:1}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+scoreboard players set @a[tag=fh_a,limit=1] test.status.hp.hi 0
+scoreboard players set @a[tag=fh_a,limit=1] test.status.hp.lo 5000
+scoreboard players set @a[tag=fh_a,limit=1] test.status.shield.hi 0
+scoreboard players set @a[tag=fh_a,limit=1] test.status.shield.lo 0
+scoreboard players set #damage test.fire_damage.hi 0
+scoreboard players set #damage test.fire_damage.lo 0
+scoreboard players set #damage test.water_damage.hi 0
+scoreboard players set #damage test.water_damage.lo 0
+scoreboard players set #damage test.wood_damage.hi 0
+scoreboard players set #damage test.wood_damage.lo 0
+scoreboard players set #damage test.metal_damage.hi 0
+scoreboard players set #damage test.metal_damage.lo 0
+scoreboard players set #damage test.earth_damage.hi 0
+scoreboard players set #damage test.earth_damage.lo 0
+scoreboard players set #damage test.physics_damage.hi 0
+scoreboard players set #damage test.physics_damage.lo 0
+scoreboard players set #damage test.physics_damage.lo 100
+execute as @a[tag=fh_a,limit=1] run function test:damage/
+execute store result score #fh_s test.temporary run scoreboard players get @a[tag=fh_a,limit=1] test.status.hp_max.lo
+scoreboard players operation #fh_s test.temporary /= #10 test.constant
+? if score @a[tag=fh_a,limit=1] test.status.shield.lo = #fh_s test.temporary
+# 毒牙: 毒か猛毒の敵にだけ x1.3
+execute as @a[tag=fh_a,limit=1] run function test:shield/clear
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"viper_fang",lv:1}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+data modify storage test: debug.rng.crit set value {mode:"max"}
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_v0 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_v0 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_v0 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_v0 test.temporary
+scoreboard players operation #fh_v0 test.temporary = #fh_t test.temporary
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=fh_e,limit=1] run function test:buff/apply {id:"poison",stacks:1}
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_v1 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_v1 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_v1 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_v1 test.temporary
+scoreboard players operation #fh_v1 test.temporary = #fh_t test.temporary
+scoreboard players operation #fh_x test.temporary = #fh_v0 test.temporary
+scoreboard players set #fh_p test.temporary 130
+scoreboard players operation #fh_x test.temporary *= #fh_p test.temporary
+scoreboard players operation #fh_x test.temporary /= #100 test.constant
+scoreboard players operation #fh_x test.temporary -= #fh_v1 test.temporary
+? if score #fh_x test.temporary matches -3..3
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @e[tag=fh_e,limit=1] run function test:buff/apply {id:"venom",stacks:1}
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_v2 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_v2 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_v2 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_v2 test.temporary
+scoreboard players operation #fh_v2 test.temporary = #fh_t test.temporary
+scoreboard players operation #fh_x test.temporary = #fh_v0 test.temporary
+scoreboard players set #fh_p test.temporary 130
+scoreboard players operation #fh_x test.temporary *= #fh_p test.temporary
+scoreboard players operation #fh_x test.temporary /= #100 test.constant
+scoreboard players operation #fh_x test.temporary -= #fh_v2 test.temporary
+? if score #fh_x test.temporary matches -3..3
+# 大蛇の剣: シールドがある間だけ x1.5
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"serpent_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"serpent_blade",lv:1}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_s0 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_s0 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_s0 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_s0 test.temporary
+scoreboard players operation #fh_s0 test.temporary = #fh_t test.temporary
+scoreboard players set @a[tag=fh_a,limit=1] test.status.shield.lo 100
+scoreboard players set @a[tag=fh_a,limit=1] test.shield.time 30
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+execute store result score #fh_s1 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_s1 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_s1 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_t test.temporary 50000
+scoreboard players operation #fh_t test.temporary -= #fh_s1 test.temporary
+scoreboard players operation #fh_s1 test.temporary = #fh_t test.temporary
+scoreboard players operation #fh_x test.temporary = #fh_s0 test.temporary
+scoreboard players set #fh_p test.temporary 150
+scoreboard players operation #fh_x test.temporary *= #fh_p test.temporary
+scoreboard players operation #fh_x test.temporary /= #100 test.constant
+scoreboard players operation #fh_x test.temporary -= #fh_s1 test.temporary
+? if score #fh_x test.temporary matches -3..3
+execute as @a[tag=fh_a,limit=1] run function test:shield/clear
+# 魔剣: 振ると弾が1つ出て、当たると武器の50%のダメージ。MPは減らない
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.components."minecraft:custom_data".damage set value {physics:{base:1000}}
+data modify storage test: smith.cdx set value []
+data modify storage test: smith.cdx append value {id:"mana_shard",lv:1}
+data remove storage test: smith.a
+data modify storage test: fh_item set from storage test: loot.item
+data modify storage test: fh_item.count set value 1
+data modify storage test: fh_item.Slot set value 9b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fh_item
+data modify storage test: smith.a set from block 2 50 0 Items[{Slot:9b}]
+function test:smith/read {key:"a"}
+data modify storage test: smith.cd.test.specials set from storage test: smith.cdx
+data modify storage test: smith.fu set value {id:"spellblade",name:"魔剣"}
+function test:smith/fuse/special/add with storage test: smith.fu
+function test:smith/write
+data modify storage test: loot.item.Slot set value 0b
+data modify block 0 -64 0 Items set value []
+data modify block 0 -64 0 Items append from storage test: loot.item
+item replace entity @a[tag=fh_a,limit=1] weapon.mainhand from block 0 -64 0 container.0
+execute as @a[tag=fh_a,limit=1] run function test:cache/mainhand
+execute as @a[tag=fh_a,limit=1] run function test:status/update
+data remove storage test: smith
+kill @e[type=item]
+? if data entity @a[tag=fh_a,limit=1] SelectedItem.components."minecraft:custom_data".test.shot.action
+kill @e[tag=projectile]
+scoreboard players set @a[tag=fh_a,limit=1] test.status.mp.lo 0
+kill @e[tag=fh_e]
+execute positioned 2.5 51.0 4.5 run function test:asset/enemy/spawn {id:"dummy",level:1}
+tag @e[tag=enemy,sort=nearest,limit=1,x=2,y=51,z=4] add fh_e
+data merge entity @e[tag=fh_e,limit=1] {NoGravity:1b,NoAI:1b}
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.hi 5
+scoreboard players set @e[tag=fh_e,limit=1] test.status.hp.lo 0
+execute as @e[tag=fh_e,limit=1] run function test:status/hp/sync
+execute as @a[tag=fh_a,limit=1] at @s run function test:attack/
+? if entity @e[tag=projectile]
+execute store result score #fh_h1 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_h1 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_h1 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute as @e[tag=projectile] at @s run function test:projectile/move
+WAIT 1
+execute store result score #fh_h2 test.temporary run scoreboard players get @e[tag=fh_e,limit=1] test.status.hp.hi
+scoreboard players operation #fh_h2 test.temporary *= #10000 test.constant
+scoreboard players operation #fh_h2 test.temporary += @e[tag=fh_e,limit=1] test.status.hp.lo
+scoreboard players set #fh_f test.temporary 50000
+scoreboard players operation #fh_f test.temporary -= #fh_h1 test.temporary
+scoreboard players operation #fh_h1 test.temporary -= #fh_h2 test.temporary
+scoreboard players operation #fh_b test.temporary = #fh_h1 test.temporary
+scoreboard players operation #fh_a test.temporary = #fh_f test.temporary
+scoreboard players operation #fh_x test.temporary = #fh_a test.temporary
+scoreboard players set #fh_p test.temporary 50
+scoreboard players operation #fh_x test.temporary *= #fh_p test.temporary
+scoreboard players operation #fh_x test.temporary /= #100 test.constant
+scoreboard players operation #fh_x test.temporary -= #fh_b test.temporary
+? if score #fh_x test.temporary matches -3..3
+# 剣と弾で2回当たって MP+2
+? if score @a[tag=fh_a,limit=1] test.status.mp.lo matches 200

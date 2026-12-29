@@ -6,7 +6,7 @@
 #   macro {recipe, multiplier_min, multiplier_max}
 # @within
 #   function test:action/material/apply_loop
-#   function test:smith/modify/special_action
+#   function test:smith/modify/build_action
 
 data remove storage test: magic_recipe
 $data modify storage test: magic_recipe.build set from storage test: asset.action.recipes.$(recipe).build

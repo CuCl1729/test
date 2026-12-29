@@ -12,7 +12,7 @@ Googleスプレッドシートに書いたゲームデータから、`.mcfunctio
 | ファイル(`sheets.<名前>`) | config.jsonのキー | タブ |
 |---|---|---|
 | `common` 共通 | `stats` / `items` / `tools` / `drops` / `config` / `player_base` / `recipes` / `menu` | ステータス / アイテム / 道具 / ドロップ / 定数 / プレイヤー初期値 / レシピ / メニュー |
-| `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ |
+| `equip` 装備 | `weapons` / `forge_recipes` / `equipment` / `sets` / `set_effects` / `workshop_recipes` / `fusions` | 武器 / 鍛冶場レシピ / 防具・アクセサリー / シリーズ / 4部位効果 / 防具工房レシピ / 特殊合成 |
 | `battle` 戦闘 | `enemies` / `enemy_moves` / `enemy_gimmicks` / `enemy_growth` / `enemy_action_moves` / `jobs` / `job_skills` / `job_passive_effects` / `magic_elements` / `magic_values` / `combos` / `action_recipes` / `buff_values` / `buff_effects` / `enchants` / `special_material_effects` | 敵 / 敵のギミック / 敵のレベル成長 / 敵のアクション技 / 職業 / 職業スキル / ユニークスキル効果 / 魔法の数値 / 組み合わせ / 魔法構成 / バフの数値 / バフ効果 / エンチャント / 特殊素材効果 |
 | `industry` 採掘・機械 | `mines` / `veins` / `refine_main` / `refine_by` / `pre_by` / `fuels` / `casings` / `processes` | 鉱山 / 鉱脈 / 精錬の主産物 / 精錬の副産物 / 前処理の副産物 / 燃料 / 筐体 / 加工 |
 | `field` 採集・研究 | `gathers` / `fishing_spots` / `magic_crops` / `scans` / `researches` / `npcs` / `dialogues` / `quests` / `quest_stages` / `shops` | 採取物 / 釣り場 / 魔法作物 / 観測 / 研究 / NPC / 会話 / クエスト / クエストの段階 / 店 |
@@ -129,7 +129,6 @@ Claude Sheet はスクリプトから直接取得できないので、Claude を
 - **種類**: `素材`(鍛冶場・工房の材料) / `触媒` / `特殊` / `型紙` / `エッセンス` / `セル`(液体の入れ物。「加工」を参照)
   - `特殊` は鍛冶場で効果を足す素材です。効果の種類(右クリック/命中時)は「特殊素材効果」タブに書きます
     (種類が `特殊` の素材は、すべてこのタブに1行必要です。下の「特殊素材効果」を参照)。
-    実際に武器に効果を付ける処理(鍛冶・戦闘のコード)はまだ手書きです
   - `エッセンス` は魔法作物から採れる素材です。鍛冶場・工房では使えません(今後のクラフトで使う予定)
 - **部位**: 型紙のときだけ(`head` / `chest` / `legs` / `feet` / `accessory`)
 - 敵のドロップ・デバッグの [素材全種] も、この定義からアイテムを作ります
@@ -480,27 +479,47 @@ params は `element=physics; power=100`(攻撃力の何%、会心なし)、命�
 - **つなぎMPコスト**: 「次のつなぎ」の見積りMPを上書きます。空ならそのまま
 - **次のつなぎ** が空の行(最後の段)には、「つなぎparams」「つなぎMPコスト」は書けません
 
-### 特殊素材効果(列: `素材` / `発動条件` / `魔法構成` / `params` / `レベルごとの成長` / `上限`)
+### 特殊素材効果(列: `素材` / `発動条件` / `効果` / `魔法構成` / `params` / `レベルごとの成長` / `上限` / `説明`)
 
-「アイテム」タブで種類が `特殊` の素材が、鍛冶した武器に出す効果です。種類が `特殊` の素材は、すべてこのタブにちょうど1行必要です
-(無いもの・重複は誤り)。生成した `asset.action.materials` は、毎回まるごと組み直すリスト(`[{…}, …]`)です。
+素材が武器に足す効果です。1行が1つの素材で、同じ素材を重ねるとレベルが上がります。種類が `特殊` の素材には、必ず1行要ります。
+種類が `素材` のものも書けます(鍛冶台の改造だけで使えます。`特殊` は鍛冶場でも使えます)。
+「アイテム」タブの `効果`(改造)と両方は書けません。生成した `asset.action.materials` は、毎回まるごと組み直すリストです。
 
-- **素材**: 種類が `特殊` の素材のid
-- **発動条件**: `right_click`(右クリックで発動) / `on_hit`(攻撃が当たったときに発動)
-- **魔法構成**: `right_click` のときだけ「魔法構成」タブのid。`on_hit` では空にします
-- **params**:
-  - `right_click`: `multiplier_min` / `multiplier_max`(どちらも0以上の整数。倍率の抽選の下限・上限。上限は下限以上)。
-    例: `multiplier_min=50; multiplier_max=150`
-  - `on_hit`: `buff_id`(`init/asset/buff/buffs` のバフ) / `stacks`(1以上の整数) / `chance`(0〜100の整数、%)。
-    例: `buff_id=poison; stacks=1; chance=30`
+- **発動条件**と**効果**
 
-- **レベルごとの成長**: 鍛冶台で同じ特殊素材が重なってレベルが上がったとき、1レベルごとに足す値。`キー=値` を `;` で区切って複数書けます。
-  `on_hit` は `stacks` / `chance`(確率は100で止まる)、`right_click` は `multiplier`。空なら上がっても変わりません
-- **上限**: レベルの上限(1以上)。空なら上限なし
+| 発動条件 | いつ | 書ける効果 |
+|---|---|---|
+| `right_click` | 右クリック | 効果は空。`魔法構成` に「魔法構成」タブのid、params に `multiplier_min` / `multiplier_max` |
+| `always` | 持っている間 | `stat` |
+| `on_hit` | 命中時(当たった相手ごと) | `buff`(相手に付ける) / `heal` / `damage` / `shield` |
+| `on_crit` | 会心時 | `heal` / `damage` / `shield` / `buff` |
+| `on_kill` | 撃破時 | `heal` / `shield` / `buff` |
+| `on_hurt` | 被弾時(手に持っている武器) | `heal` / `shield` / `buff` |
 
-今は `aoe_core`(right_click)・`poison_fang`(on_hit)の2つだけです。右クリックの素材を増やすときや、
-1つの素材が複数の発動条件・魔法構成の組み合わせを持つときは、コード側の対応も要るので、先に仕様を決めてから足してください
-(このタブの検証だけでは、鍛冶・戦闘で実際に効果が出る保証はしません)。
+- **params**
+  - `stat`: `stat`(武器の能力値の名前) と `value`(表示の単位)。同じ `stat` の行は1つだけ
+  - `heal`: `stat`(`hp` / `mp`)、`percent`(最大値の%)、`flat`
+  - `damage`: `element`、`percent`(攻撃力の%)。会心は掛からず、防御と耐性は掛かります
+  - `shield`: `percent`(最大HPの%)、`seconds`
+  - `buff`: `buff`、`stacks`(自分に付く)。`on_hit` だけは `buff_id` / `stacks` / `chance` で、相手に付きます
+  - どれも `chance`(0〜100、%)を足せます。無ければ必ず起きます
+- **レベルごとの成長**: 1レベルごとに足す値(`キー=値`)。確率は100で止まります
+- **上限**: レベルの上限(1〜20)。`right_click` と、相手にバフを付ける `on_hit` 以外では必須です(レベルごとの中身を先に作るため)
+- **説明**: 武器の説明に出る文。`{percent}` のように params の値を入れられます
+
+「種類」を増やすには `data/test/function/enchant/fx/kind/<種類>.mcfunction` を作ります。
+
+### 特殊合成(列: `id` / `名前` / `武器1` / `武器2` / `必要な改造` / `効果` / `params` / `説明` / `ヒント`)
+
+決まった武器2本を鍛冶台で合成すると、普通の合成の結果に加えて、固有の名前と効果が付きます。どこにも一覧は出ません。
+
+- **武器1** / **武器2**: 武器のid、またはほかの特殊合成のid。置く順番は問いません
+- **必要な改造**: どちらかの武器に付いている必要がある「特殊素材効果」の素材
+- **ヒント**: 組み合わせが合っていて改造だけが足りない時と、必要な改造をした時に出る文
+- **効果** と **params**
+  - `vs_buff`: `buff`(と `or`)の付いた相手へのダメージを `percent` % にする
+  - `while_shield`: 自分にシールドがある間、ダメージを `percent` % にする
+  - `shot`: 通常攻撃と一緒に `recipe`(魔法構成)の魔法を、倍率 `percent` % で撃つ。MPは使いません
 
 ### エンチャント(列: `id` / `名前` / `対象` / `重み` / `上限` / `種類` / `params`)
 

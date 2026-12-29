@@ -136,6 +136,7 @@ generic driver — it means adding a declaration plus a small per-id handler fun
 | an enemy move that hits (and gives a buff) | a row in 敵の技; any other move is `battle/enemy_ai/gimmick/<id>` |
 | a job, a job skill | rows in 職業 / 職業スキル; a new kind is `job/skill/handler/<kind>` or `job/skill/passive/<kind>` |
 | a unique skill made of existing effects | rows in ユニークスキル効果 |
+| a weapon modification, a special fusion | rows in 特殊素材効果 / 特殊合成; a new kind of effect is `enchant/fx/kind/<kind>` |
 | a menu screen | a row in メニュー and one function (`ui/dialog/begin` → `btn` → `show`) |
 | a station, a station mode | a line in `init/asset/station` and its `craft` (or `main`) function |
 | a machine | a line in `init/asset/machine`, its core in `machine_cores` and an empty loot table; what it does is rows in 加工 |

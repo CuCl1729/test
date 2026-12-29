@@ -1,0 +1,166 @@
+forceload add -16 -16 48 32
+WAIT 5
+PLAYER fu_a
+tag @a[tag=fu_a,limit=1] add station_user
+execute as @a[tag=fu_a,limit=1] run function test:init/player
+execute as @a[tag=fu_a,limit=1] run function #oh_my_dat:please
+gamemode survival @a[tag=fu_a,limit=1]
+teleport @a[tag=fu_a,limit=1] 2.5 51.0 1.5 0 0
+execute unless entity @e[tag=text] run summon text_display 20.0 50.0 0.0 {Tags:["text"],text:{text:""}}
+setblock 2 50 0 minecraft:barrel
+setblock 0 -64 0 minecraft:shulker_box
+xp set @a[tag=fu_a,limit=1] 200 levels
+# 特殊合成: 武器の組は合っているが改造が無い。1回目はヒントだけで2本とも残り、もう一度で普通の合成になる
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/fuse
+? if data block 2 50 0 Items[{Slot:10b}]
+execute store result score #fu_lv test.temporary run xp query @a[tag=fu_a,limit=1] levels
+? if score #fu_lv test.temporary matches 200
+execute positioned 2 50 0 run function test:smith/fuse
+? unless data block 2 50 0 Items[{Slot:10b}]
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"viper_fang"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"Iron Sword・Iron Sword "}
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.hinted
+# 毒牙: 鉄の剣2本のどちらかに濃い毒。名前と効果が付き、継承もそのまま
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"strong_poison"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+data modify storage test: fu_p set from block 2 50 0 Items[{Slot:9b}]
+data modify storage test: fu_p.Slot set value 10b
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify block 2 50 0 Items append from storage test: fu_p
+execute positioned 2 50 0 run function test:smith/fuse
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"毒牙 "}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"viper_fang",lv:1}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"strong_poison",lv:1}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.vs[{buff:"poison",or:"venom",percent:130}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.buff_on_hit[{id:"poison"}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:lore"[{text:"毒牙: "}]
+data modify storage test: fu_v set from block 2 50 0 Items[{Slot:9b}]
+# 毒牙と普通の鉄の剣では、もう一度毒牙にはならない
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"iron_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/fuse
+? unless data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.specials[{id:"viper_fang"}][1]
+? unless data block 2 50 0 Items[{Slot:10b}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.vs[0]
+# 大蛇の剣: 毒牙(1本目)と、鱗の付いた大蛇鋼の剣(2本目)。順番は問わず、毒牙の効果も残る
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"serpent_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"serpent_scale"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+data modify storage test: fu_p set from block 2 50 0 Items[{Slot:9b}]
+data modify storage test: fu_p.Slot set value 10b
+data modify block 2 50 0 Items set value []
+data modify block 2 50 0 Items append from storage test: fu_v
+data modify block 2 50 0 Items append from storage test: fu_p
+execute positioned 2 50 0 run function test:smith/fuse
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"大蛇の剣 "}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.self[{percent:150}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.vs[{percent:130}]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hurt[0]
+# 魔剣: 弾の技を持ち、MPは使わない
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"mana_crystal"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"crystal_wand"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/fuse
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_name"{text:"魔剣 "}
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.shot{multiplier:50,cost:0}.action.status
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.shot.action.status{cost:0}
+# 普通の合成で2本目から弾を引き継ぐ
+data modify storage test: fu_p set from block 2 50 0 Items[{Slot:9b}]
+data modify storage test: fu_p.Slot set value 10b
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"copper_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+data modify block 2 50 0 Items append from storage test: fu_p
+execute positioned 2 50 0 run function test:smith/fuse
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.shot.action.status
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.shot[0]
+# 改造した武器にあとからエンチャントしても、効果が残る
+data modify storage test: loot.rare set value 3
+function test:asset/weapon/sword/apply {material:"steel_sword"}
+data modify storage test: loot.item.components."minecraft:custom_data".substatus set value []
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 9b
+data remove block 2 50 0 Items[{Slot:9b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:smith/modify
+function test:item/material/build {id:"mana_shard"}
+data modify storage test: loot.item.count set value 1
+data modify storage test: loot.item.Slot set value 10b
+data remove block 2 50 0 Items[{Slot:10b}]
+data modify block 2 50 0 Items append from storage test: loot.item
+execute positioned 2 50 0 run function test:enchant/craft
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.enchants[0]
+? if data block 2 50 0 Items[{Slot:9b}].components."minecraft:custom_data".test.ench.fx.hit[{flat:1}]

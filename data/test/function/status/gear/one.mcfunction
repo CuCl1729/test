@@ -20,7 +20,7 @@
 function #oh_my_dat:please
 
 # 部品を一つずつ読む。読めなかった部品は 0 のまま(前の呼び出しの値が残らない)
-data modify storage test: status_gear.p set value {b:[0,0,0,0,0,0,0,0,0],m:[0,0,0,0,0,0,0,0,0,0],f:[0,0,0,0]}
+data modify storage test: status_gear.p set value {b:[0,0,0,0,0,0,0,0,0],m:[0,0,0,0,0,0,0,0,0,0,0,0],f:[0,0,0,0,0,0]}
 
 # 基礎(乗率がかかる側): スコアの基礎値 + メイン/オフの base_status_add と status_bonus_add
 # 大きな数のステータス(asset.big_stat)の基礎値と防具の集計は {hi,lo} なので、ここでは 0 のまま残し、test:status/gear/big_parts が参照として足す
@@ -52,6 +52,11 @@ $execute store result storage test: status_gear.p.f[0] int 1 run data get storag
 $execute store result storage test: status_gear.p.f[1] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.mainstatus{type:$(status)_add}.value 100
 $execute store result storage test: status_gear.p.f[2] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.substatus[{type:$(status)_add}].value 100
 $execute unless data storage test: asset.big_stat.$(status) store result storage test: status_gear.p.f[3] int 1 run scoreboard players get @s test.equip.$(status)_add
+# 武器の改造の「常時」(サブステと同じ扱い)
+$execute store result storage test: status_gear.p.m[10] int 1 run data get storage test: status_gear.weapon.test.ench.fx.stat[{type:"$(status)_m"}].value 100
+$execute store result storage test: status_gear.p.m[11] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.test.ench.fx.stat[{type:"$(status)_m"}].value 100
+$execute store result storage test: status_gear.p.f[4] int 1 run data get storage test: status_gear.weapon.test.ench.fx.stat[{type:"$(status)_add"}].value 100
+$execute store result storage test: status_gear.p.f[5] int 1 run data get storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].player_data.equipment.offhand.components.minecraft:custom_data.test.ench.fx.stat[{type:"$(status)_add"}].value 100
 
 # 小計を native の検査つき加算で作る(#gear_fit が 0 なら、どれかの小計が32bitに収まらなかった)
 scoreboard players set #gear_fit test.buff.work 1

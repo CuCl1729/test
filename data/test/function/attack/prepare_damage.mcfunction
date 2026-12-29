@@ -19,3 +19,5 @@ function test:damage/set/crit
 
 # 武器のエンチャントの威力+(武器の技も、ここで掛けた値を固定して使う)
 execute if data storage test: attack.player.test.ench.dmg unless data storage test: attack.player.test.ench{dmg:0} run function test:enchant/weapon/damage
+# 特殊合成の「自分の状態で増えるダメージ」
+execute if data storage test: attack.player.test.ench.fx.self[0] run function test:enchant/fx/run {path:"attack.player.test.ench.fx.self"}

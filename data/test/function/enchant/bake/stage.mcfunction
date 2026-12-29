@@ -29,3 +29,4 @@ data modify storage test: ench_work.st.data.ench.extra set from storage test: en
 data modify storage test: ench_work.st.data.ench.heal set from storage test: ench_work.sum.heal
 data modify storage test: ench_work.st.data.ench.targets set from storage test: ench_work.sum.targets
 data modify storage test: ench_work.st.data.ench.rate set from storage test: ench_work.sum.rate
+data modify storage test: ench_work.st.data.ench.fx set from storage test: ench_work.sum.fx

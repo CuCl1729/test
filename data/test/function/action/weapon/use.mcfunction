@@ -6,6 +6,7 @@
 # @within
 #   function test:action/weapon/use_all
 #   function test:action/weapon/use_more
+#   function test:attack/shot
 
 function #oh_my_dat:please
 function test:attack/prepare

@@ -5,12 +5,10 @@
 #   macro {who}
 #       "@s" か "#damage"
 # @within
-#   function test:action/weapon/use
-#   function test:battle/action/skill_cast/arc_hit_loop
-#   function test:battle/action/weapon_skill/fire
-#   function test:enchant/battle/target_hit
-#   function test:enchant/weapon/damage
-#   function test:magic/arc/jump
+#   function test:action/**
+#   function test:battle/**
+#   function test:enchant/**
+#   function test:magic/**
 $function test:damage/el_pct {who:"$(who)",el:"physics"}
 $function test:damage/el_pct {who:"$(who)",el:"fire"}
 $function test:damage/el_pct {who:"$(who)",el:"water"}

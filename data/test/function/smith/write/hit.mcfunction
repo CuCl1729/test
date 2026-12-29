@@ -5,7 +5,7 @@
 #   macro {id, lv}
 #       特殊素材とレベル
 # @within function test:smith/write/hits_loop
-$execute unless data storage test: asset.action.materials[{id:"$(id)",trigger:"on_hit"}] run return 0
+$execute unless data storage test: asset.action.materials[{id:"$(id)",trigger:"on_hit"}].buff run return 0
 $data modify storage test: smith.h set from storage test: asset.action.materials[{id:"$(id)"}]
 $scoreboard players set #sm_l test.temporary $(lv)
 scoreboard players remove #sm_l test.temporary 1

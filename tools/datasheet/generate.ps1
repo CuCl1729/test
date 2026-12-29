@@ -25,6 +25,7 @@ $Tabs = [ordered]@{
   drops            = 'ドロップ'
   weapons          = '武器'
   forge_recipes    = '鍛冶場レシピ'
+  fusions          = '特殊合成'
   equipment        = '防具'
   sets             = 'シリーズ'
   set_effects      = '4部位効果'
@@ -225,7 +226,8 @@ $RequiredHeaders = @{
   magic_values     = @('要素','コスト','params')
   combos           = @('id','適用','必須要素','禁止要素','発生元','挙動','支払い','params','説明')
   action_recipes   = @('id','段','要素','params','MPコスト','次のつなぎ','つなぎparams','つなぎMPコスト')
-  special_material_effects = @('素材','発動条件','魔法構成','params','レベルごとの成長','上限')
+  special_material_effects = @('素材','発動条件','効果','魔法構成','params','レベルごとの成長','上限','説明')
+  fusions          = @('id','名前','武器1','武器2','必要な改造','効果','params','説明','ヒント')
   enchants         = @('id','名前','対象','重み','上限','種類','params')
   buff_values      = @('バフ','時間','最大段数','間隔','params')
   buff_effects     = @('バフ','効果','イベント','params')
@@ -462,6 +464,7 @@ if ($substatWeapon.Count -eq 0) { Add-Err $Tabs.stats 0 '武器でも抽選に�
 # ---------------------------------------------------------------- 素材(鍛冶場・工房の材料、触媒、特殊素材、型紙)
 
 $MaterialRoles = [ordered]@{ '素材' = 'material'; '触媒' = 'catalyst'; '特殊' = 'special'; '型紙' = 'pattern'; 'エッセンス' = 'essence'; 'セル' = 'cell' }
+$DamageCols = [ordered]@{ '物理'='physics'; '火'='fire'; '水'='water'; '木'='wood'; '金'='metal'; '土'='earth' }
 $materials = [ordered]@{}
 $materialDecls = New-Object System.Collections.Generic.List[string]
 foreach ($r in $data.materials) {
@@ -494,9 +497,9 @@ foreach ($r in $data.materials) {
       $el = $modParams['element']
       $els = @('physics', 'fire', 'water', 'wood', 'metal', 'earth')
       if ($els -cnotcontains $el) { Add-Err $tab $n "改造 element の params の element($el) は $($els -join ' / ') のどれかにしてください" }
-      else { $modSnbt = ",modify:{kind:`"element`",element:`"$el`"}" }
+      else { $modSnbt = ",modify:{kind:`"element`",element:`"$el`"}"; $materials[$id].mod = "$(@($DamageCols.Keys | Where-Object { $DamageCols[$_] -eq $el })[0])属性にする" }
     }
-    elseif ($modKind -ceq 'reroll') { $modSnbt = ',modify:{kind:"reroll"}' }
+    elseif ($modKind -ceq 'reroll') { $modSnbt = ',modify:{kind:"reroll"}'; $materials[$id].mod = 'サブステの伸び直し' }
     else { Add-Err $tab $n "素材の「効果」(改造)は element / reroll のどちらかにしてください($modKind)" }
   } elseif ($modParams.Count -gt 0) { Add-Err $tab $n '「params」は「効果」(改造)を書いた素材の行だけに書けます' }
   $materialDecls.Add("data modify storage test: asset.material.$id set value {item:`"$CommonBaseItem`",model:`"$model`",name:`"$(Esc $name)`",role:`"$role`",data:{$snbt}$modSnbt}")
@@ -508,7 +511,6 @@ $specialMaterialIds = @($materials.Keys | Where-Object { $materials[$_].role -eq
 
 $weaponIds = @{}
 $weaponDecls = New-Object System.Collections.Generic.List[string]
-$DamageCols = [ordered]@{ '物理'='physics'; '火'='fire'; '水'='water'; '木'='wood'; '金'='metal'; '土'='earth' }
 $DamageKeys = @('atk','hp_max','def','base')
 
 foreach ($r in $data.weapons) {
@@ -1829,79 +1831,153 @@ if (Test-Path -LiteralPath $advManifestPath) {
   }
 }
 
-# ---------------------------------------------------------------- 特殊素材効果(特殊素材が右クリック/命中時に出す効果)
+# ---------------------------------------------------------------- 特殊素材効果(鍛冶台の改造で武器に付く効果)と特殊合成
 #
-# 「特殊素材効果」タブは、役割「特殊」の素材(アイテムタブ)1件ごとに1行。右クリックは「魔法構成」タブのidと倍率の範囲、
-# 命中時はバフ(init/asset/buff/buffs)とスタック数・発動率を持つ。asset.action.materials にリストとして持ち、
-# 毎回全体を組み直す(reset)。既存の鍛冶・戦闘コードは次の単位まで aoe_core / poison_fang をそのまま使い続ける
-$MaterialEffectTriggers = @('right_click', 'on_hit')
-$materialEffects = [ordered]@{}
-foreach ($r in $data.special_material_effects) {
-  $tab = $Tabs.special_material_effects; $n = $r.__row
-  $id = Cell $r '素材'
-  if ((@($materials.Keys) -cnotcontains $id) -or $materials[$id].role -ne 'special') { Add-Err $tab $n "素材「$id」が「アイテム」タブに種類「特殊」としてありません"; continue }
-  if ($materialEffects.Contains($id)) { Add-Err $tab $n "素材「$id」の行が重複しています"; continue }
-  $trigger = Cell $r '発動条件'
-  if ($MaterialEffectTriggers -cnotcontains $trigger) { Add-Err $tab $n "「発動条件」($trigger) は $($MaterialEffectTriggers -join ' / ') のどれかにしてください"; continue }
-  $recipe = Cell $r '魔法構成'
-  Check-NoDupKeys $tab $n 'params' (Cell $r 'params') ';'
-  $params = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
-  if ($trigger -eq 'right_click') {
-    if ($recipe -eq '' -or (@($actionRecipes.Keys) -cnotcontains $recipe)) { Add-Err $tab $n "「魔法構成」($recipe) が「魔法構成」タブにありません"; continue }
-    $need = @('multiplier_min', 'multiplier_max')
-    $bad = $false
-    foreach ($k in $params.Keys) { if ($need -cnotcontains $k) { Add-Err $tab $n "「params」のキー「$k」は使えません(使えるのは $($need -join ' / '))"; $bad = $true } }
-    foreach ($k in $need) { if (-not $params.Contains($k)) { Add-Err $tab $n "「params」に $k が要ります"; $bad = $true } }
-    if ($bad) { continue }
-    $min = ActionCheck-Int $tab $n 'params の multiplier_min' $params['multiplier_min'] 0 $null
-    $max = ActionCheck-Int $tab $n 'params の multiplier_max' $params['multiplier_max'] 0 $null
-    if ($null -eq $min -or $null -eq $max) { continue }
-    if ([long]$max -lt [long]$min) { Add-Err $tab $n "「params」の multiplier_max ($max) は multiplier_min ($min) 以上にしてください"; continue }
-    $materialEffects[$id] = @{ trigger = $trigger; recipe = $recipe; multiplier_min = $min; multiplier_max = $max }
-  } else {
-    if ($recipe -ne '') { Add-Err $tab $n '「魔法構成」は 発動条件 on_hit の行には書けません'; continue }
-    $need = @('buff_id', 'stacks', 'chance')
-    $bad = $false
-    foreach ($k in $params.Keys) { if ($need -cnotcontains $k) { Add-Err $tab $n "「params」のキー「$k」は使えません(使えるのは $($need -join ' / '))"; $bad = $true } }
-    foreach ($k in $need) { if (-not $params.Contains($k)) { Add-Err $tab $n "「params」に $k が要ります"; $bad = $true } }
-    if ($bad) { continue }
-    $buffId = $params['buff_id']
-    if (@($BuffIds) -cnotcontains $buffId) { Add-Err $tab $n "params の buff_id「$buffId」が init/asset/buff/buffs にありません"; continue }
-    $stacks = ActionCheck-Int $tab $n 'params の stacks' $params['stacks'] 1 $null
-    $chance = ActionCheck-Int $tab $n 'params の chance' $params['chance'] 0 100
-    if ($null -eq $stacks -or $null -eq $chance) { continue }
-    $materialEffects[$id] = @{ trigger = $trigger; buff = @{ id = $buffId; stacks = $stacks; chance = $chance } }
-  }
+# 「特殊素材効果」タブは素材1件ごとに1行。種類「特殊」の素材(鍛冶場でも使う)はすべて要り、種類「素材」の素材は鍛冶台の改造だけで使う。
+#   right_click: 「魔法構成」タブのidと倍率の範囲。on_hit × buff: 当たった相手に付けるバフ
+#   ほか: 効果の種類は enchant/fx/kind/<種類>.mcfunction があるもの(常時は stat だけ)。レベルごとの中身と説明文をここで作っておく
+$MaterialEffectOn = [ordered]@{ always = 'stat'; on_hit = 'hit'; on_crit = 'crit'; on_kill = 'kill'; on_hurt = 'hurt' }
+$MaterialEffectTriggers = @('right_click') + @($MaterialEffectOn.Keys)
+$FxParams = @{}
+foreach ($f in Get-ChildItem (Join-Path $fnRoot 'enchant\fx\kind') -Filter *.mcfunction) { $FxParams[$f.BaseName] = @(Macro-Args ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8))) }
+$FusionOn = [ordered]@{ vs_buff = 'vs'; while_shield = 'self'; shot = 'shot' }
+$FxMaterialKinds = @(@($FxParams.Keys) | Where-Object { -not $FusionOn.Contains($_) } | Sort-Object)
+
+# 説明の {キー} を値に置き換える。使っていないキーが残れば誤り
+function Fx-Desc($tab, $row, [string]$desc, $vals) {
+  foreach ($k in $vals.Keys) { $desc = $desc.Replace("{$k}", [string]$vals[$k]) }
+  if ($desc -match '\{([^}]*)\}') { Add-Err $tab $row "「説明」の {$($Matches[1])} が params にありません" }
+  return $desc
 }
-# レベルごとの成長(鍛冶台で同じ特殊素材が重なったとき): 1レベルごとに足す値。キー=値 を ; で区切って複数書ける。上限は空なら無し
-$MaterialGrowthKeys = @{ right_click = @('multiplier'); on_hit = @('stacks', 'chance') }
+# params の値の確かめ(効果の種類によらず、キーの名前で決まるもの)
+function Check-FxParams($tab, $row, $p) {
+  $ok = $true
+  foreach ($k in @('buff', 'or', 'buff_id')) { if ($p.Contains($k) -and @($BuffIds) -cnotcontains $p[$k]) { Add-Err $tab $row "params の $k「$($p[$k])」が init/asset/buff/buffs にありません"; $ok = $false } }
+  if ($p.Contains('element') -and @($DamageCols.Values) -cnotcontains $p['element']) { Add-Err $tab $row "params の element「$($p['element'])」は $(@($DamageCols.Values) -join ' / ') のどれかにしてください"; $ok = $false }
+  foreach ($k in @('percent', 'flat', 'multiplier_min', 'multiplier_max')) { if ($p.Contains($k) -and -not (Check-Int $tab $row "params の $k" $p[$k] 0)) { $ok = $false } }
+  foreach ($k in @('stacks', 'seconds')) { if ($p.Contains($k) -and -not (Check-Int $tab $row "params の $k" $p[$k] 1)) { $ok = $false } }
+  if ($p.Contains('chance') -and $null -eq (ActionCheck-Int $tab $row 'params の chance' $p['chance'] 0 100)) { $ok = $false }
+  return $ok
+}
+function Check-FxKeys($tab, $row, $p, $need, $optional) {
+  $ok = $true
+  foreach ($k in $p.Keys) { if ($need -cnotcontains $k -and $optional -cnotcontains $k) { Add-Err $tab $row "「params」のキー「$k」は使えません(使えるのは $((@($need) + @($optional)) -join ' / '))"; $ok = $false } }
+  foreach ($k in $need) { if (-not $p.Contains($k)) { Add-Err $tab $row "「params」に $k が要ります"; $ok = $false } }
+  return $ok
+}
+function Fx-Snbt($p) { return @($p.Keys | ForEach-Object { "$($_):$(Snbt-Value ([string]$p[$_]))" }) -join ',' }
+
+$materialEffects = [ordered]@{}
+$materialEffectDecls = New-Object System.Collections.Generic.List[string]
+$materialEffectDecls.Add('data modify storage test: asset.action.materials set value []')
+$alwaysStats = @{}
 foreach ($r in $data.special_material_effects) {
   $tab = $Tabs.special_material_effects; $n = $r.__row
   $id = Cell $r '素材'
-  if (-not $materialEffects.Contains($id)) { continue }
-  $e = $materialEffects[$id]
+  if ((@($materials.Keys) -cnotcontains $id) -or (@('special', 'material') -cnotcontains $materials[$id].role)) { Add-Err $tab $n "素材「$id」が「アイテム」タブに種類「特殊」か「素材」としてありません"; continue }
+  if ($materialEffects.Contains($id)) { Add-Err $tab $n "素材「$id」の行が重複しています"; continue }
+  if ($materials[$id].mod) { Add-Err $tab $n "素材「$id」は「アイテム」タブの「効果」(改造)も書いてあります。どちらか1つにしてください"; continue }
+  $trigger = Cell $r '発動条件'; $kind = Cell $r '効果'; $recipe = Cell $r '魔法構成'; $desc = Cell $r '説明'; $max = Cell $r '上限'
+  if ($MaterialEffectTriggers -cnotcontains $trigger) { Add-Err $tab $n "「発動条件」($trigger) は $($MaterialEffectTriggers -join ' / ') のどれかにしてください"; continue }
+  if ($desc -eq '') { Add-Err $tab $n '「説明」が空です(武器の説明文と作り方の画面に出す文)'; continue }
+  if ($max -ne '' -and -not (Check-Int $tab $n '上限' $max 1)) { continue }
+  Check-NoDupKeys $tab $n 'params' (Cell $r 'params') ';'
   Check-NoDupKeys $tab $n 'レベルごとの成長' (Cell $r 'レベルごとの成長') ';'
+  $p = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
   $g = Parse-Pairs $tab $n 'レベルごとの成長' (Cell $r 'レベルごとの成長') ';'
-  $gs = New-Object System.Collections.Generic.List[string]
-  foreach ($k in $g.Keys) {
-    if ($MaterialGrowthKeys[$e.trigger] -cnotcontains $k) { Add-Err $tab $n "「レベルごとの成長」のキー「$k」は使えません(発動条件 $($e.trigger) で使えるのは $($MaterialGrowthKeys[$e.trigger] -join ' / '))"; continue }
-    if (Check-Int $tab $n "レベルごとの成長 の $k" $g[$k] 0) { $gs.Add("$($k):$($g[$k])") }
+  $isBuff = ($trigger -ceq 'on_hit' -and $kind -ceq 'buff')
+  if ($trigger -ceq 'right_click') { $need = @('multiplier_min', 'multiplier_max'); $opt = @(); $grow = @('multiplier') }
+  elseif ($isBuff) { $need = @('buff_id', 'stacks', 'chance'); $opt = @(); $grow = @('stacks', 'chance') }
+  elseif ($trigger -ceq 'always') { $need = @('stat', 'value'); $opt = @(); $grow = @('value') }
+  else {
+    if ($FxMaterialKinds -cnotcontains $kind) { Add-Err $tab $n "「効果」($kind) は $($FxMaterialKinds -join ' / ') のどれかにしてください"; continue }
+    if ($kind -ceq 'damage' -and @('on_hit', 'on_crit') -cnotcontains $trigger) { Add-Err $tab $n '「効果」damage(相手への追加ダメージ)は 発動条件 on_hit / on_crit だけに書けます'; continue }
+    $need = @($FxParams[$kind]); $opt = @('chance'); $grow = @(@($need) + $opt | Where-Object { @('percent', 'flat', 'stacks', 'seconds', 'chance') -ccontains $_ })
   }
-  $e.growth = $gs -join ','
-  $cap = Cell $r '上限'
-  if ($cap -ne '' -and (Check-Int $tab $n '上限' $cap 1)) { $e.max = $cap }
+  if ($trigger -ceq 'right_click') { if ($kind -ne '') { Add-Err $tab $n '「効果」は 発動条件 right_click の行には書けません(技は「魔法構成」)'; continue } }
+  elseif ($trigger -ceq 'always' -and $kind -cne 'stat') { Add-Err $tab $n '発動条件 always の「効果」は stat だけです'; continue }
+  if ($trigger -ceq 'right_click') { if ($recipe -eq '' -or (@($actionRecipes.Keys) -cnotcontains $recipe)) { Add-Err $tab $n "「魔法構成」($recipe) が「魔法構成」タブにありません"; continue } }
+  elseif ($recipe -ne '') { Add-Err $tab $n '「魔法構成」は 発動条件 right_click の行だけに書けます'; continue }
+  if (-not (Check-FxKeys $tab $n $p $need $opt)) { continue }
+  if (-not (Check-FxParams $tab $n $p)) { continue }
+  $bad = $false
+  foreach ($k in @($g.Keys)) {
+    if ($grow -cnotcontains $k -or ($trigger -cne 'right_click' -and -not $p.Contains($k))) { Add-Err $tab $n "「レベルごとの成長」のキー「$k」は使えません(この行で使えるのは $($grow -join ' / ') のうち params に書いたもの)"; $bad = $true }
+    elseif (-not (Check-Int $tab $n "レベルごとの成長 の $k" $g[$k] 0)) { $bad = $true }
+  }
+  if ($bad) { continue }
+  $head = "id:`"$id`",trigger:`"$trigger`"$(if ($max -ne '') { ",max:$max" })"
+  $gs = @($g.Keys | ForEach-Object { "$($_):$($g[$_])" }) -join ','
+  if ($trigger -ceq 'right_click') {
+    if ([long]$p['multiplier_max'] -lt [long]$p['multiplier_min']) { Add-Err $tab $n "「params」の multiplier_max は multiplier_min 以上にしてください"; continue }
+    $first = Fx-Desc $tab $n $desc $p
+    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {$head,recipe:`"$recipe`",multiplier_min:$($p['multiplier_min']),multiplier_max:$($p['multiplier_max']),growth:{$gs}}")
+  } elseif ($isBuff) {
+    $first = Fx-Desc $tab $n $desc $p
+    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {$head,buff:{id:`"$($p['buff_id'])`",stacks:$($p['stacks']),chance:$($p['chance'])},growth:{$gs}}")
+  } else {
+    if ($max -eq '') { Add-Err $tab $n '「上限」が要ります(レベルごとの中身を先に作るため)'; continue }
+    if ([int]$max -gt 20) { Add-Err $tab $n '「上限」は20以下にしてください'; continue }
+    if ($trigger -ceq 'always') {
+      Check-Stat $tab $n 'params の stat' $p['stat']
+      if (-not (Check-Int $tab $n 'params の value' $p['value'] 0)) { continue }
+      if ($alwaysStats.ContainsKey($p['stat'])) { Add-Err $tab $n "ステータス「$($p['stat'])」の always の行が2つあります(1つの武器に両方付くと読めないため)"; continue }
+      $alwaysStats[$p['stat']] = $true
+    }
+    $levels = @(); $first = ''
+    for ($lv = 1; $lv -le [int]$max; $lv++) {
+      $v = [ordered]@{}
+      foreach ($k in $p.Keys) { $v[$k] = if ($g.Contains($k)) { [long]$p[$k] + [long]$g[$k] * ($lv - 1) } else { $p[$k] } }
+      if ($v.Contains('chance') -and [long]$v['chance'] -gt 100) { $v['chance'] = 100 }
+      $d = Fx-Desc $tab $n $desc $v
+      if ($lv -eq 1) { $first = $d }
+      $at = $d.IndexOf(': ')
+      $text = if ($at -ge 0) { "[{text:`"$(Esc $d.Substring(0, $at + 2))`",color:`"gray`",italic:0b},{text:`"$(Esc $d.Substring($at + 2))`",color:`"aqua`",italic:0b}]" } else { "[{text:`"$(Esc $d)`",color:`"aqua`",italic:0b}]" }
+      $body = if ($trigger -ceq 'always') { "type:`"$($v['stat'])`",value:$($v['value'])" } else { "kind:`"$kind`",$(Fx-Snbt $v)" }
+      $levels += "{$body,text:$text}"
+    }
+    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {$head,on:`"$($MaterialEffectOn[$trigger])`",fx:[$($levels -join ',')]}")
+  }
+  $materialEffects[$id] = @{ first = $first }
 }
 foreach ($id in $specialMaterialIds) { if (-not $materialEffects.Contains($id)) { Add-Err $Tabs.special_material_effects 0 "特殊素材「$id」の行がありません(すべての特殊素材に効果の定義が要ります)" } }
 
-$materialEffectDecls = New-Object System.Collections.Generic.List[string]
-$materialEffectDecls.Add('data modify storage test: asset.action.materials set value []')
-foreach ($id in $materialEffects.Keys) {
-  $e = $materialEffects[$id]
-  if ($e.trigger -eq 'right_click') {
-    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"right_click`",recipe:`"$($e.recipe)`",multiplier_min:$($e.multiplier_min),multiplier_max:$($e.multiplier_max),growth:{$($e.growth)}$(if ($e.max) { ",max:$($e.max)" })}")
-  } else {
-    $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"on_hit`",buff:{id:`"$($e.buff.id)`",stacks:$($e.buff.stacks),chance:$($e.buff.chance)},growth:{$($e.growth)}$(if ($e.max) { ",max:$($e.max)" })}")
+# 特殊合成: 決まった2本(武器のidか、ほかの特殊合成のid)と、どちらかに付いた「必要な改造」で成り立つ合成。
+# 結果は特殊素材と同じ形で asset.action.materials にも入れ、武器の記録(test.specials)から効果と説明文を作る
+$materialEffectDecls.Add('data modify storage test: asset.fusions set value []')
+$fusionIds = @($data.fusions | ForEach-Object { Cell $_ 'id' })
+$fusionSeen = @{}
+foreach ($r in $data.fusions) {
+  $tab = $Tabs.fusions; $n = $r.__row
+  $id = Cell $r 'id'
+  if (-not (Check-Id $tab $n 'id' $id)) { continue }
+  if ($fusionSeen.ContainsKey($id)) { Add-Err $tab $n "id「$id」が重複しています"; continue }
+  $fusionSeen[$id] = $true
+  if ($materials.Contains($id)) { Add-Err $tab $n "id「$id」は素材のidと重なっています"; continue }
+  $name = Cell $r '名前'; $need = Cell $r '必要な改造'; $kind = Cell $r '効果'; $desc = Cell $r '説明'; $hint = Cell $r 'ヒント'
+  if ($name -eq '' -or $desc -eq '' -or $hint -eq '') { Add-Err $tab $n '「名前」「説明」「ヒント」は全部書いてください'; continue }
+  $ab = @(); $bad = $false
+  foreach ($c in @('武器1', '武器2')) {
+    $w = Cell $r $c
+    if ($weaponIds.ContainsKey($w)) { $ab += "{weapon_id:`"$w`"}" }
+    elseif ($fusionIds -ccontains $w -and $w -cne $id) { $ab += "{specials:[{id:`"$w`"}]}" }
+    else { Add-Err $tab $n "「$c」($w) が「武器」タブにも、ほかの特殊合成にもありません"; $bad = $true }
   }
+  if (-not $materialEffects.Contains($need)) { Add-Err $tab $n "「必要な改造」($need) が「特殊素材効果」タブにありません"; $bad = $true }
+  if (-not $FusionOn.Contains($kind)) { Add-Err $tab $n "「効果」($kind) は $(@($FusionOn.Keys) -join ' / ') のどれかにしてください"; $bad = $true }
+  if ($bad) { continue }
+  Check-NoDupKeys $tab $n 'params' (Cell $r 'params') ';'
+  $p = Parse-Pairs $tab $n 'params' (Cell $r 'params') ';'
+  if ($kind -ceq 'shot') { $fxNeed = @('recipe', 'percent') } else { $fxNeed = @($FxParams[$kind]) }
+  if ($kind -ceq 'vs_buff' -and -not $p.Contains('or') -and $p.Contains('buff')) { $p['or'] = $p['buff'] }
+  if (-not (Check-FxKeys $tab $n $p $fxNeed @())) { continue }
+  if (-not (Check-FxParams $tab $n $p)) { continue }
+  if ($p.Contains('recipe') -and @($actionRecipes.Keys) -cnotcontains $p['recipe']) { Add-Err $tab $n "params の recipe($($p['recipe'])) が「魔法構成」タブにありません"; continue }
+  $text = "[{text:`"$(Esc $name): `",color:`"light_purple`",italic:0b},{text:`"$(Esc (Fx-Desc $tab $n $desc $p))`",color:`"aqua`",italic:0b}]"
+  $body = if ($kind -ceq 'shot') { '' } else { "kind:`"$kind`",$(Fx-Snbt $p)," }
+  $extra = if ($kind -ceq 'shot') { ",recipe:`"$($p['recipe'])`",multiplier_min:$($p['percent']),multiplier_max:$($p['percent'])" } else { '' }
+  $materialEffectDecls.Add("data modify storage test: asset.action.materials append value {id:`"$id`",trigger:`"$(if ($kind -ceq 'shot') { 'shot' } else { 'fusion' })`",max:1$extra,on:`"$($FusionOn[$kind])`",fx:[{$($body)text:$text}]}")
+  $materialEffectDecls.Add("data modify storage test: asset.fusions append value {id:`"$id`",name:`"$(Esc $name)`",a:$($ab[0]),b:$($ab[1]),need:`"$need`",hint:`"$(Esc $hint)`"}")
 }
 
 # ---------------------------------------------------------------- バフの数値(時間・最大段数・間隔と、効果の関数に渡す params)
@@ -3322,6 +3398,10 @@ foreach ($r in $data.workshop_recipes) {
   $pat = @($materials.Keys | Where-Object { $materials[$_].role -eq 'pattern' -and $materials[$_].part -eq $pt })[0]
   Howto-Get $e (Howto-Text "工房: $(Howto-Label $m) + $(Howto-Label "material:$pat")" 'white'); Howto-Use $m (Howto-Label $e); Howto-Use "material:$pat" (Howto-Label $e)
 }
+foreach ($k in $materials.Keys) {
+  $what = if ($materials[$k].mod) { $materials[$k].mod } elseif ($materialEffects.Contains($k)) { $materialEffects[$k].first } else { '' }
+  if ($what -ne '') { Howto-Use "material:$k" "改造($what)" }
+}
 $howtoDecls = New-Object System.Collections.Generic.List[string]
 $howtoDecls.Add("data modify storage test: asset.howto set value {cats:[$(@($howtoCats.Keys | ForEach-Object { '{id:"' + $_ + '",label:"' + $howtoCats[$_] + '"}' }) -join ',')],list:{},page:{}}")
 foreach ($cat in $howtoCats.Keys) {
@@ -3700,8 +3780,10 @@ $outputs[$rel] = $lines + $actionDecls
 
 $rel = 'init\asset\action\generated\materials.mcfunction'
 $lines = @($Header, "#> $(Fn-Name $rel)",
-  '# 特殊素材の効果(スプレッドシートの「特殊素材効果」タブ)。asset.action.materials = [{id, trigger:"right_click", recipe, multiplier_min, multiplier_max} | {id, trigger:"on_hit", buff:{id, stacks, chance}}, …]。',
-  '# 毎回まるごと組み直す(reset)。既存の鍛冶・戦闘コードは次の単位まで aoe_core / poison_fang をコードに直書きしたまま使う', '')
+  '# 武器の改造の効果(スプレッドシートの「特殊素材効果」タブ)と特殊合成(「特殊合成」タブ)。毎回まるごと組み直す。',
+  '# asset.action.materials = [{id, trigger, max?, …}, …]。trigger が right_click なら recipe と倍率、on_hit で buff を持つものは buff と growth、',
+  '# ほかは on(ench.fx のきっかけ)と fx(レベルごとの中身)。特殊合成の結果も1件ずつ入っていて、武器の test.specials に同じ形で記録される。',
+  '# asset.fusions = [{id, name, a, b, need, hint}, …]。a と b は武器の custom_data.test に含まれるはずの中身', '')
 $outputs[$rel] = $lines + $materialEffectDecls
 
 $rel = 'init\asset\buff\generated\values.mcfunction'

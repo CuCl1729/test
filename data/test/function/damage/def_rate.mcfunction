@@ -5,7 +5,7 @@
 # @within
 #   function test:buff/resource/mitigate/unit
 #   function test:damage/
-#   function test:enchant/hit/extra_one
+#   function test:enchant/hit/extra_deal
 
 # 防御係数計算
 # ①合計貫通値    = 攻撃側def.pene + 防御側def.debuff
