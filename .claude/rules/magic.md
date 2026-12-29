@@ -130,7 +130,7 @@ paths:
   puts `magic.player.arc = {count, radius, rate}` on the shot as `data.arc`. When it hits an enemy, `projectile/move/body` tags the
   enemy `arc_hit`, and `magic/arc/jump` records its serial in `data.arc.hit`, makes it `test.magic.skip`, and, while
   `count` ≥ 1, turns to the nearest living enemy within `radius` that is not in `data.arc.hit` and not in battle. It then
-  lowers `count`, scales the six element damages to `rate` % (`magic/arc/scale`), resets `test.time` and moves a homing
+  lowers `count`, scales the six element damages to `rate` % (`damage/set/scale`), resets `test.time` and moves a homing
   lock to it; the shot is not removed. Otherwise the shot goes on as before (split, burst or pierce). Turn-based,
   `skill_cast/apply_projectile` → `arc_hits` jumps `count` times to the nearest living unhit enemy of the same battle,
   with `#damage` scaled the same way.
