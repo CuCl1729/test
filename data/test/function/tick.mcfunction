@@ -105,6 +105,8 @@ execute if score #clock test.time matches 0 run function test:boss/bar_gc
 execute if score #clock test.time matches 0 run function test:mine/tick_second
 # 採取ポイント(5秒ごとに置き直し、毎秒復活を見る)
 execute if score #clock test.time matches 0 run function test:gather/tick_second
+# 終わった戦闘の入り口を消してから湧き場所と祭壇を見る(同じ場所に古い入り口が残っていると、祭壇の戦闘がその番号を拾う)
+execute if score #clock test.time matches 0 in test:turn as @e[tag=battle_entrance,distance=0..] run function test:battle/close/entrance_gc
 execute if score #clock test.time matches 0 run function test:spawn/tick_second
 # 機械(原石を加工するマルチブロック)。読み込まれているものだけ。ターン制のアリーナでは動かさない
 execute if score #clock test.time matches 0 as @e[type=armor_stand,tag=machine,tag=!summoned,tag=!kill] at @s unless dimension test:arena run function test:machine/tick_second
