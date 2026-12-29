@@ -48,7 +48,7 @@ execute if score #skill_sufficient test.temporary matches 0 run return run funct
 data modify storage test: magic.player.prepaid set value 1b
 
 # 撃つ(攻撃した人は battle_attacker。命中時の武器のバフと防具の attack_hit が通常攻撃と同じく出る)
-tellraw @a[distance=..64] ["",{selector:"@s"},{text:" の",color:aqua},{storage:"test:",nbt:"battle_wf.label",color:aqua},{text:"！",color:aqua}]
+tellraw @a[distance=..64] ["",{selector:"@s"},{text:" の",color:aqua},{storage:"test:",nbt:"battle_wf.label",interpret:true,color:aqua},{text:"！",color:aqua}]
 tag @s add battle_attacker
 execute if data storage test: magic.player.type_flags{self:1b} run function test:battle/action/skill_cast/apply_self
 execute unless data storage test: magic.player.type_flags{self:1b} if data storage test: magic.player.type_flags{aoe:1b} run function test:battle/action/skill_cast/apply_aoe

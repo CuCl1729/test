@@ -13,4 +13,7 @@
 $execute if data storage test: debug.rng.$(key){mode:"min"} run return $(min)
 $execute if data storage test: debug.rng.$(key){mode:"max"} run return $(max)
 $execute if data storage test: debug.rng.$(key){mode:"value"} run return run data get storage test: debug.rng.$(key).value
+# 値が1つしかない範囲は random value が失敗するので、そのまま返す
+$scoreboard players set #rng_min test.temporary $(min)
+$execute if score #rng_min test.temporary matches $(max) run return $(min)
 $return run random value $(min)..$(max) test:$(key)
