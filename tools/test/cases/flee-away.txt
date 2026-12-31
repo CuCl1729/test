@@ -1,6 +1,10 @@
 # 逃げて戻った所が敵の近くなら、敵から離れた向きへずらす
 execute in test:turn run forceload add -32 -16 48 32
 CHUNK minecraft:overworld 0 0
+CHUNK test:turn 0 0
+CHUNK test:turn -16 -16
+CHUNK test:turn -16 0
+CHUNK test:turn 0 -16
 WAIT 5
 execute in test:turn run fill -24 99 -8 24 99 8 minecraft:stone
 execute in test:turn run fill -24 100 -8 24 103 8 minecraft:air
@@ -67,3 +71,35 @@ execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/cha
 # 後片付け: 始まった戦闘を終える(次のテストに残さない)
 execute as @e[tag=battle_marker] at @s run function test:battle/close/end
 ? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+# --- 負けたとき: セーフエリアが無ければ戦闘を始めた所へ戻り、敵から離れて、すぐには襲われない
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 0.5 100.0 0.5 0 0
+tag @a remove flee_safe
+tag @a remove flee_pending
+execute in test:turn run teleport @e[tag=fa_e,limit=1] 1.5 100.0 0.5
+execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/chase_step
+? if score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+? in test:arena if entity @a[tag=fa_a,distance=0..]
+scoreboard players set @a[tag=fa_a,limit=1] test.status.alive 0
+execute as @e[tag=battle_marker] at @s run function test:battle/close/end_defeat
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+? in test:turn if entity @a[tag=fa_a,x=0,y=100,z=0,distance=..1.5]
+? if entity @a[tag=fa_a,tag=flee_pending,tag=flee_safe]
+? unless entity @e[type=!player,tag=flee_safe]
+WAIT 20
+function test:tick
+? in test:turn if entity @a[tag=fa_a,x=0,y=100,z=0,distance=6..14]
+? as @a[tag=fa_a] at @s unless entity @e[tag=fa_e,distance=..6]
+? if entity @a[tag=fa_a,tag=flee_safe,tag=!flee_pending]
+? unless score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+# セーフエリアがあれば、前と同じくそこへ行く
+tag @a remove flee_safe
+execute in test:turn run summon armor_stand 20.5 100.0 4.5 {Tags:["safe_area"],NoGravity:1b,Marker:1b,Invisible:1b}
+execute in test:turn run teleport @a[tag=fa_a,limit=1] 0.5 100.0 0.5 0 0
+execute in test:turn run teleport @e[tag=fa_e,limit=1] 1.5 100.0 0.5
+execute in test:turn as @e[tag=fa_e] at @s run function test:battle/field_ai/chase_step
+? if score @a[tag=fa_a,limit=1] test.battle.id matches 1..
+scoreboard players set @a[tag=fa_a,limit=1] test.status.alive 0
+execute as @e[tag=battle_marker] at @s run function test:battle/close/end_defeat
+? in test:turn if entity @a[tag=fa_a,x=20.5,y=100,z=4.5,distance=..1]
+? unless entity @a[tag=fa_a,tag=flee_safe]
+kill @e[tag=safe_area]

@@ -92,6 +92,8 @@ Turn-based battle (`battle/`) uses the same formulas as real time, through share
   A player who fled is protected from field contact (`field_ai/chase_step` skips `flee_safe`) for the constant `flee_grace`
   seconds (`tick` → `battle/action/flee/wait`). When the flee ends the battle, `battle/action/flee/move` first waits until the spot is loaded,
   then moves them 10 or 8 blocks away from the nearest enemy in the first of 8 directions with ground (`battle/action/flee/dir`).
+  A defeated player goes to the `safe_area` nearest to where the battle started (`battle/close/goto_safe_area`). With no `safe_area` they
+  go back to where it started, and the same wait, move and grace apply, or the enemy left there would start a new battle at once.
 - **First strike** (`battle/first_strike/`). The field hit that starts a battle (`action/finish` in `test:turn`, with
   `equip_proc_queued`) first runs the queued equipment procs with the turn-based math (`run` → `equip/proc/run` →
   `run_entry` → `first_strike/cast`): a projectile hits the struck enemy (`pick`), an aoe hits the enemies that would join
